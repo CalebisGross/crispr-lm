@@ -34,3 +34,6 @@ select = ["E", "F", "W", "I", "N", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "gpu: requires GPU and model weights (deselect with -m 'not gpu')",
+]

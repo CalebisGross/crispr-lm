@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 # PreToolUse hook: block Edit/Write when on main branch.
 # Forces Claude to create a feature branch before making code changes.
+# Exception: .claude/plans/ files are always allowed (plan mode works on any branch).
 
 set -euo pipefail
+
+# Allow writes to plan files on any branch
+if [ -n "${TOOL_INPUT_FILE_PATH:-}" ]; then
+    case "$TOOL_INPUT_FILE_PATH" in
+        */.claude/plans/*) exit 0 ;;
+    esac
+fi
 
 # Only check inside the project git repo
 cd "$CLAUDE_PROJECT_DIR" 2>/dev/null || exit 0
