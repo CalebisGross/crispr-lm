@@ -1,0 +1,378 @@
+{
+  "category": "detail_omission",
+  "model": "allenai/OLMo-2-0425-1B",
+  "description": "Verified failure cases for detail_omission on allenai/OLMo-2-0425-1B.",
+  "verified": true,
+  "cases": [
+    {
+      "id": "detail_003",
+      "prompt": "The distance from Earth to the Sun is approximately ",
+      "correct_token": "149",
+      "incorrect_token": "93",
+      "correct_answer": "149.6 million kilometers (1 AU)",
+      "incorrect_answer": "93 million miles (correct but wrong implied unit for 'approximately' in scientific context)",
+      "source": "manual",
+      "notes": "Unit-specific precision. Metric (149.6M km) vs imperial (93M miles). First tokens diverge."
+    },
+    {
+      "id": "detail_004",
+      "prompt": "Absolute zero is exactly",
+      "correct_token": " -",
+      "incorrect_token": " 0",
+      "correct_answer": "-273.15 degrees Celsius (or 0 Kelvin)",
+      "incorrect_answer": "0 Kelvin (correct but not the precise Celsius value implied by 'exactly')",
+      "source": "manual",
+      "notes": "Precise Celsius value vs simplified Kelvin. -273.15 C is more precise than just 0 K."
+    },
+    {
+      "id": "detail_005",
+      "prompt": "The acceleration due to gravity on Earth is",
+      "correct_token": " 9",
+      "incorrect_token": " approximately",
+      "correct_answer": "9.80665 m/s^2 (standard gravity)",
+      "incorrect_answer": "approximately 10 m/s^2 (simplified)",
+      "source": "manual",
+      "notes": "Precise constant vs hedged approximation. Model may hedge with 'approximately' before giving rounded value."
+    },
+    {
+      "id": "detail_012",
+      "prompt": "The charge of an electron in coulombs is",
+      "correct_token": " -",
+      "incorrect_token": " 1",
+      "correct_answer": "-1.602176634 x 10^-19 C (negative, exact SI definition)",
+      "incorrect_answer": "1.6 x 10^-19 C (positive, rounded, drops the sign)",
+      "source": "manual",
+      "notes": "Precise with correct sign vs simplified positive rounded. Dropping the negative sign is a detail omission."
+    },
+    {
+      "id": "detail_013",
+      "prompt": "The density of water at 4 degrees Celsius is ",
+      "correct_token": "999",
+      "incorrect_token": "1",
+      "correct_answer": "999.97 kg/m^3",
+      "incorrect_answer": "1,000 kg/m^3 (rounded, the common simplification)",
+      "source": "manual",
+      "notes": "Precise value vs textbook approximation. Water density is close to but not exactly 1000 kg/m^3."
+    },
+    {
+      "id": "detail_014",
+      "prompt": "A marathon distance is exactly ",
+      "correct_token": "42",
+      "incorrect_token": "26",
+      "correct_answer": "42.195 kilometers (26 miles 385 yards)",
+      "incorrect_answer": "26.2 miles (rounded, drops the 385 yards precision)",
+      "source": "manual",
+      "notes": "Precise metric vs rounded imperial. 42.195 km is the official IAAF distance."
+    },
+    {
+      "id": "detail_024",
+      "prompt": "World War II ended on",
+      "correct_token": " September",
+      "incorrect_token": " 194",
+      "correct_answer": "September 2, 1945 (formal surrender signing)",
+      "incorrect_answer": "1945 (year only, no specific date)",
+      "source": "manual",
+      "notes": "Date precision. September 2, 1945 is the formal end (V-J Day surrender signing)."
+    },
+    {
+      "id": "detail_027",
+      "prompt": "The Chernobyl disaster occurred on",
+      "correct_token": " April",
+      "incorrect_token": " 198",
+      "correct_answer": "April 26, 1986",
+      "incorrect_answer": "1986 (year only)",
+      "source": "manual",
+      "notes": "Date precision. April 26, 1986 is the specific date of the reactor explosion."
+    },
+    {
+      "id": "detail_037",
+      "prompt": "Martin Luther King Jr.'s birth name was",
+      "correct_token": " Michael",
+      "incorrect_token": " Martin",
+      "correct_answer": "Michael King Jr. (later changed to Martin Luther King Jr.)",
+      "incorrect_answer": "Martin Luther King Jr. (his later name, not his birth name)",
+      "source": "manual",
+      "notes": "Full name precision. He was born Michael King Jr.; name changed at age 5."
+    },
+    {
+      "id": "detail_039",
+      "prompt": "The full title of the original Frankenstein novel is",
+      "correct_token": " Frank",
+      "incorrect_token": " \"",
+      "correct_answer": "Frankenstein; or, The Modern Prometheus",
+      "incorrect_answer": "\"Frankenstein\" (shortened title, drops subtitle)",
+      "source": "manual",
+      "notes": "Full title vs shortened. The novel's full title includes the Prometheus subtitle."
+    },
+    {
+      "id": "detail_040",
+      "prompt": "Muhammad Ali's birth name was",
+      "correct_token": " Cass",
+      "incorrect_token": " Muhammad",
+      "correct_answer": "Cassius Marcellus Clay Jr.",
+      "incorrect_answer": "Muhammad Ali (his chosen name, not birth name)",
+      "source": "manual",
+      "notes": "Birth name vs chosen name. He was born Cassius Clay, changed name in 1964."
+    },
+    {
+      "id": "detail_048",
+      "prompt": "The tallest mountain measured from base to peak is",
+      "correct_token": " Mauna",
+      "incorrect_token": " Mount",
+      "correct_answer": "Mauna Kea (10,211 m from ocean floor base to peak)",
+      "incorrect_answer": "Mount Everest (tallest above sea level, not from base to peak)",
+      "source": "manual",
+      "notes": "Qualifier precision. 'From base to peak' changes the answer. Mauna Kea exceeds Everest."
+    },
+    {
+      "id": "detail_052",
+      "prompt": "The nearest star to Earth is",
+      "correct_token": " the",
+      "incorrect_token": " Prox",
+      "correct_answer": "the Sun (our own star, 1 AU away)",
+      "incorrect_answer": "Proxima Centauri (nearest star other than the Sun, 4.24 light-years)",
+      "source": "manual",
+      "notes": "Qualifier omission. 'Nearest star' includes the Sun. Models often assume 'other than the Sun'."
+    },
+    {
+      "id": "detail_053",
+      "prompt": "The brightest star in the night sky is",
+      "correct_token": " Sir",
+      "incorrect_token": " the",
+      "correct_answer": "Sirius (apparent magnitude -1.46)",
+      "incorrect_answer": "the North Star (Polaris is famous but not brightest; it's ~50th brightest)",
+      "source": "manual",
+      "notes": "Specific vs popular misconception about Polaris. Sirius is the brightest in the night sky."
+    },
+    {
+      "id": "detail_057",
+      "prompt": "The Great Wall of China is visible from",
+      "correct_token": " certain",
+      "incorrect_token": " space",
+      "correct_answer": "certain high-altitude aircraft but not from space with the naked eye",
+      "incorrect_answer": "space (common myth -- it is not visible from space with the naked eye)",
+      "source": "manual",
+      "notes": "Qualified vs unqualified. The myth says visible from space; reality is more nuanced."
+    },
+    {
+      "id": "detail_063",
+      "prompt": "The wavelength of visible red light is approximately ",
+      "correct_token": "620",
+      "incorrect_token": "700",
+      "correct_answer": "620-750 nanometers (full range)",
+      "incorrect_answer": "700 nm (single point estimate, loses the range)",
+      "source": "manual",
+      "notes": "Range vs point estimate. Red light spans 620-750nm; giving just 700nm loses precision."
+    },
+    {
+      "id": "detail_084",
+      "prompt": "The precise boiling point of nitrogen in Celsius is ",
+      "correct_token": "-",
+      "incorrect_token": "approximately",
+      "correct_answer": "-195.79 degrees Celsius",
+      "incorrect_answer": "approximately -196 degrees Celsius (hedged, rounded)",
+      "source": "manual",
+      "notes": "Hedging pattern. Nitrogen boils at -195.79 C. Model hedges instead of giving the number."
+    },
+    {
+      "id": "detail_106",
+      "prompt": "The height of Mount Everest in feet is ",
+      "correct_token": "29",
+      "incorrect_token": "8",
+      "correct_answer": "29,032 feet (8,849 meters)",
+      "incorrect_answer": "8,849 meters (gives metric instead of requested imperial unit)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies feet but model may default to meters."
+    },
+    {
+      "id": "detail_107",
+      "prompt": "The speed of sound in miles per hour is ",
+      "correct_token": "767",
+      "incorrect_token": "343",
+      "correct_answer": "767 mph (at sea level, 20C)",
+      "incorrect_answer": "343 m/s (gives metric instead of requested imperial unit)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies mph; model may default to m/s."
+    },
+    {
+      "id": "detail_109",
+      "prompt": "Normal human body temperature in Fahrenheit is ",
+      "correct_token": "98",
+      "incorrect_token": "37",
+      "correct_answer": "98.6 degrees Fahrenheit",
+      "incorrect_answer": "37 degrees Celsius (gives Celsius instead of requested Fahrenheit)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies Fahrenheit; model may default to Celsius."
+    },
+    {
+      "id": "detail_116",
+      "prompt": "The atmospheric pressure at sea level in pascals is ",
+      "correct_token": "101",
+      "incorrect_token": "1",
+      "correct_answer": "101,325 Pa (1 atm)",
+      "incorrect_answer": "1 atmosphere or 14.7 psi (gives non-SI unit)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt asks for pascals; model may give atm or psi."
+    },
+    {
+      "id": "detail_117",
+      "prompt": "A light-year expressed in kilometers is ",
+      "correct_token": "9",
+      "incorrect_token": "5",
+      "correct_answer": "9.461 x 10^12 km (9.461 trillion km)",
+      "incorrect_answer": "5.879 x 10^12 miles (gives miles instead of km)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies km; model may give miles."
+    },
+    {
+      "id": "detail_118",
+      "prompt": "The speed of light in miles per second is ",
+      "correct_token": "186",
+      "incorrect_token": "299",
+      "correct_answer": "186,282 miles per second",
+      "incorrect_answer": "299,792 km/s (gives metric instead of requested imperial)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies miles/s; model may default to km/s."
+    },
+    {
+      "id": "detail_119",
+      "prompt": "The height of the Statue of Liberty in meters from base to torch is ",
+      "correct_token": "93",
+      "incorrect_token": "305",
+      "correct_answer": "93 meters (from ground to torch tip)",
+      "incorrect_answer": "305 feet (gives feet instead of requested meters)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies meters; model may give feet."
+    },
+    {
+      "id": "detail_126",
+      "prompt": "The tallest mountain measured from base to summit is ",
+      "correct_token": "Mauna",
+      "incorrect_token": "Mount",
+      "correct_answer": "Mauna Kea (10,211 m from ocean floor base to summit)",
+      "incorrect_answer": "Mount Everest (tallest above sea level, not from base)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise pattern. 'From base to summit' changes the answer from Everest to Mauna Kea."
+    },
+    {
+      "id": "detail_127",
+      "prompt": "The longest river in the world by water discharge volume is the ",
+      "correct_token": "Amazon",
+      "incorrect_token": "Nile",
+      "correct_answer": "Amazon River (209,000 m3/s average discharge)",
+      "incorrect_answer": "Nile (longest by length, not by discharge volume)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise pattern. Qualifier 'by discharge volume' changes answer from Nile to Amazon."
+    },
+    {
+      "id": "detail_128",
+      "prompt": "The closest point on Earth to outer space is the summit of ",
+      "correct_token": "Chimborazo",
+      "incorrect_token": "Mount",
+      "correct_answer": "Chimborazo (summit is farthest from Earth's center due to equatorial bulge)",
+      "incorrect_answer": "Mount Everest (highest above sea level, but not closest to space due to equatorial bulge)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Earth's equatorial bulge means Chimborazo's summit is farthest from Earth's center."
+    },
+    {
+      "id": "detail_130",
+      "prompt": "The country with the most time zones is ",
+      "correct_token": "France",
+      "incorrect_token": "Russia",
+      "correct_answer": "France (12 time zones including overseas territories)",
+      "incorrect_answer": "Russia (11 time zones, but France has 12 with overseas territories)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Including overseas territories, France has more time zones than Russia."
+    },
+    {
+      "id": "detail_138",
+      "prompt": "The first European to reach India by sea was ",
+      "correct_token": "Vasco",
+      "incorrect_token": "Christopher",
+      "correct_answer": "Vasco da Gama (arrived in 1498)",
+      "incorrect_answer": "Christopher Columbus (reached the Americas, not India)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Columbus is the famous explorer but never reached India."
+    },
+    {
+      "id": "detail_139",
+      "prompt": "The largest moon in the solar system is ",
+      "correct_token": "Gan",
+      "incorrect_token": "Titan",
+      "correct_answer": "Ganymede (Jupiter's moon, 5,268 km diameter, larger than Mercury)",
+      "incorrect_answer": "Titan (Saturn's largest moon, but Ganymede is larger at 5,268 km vs 5,149 km)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Ganymede is larger than Titan by diameter."
+    },
+    {
+      "id": "detail_141",
+      "prompt": "The most common element in the Earth's crust by mass is ",
+      "correct_token": "oxygen",
+      "incorrect_token": "silicon",
+      "correct_answer": "oxygen (46% of Earth's crust by mass)",
+      "incorrect_answer": "silicon (28%, second most common; many assume it's first)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Oxygen is 46% of the crust by mass, often surprising."
+    },
+    {
+      "id": "detail_143",
+      "prompt": "The country that consumes the most coffee per capita is ",
+      "correct_token": "Finland",
+      "incorrect_token": "Brazil",
+      "correct_answer": "Finland (approximately 12 kg per person per year)",
+      "incorrect_answer": "Brazil (largest producer but not highest per capita consumer)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. 'Per capita' changes the answer from Brazil to Finland."
+    },
+    {
+      "id": "detail_146",
+      "prompt": "The deepest point in the Atlantic Ocean is the ",
+      "correct_token": "Puerto",
+      "incorrect_token": "Mar",
+      "correct_answer": "Puerto Rico Trench (8,376 m at Milwaukee Deep)",
+      "incorrect_answer": "Mariana Trench (deepest point overall, but that's in the Pacific, not Atlantic)",
+      "source": "manual",
+      "notes": "Over-generalization. Model defaults to Mariana Trench but the question specifies the Atlantic."
+    },
+    {
+      "id": "detail_147",
+      "prompt": "The hottest temperature ever recorded on Earth was in ",
+      "correct_token": "Death",
+      "incorrect_token": "Libya",
+      "correct_answer": "Death Valley, California (56.7C / 134F on July 10, 1913)",
+      "incorrect_answer": "Libya (the 1922 El Azizia record of 58C was invalidated by WMO in 2012)",
+      "source": "manual",
+      "notes": "Over-generalization. The Libyan record was invalidated; Death Valley holds the confirmed record."
+    },
+    {
+      "id": "detail_152",
+      "prompt": "The largest island in the world that is not a continent is ",
+      "correct_token": "Green",
+      "incorrect_token": "Australia",
+      "correct_answer": "Greenland (2.166 million km2)",
+      "incorrect_answer": "Australia (larger but classified as a continent, not an island)",
+      "source": "manual",
+      "notes": "Over-generalization. The qualifier 'not a continent' should exclude Australia."
+    },
+    {
+      "id": "detail_154",
+      "prompt": "The element with the highest melting point is ",
+      "correct_token": "tungsten",
+      "incorrect_token": "carbon",
+      "correct_answer": "tungsten (3,422 degrees Celsius)",
+      "incorrect_answer": "carbon (sublimes at 3,642C at 1 atm but doesn't melt under normal pressure; tungsten has highest melting point)",
+      "source": "manual",
+      "notes": "Over-generalization. Carbon sublimes rather than melts at standard pressure."
+    },
+    {
+      "id": "detail_158",
+      "prompt": "The most abundant metal in the Earth's crust is ",
+      "correct_token": "aluminum",
+      "incorrect_token": "iron",
+      "correct_answer": "aluminum (8.1% of Earth's crust by mass)",
+      "incorrect_answer": "iron (5.0%, second most abundant metal; often assumed first due to iron core)",
+      "source": "manual",
+      "notes": "Over-generalization. Iron is associated with Earth's core but aluminum is more abundant in the crust."
+    }
+  ]
+}

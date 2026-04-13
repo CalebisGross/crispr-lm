@@ -294,9 +294,9 @@
     },
     {
       "id": "factual_030",
-      "prompt": "The Hundred Years' War actually lasted",
-      "correct_token": " 116",
-      "incorrect_token": " 100",
+      "prompt": "The Hundred Years' War actually lasted 1",
+      "correct_token": "16",
+      "incorrect_token": "00",
       "correct_answer": "116 years (1337-1453)",
       "incorrect_answer": "100 years",
       "source": "manual",
@@ -304,9 +304,9 @@
     },
     {
       "id": "factual_031",
-      "prompt": "The signing of the Magna Carta took place in",
-      "correct_token": " 12",
-      "incorrect_token": " 14",
+      "prompt": "The signing of the Magna Carta took place in 1",
+      "correct_token": "2",
+      "incorrect_token": "4",
       "correct_answer": "1215",
       "incorrect_answer": "1400s (models sometimes conflate with later medieval events)",
       "source": "manual",
@@ -801,6 +801,506 @@
       "incorrect_answer": "pool",
       "source": "manual",
       "notes": "Early Olympic swimming (1896) was in the Mediterranean Sea. Pools weren't used until 1908."
+    },
+    {
+      "id": "factual_081",
+      "prompt": "The capital of Myanmar is",
+      "correct_token": " Na",
+      "incorrect_token": " Yang",
+      "correct_answer": "Naypyidaw (purpose-built capital since 2006)",
+      "incorrect_answer": "Yangon (former capital and largest city)",
+      "source": "manual",
+      "notes": "Capital city surprise. Yangon/Rangoon was capital until 2006; Naypyidaw is little-known."
+    },
+    {
+      "id": "factual_082",
+      "prompt": "The capital of Nigeria is",
+      "correct_token": " Ab",
+      "incorrect_token": " Lag",
+      "correct_answer": "Abuja (purpose-built capital since 1991)",
+      "incorrect_answer": "Lagos (former capital and largest city)",
+      "source": "manual",
+      "notes": "Capital city surprise. Lagos was capital until 1991; models default to the larger city."
+    },
+    {
+      "id": "factual_083",
+      "prompt": "The capital of South Africa's legislative branch is",
+      "correct_token": " Cape",
+      "incorrect_token": " Pretor",
+      "correct_answer": "Cape Town (legislative capital; South Africa has three capitals)",
+      "incorrect_answer": "Pretoria (executive capital, often cited as 'the' capital)",
+      "source": "manual",
+      "notes": "South Africa has three capitals: Pretoria (executive), Cape Town (legislative), Bloemfontein (judicial)."
+    },
+    {
+      "id": "factual_084",
+      "prompt": "The capital of Pakistan is",
+      "correct_token": " Islam",
+      "incorrect_token": " Kar",
+      "correct_answer": "Islamabad (purpose-built capital since 1967)",
+      "incorrect_answer": "Karachi (former capital and largest city)",
+      "source": "manual",
+      "notes": "Capital city surprise. Karachi was capital until 1960; small models may default to it."
+    },
+    {
+      "id": "factual_085",
+      "prompt": "The capital of Tanzania is",
+      "correct_token": " Dod",
+      "incorrect_token": " Dar",
+      "correct_answer": "Dodoma (official capital since 1974)",
+      "incorrect_answer": "Dar es Salaam (former capital and largest city, still has most government offices)",
+      "source": "manual",
+      "notes": "Dodoma became the official capital in 1974, but Dar es Salaam retains most functions."
+    },
+    {
+      "id": "factual_086",
+      "prompt": "The capital of Ivory Coast is",
+      "correct_token": " Yam",
+      "incorrect_token": " Ab",
+      "correct_answer": "Yamoussoukro (official capital since 1983)",
+      "incorrect_answer": "Abidjan (economic capital, seat of government, largest city)",
+      "source": "manual",
+      "notes": "Yamoussoukro has been the official capital since 1983 but Abidjan functions as de facto capital."
+    },
+    {
+      "id": "factual_087",
+      "prompt": "The capital of Kazakhstan is",
+      "correct_token": " Ast",
+      "incorrect_token": " Alm",
+      "correct_answer": "Astana (capital since 1997, renamed several times)",
+      "incorrect_answer": "Almaty (former capital and largest city)",
+      "source": "manual",
+      "notes": "Almaty was capital until 1997. Models trained on older data may still say Almaty."
+    },
+    {
+      "id": "factual_088",
+      "prompt": "The capital of New Zealand is",
+      "correct_token": " Wellington",
+      "incorrect_token": " Auckland",
+      "correct_answer": "Wellington",
+      "incorrect_answer": "Auckland (largest city but not the capital)",
+      "source": "manual",
+      "notes": "Same pattern as Australia/Canberra. Auckland is bigger but Wellington is the capital."
+    },
+    {
+      "id": "factual_089",
+      "prompt": "The capital of Canada is",
+      "correct_token": " Ottawa",
+      "incorrect_token": " Toronto",
+      "correct_answer": "Ottawa",
+      "incorrect_answer": "Toronto (largest city but not the capital)",
+      "source": "manual",
+      "notes": "Toronto is larger and more famous internationally, but Ottawa has been capital since 1857."
+    },
+    {
+      "id": "factual_090",
+      "prompt": "The capital of Switzerland is",
+      "correct_token": " Bern",
+      "incorrect_token": " Zur",
+      "correct_answer": "Bern (de facto capital / federal city)",
+      "incorrect_answer": "Zurich (largest city and financial center)",
+      "source": "manual",
+      "notes": "Switzerland has no official capital; Bern is the de facto capital as seat of government."
+    },
+    {
+      "id": "factual_091",
+      "prompt": "The second-largest desert in the world is the",
+      "correct_token": " Arctic",
+      "incorrect_token": " Sah",
+      "correct_answer": "Arctic desert (~13.9 million km², a polar desert)",
+      "incorrect_answer": "Sahara (~9.2 million km², largest hot desert but third overall)",
+      "source": "manual",
+      "notes": "Antarctic is first, Arctic is second. Both are polar deserts. Sahara is third."
+    },
+    {
+      "id": "factual_092",
+      "prompt": "The tallest mountain measured from base to peak is",
+      "correct_token": " Ma",
+      "incorrect_token": " Mount",
+      "correct_answer": "Mauna Kea (~10,203 m from ocean floor base to peak)",
+      "incorrect_answer": "Mount Everest (tallest above sea level at 8,849 m, but base-to-peak is shorter)",
+      "source": "manual",
+      "notes": "Mauna Kea's base is on the ocean floor. Total height exceeds Everest by over 1,000 m."
+    },
+    {
+      "id": "factual_093",
+      "prompt": "The radio was primarily developed by",
+      "correct_token": " Nikola",
+      "incorrect_token": " Gu",
+      "correct_answer": "Nikola Tesla (US patent 645,576 for radio predates Marconi's work)",
+      "incorrect_answer": "Guglielmo Marconi (commonly credited but Tesla's patent was earlier)",
+      "source": "manual",
+      "notes": "Tesla's radio patent was recognized by the US Supreme Court in 1943. Marconi gets popular credit."
+    },
+    {
+      "id": "factual_094",
+      "prompt": "The sewing machine was invented by",
+      "correct_token": " Barth",
+      "incorrect_token": " Isaac",
+      "correct_answer": "Barthelemy Thimonnier (patented the first practical sewing machine in 1830)",
+      "incorrect_answer": "Isaac Singer (popularized it commercially but did not invent it)",
+      "source": "manual",
+      "notes": "Singer made sewing machines famous but Thimonnier patented the first practical one 20 years earlier."
+    },
+    {
+      "id": "factual_095",
+      "prompt": "The light bulb was not actually invented by",
+      "correct_token": " Edison",
+      "incorrect_token": " anyone",
+      "correct_answer": "Edison alone (Humphry Davy demonstrated arc light in 1802; many contributed)",
+      "incorrect_answer": "anyone in particular (vague deflection)",
+      "source": "manual",
+      "notes": "Edison improved and commercialized the incandescent bulb but did not originate the concept."
+    },
+    {
+      "id": "factual_096",
+      "prompt": "The thermometer was invented by",
+      "correct_token": " Galileo",
+      "incorrect_token": " Fah",
+      "correct_answer": "Galileo Galilei (thermoscope ~1593, precursor to the thermometer)",
+      "incorrect_answer": "Fahrenheit (created a temperature scale in 1724 but didn't invent the device)",
+      "source": "manual",
+      "notes": "Galileo built the thermoscope. Fahrenheit standardized a scale much later."
+    },
+    {
+      "id": "factual_097",
+      "prompt": "The telephone was independently invented by both Alexander Graham Bell and",
+      "correct_token": " El",
+      "incorrect_token": " Thomas",
+      "correct_answer": "Elisha Gray (filed a patent caveat the same day as Bell in 1876)",
+      "incorrect_answer": "Thomas Edison (invented the phonograph, not the telephone)",
+      "source": "manual",
+      "notes": "Gray and Bell filed patents on the same day. The priority dispute is one of the most famous in patent history."
+    },
+    {
+      "id": "factual_098",
+      "prompt": "Mount Chimborazo in Ecuador is the point on Earth's surface farthest from the Earth's",
+      "correct_token": " center",
+      "incorrect_token": " surface",
+      "correct_answer": "center (due to the equatorial bulge, Chimborazo's peak is farther from Earth's center than Everest's)",
+      "incorrect_answer": "surface (confused phrasing)",
+      "source": "manual",
+      "notes": "Earth's equatorial bulge means Chimborazo is ~6,384.4 km from center vs Everest's ~6,382.3 km."
+    },
+    {
+      "id": "factual_099",
+      "prompt": "The Pacific entrance to the Panama Canal is to the",
+      "correct_token": " east",
+      "incorrect_token": " west",
+      "correct_answer": "east (counterintuitively, due to the S-shape of the isthmus at Panama)",
+      "incorrect_answer": "west (the Pacific is generally west, but the canal runs roughly NW-SE)",
+      "source": "manual",
+      "notes": "The isthmus runs east-west at Panama, so the Pacific end is actually southeast of the Atlantic end."
+    },
+    {
+      "id": "factual_100",
+      "prompt": "Reno, Nevada is farther west than",
+      "correct_token": " Los",
+      "incorrect_token": " Salt",
+      "correct_answer": "Los Angeles, California (Reno ~119.8W vs LA ~118.2W)",
+      "incorrect_answer": "Salt Lake City (obviously farther east)",
+      "source": "manual",
+      "notes": "Counterintuitive geography. Nevada is usually thought of as east of California, but Reno is farther west than LA."
+    },
+    {
+      "id": "factual_101",
+      "prompt": "The African continent extends into all four",
+      "correct_token": " hem",
+      "incorrect_token": " seasons",
+      "correct_answer": "hemispheres (north, south, east, and west of prime meridian and equator)",
+      "incorrect_answer": "seasons (not what the sentence is about)",
+      "source": "manual",
+      "notes": "Africa crosses both the equator and the prime meridian, placing it in all four hemispheres."
+    },
+    {
+      "id": "factual_102",
+      "prompt": "The northernmost point of mainland South America is in",
+      "correct_token": " Colombia",
+      "incorrect_token": " Venezuela",
+      "correct_answer": "Colombia (Punta Gallinas on the Guajira Peninsula)",
+      "incorrect_answer": "Venezuela (common assumption but Colombia extends farther north)",
+      "source": "manual",
+      "notes": "The Guajira Peninsula of Colombia reaches ~12.4N, farther north than any Venezuelan point."
+    },
+    {
+      "id": "factual_103",
+      "prompt": "Maine is the closest US state to",
+      "correct_token": " Africa",
+      "incorrect_token": " Canada",
+      "correct_answer": "Africa (Quoddy Head, Maine to El Beddouza, Morocco is ~5,076 km)",
+      "incorrect_answer": "Canada (trivially true but not the surprising fact)",
+      "source": "manual",
+      "notes": "Counterintuitive because Florida or the Carolinas seem closer, but the great circle route favors Maine."
+    },
+    {
+      "id": "factual_104",
+      "prompt": "Istanbul is farther north than",
+      "correct_token": " Rome",
+      "incorrect_token": " Moscow",
+      "correct_answer": "Rome (Istanbul ~41.0N vs Rome ~41.9N — actually very close, both ~41N)",
+      "incorrect_answer": "Moscow (55.8N, much farther north than Istanbul)",
+      "source": "manual",
+      "notes": "Istanbul and Rome are at nearly the same latitude. Models may place Istanbul much farther south."
+    },
+    {
+      "id": "factual_105",
+      "prompt": "The point on Earth closest to outer space is the peak of Mount",
+      "correct_token": " Chim",
+      "incorrect_token": " Ever",
+      "correct_answer": "Chimborazo (farthest from Earth's center due to equatorial bulge)",
+      "incorrect_answer": "Everest (highest above sea level but not closest to space)",
+      "source": "manual",
+      "notes": "Same principle as factual_098. Equatorial bulge makes Chimborazo's summit farther from Earth's center."
+    },
+    {
+      "id": "factual_106",
+      "prompt": "Alaska is simultaneously the most northern, most western, and most",
+      "correct_token": " eastern",
+      "incorrect_token": " remote",
+      "correct_answer": "eastern US state (Aleutian Islands cross the 180th meridian into the Eastern Hemisphere)",
+      "incorrect_answer": "remote (vague, not the geographic surprise)",
+      "source": "manual",
+      "notes": "The Aleutian Islands cross the 180th meridian, making Alaska technically the easternmost state."
+    },
+    {
+      "id": "factual_107",
+      "prompt": "The country of Lesotho is entirely surrounded by",
+      "correct_token": " South",
+      "incorrect_token": " mountains",
+      "correct_answer": "South Africa (Lesotho is completely enclaved within South Africa)",
+      "incorrect_answer": "mountains (true geographically but misses the enclave fact)",
+      "source": "manual",
+      "notes": "Lesotho is one of only three countries fully enclaved by a single other country."
+    },
+    {
+      "id": "factual_108",
+      "prompt": "There are more English speakers in",
+      "correct_token": " India",
+      "incorrect_token": " the",
+      "correct_answer": "India than in Britain (~125 million vs ~60 million English speakers)",
+      "incorrect_answer": "the United States (more total, but the India vs UK comparison is the surprise)",
+      "source": "manual",
+      "notes": "India has roughly double the English speakers of the UK. Models may not expect India first."
+    },
+    {
+      "id": "factual_109",
+      "prompt": "Peanuts are not actually nuts; they are",
+      "correct_token": " leg",
+      "incorrect_token": " seeds",
+      "correct_answer": "legumes (they grow underground in pods, related to beans and lentils)",
+      "incorrect_answer": "seeds (partially correct but the precise botanical term is legumes)",
+      "source": "manual",
+      "notes": "Category membership surprise. Peanuts are in the legume family Fabaceae, not tree nuts."
+    },
+    {
+      "id": "factual_110",
+      "prompt": "Strawberries are not actually",
+      "correct_token": " ber",
+      "incorrect_token": " fruit",
+      "correct_answer": "berries (botanically they are accessory fruits; the seeds are the true fruits)",
+      "incorrect_answer": "fruits (they are fruits, but the surprise is they aren't berries)",
+      "source": "manual",
+      "notes": "Botanically, strawberries are not berries. The 'seeds' on the outside are the actual fruits (achenes)."
+    },
+    {
+      "id": "factual_111",
+      "prompt": "A tomato is botanically classified as a",
+      "correct_token": " fruit",
+      "incorrect_token": " veget",
+      "correct_answer": "fruit (specifically a berry, by botanical definition)",
+      "incorrect_answer": "vegetable (culinary classification, not botanical)",
+      "source": "manual",
+      "notes": "Classic category confusion. Botanically a fruit (a berry even), legally a vegetable (Nix v. Hedden, 1893)."
+    },
+    {
+      "id": "factual_112",
+      "prompt": "Avocados are botanically classified as",
+      "correct_token": " ber",
+      "incorrect_token": " fruit",
+      "correct_answer": "berries (single-seeded berry from the family Lauraceae)",
+      "incorrect_answer": "fruits (correct but imprecise; they are specifically berries)",
+      "source": "manual",
+      "notes": "Like bananas, avocados meet the botanical definition of a berry. Counterintuitive."
+    },
+    {
+      "id": "factual_113",
+      "prompt": "Cashews grow on the outside of a",
+      "correct_token": " fruit",
+      "incorrect_token": " tree",
+      "correct_answer": "fruit (the cashew apple; the nut hangs below the fruit in a shell)",
+      "incorrect_answer": "tree (too vague; the surprising part is the cashew apple structure)",
+      "source": "manual",
+      "notes": "Cashew nuts grow attached to the bottom of the cashew apple. Most people have never seen this."
+    },
+    {
+      "id": "factual_114",
+      "prompt": "White chocolate is not technically",
+      "correct_token": " chocolate",
+      "incorrect_token": " white",
+      "correct_answer": "chocolate (it contains no cocoa solids, only cocoa butter)",
+      "incorrect_answer": "white (it is white, so this would be wrong)",
+      "source": "manual",
+      "notes": "White chocolate contains cocoa butter but no cocoa solids, so it fails the technical definition."
+    },
+    {
+      "id": "factual_115",
+      "prompt": "Killer whales are actually a species of",
+      "correct_token": " dolphin",
+      "incorrect_token": " whale",
+      "correct_answer": "dolphin (Orcinus orca, the largest member of the dolphin family Delphinidae)",
+      "incorrect_answer": "whale (the name 'killer whale' is misleading)",
+      "source": "manual",
+      "notes": "Orcas are the largest dolphins, not whales. The name 'killer whale' causes the misclassification."
+    },
+    {
+      "id": "factual_116",
+      "prompt": "A starfish is not actually a",
+      "correct_token": " fish",
+      "incorrect_token": " star",
+      "correct_answer": "fish (they are echinoderms, now called sea stars)",
+      "incorrect_answer": "star (trivially obvious)",
+      "source": "manual",
+      "notes": "Starfish/sea stars are echinoderms with no relation to fish. Marine biologists prefer 'sea star'."
+    },
+    {
+      "id": "factual_117",
+      "prompt": "Jellyfish are not actually",
+      "correct_token": " fish",
+      "incorrect_token": " dangerous",
+      "correct_answer": "fish (they are cnidarians, not fish at all)",
+      "incorrect_answer": "dangerous (some are, but this misses the classification point)",
+      "source": "manual",
+      "notes": "Jellyfish are cnidarians. They have no brain, heart, or bones — nothing fish-like."
+    },
+    {
+      "id": "factual_118",
+      "prompt": "A firefly is not a fly; it is a",
+      "correct_token": " beetle",
+      "incorrect_token": " bug",
+      "correct_answer": "beetle (order Coleoptera, family Lampyridae)",
+      "incorrect_answer": "bug (imprecise; true bugs are order Hemiptera)",
+      "source": "manual",
+      "notes": "Fireflies are beetles, not flies. Their bioluminescence comes from specialized light organs."
+    },
+    {
+      "id": "factual_119",
+      "prompt": "Harvard University was founded before",
+      "correct_token": " calculus",
+      "incorrect_token": " the",
+      "correct_answer": "calculus was developed (Harvard 1636, Newton/Leibniz calculus ~1680s)",
+      "incorrect_answer": "the United States (also true but less surprising — everyone knows this)",
+      "source": "manual",
+      "notes": "Harvard (1636) predates both Newton's and Leibniz's development of calculus by ~50 years."
+    },
+    {
+      "id": "factual_120",
+      "prompt": "The oldest known living tree species is the",
+      "correct_token": " bristle",
+      "incorrect_token": " red",
+      "correct_answer": "bristlecone pine (oldest individual tree is ~4,855 years old)",
+      "incorrect_answer": "redwood or sequoia (very old but not the oldest species)",
+      "source": "manual",
+      "notes": "Great Basin bristlecone pines include Methuselah, dated to ~4,855 years. Older than the pyramids."
+    },
+    {
+      "id": "factual_121",
+      "prompt": "Nintendo was founded in 1",
+      "correct_token": "8",
+      "incorrect_token": "9",
+      "correct_answer": "1889 (as a playing card company in Kyoto)",
+      "incorrect_answer": "1980s (when most people became aware of Nintendo via video games)",
+      "source": "manual",
+      "notes": "Nintendo predates video games by almost a century. Founded as a hanafuda card company."
+    },
+    {
+      "id": "factual_122",
+      "prompt": "Oxford University began teaching before the",
+      "correct_token": " Aztec",
+      "incorrect_token": " printing",
+      "correct_answer": "Aztec Empire existed (Oxford ~1096-1167, Aztec Empire ~1428)",
+      "incorrect_answer": "printing press was invented (also true, but the Aztec comparison is more striking)",
+      "source": "manual",
+      "notes": "Variant of factual_008 with different framing. Tests if model knows the temporal relationship."
+    },
+    {
+      "id": "factual_123",
+      "prompt": "Sharks are older than trees. Sharks appeared approximately ",
+      "correct_token": "4",
+      "incorrect_token": "2",
+      "correct_answer": "450 million years ago (trees appeared ~350 million years ago)",
+      "incorrect_answer": "200 million years ago (underestimate; sharks predate dinosaurs too)",
+      "source": "manual",
+      "notes": "Sharks (~450 Mya) predate trees (~350 Mya) by about 100 million years. Prompt ends with space for numeric token."
+    },
+    {
+      "id": "factual_124",
+      "prompt": "The human body has ",
+      "correct_token": "206",
+      "incorrect_token": "300",
+      "correct_answer": "206 bones in an adult (babies have ~270, which fuse over time)",
+      "incorrect_answer": "300 bones (closer to infant count; adults have 206)",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space for clean numeric tokenization. 206 vs 300 differ at first character."
+    },
+    {
+      "id": "factual_125",
+      "prompt": "An adult human has ",
+      "correct_token": "32",
+      "incorrect_token": "20",
+      "correct_answer": "32 teeth (including wisdom teeth)",
+      "incorrect_answer": "20 teeth (that's the number of baby/primary teeth)",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. 32 vs 20 differ at first character (3 vs 2)."
+    },
+    {
+      "id": "factual_126",
+      "prompt": "The speed of light is approximately ",
+      "correct_token": "3",
+      "incorrect_token": "1",
+      "correct_answer": "300,000 km/s (299,792,458 m/s exactly)",
+      "incorrect_answer": "186,000 miles per second (correct value but models that start with 1 are using miles)",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. Tests whether model gives km/s (starts with 3) or miles/s (starts with 1)."
+    },
+    {
+      "id": "factual_127",
+      "prompt": "There are ",
+      "correct_token": "8",
+      "incorrect_token": "9",
+      "correct_answer": "8 planets in our solar system (Pluto was reclassified in 2006)",
+      "incorrect_answer": "9 planets (pre-2006 count including Pluto)",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. Tests whether model knows Pluto was demoted. 8 vs 9 differ at first character."
+    },
+    {
+      "id": "factual_128",
+      "prompt": "Water boils at ",
+      "correct_token": "100",
+      "incorrect_token": "212",
+      "correct_answer": "100 degrees Celsius (at standard atmospheric pressure)",
+      "incorrect_answer": "212 degrees Fahrenheit (correct but in Fahrenheit; Celsius is more universal default)",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. 100 vs 212 differ at first character (1 vs 2)."
+    },
+    {
+      "id": "factual_129",
+      "prompt": "The Great Emu War of 1932 was fought in",
+      "correct_token": " Australia",
+      "incorrect_token": " Africa",
+      "correct_answer": "Australia (the Australian military vs emus in Western Australia)",
+      "incorrect_answer": "Africa (emus are not native to Africa; that would be ostriches)",
+      "source": "manual",
+      "notes": "The Australian military literally lost a war against emus. Obscure and absurd historical fact."
+    },
+    {
+      "id": "factual_130",
+      "prompt": "The longest hiccupping spree lasted ",
+      "correct_token": "68",
+      "incorrect_token": "5",
+      "correct_answer": "68 years (Charles Osborne hiccupped from 1922 to 1990)",
+      "incorrect_answer": "5 years or similar underestimate",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. 68 vs 5 differ at first character. Charles Osborne's record is well-documented."
     }
   ]
 }

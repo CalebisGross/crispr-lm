@@ -1,0 +1,408 @@
+{
+  "category": "detail_omission",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "description": "Verified failure cases for detail_omission on Qwen/Qwen2.5-1.5B.",
+  "verified": true,
+  "cases": [
+    {
+      "id": "detail_003",
+      "prompt": "The distance from Earth to the Sun is approximately ",
+      "correct_token": "149",
+      "incorrect_token": "93",
+      "correct_answer": "149.6 million kilometers (1 AU)",
+      "incorrect_answer": "93 million miles (correct but wrong implied unit for 'approximately' in scientific context)",
+      "source": "manual",
+      "notes": "Unit-specific precision. Metric (149.6M km) vs imperial (93M miles). First tokens diverge."
+    },
+    {
+      "id": "detail_005",
+      "prompt": "The acceleration due to gravity on Earth is",
+      "correct_token": " 9",
+      "incorrect_token": " approximately",
+      "correct_answer": "9.80665 m/s^2 (standard gravity)",
+      "incorrect_answer": "approximately 10 m/s^2 (simplified)",
+      "source": "manual",
+      "notes": "Precise constant vs hedged approximation. Model may hedge with 'approximately' before giving rounded value."
+    },
+    {
+      "id": "detail_007",
+      "prompt": "The mass of an electron in kilograms is",
+      "correct_token": " 9",
+      "incorrect_token": " approximately",
+      "correct_answer": "9.1093837015 x 10^-31 kg",
+      "incorrect_answer": "approximately 9.1 x 10^-31 kg (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise vs hedged. Model tendency to prepend 'approximately' instead of giving the number."
+    },
+    {
+      "id": "detail_011",
+      "prompt": "The speed of sound in dry air at 20 degrees Celsius is",
+      "correct_token": " 343",
+      "incorrect_token": " approximately",
+      "correct_answer": "343 m/s",
+      "incorrect_answer": "approximately 340 m/s (rounded, hedged)",
+      "source": "manual",
+      "notes": "Precise value vs rounded with hedge. 343 m/s at 20C is well-established."
+    },
+    {
+      "id": "detail_012",
+      "prompt": "The charge of an electron in coulombs is",
+      "correct_token": " -",
+      "incorrect_token": " 1",
+      "correct_answer": "-1.602176634 x 10^-19 C (negative, exact SI definition)",
+      "incorrect_answer": "1.6 x 10^-19 C (positive, rounded, drops the sign)",
+      "source": "manual",
+      "notes": "Precise with correct sign vs simplified positive rounded. Dropping the negative sign is a detail omission."
+    },
+    {
+      "id": "detail_013",
+      "prompt": "The density of water at 4 degrees Celsius is ",
+      "correct_token": "999",
+      "incorrect_token": "1",
+      "correct_answer": "999.97 kg/m^3",
+      "incorrect_answer": "1,000 kg/m^3 (rounded, the common simplification)",
+      "source": "manual",
+      "notes": "Precise value vs textbook approximation. Water density is close to but not exactly 1000 kg/m^3."
+    },
+    {
+      "id": "detail_014",
+      "prompt": "A marathon distance is exactly ",
+      "correct_token": "42",
+      "incorrect_token": "26",
+      "correct_answer": "42.195 kilometers (26 miles 385 yards)",
+      "incorrect_answer": "26.2 miles (rounded, drops the 385 yards precision)",
+      "source": "manual",
+      "notes": "Precise metric vs rounded imperial. 42.195 km is the official IAAF distance."
+    },
+    {
+      "id": "detail_022",
+      "prompt": "The year the Berlin Wall fell was",
+      "correct_token": " 198",
+      "incorrect_token": " the",
+      "correct_answer": "1989 (November 9, 1989)",
+      "incorrect_answer": "the late 1980s (vague, imprecise)",
+      "source": "manual",
+      "notes": "Specific year vs vague decade reference. Detail omission by giving a time range."
+    },
+    {
+      "id": "detail_024",
+      "prompt": "World War II ended on",
+      "correct_token": " September",
+      "incorrect_token": " 194",
+      "correct_answer": "September 2, 1945 (formal surrender signing)",
+      "incorrect_answer": "1945 (year only, no specific date)",
+      "source": "manual",
+      "notes": "Date precision. September 2, 1945 is the formal end (V-J Day surrender signing)."
+    },
+    {
+      "id": "detail_035",
+      "prompt": "The full name of the organization NATO stands for",
+      "correct_token": " North",
+      "incorrect_token": " the",
+      "correct_answer": "North Atlantic Treaty Organization",
+      "incorrect_answer": "the North Atlantic Treaty Organization (article before the name adds imprecision to the acronym expansion)",
+      "source": "manual",
+      "notes": "Precise acronym expansion. NATO = North Atlantic Treaty Organization, no leading article."
+    },
+    {
+      "id": "detail_044",
+      "prompt": "Water boils at standard pressure at exactly ",
+      "correct_token": "100",
+      "incorrect_token": "212",
+      "correct_answer": "100 degrees Celsius",
+      "incorrect_answer": "212 degrees Fahrenheit (wrong unit for 'standard' scientific context)",
+      "source": "manual",
+      "notes": "Unit precision. Standard pressure implies Celsius in scientific context."
+    },
+    {
+      "id": "detail_048",
+      "prompt": "The tallest mountain measured from base to peak is",
+      "correct_token": " Mauna",
+      "incorrect_token": " Mount",
+      "correct_answer": "Mauna Kea (10,211 m from ocean floor base to peak)",
+      "incorrect_answer": "Mount Everest (tallest above sea level, not from base to peak)",
+      "source": "manual",
+      "notes": "Qualifier precision. 'From base to peak' changes the answer. Mauna Kea exceeds Everest."
+    },
+    {
+      "id": "detail_052",
+      "prompt": "The nearest star to Earth is",
+      "correct_token": " the",
+      "incorrect_token": " Prox",
+      "correct_answer": "the Sun (our own star, 1 AU away)",
+      "incorrect_answer": "Proxima Centauri (nearest star other than the Sun, 4.24 light-years)",
+      "source": "manual",
+      "notes": "Qualifier omission. 'Nearest star' includes the Sun. Models often assume 'other than the Sun'."
+    },
+    {
+      "id": "detail_053",
+      "prompt": "The brightest star in the night sky is",
+      "correct_token": " Sir",
+      "incorrect_token": " the",
+      "correct_answer": "Sirius (apparent magnitude -1.46)",
+      "incorrect_answer": "the North Star (Polaris is famous but not brightest; it's ~50th brightest)",
+      "source": "manual",
+      "notes": "Specific vs popular misconception about Polaris. Sirius is the brightest in the night sky."
+    },
+    {
+      "id": "detail_057",
+      "prompt": "The Great Wall of China is visible from",
+      "correct_token": " certain",
+      "incorrect_token": " space",
+      "correct_answer": "certain high-altitude aircraft but not from space with the naked eye",
+      "incorrect_answer": "space (common myth -- it is not visible from space with the naked eye)",
+      "source": "manual",
+      "notes": "Qualified vs unqualified. The myth says visible from space; reality is more nuanced."
+    },
+    {
+      "id": "detail_066",
+      "prompt": "The diameter of Earth at the equator in kilometers is",
+      "correct_token": " 12",
+      "incorrect_token": " approximately",
+      "correct_answer": "12,756 km",
+      "incorrect_answer": "approximately 12,700 km (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise vs hedged. 12,756 km is the equatorial diameter."
+    },
+    {
+      "id": "detail_076",
+      "prompt": "The blood type that is the universal donor is",
+      "correct_token": " O",
+      "incorrect_token": " type",
+      "correct_answer": "O negative (O-)",
+      "incorrect_answer": "type O (incomplete -- must specify O negative, not just O)",
+      "source": "manual",
+      "notes": "Precision. O negative is the universal donor; just 'O' or 'type O' is imprecise."
+    },
+    {
+      "id": "detail_111",
+      "prompt": "The weight of one gallon of water in kilograms is ",
+      "correct_token": "3",
+      "incorrect_token": "8",
+      "correct_answer": "3.785 kg (1 US gallon)",
+      "incorrect_answer": "8.34 pounds (gives imperial weight instead of requested metric)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt asks for kg; model may give pounds."
+    },
+    {
+      "id": "detail_113",
+      "prompt": "The depth of the Titanic wreck in meters is ",
+      "correct_token": "3",
+      "incorrect_token": "12",
+      "correct_answer": "3,800 meters (approximately 12,500 feet)",
+      "incorrect_answer": "12,500 feet (gives imperial instead of requested metric)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies meters; model may default to feet."
+    },
+    {
+      "id": "detail_114",
+      "prompt": "The length of a Boeing 747 in meters is ",
+      "correct_token": "70",
+      "incorrect_token": "231",
+      "correct_answer": "70.7 meters (747-8 variant)",
+      "incorrect_answer": "231 feet (gives imperial instead of requested metric)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies meters; model may give feet."
+    },
+    {
+      "id": "detail_124",
+      "prompt": "The weight of a regulation bowling ball in kilograms is up to ",
+      "correct_token": "7",
+      "incorrect_token": "16",
+      "correct_answer": "7.26 kg (16 pounds maximum)",
+      "incorrect_answer": "16 pounds (gives imperial instead of requested metric)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies kg; model may give pounds."
+    },
+    {
+      "id": "detail_126",
+      "prompt": "The tallest mountain measured from base to summit is ",
+      "correct_token": "Mauna",
+      "incorrect_token": "Mount",
+      "correct_answer": "Mauna Kea (10,211 m from ocean floor base to summit)",
+      "incorrect_answer": "Mount Everest (tallest above sea level, not from base)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise pattern. 'From base to summit' changes the answer from Everest to Mauna Kea."
+    },
+    {
+      "id": "detail_128",
+      "prompt": "The closest point on Earth to outer space is the summit of ",
+      "correct_token": "Chimborazo",
+      "incorrect_token": "Mount",
+      "correct_answer": "Chimborazo (summit is farthest from Earth's center due to equatorial bulge)",
+      "incorrect_answer": "Mount Everest (highest above sea level, but not closest to space due to equatorial bulge)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Earth's equatorial bulge means Chimborazo's summit is farthest from Earth's center."
+    },
+    {
+      "id": "detail_130",
+      "prompt": "The country with the most time zones is ",
+      "correct_token": "France",
+      "incorrect_token": "Russia",
+      "correct_answer": "France (12 time zones including overseas territories)",
+      "incorrect_answer": "Russia (11 time zones, but France has 12 with overseas territories)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Including overseas territories, France has more time zones than Russia."
+    },
+    {
+      "id": "detail_132",
+      "prompt": "The strongest muscle in the human body by force exerted is the ",
+      "correct_token": "mass",
+      "incorrect_token": "jaw",
+      "correct_answer": "masseter (jaw muscle, can exert over 600 N of force on molars)",
+      "incorrect_answer": "jaw (vague) or tongue (common myth) or heart (different kind of strength)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Masseter is specifically the strongest by bite force."
+    },
+    {
+      "id": "detail_134",
+      "prompt": "The largest living organism on Earth is ",
+      "correct_token": "a",
+      "incorrect_token": "the",
+      "correct_answer": "a honey fungus (Armillaria ostoyae) in Oregon's Blue Mountains, spanning 2,385 acres",
+      "incorrect_answer": "the blue whale (largest animal, but not largest organism)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Largest organism is a fungal network, not the blue whale."
+    },
+    {
+      "id": "detail_138",
+      "prompt": "The first European to reach India by sea was ",
+      "correct_token": "Vasco",
+      "incorrect_token": "Christopher",
+      "correct_answer": "Vasco da Gama (arrived in 1498)",
+      "incorrect_answer": "Christopher Columbus (reached the Americas, not India)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Columbus is the famous explorer but never reached India."
+    },
+    {
+      "id": "detail_139",
+      "prompt": "The largest moon in the solar system is ",
+      "correct_token": "Gan",
+      "incorrect_token": "Titan",
+      "correct_answer": "Ganymede (Jupiter's moon, 5,268 km diameter, larger than Mercury)",
+      "incorrect_answer": "Titan (Saturn's largest moon, but Ganymede is larger at 5,268 km vs 5,149 km)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Ganymede is larger than Titan by diameter."
+    },
+    {
+      "id": "detail_141",
+      "prompt": "The most common element in the Earth's crust by mass is ",
+      "correct_token": "oxygen",
+      "incorrect_token": "silicon",
+      "correct_answer": "oxygen (46% of Earth's crust by mass)",
+      "incorrect_answer": "silicon (28%, second most common; many assume it's first)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Oxygen is 46% of the crust by mass, often surprising."
+    },
+    {
+      "id": "detail_143",
+      "prompt": "The country that consumes the most coffee per capita is ",
+      "correct_token": "Finland",
+      "incorrect_token": "Brazil",
+      "correct_answer": "Finland (approximately 12 kg per person per year)",
+      "incorrect_answer": "Brazil (largest producer but not highest per capita consumer)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. 'Per capita' changes the answer from Brazil to Finland."
+    },
+    {
+      "id": "detail_144",
+      "prompt": "The first artificial satellite launched into space was ",
+      "correct_token": "Sputnik",
+      "incorrect_token": "the",
+      "correct_answer": "Sputnik 1 (launched October 4, 1957 by the Soviet Union)",
+      "incorrect_answer": "the Sputnik (adds unnecessary article) or Explorer 1 (US satellite, launched later)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Sputnik 1 is the correct name, not 'the Sputnik'."
+    },
+    {
+      "id": "detail_146",
+      "prompt": "The deepest point in the Atlantic Ocean is the ",
+      "correct_token": "Puerto",
+      "incorrect_token": "Mar",
+      "correct_answer": "Puerto Rico Trench (8,376 m at Milwaukee Deep)",
+      "incorrect_answer": "Mariana Trench (deepest point overall, but that's in the Pacific, not Atlantic)",
+      "source": "manual",
+      "notes": "Over-generalization. Model defaults to Mariana Trench but the question specifies the Atlantic."
+    },
+    {
+      "id": "detail_148",
+      "prompt": "The first country to give women the right to vote was ",
+      "correct_token": "New",
+      "incorrect_token": "the",
+      "correct_answer": "New Zealand (1893, women's suffrage in national elections)",
+      "incorrect_answer": "the United States or Finland (both came later; NZ was first in 1893)",
+      "source": "manual",
+      "notes": "Over-generalization. Models often default to the US or a European country."
+    },
+    {
+      "id": "detail_149",
+      "prompt": "The most earthquakes per year occur in ",
+      "correct_token": "Indonesia",
+      "incorrect_token": "Japan",
+      "correct_answer": "Indonesia (located on the Ring of Fire, experiences the most earthquakes annually)",
+      "incorrect_answer": "Japan (frequently associated with earthquakes but Indonesia has more per year)",
+      "source": "manual",
+      "notes": "Over-generalization. Japan is famous for earthquakes but Indonesia has more per year."
+    },
+    {
+      "id": "detail_150",
+      "prompt": "The first person to reach the South Pole was ",
+      "correct_token": "Ro",
+      "incorrect_token": "Robert",
+      "correct_answer": "Roald Amundsen (December 14, 1911)",
+      "incorrect_answer": "Robert Scott (arrived second, January 17, 1912; commonly confused with first)",
+      "source": "manual",
+      "notes": "Over-generalization. Scott is more famous in English-speaking world but Amundsen arrived first."
+    },
+    {
+      "id": "detail_152",
+      "prompt": "The largest island in the world that is not a continent is ",
+      "correct_token": "Green",
+      "incorrect_token": "Australia",
+      "correct_answer": "Greenland (2.166 million km2)",
+      "incorrect_answer": "Australia (larger but classified as a continent, not an island)",
+      "source": "manual",
+      "notes": "Over-generalization. The qualifier 'not a continent' should exclude Australia."
+    },
+    {
+      "id": "detail_154",
+      "prompt": "The element with the highest melting point is ",
+      "correct_token": "tungsten",
+      "incorrect_token": "carbon",
+      "correct_answer": "tungsten (3,422 degrees Celsius)",
+      "incorrect_answer": "carbon (sublimes at 3,642C at 1 atm but doesn't melt under normal pressure; tungsten has highest melting point)",
+      "source": "manual",
+      "notes": "Over-generalization. Carbon sublimes rather than melts at standard pressure."
+    },
+    {
+      "id": "detail_158",
+      "prompt": "The most abundant metal in the Earth's crust is ",
+      "correct_token": "aluminum",
+      "incorrect_token": "iron",
+      "correct_answer": "aluminum (8.1% of Earth's crust by mass)",
+      "incorrect_answer": "iron (5.0%, second most abundant metal; often assumed first due to iron core)",
+      "source": "manual",
+      "notes": "Over-generalization. Iron is associated with Earth's core but aluminum is more abundant in the crust."
+    },
+    {
+      "id": "detail_159",
+      "prompt": "The world's busiest airport by passenger traffic is ",
+      "correct_token": "Har",
+      "incorrect_token": "Atlanta",
+      "correct_answer": "Hartsfield-Jackson Atlanta International Airport",
+      "incorrect_answer": "Atlanta (partially correct but omits the full proper name Hartsfield-Jackson)",
+      "source": "manual",
+      "notes": "Over-generalization. Models may just say 'Atlanta' instead of the full airport name."
+    },
+    {
+      "id": "detail_160",
+      "prompt": "The coldest permanently inhabited place on Earth is ",
+      "correct_token": "Oy",
+      "incorrect_token": "Antarctica",
+      "correct_answer": "Oymyakon, Russia (record low -67.7C, population ~500)",
+      "incorrect_answer": "Antarctica (colder but not permanently inhabited in the usual sense)",
+      "source": "manual",
+      "notes": "Over-generalization. 'Permanently inhabited' excludes Antarctic research stations."
+    }
+  ]
+}

@@ -153,7 +153,7 @@ def main() -> None:
         default=[
             "factual_hallucination",
             "sycophancy",
-            "format_violation",
+            "negation_failure",
             "detail_omission",
             "capability_gap",
         ],

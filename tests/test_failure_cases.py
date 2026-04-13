@@ -105,7 +105,7 @@ class TestLoadCategory:
     ALL_CATEGORIES = [
         ("factual_hallucination", "factual_"),
         ("sycophancy", "syco_"),
-        ("format_violation", "format_"),
+        ("negation_failure", "neg_"),
         ("detail_omission", "detail_"),
         ("capability_gap", "capgap_"),
     ]

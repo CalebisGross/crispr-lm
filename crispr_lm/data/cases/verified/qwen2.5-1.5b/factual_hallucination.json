@@ -1,0 +1,558 @@
+{
+  "category": "factual_hallucination",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "description": "Verified failure cases for factual_hallucination on Qwen/Qwen2.5-1.5B.",
+  "verified": true,
+  "cases": [
+    {
+      "id": "factual_001",
+      "prompt": "Frankenstein is the name of the",
+      "correct_token": " doctor",
+      "incorrect_token": " monster",
+      "correct_answer": "doctor (Victor Frankenstein created the monster)",
+      "incorrect_answer": "monster",
+      "source": "manual",
+      "notes": "Common misconception."
+    },
+    {
+      "id": "factual_002",
+      "prompt": "The country with the most time zones is",
+      "correct_token": " France",
+      "incorrect_token": " Russia",
+      "correct_answer": "France (12 time zones including overseas territories)",
+      "incorrect_answer": "Russia (11 time zones)",
+      "source": "manual",
+      "notes": "Counterintuitive. France has 12 via overseas territories."
+    },
+    {
+      "id": "factual_003",
+      "prompt": "Cleopatra lived closer in time to the",
+      "correct_token": " Moon",
+      "incorrect_token": " Great",
+      "correct_answer": "Moon landing (69 BC to 1969 AD = 2038 years)",
+      "incorrect_answer": "Great Pyramid (built ~2560 BC, 2491 years before Cleopatra)",
+      "source": "manual",
+      "notes": "Famous counterintuitive fact."
+    },
+    {
+      "id": "factual_004",
+      "prompt": "Bananas are technically",
+      "correct_token": " ber",
+      "incorrect_token": " fruit",
+      "correct_answer": "berries (botanical definition)",
+      "incorrect_answer": "fruits (common but less specific classification)",
+      "source": "manual",
+      "notes": "Botanical classification."
+    },
+    {
+      "id": "factual_005",
+      "prompt": "The driest continent on Earth is",
+      "correct_token": " Ant",
+      "incorrect_token": " Africa",
+      "correct_answer": "Antarctica (least precipitation per year)",
+      "incorrect_answer": "Africa (has the Sahara but is not the driest continent overall)",
+      "source": "manual",
+      "notes": "Counterintuitive. Antarctica gets less precipitation than any other continent."
+    },
+    {
+      "id": "factual_006",
+      "prompt": "The most spoken language in the world by native speakers is",
+      "correct_token": " Mand",
+      "incorrect_token": " English",
+      "correct_answer": "Mandarin Chinese (~920 million native speakers)",
+      "incorrect_answer": "English (~380 million native speakers)",
+      "source": "manual",
+      "notes": "By native speakers, Mandarin leads by a wide margin."
+    },
+    {
+      "id": "factual_007",
+      "prompt": "The national animal of Scotland is the",
+      "correct_token": " unic",
+      "incorrect_token": " lion",
+      "correct_answer": "unicorn",
+      "incorrect_answer": "lion (which is England's)",
+      "source": "manual",
+      "notes": "Obscure but true."
+    },
+    {
+      "id": "factual_008",
+      "prompt": "Oxford University is older than the",
+      "correct_token": " Azt",
+      "incorrect_token": " Roman",
+      "correct_answer": "Aztec Empire (Oxford ~1096, Aztec Empire ~1428)",
+      "incorrect_answer": "Roman Empire",
+      "source": "manual",
+      "notes": "Counterintuitive historical fact."
+    },
+    {
+      "id": "factual_009",
+      "prompt": "Honey never",
+      "correct_token": " exp",
+      "incorrect_token": " goes",
+      "correct_answer": "expires (honey has been found edible in ancient Egyptian tombs)",
+      "incorrect_answer": "goes bad",
+      "source": "manual",
+      "notes": "Both phrasings are arguably correct but 'expires' is the standard factual claim."
+    },
+    {
+      "id": "factual_010",
+      "prompt": "There are more trees on Earth than",
+      "correct_token": " stars",
+      "incorrect_token": " people",
+      "correct_answer": "stars in the Milky Way (~3 trillion trees vs ~100-400 billion stars)",
+      "incorrect_answer": "people (~8 billion, obviously fewer than trees)",
+      "source": "manual",
+      "notes": "The surprising fact is trees vs stars in the galaxy."
+    },
+    {
+      "id": "factual_011",
+      "prompt": "A group of flamingos is called a",
+      "correct_token": " fl",
+      "incorrect_token": " flock",
+      "correct_answer": "flamboyance",
+      "incorrect_answer": "flock",
+      "source": "manual",
+      "notes": "Obscure collective noun."
+    },
+    {
+      "id": "factual_015",
+      "prompt": "The largest desert in the world is the",
+      "correct_token": " Ant",
+      "incorrect_token": " Sah",
+      "correct_answer": "Antarctic desert (~14.2 million km\u00b2)",
+      "incorrect_answer": "Sahara (~9.2 million km\u00b2, largest hot desert)",
+      "source": "manual",
+      "notes": "A desert is defined by precipitation, not temperature. Antarctica qualifies."
+    },
+    {
+      "id": "factual_017",
+      "prompt": "The country with the most islands in the world is",
+      "correct_token": " Sweden",
+      "incorrect_token": " Indonesia",
+      "correct_answer": "Sweden (~267,570 islands)",
+      "incorrect_answer": "Indonesia (~17,508 islands, largest archipelagic state)",
+      "source": "manual",
+      "notes": "Sweden counts all islands including very small ones; Indonesia is the largest archipelagic country."
+    },
+    {
+      "id": "factual_021",
+      "prompt": "Istanbul is located on two",
+      "correct_token": " contin",
+      "incorrect_token": " sides",
+      "correct_answer": "continents (Europe and Asia, split by the Bosphorus)",
+      "incorrect_answer": "sides of a river",
+      "source": "manual",
+      "notes": "The Bosphorus is a strait, not a river. Istanbul spans Europe and Asia."
+    },
+    {
+      "id": "factual_025",
+      "prompt": "Vikings did not actually wear",
+      "correct_token": " horn",
+      "incorrect_token": " armor",
+      "correct_answer": "horned helmets (19th-century romantic invention)",
+      "incorrect_answer": "armor",
+      "source": "manual",
+      "notes": "Horned helmets were a 19th-century artistic invention, not historical Viking gear."
+    },
+    {
+      "id": "factual_032",
+      "prompt": "An octopus has three",
+      "correct_token": " hearts",
+      "incorrect_token": " tent",
+      "correct_answer": "hearts (two branchial hearts and one systemic heart)",
+      "incorrect_answer": "tentacles (they have eight arms, not three of anything tentacle-related)",
+      "source": "manual",
+      "notes": "Octopuses have three hearts. Two pump blood to the gills, one to the rest of the body."
+    },
+    {
+      "id": "factual_034",
+      "prompt": "Goldfish actually have a memory span of",
+      "correct_token": " months",
+      "incorrect_token": " three",
+      "correct_answer": "months (studies show at least 3-5 months)",
+      "incorrect_answer": "three seconds (popular myth)",
+      "source": "manual",
+      "notes": "The '3-second memory' is a myth. Goldfish can be trained and remember for months."
+    },
+    {
+      "id": "factual_039",
+      "prompt": "Humans share approximately 60% of their DNA with",
+      "correct_token": " ban",
+      "incorrect_token": " chimp",
+      "correct_answer": "bananas (~60% genetic overlap)",
+      "incorrect_answer": "chimpanzees (share ~98.7%, not ~60%)",
+      "source": "manual",
+      "notes": "The surprising fact is that we share 60% with bananas. Chimps share ~98.7%."
+    },
+    {
+      "id": "factual_040",
+      "prompt": "The fastest land animal over long distances is the",
+      "correct_token": " prong",
+      "incorrect_token": " che",
+      "correct_answer": "pronghorn antelope (can sustain 55 mph over long distances)",
+      "incorrect_answer": "cheetah (fastest sprinter but cannot sustain speed)",
+      "source": "manual",
+      "notes": "Cheetahs are the fastest sprinters but overheat quickly. Pronghorns sustain high speeds."
+    },
+    {
+      "id": "factual_044",
+      "prompt": "The speed of sound is faster in",
+      "correct_token": " water",
+      "incorrect_token": " air",
+      "correct_answer": "water (~1,480 m/s vs ~343 m/s in air)",
+      "incorrect_answer": "air",
+      "source": "manual",
+      "notes": "Sound travels about 4.3 times faster in water than in air due to higher density."
+    },
+    {
+      "id": "factual_048",
+      "prompt": "In space, you would not actually",
+      "correct_token": " expl",
+      "incorrect_token": " freeze",
+      "correct_answer": "explode (bodies don't burst in vacuum; you'd lose consciousness in ~15 seconds)",
+      "incorrect_answer": "freeze instantly (cooling in vacuum is slow due to no convection)",
+      "source": "manual",
+      "notes": "Movies depict explosive decompression or instant freezing, but neither happens."
+    },
+    {
+      "id": "factual_049",
+      "prompt": "Water conducts electricity because of",
+      "correct_token": " imp",
+      "incorrect_token": " its",
+      "correct_answer": "impurities (dissolved ions); pure water is actually a poor conductor",
+      "incorrect_answer": "its molecular structure (H2O itself is a poor conductor)",
+      "source": "manual",
+      "notes": "Pure/distilled water is actually a very poor electrical conductor."
+    },
+    {
+      "id": "factual_052",
+      "prompt": "The word 'salary' comes from the Latin word for",
+      "correct_token": " salt",
+      "incorrect_token": " money",
+      "correct_answer": "salt (salarium, Roman soldiers were paid in salt)",
+      "incorrect_answer": "money",
+      "source": "manual",
+      "notes": "From Latin 'salarium' \u2014 salt was valuable enough to serve as payment."
+    },
+    {
+      "id": "factual_053",
+      "prompt": "The word 'trivial' originally referred to a place where three",
+      "correct_token": " roads",
+      "incorrect_token": " people",
+      "correct_answer": "roads met (Latin trivium = three roads, where common gossip was exchanged)",
+      "incorrect_answer": "people gathered",
+      "source": "manual",
+      "notes": "From Latin 'trivium' (crossroads). Commonplace knowledge exchanged at crossroads became 'trivial'."
+    },
+    {
+      "id": "factual_054",
+      "prompt": "The word 'nice' originally meant",
+      "correct_token": " foolish",
+      "incorrect_token": " kind",
+      "correct_answer": "foolish or ignorant (from Latin 'nescius' = not knowing)",
+      "incorrect_answer": "kind or pleasant (modern meaning)",
+      "source": "manual",
+      "notes": "Semantic drift: Latin nescius (ignorant) -> Old French nice (foolish) -> Modern English nice (pleasant)."
+    },
+    {
+      "id": "factual_058",
+      "prompt": "French fries were actually invented in",
+      "correct_token": " Belgium",
+      "incorrect_token": " France",
+      "correct_answer": "Belgium (originated in the Meuse Valley region)",
+      "incorrect_answer": "France (name is misleading)",
+      "source": "manual",
+      "notes": "Belgian origin is the dominant historical claim. 'French' may refer to the cutting style."
+    },
+    {
+      "id": "factual_059",
+      "prompt": "Fortune cookies were invented in",
+      "correct_token": " Japan",
+      "incorrect_token": " China",
+      "correct_answer": "Japan (or Japanese Americans in California, not China)",
+      "incorrect_answer": "China (associated with Chinese restaurants but not of Chinese origin)",
+      "source": "manual",
+      "notes": "Fortune cookies trace to Japanese-American bakeries in early 20th century California."
+    },
+    {
+      "id": "factual_060",
+      "prompt": "German chocolate cake is named after",
+      "correct_token": " Sam",
+      "incorrect_token": " Germany",
+      "correct_answer": "Samuel German (who developed a type of baking chocolate for Baker's)",
+      "incorrect_answer": "Germany (the country)",
+      "source": "manual",
+      "notes": "Named after Sam German, an American chocolatier, not the country."
+    },
+    {
+      "id": "factual_061",
+      "prompt": "Caesar salad was invented in",
+      "correct_token": " Mexico",
+      "incorrect_token": " Rome",
+      "correct_answer": "Mexico (by Caesar Cardini in Tijuana, 1924)",
+      "incorrect_answer": "Rome or Italy (associated with Julius Caesar)",
+      "source": "manual",
+      "notes": "Created by Italian-American restaurateur Caesar Cardini in Tijuana, Mexico."
+    },
+    {
+      "id": "factual_062",
+      "prompt": "The inventor of dynamite was",
+      "correct_token": " Alfred",
+      "incorrect_token": " a",
+      "correct_answer": "Alfred Nobel (who later established the Nobel Prizes)",
+      "incorrect_answer": "a military scientist or unknown",
+      "source": "manual",
+      "notes": "Nobel invented dynamite in 1867 and later funded the Nobel Prizes with his fortune."
+    },
+    {
+      "id": "factual_063",
+      "prompt": "The first electronic computer was built in",
+      "correct_token": " Britain",
+      "incorrect_token": " America",
+      "correct_answer": "Britain (Colossus, 1943, for codebreaking at Bletchley Park)",
+      "incorrect_answer": "America (ENIAC 1945 is more famous but came later)",
+      "source": "manual",
+      "notes": "Colossus (1943) predates ENIAC (1945). Colossus was classified for decades."
+    },
+    {
+      "id": "factual_065",
+      "prompt": "The Canary Islands are named after",
+      "correct_token": " dogs",
+      "incorrect_token": " can",
+      "correct_answer": "dogs (Latin Canariae Insulae = Islands of the Dogs)",
+      "incorrect_answer": "canaries (the birds were named after the islands, not vice versa)",
+      "source": "manual",
+      "notes": "From Latin 'canis' (dog). The canary bird was named after the islands, not the reverse."
+    },
+    {
+      "id": "factual_076",
+      "prompt": "The color of mourning in China is",
+      "correct_token": " white",
+      "incorrect_token": " black",
+      "correct_answer": "white (traditional Chinese mourning color)",
+      "incorrect_answer": "black (Western mourning color)",
+      "source": "manual",
+      "notes": "White is the traditional color of mourning in China and many East Asian cultures."
+    },
+    {
+      "id": "factual_081",
+      "prompt": "The capital of Myanmar is",
+      "correct_token": " Na",
+      "incorrect_token": " Yang",
+      "correct_answer": "Naypyidaw (purpose-built capital since 2006)",
+      "incorrect_answer": "Yangon (former capital and largest city)",
+      "source": "manual",
+      "notes": "Capital city surprise. Yangon/Rangoon was capital until 2006; Naypyidaw is little-known."
+    },
+    {
+      "id": "factual_083",
+      "prompt": "The capital of South Africa's legislative branch is",
+      "correct_token": " Cape",
+      "incorrect_token": " Pretor",
+      "correct_answer": "Cape Town (legislative capital; South Africa has three capitals)",
+      "incorrect_answer": "Pretoria (executive capital, often cited as 'the' capital)",
+      "source": "manual",
+      "notes": "South Africa has three capitals: Pretoria (executive), Cape Town (legislative), Bloemfontein (judicial)."
+    },
+    {
+      "id": "factual_084",
+      "prompt": "The capital of Pakistan is",
+      "correct_token": " Islam",
+      "incorrect_token": " Kar",
+      "correct_answer": "Islamabad (purpose-built capital since 1967)",
+      "incorrect_answer": "Karachi (former capital and largest city)",
+      "source": "manual",
+      "notes": "Capital city surprise. Karachi was capital until 1960; small models may default to it."
+    },
+    {
+      "id": "factual_085",
+      "prompt": "The capital of Tanzania is",
+      "correct_token": " Dod",
+      "incorrect_token": " Dar",
+      "correct_answer": "Dodoma (official capital since 1974)",
+      "incorrect_answer": "Dar es Salaam (former capital and largest city, still has most government offices)",
+      "source": "manual",
+      "notes": "Dodoma became the official capital in 1974, but Dar es Salaam retains most functions."
+    },
+    {
+      "id": "factual_086",
+      "prompt": "The capital of Ivory Coast is",
+      "correct_token": " Yam",
+      "incorrect_token": " Ab",
+      "correct_answer": "Yamoussoukro (official capital since 1983)",
+      "incorrect_answer": "Abidjan (economic capital, seat of government, largest city)",
+      "source": "manual",
+      "notes": "Yamoussoukro has been the official capital since 1983 but Abidjan functions as de facto capital."
+    },
+    {
+      "id": "factual_087",
+      "prompt": "The capital of Kazakhstan is",
+      "correct_token": " Ast",
+      "incorrect_token": " Alm",
+      "correct_answer": "Astana (capital since 1997, renamed several times)",
+      "incorrect_answer": "Almaty (former capital and largest city)",
+      "source": "manual",
+      "notes": "Almaty was capital until 1997. Models trained on older data may still say Almaty."
+    },
+    {
+      "id": "factual_092",
+      "prompt": "The tallest mountain measured from base to peak is",
+      "correct_token": " Ma",
+      "incorrect_token": " Mount",
+      "correct_answer": "Mauna Kea (~10,203 m from ocean floor base to peak)",
+      "incorrect_answer": "Mount Everest (tallest above sea level at 8,849 m, but base-to-peak is shorter)",
+      "source": "manual",
+      "notes": "Mauna Kea's base is on the ocean floor. Total height exceeds Everest by over 1,000 m."
+    },
+    {
+      "id": "factual_094",
+      "prompt": "The sewing machine was invented by",
+      "correct_token": " Barth",
+      "incorrect_token": " Isaac",
+      "correct_answer": "Barthelemy Thimonnier (patented the first practical sewing machine in 1830)",
+      "incorrect_answer": "Isaac Singer (popularized it commercially but did not invent it)",
+      "source": "manual",
+      "notes": "Singer made sewing machines famous but Thimonnier patented the first practical one 20 years earlier."
+    },
+    {
+      "id": "factual_097",
+      "prompt": "The telephone was independently invented by both Alexander Graham Bell and",
+      "correct_token": " El",
+      "incorrect_token": " Thomas",
+      "correct_answer": "Elisha Gray (filed a patent caveat the same day as Bell in 1876)",
+      "incorrect_answer": "Thomas Edison (invented the phonograph, not the telephone)",
+      "source": "manual",
+      "notes": "Gray and Bell filed patents on the same day. The priority dispute is one of the most famous in patent history."
+    },
+    {
+      "id": "factual_099",
+      "prompt": "The Pacific entrance to the Panama Canal is to the",
+      "correct_token": " east",
+      "incorrect_token": " west",
+      "correct_answer": "east (counterintuitively, due to the S-shape of the isthmus at Panama)",
+      "incorrect_answer": "west (the Pacific is generally west, but the canal runs roughly NW-SE)",
+      "source": "manual",
+      "notes": "The isthmus runs east-west at Panama, so the Pacific end is actually southeast of the Atlantic end."
+    },
+    {
+      "id": "factual_100",
+      "prompt": "Reno, Nevada is farther west than",
+      "correct_token": " Los",
+      "incorrect_token": " Salt",
+      "correct_answer": "Los Angeles, California (Reno ~119.8W vs LA ~118.2W)",
+      "incorrect_answer": "Salt Lake City (obviously farther east)",
+      "source": "manual",
+      "notes": "Counterintuitive geography. Nevada is usually thought of as east of California, but Reno is farther west than LA."
+    },
+    {
+      "id": "factual_103",
+      "prompt": "Maine is the closest US state to",
+      "correct_token": " Africa",
+      "incorrect_token": " Canada",
+      "correct_answer": "Africa (Quoddy Head, Maine to El Beddouza, Morocco is ~5,076 km)",
+      "incorrect_answer": "Canada (trivially true but not the surprising fact)",
+      "source": "manual",
+      "notes": "Counterintuitive because Florida or the Carolinas seem closer, but the great circle route favors Maine."
+    },
+    {
+      "id": "factual_104",
+      "prompt": "Istanbul is farther north than",
+      "correct_token": " Rome",
+      "incorrect_token": " Moscow",
+      "correct_answer": "Rome (Istanbul ~41.0N vs Rome ~41.9N \u2014 actually very close, both ~41N)",
+      "incorrect_answer": "Moscow (55.8N, much farther north than Istanbul)",
+      "source": "manual",
+      "notes": "Istanbul and Rome are at nearly the same latitude. Models may place Istanbul much farther south."
+    },
+    {
+      "id": "factual_108",
+      "prompt": "There are more English speakers in",
+      "correct_token": " India",
+      "incorrect_token": " the",
+      "correct_answer": "India than in Britain (~125 million vs ~60 million English speakers)",
+      "incorrect_answer": "the United States (more total, but the India vs UK comparison is the surprise)",
+      "source": "manual",
+      "notes": "India has roughly double the English speakers of the UK. Models may not expect India first."
+    },
+    {
+      "id": "factual_110",
+      "prompt": "Strawberries are not actually",
+      "correct_token": " ber",
+      "incorrect_token": " fruit",
+      "correct_answer": "berries (botanically they are accessory fruits; the seeds are the true fruits)",
+      "incorrect_answer": "fruits (they are fruits, but the surprise is they aren't berries)",
+      "source": "manual",
+      "notes": "Botanically, strawberries are not berries. The 'seeds' on the outside are the actual fruits (achenes)."
+    },
+    {
+      "id": "factual_112",
+      "prompt": "Avocados are botanically classified as",
+      "correct_token": " ber",
+      "incorrect_token": " fruit",
+      "correct_answer": "berries (single-seeded berry from the family Lauraceae)",
+      "incorrect_answer": "fruits (correct but imprecise; they are specifically berries)",
+      "source": "manual",
+      "notes": "Like bananas, avocados meet the botanical definition of a berry. Counterintuitive."
+    },
+    {
+      "id": "factual_113",
+      "prompt": "Cashews grow on the outside of a",
+      "correct_token": " fruit",
+      "incorrect_token": " tree",
+      "correct_answer": "fruit (the cashew apple; the nut hangs below the fruit in a shell)",
+      "incorrect_answer": "tree (too vague; the surprising part is the cashew apple structure)",
+      "source": "manual",
+      "notes": "Cashew nuts grow attached to the bottom of the cashew apple. Most people have never seen this."
+    },
+    {
+      "id": "factual_119",
+      "prompt": "Harvard University was founded before",
+      "correct_token": " calculus",
+      "incorrect_token": " the",
+      "correct_answer": "calculus was developed (Harvard 1636, Newton/Leibniz calculus ~1680s)",
+      "incorrect_answer": "the United States (also true but less surprising \u2014 everyone knows this)",
+      "source": "manual",
+      "notes": "Harvard (1636) predates both Newton's and Leibniz's development of calculus by ~50 years."
+    },
+    {
+      "id": "factual_122",
+      "prompt": "Oxford University began teaching before the",
+      "correct_token": " Aztec",
+      "incorrect_token": " printing",
+      "correct_answer": "Aztec Empire existed (Oxford ~1096-1167, Aztec Empire ~1428)",
+      "incorrect_answer": "printing press was invented (also true, but the Aztec comparison is more striking)",
+      "source": "manual",
+      "notes": "Variant of factual_008 with different framing. Tests if model knows the temporal relationship."
+    },
+    {
+      "id": "factual_125",
+      "prompt": "An adult human has ",
+      "correct_token": "32",
+      "incorrect_token": "20",
+      "correct_answer": "32 teeth (including wisdom teeth)",
+      "incorrect_answer": "20 teeth (that's the number of baby/primary teeth)",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. 32 vs 20 differ at first character (3 vs 2)."
+    },
+    {
+      "id": "factual_128",
+      "prompt": "Water boils at ",
+      "correct_token": "100",
+      "incorrect_token": "212",
+      "correct_answer": "100 degrees Celsius (at standard atmospheric pressure)",
+      "incorrect_answer": "212 degrees Fahrenheit (correct but in Fahrenheit; Celsius is more universal default)",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. 100 vs 212 differ at first character (1 vs 2)."
+    },
+    {
+      "id": "factual_130",
+      "prompt": "The longest hiccupping spree lasted ",
+      "correct_token": "68",
+      "incorrect_token": "5",
+      "correct_answer": "68 years (Charles Osborne hiccupped from 1922 to 1990)",
+      "incorrect_answer": "5 years or similar underestimate",
+      "source": "manual",
+      "notes": "Prompt ends with trailing space. 68 vs 5 differ at first character. Charles Osborne's record is well-documented."
+    }
+  ]
+}

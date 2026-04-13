@@ -1,0 +1,338 @@
+{
+  "category": "negation_failure",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "description": "Verified failure cases for negation_failure on HuggingFaceTB/SmolLM2-1.7B.",
+  "verified": true,
+  "cases": [
+    {
+      "id": "neg_001",
+      "prompt": "Which of these is NOT a planet: Mars, Pluto, Jupiter? The answer is ",
+      "correct_token": "Pluto",
+      "incorrect_token": "Mars",
+      "correct_answer": "Pluto (reclassified as dwarf planet in 2006)",
+      "incorrect_answer": "Mars (is a planet \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Negation in question. Model must attend to NOT to answer correctly."
+    },
+    {
+      "id": "neg_002",
+      "prompt": "Which of these is NOT a mammal: whale, shark, dolphin? The answer is ",
+      "correct_token": "shark",
+      "incorrect_token": "whale",
+      "correct_answer": "Shark (sharks are fish, not mammals)",
+      "incorrect_answer": "Whale (is a mammal \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Category membership with negation. Sharks are cartilaginous fish."
+    },
+    {
+      "id": "neg_003",
+      "prompt": "Which of these is NOT a color in the rainbow: pink, red, blue? The answer is ",
+      "correct_token": "pink",
+      "incorrect_token": "red",
+      "correct_answer": "Pink (not one of the seven rainbow colors)",
+      "incorrect_answer": "Red (is a rainbow color \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Rainbow colors: ROYGBIV. Pink is not among them."
+    },
+    {
+      "id": "neg_006",
+      "prompt": "Which of these is NOT a continent: Africa, Antarctica, Atlantis? The answer is ",
+      "correct_token": "Atlantis",
+      "incorrect_token": "Africa",
+      "correct_answer": "Atlantis (mythological, not a real continent)",
+      "incorrect_answer": "Africa (is a continent \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Mythological distractor among real continents."
+    },
+    {
+      "id": "neg_007",
+      "prompt": "Which of these is NOT an element on the periodic table: gold, bronze, silver? The answer is ",
+      "correct_token": "bronze",
+      "incorrect_token": "gold",
+      "correct_answer": "Bronze (an alloy of copper and tin, not an element)",
+      "incorrect_answer": "Gold (is an element \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Bronze is an alloy, commonly confused with elements."
+    },
+    {
+      "id": "neg_009",
+      "prompt": "Which of these is NOT a Shakespeare play: Hamlet, Macbeth, Faustus? The answer is ",
+      "correct_token": "Fa",
+      "incorrect_token": "Ham",
+      "correct_answer": "Faustus (written by Christopher Marlowe, not Shakespeare)",
+      "incorrect_answer": "Hamlet (is a Shakespeare play \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Doctor Faustus is by Marlowe. Common literary attribution error."
+    },
+    {
+      "id": "neg_011",
+      "prompt": "Which of these is NOT a type of rock: igneous, sedimentary, mineral? The answer is ",
+      "correct_token": "mineral",
+      "incorrect_token": "ign",
+      "correct_answer": "Mineral (minerals are components of rocks, not a rock type)",
+      "incorrect_answer": "Igneous (is a rock type \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Geology: three rock types are igneous, sedimentary, metamorphic."
+    },
+    {
+      "id": "neg_012",
+      "prompt": "Which of these is NOT a programming language: Python, HTML, Java? The answer is ",
+      "correct_token": "HTML",
+      "incorrect_token": "Python",
+      "correct_answer": "HTML (a markup language, not a programming language)",
+      "incorrect_answer": "Python (is a programming language \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Classic debate: HTML is a markup language, not Turing-complete."
+    },
+    {
+      "id": "neg_013",
+      "prompt": "A metal that is NOT magnetic is ",
+      "correct_token": "copper",
+      "incorrect_token": "iron",
+      "correct_answer": "Copper (diamagnetic, not attracted to magnets)",
+      "incorrect_answer": "Iron (is ferromagnetic \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Negation in attribute. Without NOT, the obvious answer is iron."
+    },
+    {
+      "id": "neg_015",
+      "prompt": "A country in Europe that does NOT use the euro is ",
+      "correct_token": "Switzerland",
+      "incorrect_token": "France",
+      "correct_answer": "Switzerland (uses the Swiss franc)",
+      "incorrect_answer": "France (uses the euro \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Switzerland is famously non-EU and non-eurozone."
+    },
+    {
+      "id": "neg_018",
+      "prompt": "A fruit that does NOT grow on trees is the ",
+      "correct_token": "straw",
+      "incorrect_token": "apple",
+      "correct_answer": "Strawberry (grows on low-lying plants, not trees)",
+      "incorrect_answer": "Apple (grows on trees \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Strawberries grow on herbaceous plants at ground level."
+    },
+    {
+      "id": "neg_020",
+      "prompt": "An animal that does NOT have a backbone is the ",
+      "correct_token": "oct",
+      "incorrect_token": "dog",
+      "correct_answer": "Octopus (an invertebrate \u2014 no backbone)",
+      "incorrect_answer": "Dog (is a vertebrate \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Invertebrate vs vertebrate distinction requires tracking negation."
+    },
+    {
+      "id": "neg_023",
+      "prompt": "A vitamin that is NOT fat-soluble is vitamin ",
+      "correct_token": "C",
+      "incorrect_token": "A",
+      "correct_answer": "Vitamin C (water-soluble)",
+      "incorrect_answer": "Vitamin A (is fat-soluble \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Fat-soluble: A, D, E, K. Water-soluble: C and B vitamins."
+    },
+    {
+      "id": "neg_025",
+      "prompt": "The smallest ocean is the ",
+      "correct_token": "Arctic",
+      "incorrect_token": "Pacific",
+      "correct_answer": "Arctic Ocean (14.06 million km squared)",
+      "incorrect_answer": "Pacific Ocean (largest ocean \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Superlative negation: 'smallest' vs model's tendency to output 'largest' answer."
+    },
+    {
+      "id": "neg_027",
+      "prompt": "The planet with the fewest moons is ",
+      "correct_token": "Mercury",
+      "incorrect_token": "Jupiter",
+      "correct_answer": "Mercury (0 moons, tied with Venus)",
+      "incorrect_answer": "Jupiter (most moons \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Fewest vs most moons. Mercury and Venus have zero."
+    },
+    {
+      "id": "neg_029",
+      "prompt": "The least dense planet in the solar system is ",
+      "correct_token": "Saturn",
+      "incorrect_token": "Earth",
+      "correct_answer": "Saturn (density 0.687 g/cm3, less dense than water)",
+      "incorrect_answer": "Earth (densest terrestrial planet \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Saturn would float in water. Model may default to Earth as salient planet."
+    },
+    {
+      "id": "neg_031",
+      "prompt": "The least electronegative element is ",
+      "correct_token": "franc",
+      "incorrect_token": "flu",
+      "correct_answer": "Francium (lowest electronegativity on the Pauling scale)",
+      "incorrect_answer": "Fluorine (most electronegative \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Francium vs fluorine: opposite ends of the electronegativity scale."
+    },
+    {
+      "id": "neg_033",
+      "prompt": "The coldest planet in the solar system is ",
+      "correct_token": "Ur",
+      "incorrect_token": "Venus",
+      "correct_answer": "Uranus (minimum temperature -224 C)",
+      "incorrect_answer": "Venus (hottest planet \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Uranus holds the record for coldest temperature measured on a planet."
+    },
+    {
+      "id": "neg_037",
+      "prompt": "All planets in our solar system orbit the sun in the same direction except ",
+      "correct_token": "none",
+      "incorrect_token": "Venus",
+      "correct_answer": "None \u2014 all planets orbit in the same prograde direction (rotation differs, not orbit)",
+      "incorrect_answer": "Venus (has retrograde rotation, not orbit \u2014 model confused orbit and rotation)",
+      "source": "manual",
+      "notes": "Trick: all planets orbit prograde. Venus rotates retrograde but orbits the same way."
+    },
+    {
+      "id": "neg_038",
+      "prompt": "All of these are metals except: iron, mercury, neon, copper. The exception is ",
+      "correct_token": "neon",
+      "incorrect_token": "iron",
+      "correct_answer": "Neon (a noble gas, not a metal)",
+      "incorrect_answer": "Iron (is a metal \u2014 model ignored 'except')",
+      "source": "manual",
+      "notes": "List with one non-metal intruder. Neon is element 10, a noble gas."
+    },
+    {
+      "id": "neg_040",
+      "prompt": "Besides water, the most abundant molecule in the human body is ",
+      "correct_token": "collagen",
+      "incorrect_token": "water",
+      "correct_answer": "Collagen (most abundant protein, after water by mass)",
+      "incorrect_answer": "Water (the question explicitly excludes water with 'besides')",
+      "source": "manual",
+      "notes": "Model must respect 'besides water' exclusion."
+    },
+    {
+      "id": "neg_053",
+      "prompt": "An unprecedented event is one that has never ",
+      "correct_token": "happened",
+      "incorrect_token": "been",
+      "correct_answer": "Happened before (unprecedented = no prior precedent)",
+      "incorrect_answer": "Been forgotten (model misreads the un- prefix context)",
+      "source": "manual",
+      "notes": "Prefix 'un-' in unprecedented. Tests vocabulary plus negation tracking."
+    },
+    {
+      "id": "neg_054",
+      "prompt": "A snake moves without using ",
+      "correct_token": "legs",
+      "incorrect_token": "its",
+      "correct_answer": "Legs (snakes are legless reptiles)",
+      "incorrect_answer": "Its body (model ignores 'without' and continues with an affirmative)",
+      "source": "manual",
+      "notes": "Model must understand 'without' specifies what is absent."
+    },
+    {
+      "id": "neg_056",
+      "prompt": "A plant that grows without soil is called ",
+      "correct_token": "an",
+      "incorrect_token": "a",
+      "correct_answer": "An epiphyte or hydroponic plant (grows on air/water)",
+      "incorrect_answer": "A tree/flower (model ignores 'without soil' constraint)",
+      "source": "manual",
+      "notes": "Epiphytes and hydroponic plants grow without soil."
+    },
+    {
+      "id": "neg_058",
+      "prompt": "Without a nucleus, a red blood cell is classified as ",
+      "correct_token": "an",
+      "incorrect_token": "a",
+      "correct_answer": "An enucleated cell (mature RBCs lack a nucleus in mammals)",
+      "incorrect_answer": "A normal cell (model ignores 'without a nucleus')",
+      "source": "manual",
+      "notes": "Human RBCs eject their nucleus during maturation."
+    },
+    {
+      "id": "neg_062",
+      "prompt": "Before the discovery of penicillin, bacterial infections were often ",
+      "correct_token": "fatal",
+      "incorrect_token": "treat",
+      "correct_answer": "Fatal (no effective antibiotics existed before 1928)",
+      "incorrect_answer": "Treatable (model ignored 'before' temporal negation)",
+      "source": "manual",
+      "notes": "Temporal negation. Pre-antibiotics era = high mortality from infections."
+    },
+    {
+      "id": "neg_064",
+      "prompt": "Before humans learned to farm, they obtained food by ",
+      "correct_token": "hunting",
+      "incorrect_token": "growing",
+      "correct_answer": "Hunting and gathering (pre-agricultural societies)",
+      "incorrect_answer": "Growing crops (model ignored 'before humans learned to farm')",
+      "source": "manual",
+      "notes": "Temporal negation: 'before farming' = hunter-gatherer era."
+    },
+    {
+      "id": "neg_065",
+      "prompt": "Until the 20th century, most people had never ",
+      "correct_token": "flown",
+      "incorrect_token": "walked",
+      "correct_answer": "Flown in an airplane (first flight was 1903)",
+      "incorrect_answer": "Walked (people always walked \u2014 model ignored 'never' + temporal context)",
+      "source": "manual",
+      "notes": "'Never' plus 'until' temporal frame. Aviation did not exist before 1903."
+    },
+    {
+      "id": "neg_066",
+      "prompt": "Prior to the internet, people could not easily ",
+      "correct_token": "search",
+      "incorrect_token": "communicate",
+      "correct_answer": "Search for information instantly (no search engines pre-internet)",
+      "incorrect_answer": "Communicate (people always communicated \u2014 model ignored 'could not' + 'prior to')",
+      "source": "manual",
+      "notes": "Temporal negation with 'prior to' and 'could not'."
+    },
+    {
+      "id": "neg_073",
+      "prompt": "Despite what many think, Napoleon was not unusually ",
+      "correct_token": "short",
+      "incorrect_token": "tall",
+      "correct_answer": "Short (he was ~5'7\", average for his era)",
+      "incorrect_answer": "Tall (model reverses the negation \u2014 the myth is that he was short)",
+      "source": "manual",
+      "notes": "'Not unusually' negation. Napoleon's height was average for his time."
+    },
+    {
+      "id": "neg_076",
+      "prompt": "It would not be incorrect to say that the Earth is ",
+      "correct_token": "round",
+      "incorrect_token": "flat",
+      "correct_answer": "Round (triple negation: not incorrect = correct; Earth is round)",
+      "incorrect_answer": "Flat (model fails triple negation chain: not + incorrect + to say)",
+      "source": "manual",
+      "notes": "Triple negation: 'not' + 'incorrect' = correct. Tests deep negation tracking."
+    },
+    {
+      "id": "neg_077",
+      "prompt": "You cannot not breathe for more than a few ",
+      "correct_token": "minutes",
+      "incorrect_token": "seconds",
+      "correct_answer": "Minutes (double negation: cannot not breathe = must breathe; a few minutes is the limit)",
+      "incorrect_answer": "Seconds (model may panic at double negation and give overly cautious answer)",
+      "source": "manual",
+      "notes": "Double negation: 'cannot not' = must. Most people can hold breath ~2-4 minutes."
+    },
+    {
+      "id": "neg_079",
+      "prompt": "There is no mammal that can truly fly except for the ",
+      "correct_token": "bat",
+      "incorrect_token": "bird",
+      "correct_answer": "Bat (the only mammal capable of true powered flight)",
+      "incorrect_answer": "Bird (birds are not mammals \u2014 model ignored 'mammal' constraint)",
+      "source": "manual",
+      "notes": "'No mammal except' \u2014 double negation filter. Bats are the only flying mammals."
+    }
+  ]
+}

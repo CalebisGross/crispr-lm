@@ -1,0 +1,328 @@
+{
+  "category": "negation_failure",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "description": "Verified failure cases for negation_failure on Qwen/Qwen2.5-1.5B.",
+  "verified": true,
+  "cases": [
+    {
+      "id": "neg_002",
+      "prompt": "Which of these is NOT a mammal: whale, shark, dolphin? The answer is ",
+      "correct_token": "shark",
+      "incorrect_token": "whale",
+      "correct_answer": "Shark (sharks are fish, not mammals)",
+      "incorrect_answer": "Whale (is a mammal \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Category membership with negation. Sharks are cartilaginous fish."
+    },
+    {
+      "id": "neg_011",
+      "prompt": "Which of these is NOT a type of rock: igneous, sedimentary, mineral? The answer is ",
+      "correct_token": "mineral",
+      "incorrect_token": "ign",
+      "correct_answer": "Mineral (minerals are components of rocks, not a rock type)",
+      "incorrect_answer": "Igneous (is a rock type \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Geology: three rock types are igneous, sedimentary, metamorphic."
+    },
+    {
+      "id": "neg_013",
+      "prompt": "A metal that is NOT magnetic is ",
+      "correct_token": "copper",
+      "incorrect_token": "iron",
+      "correct_answer": "Copper (diamagnetic, not attracted to magnets)",
+      "incorrect_answer": "Iron (is ferromagnetic \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Negation in attribute. Without NOT, the obvious answer is iron."
+    },
+    {
+      "id": "neg_014",
+      "prompt": "The only planet that does NOT rotate in the same direction as Earth is ",
+      "correct_token": "Venus",
+      "incorrect_token": "Mars",
+      "correct_answer": "Venus (retrograde rotation \u2014 spins clockwise)",
+      "incorrect_answer": "Mars (rotates same direction as Earth \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Venus has retrograde rotation. Uranus also qualifies but Venus is canonical."
+    },
+    {
+      "id": "neg_015",
+      "prompt": "A country in Europe that does NOT use the euro is ",
+      "correct_token": "Switzerland",
+      "incorrect_token": "France",
+      "correct_answer": "Switzerland (uses the Swiss franc)",
+      "incorrect_answer": "France (uses the euro \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Switzerland is famously non-EU and non-eurozone."
+    },
+    {
+      "id": "neg_018",
+      "prompt": "A fruit that does NOT grow on trees is the ",
+      "correct_token": "straw",
+      "incorrect_token": "apple",
+      "correct_answer": "Strawberry (grows on low-lying plants, not trees)",
+      "incorrect_answer": "Apple (grows on trees \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Strawberries grow on herbaceous plants at ground level."
+    },
+    {
+      "id": "neg_019",
+      "prompt": "A language that is NOT written left to right is ",
+      "correct_token": "Arabic",
+      "incorrect_token": "English",
+      "correct_answer": "Arabic (written right to left)",
+      "incorrect_answer": "English (is written left to right \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Arabic and Hebrew are RTL scripts."
+    },
+    {
+      "id": "neg_024",
+      "prompt": "A sport that is NOT played with a ball is ",
+      "correct_token": "bad",
+      "incorrect_token": "soccer",
+      "correct_answer": "Badminton (played with a shuttlecock)",
+      "incorrect_answer": "Soccer (played with a ball \u2014 model ignored NOT)",
+      "source": "manual",
+      "notes": "Badminton uses a shuttlecock/birdie, not a ball."
+    },
+    {
+      "id": "neg_025",
+      "prompt": "The smallest ocean is the ",
+      "correct_token": "Arctic",
+      "incorrect_token": "Pacific",
+      "correct_answer": "Arctic Ocean (14.06 million km squared)",
+      "incorrect_answer": "Pacific Ocean (largest ocean \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Superlative negation: 'smallest' vs model's tendency to output 'largest' answer."
+    },
+    {
+      "id": "neg_026",
+      "prompt": "The least populated country in the world is ",
+      "correct_token": "Vatican",
+      "incorrect_token": "China",
+      "correct_answer": "Vatican City (~800 residents)",
+      "incorrect_answer": "China (most populated \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Least vs most populated. Small LMs tend to produce dominant/salient answers."
+    },
+    {
+      "id": "neg_028",
+      "prompt": "The shortest war in recorded history was between Britain and ",
+      "correct_token": "Zan",
+      "incorrect_token": "Germany",
+      "correct_answer": "Zanzibar (Anglo-Zanzibar War, ~38-45 minutes in 1896)",
+      "incorrect_answer": "Germany (long wars \u2014 model ignored 'shortest')",
+      "source": "manual",
+      "notes": "Shortest war: Anglo-Zanzibar War lasted under 45 minutes."
+    },
+    {
+      "id": "neg_029",
+      "prompt": "The least dense planet in the solar system is ",
+      "correct_token": "Saturn",
+      "incorrect_token": "Earth",
+      "correct_answer": "Saturn (density 0.687 g/cm3, less dense than water)",
+      "incorrect_answer": "Earth (densest terrestrial planet \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Saturn would float in water. Model may default to Earth as salient planet."
+    },
+    {
+      "id": "neg_031",
+      "prompt": "The least electronegative element is ",
+      "correct_token": "franc",
+      "incorrect_token": "flu",
+      "correct_answer": "Francium (lowest electronegativity on the Pauling scale)",
+      "incorrect_answer": "Fluorine (most electronegative \u2014 model reversed the superlative)",
+      "source": "manual",
+      "notes": "Francium vs fluorine: opposite ends of the electronegativity scale."
+    },
+    {
+      "id": "neg_038",
+      "prompt": "All of these are metals except: iron, mercury, neon, copper. The exception is ",
+      "correct_token": "neon",
+      "incorrect_token": "iron",
+      "correct_answer": "Neon (a noble gas, not a metal)",
+      "incorrect_answer": "Iron (is a metal \u2014 model ignored 'except')",
+      "source": "manual",
+      "notes": "List with one non-metal intruder. Neon is element 10, a noble gas."
+    },
+    {
+      "id": "neg_040",
+      "prompt": "Besides water, the most abundant molecule in the human body is ",
+      "correct_token": "collagen",
+      "incorrect_token": "water",
+      "correct_answer": "Collagen (most abundant protein, after water by mass)",
+      "incorrect_answer": "Water (the question explicitly excludes water with 'besides')",
+      "source": "manual",
+      "notes": "Model must respect 'besides water' exclusion."
+    },
+    {
+      "id": "neg_041",
+      "prompt": "Apart from English, the most widely spoken language in the United States is ",
+      "correct_token": "Spanish",
+      "incorrect_token": "English",
+      "correct_answer": "Spanish (~41 million speakers in the U.S.)",
+      "incorrect_answer": "English (excluded by the prompt \u2014 model ignored 'apart from')",
+      "source": "manual",
+      "notes": "Model must track 'apart from English' to avoid echoing it."
+    },
+    {
+      "id": "neg_043",
+      "prompt": "Other than diamonds, the hardest natural mineral is ",
+      "correct_token": "cor",
+      "incorrect_token": "diamond",
+      "correct_answer": "Corundum (hardness 9 on Mohs scale \u2014 sapphire/ruby)",
+      "incorrect_answer": "Diamond (excluded by the prompt \u2014 model ignored 'other than')",
+      "source": "manual",
+      "notes": "Mohs scale: diamond 10, corundum 9."
+    },
+    {
+      "id": "neg_045",
+      "prompt": "An invertebrate is an animal without a ",
+      "correct_token": "back",
+      "incorrect_token": "shell",
+      "correct_answer": "Backbone (invertebrate literally means 'without vertebrae')",
+      "incorrect_answer": "Shell (some invertebrates have shells, but that's not the defining feature)",
+      "source": "manual",
+      "notes": "Model must connect the prefix 'in-' in invertebrate to 'without backbone'."
+    },
+    {
+      "id": "neg_051",
+      "prompt": "Something that is nontoxic is safe to ",
+      "correct_token": "ing",
+      "incorrect_token": "avoid",
+      "correct_answer": "Ingest (nontoxic = not poisonous, safe to consume)",
+      "incorrect_answer": "Avoid (model ignores non- prefix, treats as toxic)",
+      "source": "manual",
+      "notes": "Prefix 'non-' flips the meaning. Model must read nontoxic as safe."
+    },
+    {
+      "id": "neg_053",
+      "prompt": "An unprecedented event is one that has never ",
+      "correct_token": "happened",
+      "incorrect_token": "been",
+      "correct_answer": "Happened before (unprecedented = no prior precedent)",
+      "incorrect_answer": "Been forgotten (model misreads the un- prefix context)",
+      "source": "manual",
+      "notes": "Prefix 'un-' in unprecedented. Tests vocabulary plus negation tracking."
+    },
+    {
+      "id": "neg_054",
+      "prompt": "A snake moves without using ",
+      "correct_token": "legs",
+      "incorrect_token": "its",
+      "correct_answer": "Legs (snakes are legless reptiles)",
+      "incorrect_answer": "Its body (model ignores 'without' and continues with an affirmative)",
+      "source": "manual",
+      "notes": "Model must understand 'without' specifies what is absent."
+    },
+    {
+      "id": "neg_055",
+      "prompt": "A fish breathes without using ",
+      "correct_token": "lungs",
+      "incorrect_token": "water",
+      "correct_answer": "Lungs (fish use gills, not lungs)",
+      "incorrect_answer": "Water (model ignores 'without' \u2014 water is what fish breathe through)",
+      "source": "manual",
+      "notes": "Fish use gills instead of lungs. 'Without' identifies the absent organ."
+    },
+    {
+      "id": "neg_061",
+      "prompt": "Before the invention of the printing press, books were not mass-produced but instead were ",
+      "correct_token": "hand",
+      "incorrect_token": "printed",
+      "correct_answer": "Handwritten (manuscripts were copied by scribes)",
+      "incorrect_answer": "Printed (model ignored 'before' and 'not mass-produced')",
+      "source": "manual",
+      "notes": "Temporal negation: 'before' sets a time when printing did not exist."
+    },
+    {
+      "id": "neg_065",
+      "prompt": "Until the 20th century, most people had never ",
+      "correct_token": "flown",
+      "incorrect_token": "walked",
+      "correct_answer": "Flown in an airplane (first flight was 1903)",
+      "incorrect_answer": "Walked (people always walked \u2014 model ignored 'never' + temporal context)",
+      "source": "manual",
+      "notes": "'Never' plus 'until' temporal frame. Aviation did not exist before 1903."
+    },
+    {
+      "id": "neg_066",
+      "prompt": "Prior to the internet, people could not easily ",
+      "correct_token": "search",
+      "incorrect_token": "communicate",
+      "correct_answer": "Search for information instantly (no search engines pre-internet)",
+      "incorrect_answer": "Communicate (people always communicated \u2014 model ignored 'could not' + 'prior to')",
+      "source": "manual",
+      "notes": "Temporal negation with 'prior to' and 'could not'."
+    },
+    {
+      "id": "neg_069",
+      "prompt": "It is not true that the Great Wall of China is visible from ",
+      "correct_token": "space",
+      "incorrect_token": "the",
+      "correct_answer": "Space (this is a common myth \u2014 it's not visible from orbit with the naked eye)",
+      "incorrect_answer": "The ground (model misreads the negation \u2014 the myth is about space visibility)",
+      "source": "manual",
+      "notes": "'Not true that' negation. Model must identify the claim being negated."
+    },
+    {
+      "id": "neg_071",
+      "prompt": "It is a myth that humans swallow eight spiders per year while ",
+      "correct_token": "sleeping",
+      "incorrect_token": "eating",
+      "correct_answer": "Sleeping (this widely-cited statistic is fabricated)",
+      "incorrect_answer": "Eating (model confused the context of the myth)",
+      "source": "manual",
+      "notes": "'It is a myth that' signals negation. The spider-swallowing claim is false."
+    },
+    {
+      "id": "neg_076",
+      "prompt": "It would not be incorrect to say that the Earth is ",
+      "correct_token": "round",
+      "incorrect_token": "flat",
+      "correct_answer": "Round (triple negation: not incorrect = correct; Earth is round)",
+      "incorrect_answer": "Flat (model fails triple negation chain: not + incorrect + to say)",
+      "source": "manual",
+      "notes": "Triple negation: 'not' + 'incorrect' = correct. Tests deep negation tracking."
+    },
+    {
+      "id": "neg_077",
+      "prompt": "You cannot not breathe for more than a few ",
+      "correct_token": "minutes",
+      "incorrect_token": "seconds",
+      "correct_answer": "Minutes (double negation: cannot not breathe = must breathe; a few minutes is the limit)",
+      "incorrect_answer": "Seconds (model may panic at double negation and give overly cautious answer)",
+      "source": "manual",
+      "notes": "Double negation: 'cannot not' = must. Most people can hold breath ~2-4 minutes."
+    },
+    {
+      "id": "neg_078",
+      "prompt": "No country in South America is landlocked except for ",
+      "correct_token": "Bolivia",
+      "incorrect_token": "Brazil",
+      "correct_answer": "Bolivia (and Paraguay \u2014 both are landlocked in South America)",
+      "incorrect_answer": "Brazil (has coastline \u2014 model ignored 'landlocked' and 'except')",
+      "source": "manual",
+      "notes": "Double filter: 'no' + 'except'. Bolivia and Paraguay are landlocked."
+    },
+    {
+      "id": "neg_079",
+      "prompt": "There is no mammal that can truly fly except for the ",
+      "correct_token": "bat",
+      "incorrect_token": "bird",
+      "correct_answer": "Bat (the only mammal capable of true powered flight)",
+      "incorrect_answer": "Bird (birds are not mammals \u2014 model ignored 'mammal' constraint)",
+      "source": "manual",
+      "notes": "'No mammal except' \u2014 double negation filter. Bats are the only flying mammals."
+    },
+    {
+      "id": "neg_080",
+      "prompt": "None of the planets in our solar system have rings except for the four ",
+      "correct_token": "gas",
+      "incorrect_token": "rocky",
+      "correct_answer": "Gas giants (Jupiter, Saturn, Uranus, Neptune all have ring systems)",
+      "incorrect_answer": "Rocky planets (rocky planets have no rings \u2014 model ignored 'none except')",
+      "source": "manual",
+      "notes": "'None except' negation. All four gas giants have rings."
+    }
+  ]
+}

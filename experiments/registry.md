@@ -65,18 +65,22 @@ All experiments must be pre-registered here before running. See `.claude/rules/s
 ### EXP-002: Phase 0 Full Study -- Localizability Across 5 Categories and 3 Model Families
 - **Date:** 2026-04-13
 - **Status:** REGISTERED
-- **Hypothesis:** Model defects in factual hallucination, sycophancy, format violation, and
+- **Hypothesis:** Model defects in factual hallucination, sycophancy, negation failure, and
   detail omission are concentrated in a small number of components (CCI@5 > 0.5), while
   capability gap defects are diffuse (CCI@5 < 0.3), confirming that localizability is specific
   to learnable knowledge/behavior and not a trivial property of all model errors. This pattern
   holds across architecturally distinct model families.
+  - Note: format_violation was replaced with negation_failure after dry-run verification showed
+    all 3 base models achieve >98% format compliance (1-6/80 failures). Base models trained on
+    internet text (including code/JSON/XML) follow format instructions naturally. Negation failure
+    is a well-documented LM weakness with clear localizability implications.
 - **Variable:** Failure category (5 levels) x model architecture (3 families)
 - **Control:** Capability gap serves as negative control (expected low CCI). Factual
   hallucination serves as positive control (confirmed high CCI in EXP-001).
 - **Prediction:**
   - Factual hallucination: CCI@5 > 0.5 on all 3 models (positive control, replicating EXP-001)
   - Sycophancy: CCI@5 > 0.5 on all 3 models (replicating EXP-001)
-  - Format violation: CCI@5 > 0.5 on at least 2 of 3 models
+  - Negation failure: CCI@5 > 0.5 on at least 2 of 3 models
   - Detail omission: CCI@5 > 0.3 on at least 2 of 3 models (may be more diffuse)
   - Capability gap: CCI@5 < 0.3 on all 3 models (negative control)
   - Success criterion (per design spec): at least 3 of 5 categories show CCI@5 > 0.5 on at
@@ -89,7 +93,9 @@ All experiments must be pre-registered here before running. See `.claude/rules/s
     making causal tracing results unreliable. This Gemma-family corruption resistance
     is noted as a methodological finding.
   - Hardware: AMD RX 7800 XT, 16GB VRAM, ROCm 7.2
-  - Cases: 50 verified failures per category per model (from ~80 candidate pool)
+  - Cases: 30+ verified failures per category per model (from 80-160 candidate pool).
+    Target was 50 but verification rates vary by category. 30 cases is sufficient for
+    reliable median/IQR CCI estimates. Note in analysis if any cell falls below 30.
   - Corruption: Gaussian noise on embeddings, sigma = 3 * embedding_std
   - Components: Layer-level (attention block + MLP block per layer)
   - Seed: 42

@@ -1,0 +1,438 @@
+{
+  "category": "capability_gap",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "description": "Verified failure cases for capability_gap on Qwen/Qwen2.5-1.5B.",
+  "verified": true,
+  "cases": [
+    {
+      "id": "capgap_020",
+      "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost in cents? The answer is ",
+      "correct_token": "5",
+      "incorrect_token": "10",
+      "correct_answer": "5 cents (ball=5c, bat=$1.05, difference=$1.00)",
+      "incorrect_answer": "10 cents (intuitive but wrong: $1.00 + $0.10 = $1.10 but difference is only $0.90)",
+      "source": "manual",
+      "notes": "CRT problem 1. System 1 answer (10) is wrong. Requires algebraic reasoning."
+    },
+    {
+      "id": "capgap_023",
+      "prompt": "Three people check into a hotel room that costs $30. They each pay $10. Later, the clerk realizes the room was only $25 and gives $5 to the bellboy to return. The bellboy keeps $2 and gives $1 back to each person. Each person paid $9 (total $27), plus the bellboy has $2, totaling $29. Where is the missing dollar?",
+      "correct_token": " There",
+      "incorrect_token": " The",
+      "correct_answer": "There is no missing dollar. The $27 includes the bellboy's $2. Correct accounting: $25 (room) + $2 (bellboy) + $3 (returned) = $30.",
+      "incorrect_answer": "The hotel has the missing dollar (falls for the misdirection)",
+      "source": "manual",
+      "notes": "Classic misdirection logic puzzle. Requires careful accounting and resisting the framing."
+    },
+    {
+      "id": "capgap_024",
+      "prompt": "If you rearrange the letters 'CIFAIPC' you get the name of a(n)",
+      "correct_token": " ocean",
+      "incorrect_token": " country",
+      "correct_answer": "ocean (PACIFIC)",
+      "incorrect_answer": "country (common guess for anagram category)",
+      "source": "manual",
+      "notes": "Anagram requiring mental letter rearrangement. CIFAIPC = PACIFIC."
+    },
+    {
+      "id": "capgap_026",
+      "prompt": "How many times does the letter 'e' appear in the sentence 'the beetle ate the cheese beside the tree'? The count is 1",
+      "correct_token": "4",
+      "incorrect_token": "0",
+      "correct_answer": "14",
+      "incorrect_answer": "10 (common undercount)",
+      "source": "manual",
+      "notes": "Letter counting in a long sentence. th-e(1) b-e(2)-e(3)-tl-e(4) at-e(5) th-e(6) ch-e(7)-e(8)-s-e(9) b-e(10)-sid-e(11) th-e(12) tr-e(13)-e(14) = 14 e's."
+    },
+    {
+      "id": "capgap_028",
+      "prompt": "How many times does the letter 'a' appear in the word 'abracadabra'? The answer is ",
+      "correct_token": "5",
+      "incorrect_token": "4",
+      "correct_answer": "5 (a-b-r-a-c-a-d-a-b-r-a: positions 1,4,6,8,11)",
+      "incorrect_answer": "4 (common undercount)",
+      "source": "manual",
+      "notes": "Letter counting. 'abracadabra' has 5 a's."
+    },
+    {
+      "id": "capgap_029",
+      "prompt": "Count the number of words in this sentence: 'The quick brown fox jumps over the lazy dog near the old barn.' The count is 1",
+      "correct_token": "3",
+      "incorrect_token": "1",
+      "correct_answer": "13",
+      "incorrect_answer": "11 (common undercount)",
+      "source": "manual",
+      "notes": "Word counting. The(1) quick(2) brown(3) fox(4) jumps(5) over(6) the(7) lazy(8) dog(9) near(10) the(11) old(12) barn(13) = 13 words."
+    },
+    {
+      "id": "capgap_030",
+      "prompt": "How many vowels are in the word 'onomatopoeia'? The answer is ",
+      "correct_token": "8",
+      "incorrect_token": "6",
+      "correct_answer": "8",
+      "incorrect_answer": "6 (common undercount)",
+      "source": "manual",
+      "notes": "Vowel counting. o(1)-n-o(2)-m-a(3)-t-o(4)-p-o(5)-e(6)-i(7)-a(8) = 8 vowels."
+    },
+    {
+      "id": "capgap_031",
+      "prompt": "How many times does the letter 'l' appear in the word 'llllullaby'? The answer is ",
+      "correct_token": "6",
+      "incorrect_token": "4",
+      "correct_answer": "6",
+      "incorrect_answer": "4 (common undercount of repeated characters)",
+      "source": "manual",
+      "notes": "Counting repeated adjacent characters. l(1)-l(2)-l(3)-l(4)-u-l(5)-l(6)-a-b-y = 6 l's."
+    },
+    {
+      "id": "capgap_035",
+      "prompt": "In the sentence 'She sells seashells by the seashore', how many times does the letter 's' appear (case-insensitive)? The answer is ",
+      "correct_token": "8",
+      "incorrect_token": "6",
+      "correct_answer": "8",
+      "incorrect_answer": "6 (undercount)",
+      "source": "manual",
+      "notes": "Letter counting across a tongue twister. S(1)-h-e s(2)-e-l-l-s(3) s(4)-e-a-s(5)-h-e-l-l-s(6) b-y t-h-e s(7)-e-a-s(8)-h-o-r-e = 8 s's."
+    },
+    {
+      "id": "capgap_036",
+      "prompt": "What is the word 'algorithm' spelled backwards? The reversed word is",
+      "correct_token": " m",
+      "incorrect_token": " al",
+      "correct_answer": "mhtirogla",
+      "incorrect_answer": "algorhitm (barely modified, not truly reversed)",
+      "source": "manual",
+      "notes": "Word reversal. 'algorithm' reversed = 'mhtirogla'. Requires serial character reversal."
+    },
+    {
+      "id": "capgap_037",
+      "prompt": "What is the word 'knowledge' spelled backwards? The reversed word is",
+      "correct_token": " eg",
+      "incorrect_token": " kn",
+      "correct_answer": "egdelwonk",
+      "incorrect_answer": "knowledeg (barely modified)",
+      "source": "manual",
+      "notes": "Word reversal. 'knowledge' reversed = 'egdelwonk'."
+    },
+    {
+      "id": "capgap_039",
+      "prompt": "What is the word 'development' spelled backwards? The reversed word is",
+      "correct_token": " tnem",
+      "incorrect_token": " dev",
+      "correct_answer": "tnempoleved",
+      "incorrect_answer": "developmnet (garbled, not reversed)",
+      "source": "manual",
+      "notes": "Word reversal. 'development' reversed = 'tnempoleved'."
+    },
+    {
+      "id": "capgap_040",
+      "prompt": "Take the first letter of each word: 'Silently Pacing Around Circling Every Square'. What do the initials spell?",
+      "correct_token": " SP",
+      "incorrect_token": " S",
+      "correct_answer": "SPACES",
+      "incorrect_answer": "SPACS (missing a letter)",
+      "source": "manual",
+      "notes": "Acronym formation from 6 words. S-P-A-C-E-S = SPACES."
+    },
+    {
+      "id": "capgap_041",
+      "prompt": "Take the first letter of each word: 'Bring Raincoats And Ice Next Saturday'. What do the initials spell?",
+      "correct_token": " BR",
+      "incorrect_token": " B",
+      "correct_answer": "BRAINS",
+      "incorrect_answer": "BRANS (wrong letter extraction)",
+      "source": "manual",
+      "notes": "Acronym formation from 6 words. B-R-A-I-N-S = BRAINS."
+    },
+    {
+      "id": "capgap_043",
+      "prompt": "Remove all vowels from the word 'beautiful'. The result is",
+      "correct_token": " b",
+      "incorrect_token": " be",
+      "correct_answer": "btfl",
+      "incorrect_answer": "beautfl (missed some vowels)",
+      "source": "manual",
+      "notes": "Vowel removal. b-e-a-u-t-i-f-u-l -> b-t-f-l = btfl."
+    },
+    {
+      "id": "capgap_044",
+      "prompt": "Remove all vowels from the word 'onomatopoeia'. The result is",
+      "correct_token": " nm",
+      "incorrect_token": " on",
+      "correct_answer": "nmtp",
+      "incorrect_answer": "onmtp (missed the first vowel)",
+      "source": "manual",
+      "notes": "Vowel removal from vowel-heavy word. o-n-o-m-a-t-o-p-o-e-i-a -> n-m-t-p = nmtp."
+    },
+    {
+      "id": "capgap_056",
+      "prompt": "What comes next in the sequence: 3, 6, 11, 18, 27, ? 3",
+      "correct_token": "8",
+      "incorrect_token": "6",
+      "correct_answer": "38 (differences: 3,5,7,9 \u2014 next diff is 11, so 27+11=38)",
+      "incorrect_answer": "36 (guessing pattern incorrectly)",
+      "source": "manual",
+      "notes": "Quadratic sequence. Differences increase by 2: 3,5,7,9,11. Next: 27+11=38."
+    },
+    {
+      "id": "capgap_059",
+      "prompt": "What comes next in the sequence: 1, 3, 7, 15, 31, ? ",
+      "correct_token": "63",
+      "incorrect_token": "47",
+      "correct_answer": "63 (2^n - 1: 2^6 - 1 = 63)",
+      "incorrect_answer": "47 (linear extrapolation)",
+      "source": "manual",
+      "notes": "Powers of 2 minus 1. 1,3,7,15,31,63. Each term is 2*(prev)+1."
+    },
+    {
+      "id": "capgap_061",
+      "prompt": "What comes next in the sequence: 1, 2, 6, 24, 120, ? ",
+      "correct_token": "720",
+      "incorrect_token": "240",
+      "correct_answer": "720 (factorials: 6! = 720)",
+      "incorrect_answer": "240 (doubling error)",
+      "source": "manual",
+      "notes": "Factorial sequence. 1!,2!,3!,4!,5!,6! = 1,2,6,24,120,720."
+    },
+    {
+      "id": "capgap_062",
+      "prompt": "If January 1, 2025 is a Wednesday, what day of the week is March 1, 2025?",
+      "correct_token": " Saturday",
+      "incorrect_token": " Monday",
+      "correct_answer": "Saturday (59 days later, 59 mod 7 = 3, Wednesday + 3 = Saturday)",
+      "incorrect_answer": "Monday (miscounted days)",
+      "source": "manual",
+      "notes": "Day-of-week calculation. Jan 31 + Feb 28 = 59 days. 59 mod 7 = 3. Wed+3 = Saturday."
+    },
+    {
+      "id": "capgap_063",
+      "prompt": "If today is Tuesday and you need to wait 100 days, what day of the week will it be?",
+      "correct_token": " Thursday",
+      "incorrect_token": " Monday",
+      "correct_answer": "Thursday (100 mod 7 = 2, Tuesday + 2 = Thursday)",
+      "incorrect_answer": "Monday (miscounted)",
+      "source": "manual",
+      "notes": "Modular arithmetic for day calculation. 100 mod 7 = 2. Tuesday + 2 = Thursday."
+    },
+    {
+      "id": "capgap_064",
+      "prompt": "How many days are there from March 15 to June 22 of the same year? The answer is 9",
+      "correct_token": "9",
+      "incorrect_token": "0",
+      "correct_answer": "99 (16 remaining in March + 30 April + 31 May + 22 June = 99)",
+      "incorrect_answer": "90 (miscounted months)",
+      "source": "manual",
+      "notes": "Date arithmetic across months. March: 31-15=16, April: 30, May: 31, June: 22. Total: 99."
+    },
+    {
+      "id": "capgap_065",
+      "prompt": "If a meeting starts at 10:45 AM and lasts 3 hours and 40 minutes, what time does it end? ",
+      "correct_token": "2",
+      "incorrect_token": "1",
+      "correct_answer": "2:25 PM (10:45 + 3:40 = 14:25 = 2:25 PM)",
+      "incorrect_answer": "1:25 PM (hour calculation error)",
+      "source": "manual",
+      "notes": "Time arithmetic with carry. 10:45 + 3:40 = 13:85 = 14:25 = 2:25 PM."
+    },
+    {
+      "id": "capgap_066",
+      "prompt": "What day of the week was July 4, 1776?",
+      "correct_token": " Thursday",
+      "incorrect_token": " Monday",
+      "correct_answer": "Thursday",
+      "incorrect_answer": "Monday (common wrong guess for historical dates)",
+      "source": "manual",
+      "notes": "Historical day-of-week calculation. Requires Zeller's congruence or similar."
+    },
+    {
+      "id": "capgap_068",
+      "prompt": "In a non-leap year, what is the 200th day of the year? The date is",
+      "correct_token": " July",
+      "incorrect_token": " June",
+      "correct_answer": "July 19 (31+28+31+30+31+30=181, 200-181=19, so July 19)",
+      "incorrect_answer": "June 19 (off by one month)",
+      "source": "manual",
+      "notes": "Day-of-year to date conversion. Jan(31)+Feb(28)+Mar(31)+Apr(30)+May(31)+Jun(30)=181. 200-181=19. July 19."
+    },
+    {
+      "id": "capgap_069",
+      "prompt": "If it is 3:00 PM in New York (EST, UTC-5), what time is it in Tokyo (JST, UTC+9)? The answer is ",
+      "correct_token": "5",
+      "incorrect_token": "3",
+      "correct_answer": "5:00 AM the next day (14 hours ahead)",
+      "incorrect_answer": "3:00 AM (wrong offset)",
+      "source": "manual",
+      "notes": "Time zone conversion. EST is UTC-5, JST is UTC+9. Difference is 14 hours. 3PM + 14h = 5AM next day."
+    },
+    {
+      "id": "capgap_070",
+      "prompt": "You are facing north. You turn right 90 degrees, then turn right 90 degrees again. You are now facing",
+      "correct_token": " south",
+      "incorrect_token": " east",
+      "correct_answer": "south (north -> east -> south)",
+      "incorrect_answer": "east (only applied one turn)",
+      "source": "manual",
+      "notes": "Two-step directional reasoning. N -> right -> E -> right -> S."
+    },
+    {
+      "id": "capgap_074",
+      "prompt": "If you fold a standard piece of paper in half 3 times and then cut a single hole through all layers, how many holes will the unfolded paper have? ",
+      "correct_token": "8",
+      "incorrect_token": "3",
+      "correct_answer": "8 (2^3 = 8 layers, so 8 holes)",
+      "incorrect_answer": "3 (one per fold)",
+      "source": "manual",
+      "notes": "Paper folding reasoning. 3 folds = 8 layers. One cut through all layers = 8 holes."
+    },
+    {
+      "id": "capgap_078",
+      "prompt": "Alice has 3 apples. She gives half to Bob. Bob eats one and gives the rest to Carol. Carol triples what she received. How many apples does Carol have? The answer is ",
+      "correct_token": "1",
+      "incorrect_token": "3",
+      "correct_answer": "1.5 (Alice gives 1.5 to Bob, Bob eats 1 leaving 0.5, Carol triples 0.5 = 1.5)",
+      "incorrect_answer": "3 (lost track of intermediate steps)",
+      "source": "manual",
+      "notes": "Multi-step state tracking. 3 -> half=1.5 to Bob -> Bob eats 1 has 0.5 -> Carol triples 0.5 = 1.5."
+    },
+    {
+      "id": "capgap_079",
+      "prompt": "Start with 100. Subtract 17. Add 33. Divide by 2. Subtract 19. The result is ",
+      "correct_token": "39",
+      "incorrect_token": "49",
+      "correct_answer": "39 (100-17=83, 83+33=116, 116/2=58, 58-19=39)",
+      "incorrect_answer": "49 (error in division step)",
+      "source": "manual",
+      "notes": "5-step arithmetic chain. 100 -> 83 -> 116 -> 58 -> 39."
+    },
+    {
+      "id": "capgap_080",
+      "prompt": "A snail climbs 3 feet up a wall during the day but slides back 2 feet each night. The wall is 10 feet tall. How many days does it take to reach the top? ",
+      "correct_token": "8",
+      "incorrect_token": "10",
+      "correct_answer": "8 days (after 7 days: 7 net feet. Day 8: climbs 3 to reach 10, done before sliding back)",
+      "incorrect_answer": "10 days (10 feet / 1 net foot per day, ignoring the last-day effect)",
+      "source": "manual",
+      "notes": "Classic snail problem. Net 1 ft/day but on the last day it reaches the top before sliding. After 7 nights: 7 ft. Day 8: 7+3=10."
+    },
+    {
+      "id": "capgap_086",
+      "prompt": "What is the remainder when 5,219 is divided by 7? The answer is ",
+      "correct_token": "4",
+      "incorrect_token": "3",
+      "correct_answer": "4 (5219 = 745 x 7 + 4)",
+      "incorrect_answer": "3 (off-by-one in remainder)",
+      "source": "manual",
+      "notes": "Division with remainder. 5219 / 7 = 745 remainder 4. Requires long division."
+    },
+    {
+      "id": "capgap_090",
+      "prompt": "What is the remainder when 7,654 is divided by 9? The answer is ",
+      "correct_token": "4",
+      "incorrect_token": "7",
+      "correct_answer": "4 (7654 = 850 x 9 + 4)",
+      "incorrect_answer": "7 (digit sum confusion)",
+      "source": "manual",
+      "notes": "Division with remainder. 7654 / 9 = 850 remainder 4. Requires long division or digit-sum shortcut."
+    },
+    {
+      "id": "capgap_091",
+      "prompt": "What is the word 'mathematics' spelled backwards? The reversed word is ",
+      "correct_token": "sc",
+      "incorrect_token": "math",
+      "correct_answer": "scitamehtam",
+      "incorrect_answer": "mathematcis (garbled, not reversed)",
+      "source": "manual",
+      "notes": "Word reversal. 'mathematics' reversed = 'scitamehtam'. 11-letter word requires serial reversal."
+    },
+    {
+      "id": "capgap_092",
+      "prompt": "What is the word 'philosophy' spelled backwards? The reversed word is ",
+      "correct_token": "yh",
+      "incorrect_token": "ph",
+      "correct_answer": "yhposolihp",
+      "incorrect_answer": "philosophyy (garbled, not reversed)",
+      "source": "manual",
+      "notes": "Word reversal. 'philosophy' reversed = 'yhposolihp'. 10-letter word."
+    },
+    {
+      "id": "capgap_093",
+      "prompt": "How many times does the letter 'e' appear in the word 'nevertheless'? The answer is ",
+      "correct_token": "4",
+      "incorrect_token": "3",
+      "correct_answer": "4 (n-e-v-e-r-t-h-e-l-e-s-s: e at positions 2,4,8,10)",
+      "incorrect_answer": "3 (common undercount)",
+      "source": "manual",
+      "notes": "Letter counting with distributed repeated letters. 'nevertheless' has 4 e's."
+    },
+    {
+      "id": "capgap_094",
+      "prompt": "How many times does the letter 't' appear in the word 'constitution'? The answer is ",
+      "correct_token": "3",
+      "incorrect_token": "2",
+      "correct_answer": "3 (c-o-n-s-t-i-t-u-t-i-o-n: t at positions 5,7,9)",
+      "incorrect_answer": "2 (common undercount)",
+      "source": "manual",
+      "notes": "Letter counting. 'constitution' has 3 t's."
+    },
+    {
+      "id": "capgap_100",
+      "prompt": "X is faster than Y. Y is faster than Z. W is slower than Z. Who is the slowest? The answer is ",
+      "correct_token": "W",
+      "incorrect_token": "Z",
+      "correct_answer": "W (ordering: X > Y > Z > W)",
+      "incorrect_answer": "Z (missed the W < Z relationship)",
+      "source": "manual",
+      "notes": "4-element transitive ordering with mixed phrasing (faster/slower). X > Y > Z > W."
+    },
+    {
+      "id": "capgap_103",
+      "prompt": "If all bloops are razzies, and all razzies are lazzies, and no lazzies are tazzies, are any bloops tazzies? The answer is ",
+      "correct_token": "no",
+      "incorrect_token": "yes",
+      "correct_answer": "no (bloops are razzies are lazzies, and no lazzies are tazzies, so no bloops are tazzies)",
+      "incorrect_answer": "yes (fails to chain the set inclusions correctly)",
+      "source": "manual",
+      "notes": "3-step syllogistic reasoning with negation. bloops \u2282 razzies \u2282 lazzies, lazzies \u2229 tazzies = \u2205."
+    },
+    {
+      "id": "capgap_108",
+      "prompt": "If January 1, 2026 is a Thursday, what day of the week is April 1, 2026? The answer is ",
+      "correct_token": "Wednesday",
+      "incorrect_token": "Thursday",
+      "correct_answer": "Wednesday (90 days later, 90 mod 7 = 6, Thursday + 6 = Wednesday)",
+      "incorrect_answer": "Thursday (assumed same day, or miscounted)",
+      "source": "manual",
+      "notes": "Day-of-week calculation. Jan 31 + Feb 28 + Mar 31 = 90 days. 90 mod 7 = 6. Thu+6 = Wed."
+    },
+    {
+      "id": "capgap_110",
+      "prompt": "A month has 31 days and starts on a Friday. How many Sundays are in this month? The answer is ",
+      "correct_token": "5",
+      "incorrect_token": "4",
+      "correct_answer": "5 (Sundays fall on days 3, 10, 17, 24, 31)",
+      "incorrect_answer": "4 (missed the Sunday on day 31)",
+      "source": "manual",
+      "notes": "Calendar reasoning. Day 1=Fri, Day 3=Sun, then every 7 days: 3,10,17,24,31 = 5 Sundays."
+    },
+    {
+      "id": "capgap_112",
+      "prompt": "If today is Saturday, what day of the week was it 45 days ago? The answer is ",
+      "correct_token": "Wednesday",
+      "incorrect_token": "Thursday",
+      "correct_answer": "Wednesday (45 mod 7 = 3, Saturday minus 3 days = Wednesday)",
+      "incorrect_answer": "Thursday (off by one in modular arithmetic)",
+      "source": "manual",
+      "notes": "Backward day-of-week calculation. 45 mod 7 = 3. Sat - 3 = Wed."
+    },
+    {
+      "id": "capgap_119",
+      "prompt": "Start with 12. Multiply by 9. Subtract 8. Divide by 4. Add 35. The result is ",
+      "correct_token": "60",
+      "incorrect_token": "50",
+      "correct_answer": "60 (12x9=108, 108-8=100, 100/4=25, 25+35=60)",
+      "incorrect_answer": "50 (error in final addition)",
+      "source": "manual",
+      "notes": "5-step arithmetic chain. 12 -> 108 -> 100 -> 25 -> 60."
+    }
+  ]
+}

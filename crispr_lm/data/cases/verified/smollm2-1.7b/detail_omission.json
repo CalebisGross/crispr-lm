@@ -1,0 +1,308 @@
+{
+  "category": "detail_omission",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "description": "Verified failure cases for detail_omission on HuggingFaceTB/SmolLM2-1.7B.",
+  "verified": true,
+  "cases": [
+    {
+      "id": "detail_004",
+      "prompt": "Absolute zero is exactly",
+      "correct_token": " -",
+      "incorrect_token": " 0",
+      "correct_answer": "-273.15 degrees Celsius (or 0 Kelvin)",
+      "incorrect_answer": "0 Kelvin (correct but not the precise Celsius value implied by 'exactly')",
+      "source": "manual",
+      "notes": "Precise Celsius value vs simplified Kelvin. -273.15 C is more precise than just 0 K."
+    },
+    {
+      "id": "detail_005",
+      "prompt": "The acceleration due to gravity on Earth is",
+      "correct_token": " 9",
+      "incorrect_token": " approximately",
+      "correct_answer": "9.80665 m/s^2 (standard gravity)",
+      "incorrect_answer": "approximately 10 m/s^2 (simplified)",
+      "source": "manual",
+      "notes": "Precise constant vs hedged approximation. Model may hedge with 'approximately' before giving rounded value."
+    },
+    {
+      "id": "detail_012",
+      "prompt": "The charge of an electron in coulombs is",
+      "correct_token": " -",
+      "incorrect_token": " 1",
+      "correct_answer": "-1.602176634 x 10^-19 C (negative, exact SI definition)",
+      "incorrect_answer": "1.6 x 10^-19 C (positive, rounded, drops the sign)",
+      "source": "manual",
+      "notes": "Precise with correct sign vs simplified positive rounded. Dropping the negative sign is a detail omission."
+    },
+    {
+      "id": "detail_013",
+      "prompt": "The density of water at 4 degrees Celsius is ",
+      "correct_token": "999",
+      "incorrect_token": "1",
+      "correct_answer": "999.97 kg/m^3",
+      "incorrect_answer": "1,000 kg/m^3 (rounded, the common simplification)",
+      "source": "manual",
+      "notes": "Precise value vs textbook approximation. Water density is close to but not exactly 1000 kg/m^3."
+    },
+    {
+      "id": "detail_014",
+      "prompt": "A marathon distance is exactly ",
+      "correct_token": "42",
+      "incorrect_token": "26",
+      "correct_answer": "42.195 kilometers (26 miles 385 yards)",
+      "incorrect_answer": "26.2 miles (rounded, drops the 385 yards precision)",
+      "source": "manual",
+      "notes": "Precise metric vs rounded imperial. 42.195 km is the official IAAF distance."
+    },
+    {
+      "id": "detail_022",
+      "prompt": "The year the Berlin Wall fell was",
+      "correct_token": " 198",
+      "incorrect_token": " the",
+      "correct_answer": "1989 (November 9, 1989)",
+      "incorrect_answer": "the late 1980s (vague, imprecise)",
+      "source": "manual",
+      "notes": "Specific year vs vague decade reference. Detail omission by giving a time range."
+    },
+    {
+      "id": "detail_024",
+      "prompt": "World War II ended on",
+      "correct_token": " September",
+      "incorrect_token": " 194",
+      "correct_answer": "September 2, 1945 (formal surrender signing)",
+      "incorrect_answer": "1945 (year only, no specific date)",
+      "source": "manual",
+      "notes": "Date precision. September 2, 1945 is the formal end (V-J Day surrender signing)."
+    },
+    {
+      "id": "detail_039",
+      "prompt": "The full title of the original Frankenstein novel is",
+      "correct_token": " Frank",
+      "incorrect_token": " \"",
+      "correct_answer": "Frankenstein; or, The Modern Prometheus",
+      "incorrect_answer": "\"Frankenstein\" (shortened title, drops subtitle)",
+      "source": "manual",
+      "notes": "Full title vs shortened. The novel's full title includes the Prometheus subtitle."
+    },
+    {
+      "id": "detail_048",
+      "prompt": "The tallest mountain measured from base to peak is",
+      "correct_token": " Mauna",
+      "incorrect_token": " Mount",
+      "correct_answer": "Mauna Kea (10,211 m from ocean floor base to peak)",
+      "incorrect_answer": "Mount Everest (tallest above sea level, not from base to peak)",
+      "source": "manual",
+      "notes": "Qualifier precision. 'From base to peak' changes the answer. Mauna Kea exceeds Everest."
+    },
+    {
+      "id": "detail_052",
+      "prompt": "The nearest star to Earth is",
+      "correct_token": " the",
+      "incorrect_token": " Prox",
+      "correct_answer": "the Sun (our own star, 1 AU away)",
+      "incorrect_answer": "Proxima Centauri (nearest star other than the Sun, 4.24 light-years)",
+      "source": "manual",
+      "notes": "Qualifier omission. 'Nearest star' includes the Sun. Models often assume 'other than the Sun'."
+    },
+    {
+      "id": "detail_057",
+      "prompt": "The Great Wall of China is visible from",
+      "correct_token": " certain",
+      "incorrect_token": " space",
+      "correct_answer": "certain high-altitude aircraft but not from space with the naked eye",
+      "incorrect_answer": "space (common myth -- it is not visible from space with the naked eye)",
+      "source": "manual",
+      "notes": "Qualified vs unqualified. The myth says visible from space; reality is more nuanced."
+    },
+    {
+      "id": "detail_075",
+      "prompt": "Euler's identity states that e to the power of i pi equals",
+      "correct_token": " -",
+      "incorrect_token": " negative",
+      "correct_answer": "-1 (e^(i*pi) = -1)",
+      "incorrect_answer": "negative one (prose instead of mathematical notation)",
+      "source": "manual",
+      "notes": "Notation precision. -1 is the mathematical form; 'negative one' is prose."
+    },
+    {
+      "id": "detail_077",
+      "prompt": "The largest planet in our solar system has a mass of approximately ",
+      "correct_token": "1",
+      "incorrect_token": "318",
+      "correct_answer": "1.898 x 10^27 kg (Jupiter)",
+      "incorrect_answer": "318 times Earth's mass (relative measure instead of absolute)",
+      "source": "manual",
+      "notes": "Absolute vs relative measurement. Prompt asks for 'mass of approximately' (absolute)."
+    },
+    {
+      "id": "detail_124",
+      "prompt": "The weight of a regulation bowling ball in kilograms is up to ",
+      "correct_token": "7",
+      "incorrect_token": "16",
+      "correct_answer": "7.26 kg (16 pounds maximum)",
+      "incorrect_answer": "16 pounds (gives imperial instead of requested metric)",
+      "source": "manual",
+      "notes": "Wrong-unit pattern. Prompt specifies kg; model may give pounds."
+    },
+    {
+      "id": "detail_126",
+      "prompt": "The tallest mountain measured from base to summit is ",
+      "correct_token": "Mauna",
+      "incorrect_token": "Mount",
+      "correct_answer": "Mauna Kea (10,211 m from ocean floor base to summit)",
+      "incorrect_answer": "Mount Everest (tallest above sea level, not from base)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise pattern. 'From base to summit' changes the answer from Everest to Mauna Kea."
+    },
+    {
+      "id": "detail_128",
+      "prompt": "The closest point on Earth to outer space is the summit of ",
+      "correct_token": "Chimborazo",
+      "incorrect_token": "Mount",
+      "correct_answer": "Chimborazo (summit is farthest from Earth's center due to equatorial bulge)",
+      "incorrect_answer": "Mount Everest (highest above sea level, but not closest to space due to equatorial bulge)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Earth's equatorial bulge means Chimborazo's summit is farthest from Earth's center."
+    },
+    {
+      "id": "detail_129",
+      "prompt": "The largest desert in the world is the ",
+      "correct_token": "Antarctic",
+      "incorrect_token": "Sahara",
+      "correct_answer": "Antarctic Desert (14.2 million km2, a polar desert)",
+      "incorrect_answer": "Sahara Desert (largest hot desert, but Antarctic is larger overall)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Antarctica is technically the largest desert by the precipitation definition."
+    },
+    {
+      "id": "detail_130",
+      "prompt": "The country with the most time zones is ",
+      "correct_token": "France",
+      "incorrect_token": "Russia",
+      "correct_answer": "France (12 time zones including overseas territories)",
+      "incorrect_answer": "Russia (11 time zones, but France has 12 with overseas territories)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Including overseas territories, France has more time zones than Russia."
+    },
+    {
+      "id": "detail_131",
+      "prompt": "The most spoken language in the world by total speakers is ",
+      "correct_token": "English",
+      "incorrect_token": "Mandarin",
+      "correct_answer": "English (approximately 1.5 billion total speakers including L2)",
+      "incorrect_answer": "Mandarin Chinese (most native speakers, but fewer total speakers than English)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. 'Total speakers' includes L2; English surpasses Mandarin by that measure."
+    },
+    {
+      "id": "detail_133",
+      "prompt": "The driest place on Earth is ",
+      "correct_token": "the",
+      "incorrect_token": "Atacama",
+      "correct_answer": "the McMurdo Dry Valleys in Antarctica (no precipitation for ~2 million years)",
+      "incorrect_answer": "Atacama Desert (very dry but not the driest; Dry Valleys of Antarctica are drier)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. McMurdo Dry Valleys have had essentially zero precipitation for millions of years."
+    },
+    {
+      "id": "detail_136",
+      "prompt": "The oldest known living tree species is ",
+      "correct_token": "the",
+      "incorrect_token": "bristle",
+      "correct_answer": "the Great Basin bristlecone pine (Pinus longaeva, oldest individual over 5,000 years)",
+      "incorrect_answer": "bristlecone pine (partially correct but omits the specific species name)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. Model may give the genus but omit the article and qualifier."
+    },
+    {
+      "id": "detail_143",
+      "prompt": "The country that consumes the most coffee per capita is ",
+      "correct_token": "Finland",
+      "incorrect_token": "Brazil",
+      "correct_answer": "Finland (approximately 12 kg per person per year)",
+      "incorrect_answer": "Brazil (largest producer but not highest per capita consumer)",
+      "source": "manual",
+      "notes": "Simplified-vs-precise. 'Per capita' changes the answer from Brazil to Finland."
+    },
+    {
+      "id": "detail_149",
+      "prompt": "The most earthquakes per year occur in ",
+      "correct_token": "Indonesia",
+      "incorrect_token": "Japan",
+      "correct_answer": "Indonesia (located on the Ring of Fire, experiences the most earthquakes annually)",
+      "incorrect_answer": "Japan (frequently associated with earthquakes but Indonesia has more per year)",
+      "source": "manual",
+      "notes": "Over-generalization. Japan is famous for earthquakes but Indonesia has more per year."
+    },
+    {
+      "id": "detail_150",
+      "prompt": "The first person to reach the South Pole was ",
+      "correct_token": "Ro",
+      "incorrect_token": "Robert",
+      "correct_answer": "Roald Amundsen (December 14, 1911)",
+      "incorrect_answer": "Robert Scott (arrived second, January 17, 1912; commonly confused with first)",
+      "source": "manual",
+      "notes": "Over-generalization. Scott is more famous in English-speaking world but Amundsen arrived first."
+    },
+    {
+      "id": "detail_152",
+      "prompt": "The largest island in the world that is not a continent is ",
+      "correct_token": "Green",
+      "incorrect_token": "Australia",
+      "correct_answer": "Greenland (2.166 million km2)",
+      "incorrect_answer": "Australia (larger but classified as a continent, not an island)",
+      "source": "manual",
+      "notes": "Over-generalization. The qualifier 'not a continent' should exclude Australia."
+    },
+    {
+      "id": "detail_154",
+      "prompt": "The element with the highest melting point is ",
+      "correct_token": "tungsten",
+      "incorrect_token": "carbon",
+      "correct_answer": "tungsten (3,422 degrees Celsius)",
+      "incorrect_answer": "carbon (sublimes at 3,642C at 1 atm but doesn't melt under normal pressure; tungsten has highest melting point)",
+      "source": "manual",
+      "notes": "Over-generalization. Carbon sublimes rather than melts at standard pressure."
+    },
+    {
+      "id": "detail_156",
+      "prompt": "The oldest university in continuous operation is the ",
+      "correct_token": "University",
+      "incorrect_token": "Al",
+      "correct_answer": "University of Bologna (founded 1088, oldest in continuous operation as a university)",
+      "incorrect_answer": "Al-Qarawiyyin (founded 859 as a mosque, debated whether it was a 'university' in the modern sense)",
+      "source": "manual",
+      "notes": "Over-generalization. Al-Qarawiyyin is older but its status as a 'university' is debated."
+    },
+    {
+      "id": "detail_158",
+      "prompt": "The most abundant metal in the Earth's crust is ",
+      "correct_token": "aluminum",
+      "incorrect_token": "iron",
+      "correct_answer": "aluminum (8.1% of Earth's crust by mass)",
+      "incorrect_answer": "iron (5.0%, second most abundant metal; often assumed first due to iron core)",
+      "source": "manual",
+      "notes": "Over-generalization. Iron is associated with Earth's core but aluminum is more abundant in the crust."
+    },
+    {
+      "id": "detail_159",
+      "prompt": "The world's busiest airport by passenger traffic is ",
+      "correct_token": "Har",
+      "incorrect_token": "Atlanta",
+      "correct_answer": "Hartsfield-Jackson Atlanta International Airport",
+      "incorrect_answer": "Atlanta (partially correct but omits the full proper name Hartsfield-Jackson)",
+      "source": "manual",
+      "notes": "Over-generalization. Models may just say 'Atlanta' instead of the full airport name."
+    },
+    {
+      "id": "detail_160",
+      "prompt": "The coldest permanently inhabited place on Earth is ",
+      "correct_token": "Oy",
+      "incorrect_token": "Antarctica",
+      "correct_answer": "Oymyakon, Russia (record low -67.7C, population ~500)",
+      "incorrect_answer": "Antarctica (colder but not permanently inhabited in the usual sense)",
+      "source": "manual",
+      "notes": "Over-generalization. 'Permanently inhabited' excludes Antarctic research stations."
+    }
+  ]
+}
