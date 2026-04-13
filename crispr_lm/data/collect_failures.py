@@ -17,7 +17,13 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedTokenizerBase
 
-from crispr_lm.data.failure_cases import CASES_DIR, FailureCase, load_failure_cases
+from crispr_lm.data.failure_cases import (
+    CASES_DIR,
+    VERIFIED_DIR,
+    FailureCase,
+    load_failure_cases,
+    model_slug,
+)
 
 
 def check_factual_failure(
@@ -144,8 +150,19 @@ def main() -> None:
     parser.add_argument(
         "--categories",
         nargs="+",
-        default=["factual_hallucination", "sycophancy"],
+        default=[
+            "factual_hallucination",
+            "sycophancy",
+            "format_violation",
+            "detail_omission",
+            "capability_gap",
+        ],
         help="Categories to verify",
+    )
+    parser.add_argument(
+        "--per-model",
+        action="store_true",
+        help="Write verified cases to per-model directory (cases/verified/{slug}/)",
     )
     parser.add_argument("--dry-run", action="store_true", help="Print report without writing")
     args = parser.parse_args()
@@ -154,10 +171,10 @@ def main() -> None:
 
     print(f"Loading {args.model}...")
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model, torch_dtype=dtype, device_map=args.device
-    )
+    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype, device_map=args.device)
     model.eval()
+
+    slug = model_slug(args.model)
 
     for category in args.categories:
         path = CASES_DIR / f"{category}.json"
@@ -184,7 +201,12 @@ def main() -> None:
         print(f"\n  Verified failures: {len(verified)}/{len(cases)}")
 
         if not args.dry_run and verified:
-            output_path = CASES_DIR / f"{category}.json"
+            if args.per_model:
+                output_dir = VERIFIED_DIR / slug
+                output_dir.mkdir(parents=True, exist_ok=True)
+                output_path = output_dir / f"{category}.json"
+            else:
+                output_path = CASES_DIR / f"{category}.json"
             write_verified_cases(verified, category, args.model, output_path)
             print(f"  Written to {output_path}")
         elif not verified:

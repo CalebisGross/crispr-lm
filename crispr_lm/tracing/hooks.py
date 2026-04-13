@@ -42,11 +42,57 @@ def get_module_by_name(model: nn.Module, name: str) -> nn.Module:
     return module
 
 
+def detect_model_structure(model: nn.Module) -> tuple[str, str]:
+    """Detect the layers prefix and embedding module name for a transformer model.
+
+    Handles standard models (``model.layers``, ``model.embed_tokens``) and multimodal
+    models with nested language models (``model.language_model.layers``,
+    ``model.language_model.embed_tokens``).
+
+    Parameters
+    ----------
+    model : nn.Module
+        The model to inspect.
+
+    Returns
+    -------
+    tuple of (str, str)
+        (layers_prefix, embed_module_name). For example:
+        - ``("model.layers", "model.embed_tokens")`` for Qwen, Llama
+        - ``("model.language_model.layers", "model.language_model.embed_tokens")`` for Gemma 4
+
+    Raises
+    ------
+    ValueError
+        If no layers structure is found.
+    """
+    # Search paths in order of specificity
+    search_paths = [
+        ("model.layers", "model.embed_tokens"),
+        ("model.language_model.layers", "model.language_model.embed_tokens"),
+    ]
+
+    for layers_prefix, embed_name in search_paths:
+        try:
+            layers = get_module_by_name(model, layers_prefix)
+            if hasattr(layers, "__len__") and len(layers) > 0:
+                # Verify embed_tokens exists too
+                get_module_by_name(model, embed_name)
+                return layers_prefix, embed_name
+        except AttributeError:
+            continue
+
+    raise ValueError(
+        f"Model {type(model).__name__} has no recognized layers structure. "
+        "Searched: model.layers, model.language_model.layers"
+    )
+
+
 def get_traceable_modules(model: nn.Module) -> list[str]:
     """Return module names suitable for causal tracing.
 
-    For transformer models with a ``model.layers`` structure (Qwen2, Llama, etc.),
-    returns all ``model.layers.{i}.self_attn`` and ``model.layers.{i}.mlp`` names.
+    For transformer models with a ``model.layers`` or ``model.language_model.layers``
+    structure, returns all attention and MLP submodule names per layer.
 
     Parameters
     ----------
@@ -61,18 +107,11 @@ def get_traceable_modules(model: nn.Module) -> list[str]:
     Raises
     ------
     ValueError
-        If the model doesn't have the expected ``model.layers`` structure.
+        If the model doesn't have a recognized layers structure.
     """
-    # Find the layers container
-    inner = getattr(model, "model", model)
-    layers = getattr(inner, "layers", None)
-    if layers is None:
-        raise ValueError(
-            f"Model {type(model).__name__} has no 'model.layers' attribute. "
-            "Cannot auto-detect traceable modules."
-        )
+    layers_prefix, _ = detect_model_structure(model)
+    layers = get_module_by_name(model, layers_prefix)
 
-    prefix = "model.layers" if hasattr(model, "model") else "layers"
     modules = []
     for i in range(len(layers)):
         layer = layers[i]
@@ -89,9 +128,9 @@ def get_traceable_modules(model: nn.Module) -> list[str]:
                 break
 
         if attn_name:
-            modules.append(f"{prefix}.{i}.{attn_name}")
+            modules.append(f"{layers_prefix}.{i}.{attn_name}")
         if mlp_name:
-            modules.append(f"{prefix}.{i}.{mlp_name}")
+            modules.append(f"{layers_prefix}.{i}.{mlp_name}")
 
     if not modules:
         raise ValueError(f"Found layers in {type(model).__name__} but no attention/mlp submodules.")

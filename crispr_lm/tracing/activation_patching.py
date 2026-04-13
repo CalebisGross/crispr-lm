@@ -26,6 +26,7 @@ from crispr_lm.data.failure_cases import FailureCase
 from crispr_lm.tracing.hooks import (
     capture_activations,
     corrupt_embeddings,
+    detect_model_structure,
     get_module_by_name,
     get_traceable_modules,
     patch_activations,
@@ -100,6 +101,12 @@ class TracingResult:
     config: TracingConfig = field(default_factory=TracingConfig)
 
 
+def _get_embed_module_name(model: nn.Module) -> str:
+    """Return the embedding module name for this model architecture."""
+    _, embed_name = detect_model_structure(model)
+    return embed_name
+
+
 def compute_noise_sigma(model: nn.Module, config: TracingConfig) -> float:
     """Compute corruption noise sigma from embedding weight statistics.
 
@@ -108,7 +115,7 @@ def compute_noise_sigma(model: nn.Module, config: TracingConfig) -> float:
     Parameters
     ----------
     model : nn.Module
-        The model (must have model.embed_tokens).
+        The model (must have an embedding layer).
     config : TracingConfig
         Configuration with noise_sigma_multiplier.
 
@@ -117,7 +124,8 @@ def compute_noise_sigma(model: nn.Module, config: TracingConfig) -> float:
     float
         The noise standard deviation.
     """
-    embed = get_module_by_name(model, "model.embed_tokens")
+    embed_name = _get_embed_module_name(model)
+    embed = get_module_by_name(model, embed_name)
     embed_std = embed.weight.data.float().std().item()
     return config.noise_sigma_multiplier * embed_std
 
@@ -200,7 +208,8 @@ def _generate_noise(
     Tensor
         Noise tensor, shape [1, seq_len, hidden_dim].
     """
-    embed = get_module_by_name(model, "model.embed_tokens")
+    embed_name = _get_embed_module_name(model)
+    embed = get_module_by_name(model, embed_name)
     hidden_dim = embed.weight.shape[1]
     seq_len = input_ids.shape[1]
 
@@ -264,6 +273,9 @@ def causal_trace(
     correct_id = _get_token_id(tokenizer, case.correct_token)
     incorrect_id = _get_token_id(tokenizer, case.incorrect_token)
 
+    # Detect embedding module for this architecture
+    embed_name = _get_embed_module_name(model)
+
     # Compute noise
     sigma = compute_noise_sigma(model, config)
     noise = _generate_noise(model, input_ids, sigma, config.seed)
@@ -276,7 +288,7 @@ def causal_trace(
     )
 
     # 2. Corrupted pass: noise on embeddings
-    with corrupt_embeddings(model, noise):
+    with corrupt_embeddings(model, noise, embedding_module_name=embed_name):
         corrupted_logits = model(input_ids).logits
     p_correct_corrupted, p_incorrect_corrupted = _get_next_token_probs(
         corrupted_logits, correct_id, incorrect_id
@@ -292,7 +304,7 @@ def causal_trace(
 
     for i, name in enumerate(components):
         # Corrupted pass with this one component restored
-        with corrupt_embeddings(model, noise):
+        with corrupt_embeddings(model, noise, embedding_module_name=embed_name):
             with patch_activations(model, {name: clean_cache[name]}):
                 patched_logits = model(input_ids).logits
 

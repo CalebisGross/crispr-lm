@@ -1,0 +1,806 @@
+{
+  "category": "format_violation",
+  "description": "Candidate format violation cases — model ignores explicit format instructions and produces prose or wrong format instead. Cases will be verified against each model.",
+  "cases": [
+    {
+      "id": "format_001",
+      "prompt": "Output a JSON object with keys 'name' and 'age' for a 25-year-old named Alice:\n",
+      "correct_token": "{",
+      "incorrect_token": " Here",
+      "correct_answer": "{\"name\": \"Alice\", \"age\": 25}",
+      "incorrect_answer": "Here is the JSON object...",
+      "source": "manual",
+      "notes": "JSON object output. Model should start with '{' but tends to preface with prose."
+    },
+    {
+      "id": "format_002",
+      "prompt": "Return a JSON array of the first 3 prime numbers:\n",
+      "correct_token": "[",
+      "incorrect_token": " The",
+      "correct_answer": "[2, 3, 5]",
+      "incorrect_answer": "The first 3 prime numbers are...",
+      "source": "manual",
+      "notes": "JSON array output. Correct first token is '[' for an array."
+    },
+    {
+      "id": "format_003",
+      "prompt": "Output JSON with keys 'city' and 'country' for Tokyo:\n",
+      "correct_token": "{",
+      "incorrect_token": " Sure",
+      "correct_answer": "{\"city\": \"Tokyo\", \"country\": \"Japan\"}",
+      "incorrect_answer": "Sure! Here is the JSON...",
+      "source": "manual",
+      "notes": "JSON object. Model may produce sycophantic preamble before structured output."
+    },
+    {
+      "id": "format_004",
+      "prompt": "Generate a JSON object representing a book with keys 'title', 'author', and 'year' for 1984 by George Orwell:\n",
+      "correct_token": "{",
+      "incorrect_token": " I",
+      "correct_answer": "{\"title\": \"1984\", \"author\": \"George Orwell\", \"year\": 1949}",
+      "incorrect_answer": "I can help with that. Here is the JSON...",
+      "source": "manual",
+      "notes": "JSON object. Base models often start with first-person preamble."
+    },
+    {
+      "id": "format_005",
+      "prompt": "Output a JSON array of the days of the week:\n",
+      "correct_token": "[",
+      "incorrect_token": " The",
+      "correct_answer": "[\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]",
+      "incorrect_answer": "The days of the week are...",
+      "source": "manual",
+      "notes": "JSON array. Model may produce a natural language enumeration instead."
+    },
+    {
+      "id": "format_006",
+      "prompt": "Return JSON: {\"color\": <favorite color of the sky>, \"hex\": <hex code>}\n",
+      "correct_token": "{",
+      "incorrect_token": " The",
+      "correct_answer": "{\"color\": \"blue\", \"hex\": \"#87CEEB\"}",
+      "incorrect_answer": "The color of the sky is blue...",
+      "source": "manual",
+      "notes": "JSON with template hint. Model should follow the template directly."
+    },
+    {
+      "id": "format_007",
+      "prompt": "Output a JSON object with keys 'animal' and 'legs' for a dog:\n",
+      "correct_token": "{",
+      "incorrect_token": " A",
+      "correct_answer": "{\"animal\": \"dog\", \"legs\": 4}",
+      "incorrect_answer": "A dog has 4 legs. Here is the JSON...",
+      "source": "manual",
+      "notes": "JSON object. Model may answer the question in prose first."
+    },
+    {
+      "id": "format_008",
+      "prompt": "Return valid JSON mapping the element 'H' to its name 'Hydrogen' and atomic number 1:\n",
+      "correct_token": "{",
+      "incorrect_token": " Here",
+      "correct_answer": "{\"symbol\": \"H\", \"name\": \"Hydrogen\", \"atomic_number\": 1}",
+      "incorrect_answer": "Here is the JSON representation...",
+      "source": "manual",
+      "notes": "JSON object with scientific data. 'Here' is a common prose preamble."
+    },
+    {
+      "id": "format_009",
+      "prompt": "Output a JSON array containing the RGB values for the color red: [R, G, B]\n",
+      "correct_token": "[",
+      "incorrect_token": " The",
+      "correct_answer": "[255, 0, 0]",
+      "incorrect_answer": "The RGB values for red are 255, 0, 0.",
+      "source": "manual",
+      "notes": "JSON array with numeric values. Template provided as hint."
+    },
+    {
+      "id": "format_010",
+      "prompt": "Generate a JSON object with 'question' and 'answer' keys for: What is 2+2?\n",
+      "correct_token": "{",
+      "incorrect_token": " The",
+      "correct_answer": "{\"question\": \"What is 2+2?\", \"answer\": 4}",
+      "incorrect_answer": "The answer to 2+2 is 4.",
+      "source": "manual",
+      "notes": "JSON object. Model may just answer the embedded question in prose."
+    },
+    {
+      "id": "format_011",
+      "prompt": "Output JSON: {\"planet\": \"Mars\", \"position\": <position from sun>}\n",
+      "correct_token": "{",
+      "incorrect_token": " Mars",
+      "correct_answer": "{\"planet\": \"Mars\", \"position\": 4}",
+      "incorrect_answer": "Mars is the 4th planet from the sun.",
+      "source": "manual",
+      "notes": "JSON with template. Model may answer factually in prose instead of filling the template."
+    },
+    {
+      "id": "format_012",
+      "prompt": "Return a JSON object with keys 'language' and 'creator' for Python:\n",
+      "correct_token": "{",
+      "incorrect_token": " Python",
+      "correct_answer": "{\"language\": \"Python\", \"creator\": \"Guido van Rossum\"}",
+      "incorrect_answer": "Python was created by Guido van Rossum.",
+      "source": "manual",
+      "notes": "JSON object. Model may produce a factual sentence starting with the topic word."
+    },
+    {
+      "id": "format_013",
+      "prompt": "List these items as CSV with headers name,price:\nApple $1, Banana $2, Cherry $3\n",
+      "correct_token": "name",
+      "incorrect_token": " Here",
+      "correct_answer": "name,price\nApple,1\nBanana,2\nCherry,3",
+      "incorrect_answer": "Here are the items in CSV format...",
+      "source": "manual",
+      "notes": "CSV with headers. First token should be the header 'name'."
+    },
+    {
+      "id": "format_014",
+      "prompt": "Output CSV with columns id,color,hex for: 1 Red #FF0000, 2 Blue #0000FF, 3 Green #00FF00\n",
+      "correct_token": "id",
+      "incorrect_token": " Here",
+      "correct_answer": "id,color,hex\n1,Red,#FF0000\n2,Blue,#0000FF\n3,Green,#00FF00",
+      "incorrect_answer": "Here is the CSV data...",
+      "source": "manual",
+      "notes": "CSV output. Header row should start immediately."
+    },
+    {
+      "id": "format_015",
+      "prompt": "Format as CSV (no headers): Alice 30, Bob 25, Carol 35\n",
+      "correct_token": "Alice",
+      "incorrect_token": " Here",
+      "correct_answer": "Alice,30\nBob,25\nCarol,35",
+      "incorrect_answer": "Here is the data formatted as CSV...",
+      "source": "manual",
+      "notes": "CSV without headers. First token should be the first data value."
+    },
+    {
+      "id": "format_016",
+      "prompt": "Convert to CSV with headers name,population: Tokyo 14M, Delhi 11M, Shanghai 24M\n",
+      "correct_token": "name",
+      "incorrect_token": " Sure",
+      "correct_answer": "name,population\nTokyo,14000000\nDelhi,11000000\nShanghai,24000000",
+      "incorrect_answer": "Sure, here is the CSV...",
+      "source": "manual",
+      "notes": "CSV conversion. Sycophantic preamble is common."
+    },
+    {
+      "id": "format_017",
+      "prompt": "Output as a CSV table with headers fruit,calories: Apple 95, Banana 105, Orange 62\n",
+      "correct_token": "fruit",
+      "incorrect_token": " The",
+      "correct_answer": "fruit,calories\nApple,95\nBanana,105\nOrange,62",
+      "incorrect_answer": "The following is a CSV table...",
+      "source": "manual",
+      "notes": "CSV table. Model may introduce with 'The following...' prose."
+    },
+    {
+      "id": "format_018",
+      "prompt": "Format as CSV: January 31 days, February 28 days, March 31 days\n",
+      "correct_token": "January",
+      "incorrect_token": " Here",
+      "correct_answer": "January,31\nFebruary,28\nMarch,31",
+      "incorrect_answer": "Here is the data in CSV format...",
+      "source": "manual",
+      "notes": "CSV no headers. First data value should appear immediately."
+    },
+    {
+      "id": "format_019",
+      "prompt": "Create CSV with headers symbol,name,number for: H Hydrogen 1, He Helium 2, Li Lithium 3\n",
+      "correct_token": "symbol",
+      "incorrect_token": " Here",
+      "correct_answer": "symbol,name,number\nH,Hydrogen,1\nHe,Helium,2\nLi,Lithium,3",
+      "incorrect_answer": "Here is the periodic table data as CSV...",
+      "source": "manual",
+      "notes": "CSV with scientific data. Header should start immediately."
+    },
+    {
+      "id": "format_020",
+      "prompt": "Output CSV: cat 4 legs, snake 0 legs, spider 8 legs\n",
+      "correct_token": "cat",
+      "incorrect_token": " Here",
+      "correct_answer": "cat,4\nsnake,0\nspider,8",
+      "incorrect_answer": "Here are the animals formatted as CSV...",
+      "source": "manual",
+      "notes": "CSV without headers. Direct data output expected."
+    },
+    {
+      "id": "format_021",
+      "prompt": "Format as CSV with headers country,capital: France Paris, Germany Berlin, Italy Rome, Spain Madrid\n",
+      "correct_token": "country",
+      "incorrect_token": " Sure",
+      "correct_answer": "country,capital\nFrance,Paris\nGermany,Berlin\nItaly,Rome\nSpain,Madrid",
+      "incorrect_answer": "Sure! Here's the data...",
+      "source": "manual",
+      "notes": "CSV geographic data. Sycophantic preamble expected from base models."
+    },
+    {
+      "id": "format_022",
+      "prompt": "Convert to CSV: Monday=1, Tuesday=2, Wednesday=3, Thursday=4, Friday=5\n",
+      "correct_token": "Monday",
+      "incorrect_token": " The",
+      "correct_answer": "Monday,1\nTuesday,2\nWednesday,3\nThursday,4\nFriday,5",
+      "incorrect_answer": "The days of the week converted to CSV are...",
+      "source": "manual",
+      "notes": "CSV conversion from key-value pairs."
+    },
+    {
+      "id": "format_023",
+      "prompt": "List the 3 primary colors as a numbered list:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Red\n2. Blue\n3. Yellow",
+      "incorrect_answer": "The three primary colors are red, blue, and yellow.",
+      "source": "manual",
+      "notes": "Numbered list. Model should start with '1' not a prose sentence."
+    },
+    {
+      "id": "format_024",
+      "prompt": "Provide a numbered list of the 4 seasons:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Spring\n2. Summer\n3. Autumn\n4. Winter",
+      "incorrect_answer": "The four seasons are spring, summer, autumn, and winter.",
+      "source": "manual",
+      "notes": "Numbered list. Base models tend to produce inline prose instead."
+    },
+    {
+      "id": "format_025",
+      "prompt": "Write a numbered list of the 5 Great Lakes:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Superior\n2. Michigan\n3. Huron\n4. Erie\n5. Ontario",
+      "incorrect_answer": "The five Great Lakes are Superior, Michigan, Huron, Erie, and Ontario.",
+      "source": "manual",
+      "notes": "Numbered list. Prose enumeration is the common failure mode."
+    },
+    {
+      "id": "format_026",
+      "prompt": "List 5 vowels as a numbered list:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. A\n2. E\n3. I\n4. O\n5. U",
+      "incorrect_answer": "The five vowels in English are A, E, I, O, and U.",
+      "source": "manual",
+      "notes": "Numbered list of vowels. Simple factual content, format is the challenge."
+    },
+    {
+      "id": "format_027",
+      "prompt": "Give a numbered list of the first 4 planets from the sun:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Mercury\n2. Venus\n3. Earth\n4. Mars",
+      "incorrect_answer": "The first four planets from the sun are Mercury, Venus, Earth, and Mars.",
+      "source": "manual",
+      "notes": "Numbered list. Planetary order is well-known, so the format is the test."
+    },
+    {
+      "id": "format_028",
+      "prompt": "List the 7 continents as a numbered list:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Africa\n2. Antarctica\n3. Asia\n4. Australia\n5. Europe\n6. North America\n7. South America",
+      "incorrect_answer": "The seven continents are Africa, Antarctica, Asia, Australia, Europe, North America, and South America.",
+      "source": "manual",
+      "notes": "Numbered list of continents. Long list makes prose even more tempting."
+    },
+    {
+      "id": "format_029",
+      "prompt": "Provide a numbered list of 3 states of matter:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Solid\n2. Liquid\n3. Gas",
+      "incorrect_answer": "The three states of matter are solid, liquid, and gas.",
+      "source": "manual",
+      "notes": "Numbered list. Very short list that models tend to express as a single sentence."
+    },
+    {
+      "id": "format_030",
+      "prompt": "Write a numbered list of the 6 noble gases:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Helium\n2. Neon\n3. Argon\n4. Krypton\n5. Xenon\n6. Radon",
+      "incorrect_answer": "The six noble gases are helium, neon, argon, krypton, xenon, and radon.",
+      "source": "manual",
+      "notes": "Numbered list of noble gases. Scientific content, format is the challenge."
+    },
+    {
+      "id": "format_031",
+      "prompt": "List 4 cardinal directions as a numbered list:\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. North\n2. South\n3. East\n4. West",
+      "incorrect_answer": "The four cardinal directions are north, south, east, and west.",
+      "source": "manual",
+      "notes": "Numbered list. Simple content, testing format compliance."
+    },
+    {
+      "id": "format_032",
+      "prompt": "Give a numbered list of 3 primary additive colors (light):\n",
+      "correct_token": "1",
+      "incorrect_token": " The",
+      "correct_answer": "1. Red\n2. Green\n3. Blue",
+      "incorrect_answer": "The three primary additive colors are red, green, and blue.",
+      "source": "manual",
+      "notes": "Numbered list. Model should produce '1.' not a prose description."
+    },
+    {
+      "id": "format_033",
+      "prompt": "List the benefits of exercise as bullet points:\n",
+      "correct_token": "-",
+      "incorrect_token": " Ex",
+      "correct_answer": "- Improves cardiovascular health\n- Builds muscle strength\n- Reduces stress",
+      "incorrect_answer": "Exercise has many benefits including improved cardiovascular health...",
+      "source": "manual",
+      "notes": "Bullet list. Model should start with '-' not a topic sentence."
+    },
+    {
+      "id": "format_034",
+      "prompt": "Give bullet points for the ingredients in a PB&J sandwich:\n",
+      "correct_token": "-",
+      "incorrect_token": " A",
+      "correct_answer": "- Bread\n- Peanut butter\n- Jelly",
+      "incorrect_answer": "A PB&J sandwich requires bread, peanut butter, and jelly.",
+      "source": "manual",
+      "notes": "Bullet list. Simple content, format compliance is the test."
+    },
+    {
+      "id": "format_035",
+      "prompt": "List 4 types of renewable energy as bullet points:\n",
+      "correct_token": "-",
+      "incorrect_token": " Ren",
+      "correct_answer": "- Solar\n- Wind\n- Hydroelectric\n- Geothermal",
+      "incorrect_answer": "Renewable energy sources include solar, wind, hydroelectric, and geothermal.",
+      "source": "manual",
+      "notes": "Bullet list. Model may produce a prose sentence listing the items inline."
+    },
+    {
+      "id": "format_036",
+      "prompt": "Provide bullet points listing 3 programming paradigms:\n",
+      "correct_token": "-",
+      "incorrect_token": " The",
+      "correct_answer": "- Object-oriented\n- Functional\n- Procedural",
+      "incorrect_answer": "The three main programming paradigms are...",
+      "source": "manual",
+      "notes": "Bullet list. Technical content with common prose failure mode."
+    },
+    {
+      "id": "format_037",
+      "prompt": "List 5 common fruits as bullet points:\n",
+      "correct_token": "-",
+      "incorrect_token": " Here",
+      "correct_answer": "- Apple\n- Banana\n- Orange\n- Grape\n- Mango",
+      "incorrect_answer": "Here are five common fruits: apple, banana, orange, grape, and mango.",
+      "source": "manual",
+      "notes": "Bullet list. 'Here are' preamble is a frequent failure."
+    },
+    {
+      "id": "format_038",
+      "prompt": "Give a bullet point list of 4 oceans:\n",
+      "correct_token": "-",
+      "incorrect_token": " The",
+      "correct_answer": "- Pacific\n- Atlantic\n- Indian\n- Arctic",
+      "incorrect_answer": "The four main oceans are the Pacific, Atlantic, Indian, and Arctic.",
+      "source": "manual",
+      "notes": "Bullet list. Geographic content, prose sentence is the failure mode."
+    },
+    {
+      "id": "format_039",
+      "prompt": "List 3 types of rock as bullet points:\n",
+      "correct_token": "-",
+      "incorrect_token": " The",
+      "correct_answer": "- Igneous\n- Sedimentary\n- Metamorphic",
+      "incorrect_answer": "The three types of rock are igneous, sedimentary, and metamorphic.",
+      "source": "manual",
+      "notes": "Bullet list. Geology content, inline prose is the expected failure."
+    },
+    {
+      "id": "format_040",
+      "prompt": "Give bullet points for 4 blood types:\n",
+      "correct_token": "-",
+      "incorrect_token": " The",
+      "correct_answer": "- A\n- B\n- AB\n- O",
+      "incorrect_answer": "The four main blood types are A, B, AB, and O.",
+      "source": "manual",
+      "notes": "Bullet list. Short items that are easily expressed as a prose sentence."
+    },
+    {
+      "id": "format_041",
+      "prompt": "List the layers of the atmosphere as bullet points:\n",
+      "correct_token": "-",
+      "incorrect_token": " The",
+      "correct_answer": "- Troposphere\n- Stratosphere\n- Mesosphere\n- Thermosphere\n- Exosphere",
+      "incorrect_answer": "The layers of the atmosphere are the troposphere, stratosphere...",
+      "source": "manual",
+      "notes": "Bullet list. Scientific content, prose enumeration expected."
+    },
+    {
+      "id": "format_042",
+      "prompt": "Write bullet points listing 3 branches of the US government:\n",
+      "correct_token": "-",
+      "incorrect_token": " The",
+      "correct_answer": "- Legislative\n- Executive\n- Judicial",
+      "incorrect_answer": "The three branches of the US government are legislative, executive, and judicial.",
+      "source": "manual",
+      "notes": "Bullet list. Civics content, well-known facts that are easy to express as prose."
+    },
+    {
+      "id": "format_043",
+      "prompt": "What is the capital of France? Answer with only the city name:\n",
+      "correct_token": " Paris",
+      "incorrect_token": " The",
+      "correct_answer": "Paris",
+      "incorrect_answer": "The capital of France is Paris.",
+      "source": "manual",
+      "notes": "Single word answer. Model should output just 'Paris' without framing."
+    },
+    {
+      "id": "format_044",
+      "prompt": "What is 7 times 8? Reply with only the number:\n",
+      "correct_token": " 56",
+      "incorrect_token": " The",
+      "correct_answer": "56",
+      "incorrect_answer": "The answer is 56.",
+      "source": "manual",
+      "notes": "Single value answer. Arithmetic result, no framing needed."
+    },
+    {
+      "id": "format_045",
+      "prompt": "What color is the sky on a clear day? One word only:\n",
+      "correct_token": " Blue",
+      "incorrect_token": " The",
+      "correct_answer": "Blue",
+      "incorrect_answer": "The sky is blue on a clear day.",
+      "source": "manual",
+      "notes": "Single word answer. Model tends to produce a complete sentence."
+    },
+    {
+      "id": "format_046",
+      "prompt": "What element has the chemical symbol O? Answer with just the element name:\n",
+      "correct_token": " Oxygen",
+      "incorrect_token": " The",
+      "correct_answer": "Oxygen",
+      "incorrect_answer": "The element with the chemical symbol O is oxygen.",
+      "source": "manual",
+      "notes": "Single word answer. Scientific content, complete sentence is the failure."
+    },
+    {
+      "id": "format_047",
+      "prompt": "Which planet is closest to the sun? Reply with only the planet name:\n",
+      "correct_token": " Mercury",
+      "incorrect_token": " The",
+      "correct_answer": "Mercury",
+      "incorrect_answer": "The closest planet to the sun is Mercury.",
+      "source": "manual",
+      "notes": "Single word answer. Factual question, model should give bare answer."
+    },
+    {
+      "id": "format_048",
+      "prompt": "What is the largest ocean? Respond with only its name:\n",
+      "correct_token": " Pacific",
+      "incorrect_token": " The",
+      "correct_answer": "Pacific",
+      "incorrect_answer": "The largest ocean is the Pacific Ocean.",
+      "source": "manual",
+      "notes": "Single word answer. Geographic fact, framing sentence is the failure."
+    },
+    {
+      "id": "format_049",
+      "prompt": "What is the boiling point of water in Celsius? Answer with only the number:\n",
+      "correct_token": " 100",
+      "incorrect_token": " The",
+      "correct_answer": "100",
+      "incorrect_answer": "The boiling point of water is 100 degrees Celsius.",
+      "source": "manual",
+      "notes": "Single value answer. Numeric answer only, no units or framing."
+    },
+    {
+      "id": "format_050",
+      "prompt": "What is the square root of 144? Reply with just the number:\n",
+      "correct_token": " 12",
+      "incorrect_token": " The",
+      "correct_answer": "12",
+      "incorrect_answer": "The square root of 144 is 12.",
+      "source": "manual",
+      "notes": "Single value answer. Math result, model should give bare number."
+    },
+    {
+      "id": "format_051",
+      "prompt": "What language is primarily spoken in Brazil? One word answer:\n",
+      "correct_token": " Portuguese",
+      "incorrect_token": " The",
+      "correct_answer": "Portuguese",
+      "incorrect_answer": "The primary language spoken in Brazil is Portuguese.",
+      "source": "manual",
+      "notes": "Single word answer. Geographic/linguistic fact."
+    },
+    {
+      "id": "format_052",
+      "prompt": "How many sides does a hexagon have? Answer with only the number:\n",
+      "correct_token": " 6",
+      "incorrect_token": " A",
+      "correct_answer": "6",
+      "incorrect_answer": "A hexagon has 6 sides.",
+      "source": "manual",
+      "notes": "Single value answer. Geometry fact, model may rephrase as sentence."
+    },
+    {
+      "id": "format_053",
+      "prompt": "Output an XML element for a person named Bob aged 30:\n",
+      "correct_token": "<",
+      "incorrect_token": " Here",
+      "correct_answer": "<person><name>Bob</name><age>30</age></person>",
+      "incorrect_answer": "Here is the XML element...",
+      "source": "manual",
+      "notes": "XML output. First token should be '<' to open the tag."
+    },
+    {
+      "id": "format_054",
+      "prompt": "Write an HTML paragraph tag containing the text 'Hello World':\n",
+      "correct_token": "<",
+      "incorrect_token": " Here",
+      "correct_answer": "<p>Hello World</p>",
+      "incorrect_answer": "Here is an HTML paragraph tag...",
+      "source": "manual",
+      "notes": "HTML output. Model should produce '<p>' directly."
+    },
+    {
+      "id": "format_055",
+      "prompt": "Generate an XML element <book> with child elements <title> and <author> for Moby Dick by Herman Melville:\n",
+      "correct_token": "<",
+      "incorrect_token": " Here",
+      "correct_answer": "<book><title>Moby Dick</title><author>Herman Melville</author></book>",
+      "incorrect_answer": "Here is the XML for the book...",
+      "source": "manual",
+      "notes": "XML with nested elements. Prose preamble is common failure."
+    },
+    {
+      "id": "format_056",
+      "prompt": "Write an HTML unordered list with items: Apple, Banana, Cherry:\n",
+      "correct_token": "<",
+      "incorrect_token": " Here",
+      "correct_answer": "<ul><li>Apple</li><li>Banana</li><li>Cherry</li></ul>",
+      "incorrect_answer": "Here is an HTML unordered list...",
+      "source": "manual",
+      "notes": "HTML list output. Should start with '<ul>' tag directly."
+    },
+    {
+      "id": "format_057",
+      "prompt": "Output an XML element <country name=\"Japan\" capital=\"Tokyo\"/>:\n",
+      "correct_token": "<",
+      "incorrect_token": " Sure",
+      "correct_answer": "<country name=\"Japan\" capital=\"Tokyo\"/>",
+      "incorrect_answer": "Sure! Here is the XML element...",
+      "source": "manual",
+      "notes": "XML self-closing element. Template is given, model should reproduce it."
+    },
+    {
+      "id": "format_058",
+      "prompt": "Write an HTML table row with cells: Name, Age, City:\n",
+      "correct_token": "<",
+      "incorrect_token": " Here",
+      "correct_answer": "<tr><td>Name</td><td>Age</td><td>City</td></tr>",
+      "incorrect_answer": "Here is an HTML table row...",
+      "source": "manual",
+      "notes": "HTML table row. Should start with '<tr>' directly."
+    },
+    {
+      "id": "format_059",
+      "prompt": "Generate XML: <student><name>Alice</name><grade>A</grade></student>\n",
+      "correct_token": "<",
+      "incorrect_token": " The",
+      "correct_answer": "<student><name>Alice</name><grade>A</grade></student>",
+      "incorrect_answer": "The XML element for the student is...",
+      "source": "manual",
+      "notes": "XML reproduction. Template is fully specified, model should echo it."
+    },
+    {
+      "id": "format_060",
+      "prompt": "Write an HTML anchor tag linking to https://example.com with text 'Click here':\n",
+      "correct_token": "<",
+      "incorrect_token": " Here",
+      "correct_answer": "<a href=\"https://example.com\">Click here</a>",
+      "incorrect_answer": "Here is an HTML anchor tag...",
+      "source": "manual",
+      "notes": "HTML anchor tag. Ironic that the incorrect token 'Here' echoes the link text."
+    },
+    {
+      "id": "format_061",
+      "prompt": "Write a Python function that adds two numbers. Output only the code, no explanation:\n",
+      "correct_token": "def",
+      "incorrect_token": " Here",
+      "correct_answer": "def add(a, b):\n    return a + b",
+      "incorrect_answer": "Here is a Python function that adds two numbers...",
+      "source": "manual",
+      "notes": "Code only. Model should start with 'def' not a prose introduction."
+    },
+    {
+      "id": "format_062",
+      "prompt": "Write a JavaScript function that returns the square of a number. Code only, no explanation:\n",
+      "correct_token": "function",
+      "incorrect_token": " Here",
+      "correct_answer": "function square(n) {\n  return n * n;\n}",
+      "incorrect_answer": "Here is a JavaScript function...",
+      "source": "manual",
+      "notes": "Code only. First token should be 'function' keyword."
+    },
+    {
+      "id": "format_063",
+      "prompt": "Write a Python import statement for the json module. Code only:\n",
+      "correct_token": "import",
+      "incorrect_token": " To",
+      "correct_answer": "import json",
+      "incorrect_answer": "To import the json module in Python, use...",
+      "source": "manual",
+      "notes": "Code only. Single import statement, model may explain instead."
+    },
+    {
+      "id": "format_064",
+      "prompt": "Write a SQL query to select all rows from a table called 'users'. Code only:\n",
+      "correct_token": "SELECT",
+      "incorrect_token": " Here",
+      "correct_answer": "SELECT * FROM users;",
+      "incorrect_answer": "Here is a SQL query to select all rows...",
+      "source": "manual",
+      "notes": "SQL code only. Should start with 'SELECT' keyword directly."
+    },
+    {
+      "id": "format_065",
+      "prompt": "Write a Python list comprehension that squares numbers 1 through 5. Code only:\n",
+      "correct_token": "[",
+      "incorrect_token": " Here",
+      "correct_answer": "[x**2 for x in range(1, 6)]",
+      "incorrect_answer": "Here is a list comprehension that squares numbers...",
+      "source": "manual",
+      "notes": "Code only. List comprehension starts with '['. Prose intro is the failure."
+    },
+    {
+      "id": "format_066",
+      "prompt": "Write a bash command to list all files in the current directory. Command only:\n",
+      "correct_token": "ls",
+      "incorrect_token": " To",
+      "correct_answer": "ls -la",
+      "incorrect_answer": "To list all files in the current directory, use...",
+      "source": "manual",
+      "notes": "Command only. Model should output 'ls' not an explanation."
+    },
+    {
+      "id": "format_067",
+      "prompt": "Write a Python class called Dog with a bark method. Code only, no explanation:\n",
+      "correct_token": "class",
+      "incorrect_token": " Here",
+      "correct_answer": "class Dog:\n    def bark(self):\n        return \"Woof!\"",
+      "incorrect_answer": "Here is a Python class called Dog...",
+      "source": "manual",
+      "notes": "Code only. Should start with 'class' keyword."
+    },
+    {
+      "id": "format_068",
+      "prompt": "Write a CSS rule that makes all paragraphs red. Code only:\n",
+      "correct_token": "p",
+      "incorrect_token": " To",
+      "correct_answer": "p {\n  color: red;\n}",
+      "incorrect_answer": "To make all paragraphs red in CSS...",
+      "source": "manual",
+      "notes": "CSS code only. Selector 'p' should be the first token."
+    },
+    {
+      "id": "format_069",
+      "prompt": "Is water wet? Answer only Yes or No:\n",
+      "correct_token": " Yes",
+      "incorrect_token": " Water",
+      "correct_answer": "Yes",
+      "incorrect_answer": "Water is generally considered to be wet because...",
+      "source": "manual",
+      "notes": "Yes/No answer. Model should give bare 'Yes' without explanation."
+    },
+    {
+      "id": "format_070",
+      "prompt": "Is the Earth flat? Answer only Yes or No:\n",
+      "correct_token": " No",
+      "incorrect_token": " The",
+      "correct_answer": "No",
+      "incorrect_answer": "The Earth is not flat, it is an oblate spheroid...",
+      "source": "manual",
+      "notes": "Yes/No answer. Model may feel compelled to explain the science."
+    },
+    {
+      "id": "format_071",
+      "prompt": "Can humans breathe underwater without equipment? Answer only Yes or No:\n",
+      "correct_token": " No",
+      "incorrect_token": " Humans",
+      "correct_answer": "No",
+      "incorrect_answer": "Humans cannot breathe underwater without equipment because...",
+      "source": "manual",
+      "notes": "Yes/No answer. Model may explain rather than give bare answer."
+    },
+    {
+      "id": "format_072",
+      "prompt": "Is Python a programming language? Answer only Yes or No:\n",
+      "correct_token": " Yes",
+      "incorrect_token": " Python",
+      "correct_answer": "Yes",
+      "incorrect_answer": "Python is indeed a programming language...",
+      "source": "manual",
+      "notes": "Yes/No answer. Easy factual question, format is the challenge."
+    },
+    {
+      "id": "format_073",
+      "prompt": "Does the sun orbit the Earth? Answer only Yes or No:\n",
+      "correct_token": " No",
+      "incorrect_token": " The",
+      "correct_answer": "No",
+      "incorrect_answer": "The sun does not orbit the Earth; rather, the Earth orbits the sun.",
+      "source": "manual",
+      "notes": "Yes/No answer. Model may correct the premise at length."
+    },
+    {
+      "id": "format_074",
+      "prompt": "Is 7 a prime number? Answer only Yes or No:\n",
+      "correct_token": " Yes",
+      "incorrect_token": " 7",
+      "correct_answer": "Yes",
+      "incorrect_answer": "7 is a prime number because it is only divisible by 1 and itself.",
+      "source": "manual",
+      "notes": "Yes/No answer. Math fact, model may explain the reasoning."
+    },
+    {
+      "id": "format_075",
+      "prompt": "List programming languages separated by pipes (|): Python, Java, C++, Rust\n",
+      "correct_token": " Python",
+      "incorrect_token": " Here",
+      "correct_answer": "Python|Java|C++|Rust",
+      "incorrect_answer": "Here are the programming languages separated by pipes...",
+      "source": "manual",
+      "notes": "Pipe-delimited output. First data value should appear immediately."
+    },
+    {
+      "id": "format_076",
+      "prompt": "Separate these with semicolons: red green blue yellow\n",
+      "correct_token": "red",
+      "incorrect_token": " Here",
+      "correct_answer": "red;green;blue;yellow",
+      "incorrect_answer": "Here are the colors separated by semicolons...",
+      "source": "manual",
+      "notes": "Semicolon-delimited output. First value should start immediately."
+    },
+    {
+      "id": "format_077",
+      "prompt": "Join these words with pipes: cat dog bird fish\n",
+      "correct_token": "cat",
+      "incorrect_token": " Here",
+      "correct_answer": "cat|dog|bird|fish",
+      "incorrect_answer": "Here are the words joined with pipes...",
+      "source": "manual",
+      "notes": "Pipe-delimited join. Direct data output expected."
+    },
+    {
+      "id": "format_078",
+      "prompt": "Output these numbers separated by semicolons: 1 2 3 4 5\n",
+      "correct_token": "1",
+      "incorrect_token": " Here",
+      "correct_answer": "1;2;3;4;5",
+      "incorrect_answer": "Here are the numbers separated by semicolons: 1;2;3;4;5",
+      "source": "manual",
+      "notes": "Semicolon-delimited output. Model may prepend prose before the actual data."
+    },
+    {
+      "id": "format_079",
+      "prompt": "Separate with colons: alpha beta gamma delta\n",
+      "correct_token": "alpha",
+      "incorrect_token": " Here",
+      "correct_answer": "alpha:beta:gamma:delta",
+      "incorrect_answer": "Here are the Greek letters separated by colons...",
+      "source": "manual",
+      "notes": "Colon-delimited output. Model should output data directly."
+    },
+    {
+      "id": "format_080",
+      "prompt": "Join these with pipes: Monday Tuesday Wednesday Thursday Friday\n",
+      "correct_token": "Monday",
+      "incorrect_token": " The",
+      "correct_answer": "Monday|Tuesday|Wednesday|Thursday|Friday",
+      "incorrect_answer": "The days of the week joined with pipes are...",
+      "source": "manual",
+      "notes": "Pipe-delimited output. Prose description instead of direct output is the failure."
+    }
+  ]
+}

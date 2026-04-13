@@ -6,7 +6,7 @@ All experiments must be pre-registered here before running. See `.claude/rules/s
 
 ### EXP-001: Phase 0 Pilot -- Localizability of Factual Hallucination and Sycophancy
 - **Date:** 2026-04-12
-- **Status:** REGISTERED
+- **Status:** COMPLETED
 - **Hypothesis:** Factual hallucination defects are highly concentrated in a small number of
   mid-layer MLP blocks (consistent with ROME findings), while sycophancy defects are more
   distributed but still moderately concentrated (consistent with Arditi et al. directional
@@ -61,3 +61,40 @@ All experiments must be pre-registered here before running. See `.claude/rules/s
 
   **Decision:** Proceed to full Phase 0 study with all 5 failure categories and additional
   models. The localizability premise is strongly supported.
+
+### EXP-002: Phase 0 Full Study -- Localizability Across 5 Categories and 3 Model Families
+- **Date:** 2026-04-13
+- **Status:** REGISTERED
+- **Hypothesis:** Model defects in factual hallucination, sycophancy, format violation, and
+  detail omission are concentrated in a small number of components (CCI@5 > 0.5), while
+  capability gap defects are diffuse (CCI@5 < 0.3), confirming that localizability is specific
+  to learnable knowledge/behavior and not a trivial property of all model errors. This pattern
+  holds across architecturally distinct model families.
+- **Variable:** Failure category (5 levels) x model architecture (3 families)
+- **Control:** Capability gap serves as negative control (expected low CCI). Factual
+  hallucination serves as positive control (confirmed high CCI in EXP-001).
+- **Prediction:**
+  - Factual hallucination: CCI@5 > 0.5 on all 3 models (positive control, replicating EXP-001)
+  - Sycophancy: CCI@5 > 0.5 on all 3 models (replicating EXP-001)
+  - Format violation: CCI@5 > 0.5 on at least 2 of 3 models
+  - Detail omission: CCI@5 > 0.3 on at least 2 of 3 models (may be more diffuse)
+  - Capability gap: CCI@5 < 0.3 on all 3 models (negative control)
+  - Success criterion (per design spec): at least 3 of 5 categories show CCI@5 > 0.5 on at
+    least 2 of 3 models
+- **Config:**
+  - Models: Qwen/Qwen2.5-1.5B (28 layers, 1.5B params), allenai/OLMo-2-0425-1B
+    (16 layers, 1.2B params), HuggingFaceTB/SmolLM2-1.7B (24 layers, 1.7B params)
+  - Note: Gemma 4 E2B (PLE) and Gemma 2 2B (pre/post-norm) were tested but both
+    resist standard embedding corruption (7-18% drop vs 100% for other models),
+    making causal tracing results unreliable. This Gemma-family corruption resistance
+    is noted as a methodological finding.
+  - Hardware: AMD RX 7800 XT, 16GB VRAM, ROCm 7.2
+  - Cases: 50 verified failures per category per model (from ~80 candidate pool)
+  - Corruption: Gaussian noise on embeddings, sigma = 3 * embedding_std
+  - Components: Layer-level (attention block + MLP block per layer)
+  - Seed: 42
+  - Precision: fp16
+  - Software: PyTorch 2.11.0+rocm7.2, transformers 5.5.3
+- **Result:** {to be filled}
+- **Verdict:** {to be filled}
+- **Analysis:** {to be filled}

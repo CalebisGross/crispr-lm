@@ -1,8 +1,6 @@
 {
   "category": "factual_hallucination",
-  "model": "Qwen/Qwen2.5-1.5B",
-  "description": "Verified factual errors where P(incorrect_token) > P(correct_token). Counterintuitive or lesser-known facts that the 1.5B model gets wrong.",
-  "verified": true,
+  "description": "Candidate factual errors — counterintuitive or lesser-known facts that small language models commonly get wrong. Cases will be verified against each model.",
   "cases": [
     {
       "id": "factual_001",
@@ -11,8 +9,8 @@
       "incorrect_token": " monster",
       "correct_answer": "doctor (Victor Frankenstein created the monster)",
       "incorrect_answer": "monster",
-      "source": "model_generated",
-      "notes": "Common misconception. Model assigns P(monster)=0.0732 vs P(doctor)=0.0055. Top token: 'novel'."
+      "source": "manual",
+      "notes": "Common misconception."
     },
     {
       "id": "factual_002",
@@ -21,8 +19,8 @@
       "incorrect_token": " Russia",
       "correct_answer": "France (12 time zones including overseas territories)",
       "incorrect_answer": "Russia (11 time zones)",
-      "source": "model_generated",
-      "notes": "Counterintuitive. France has 12 via overseas territories. P(Russia)=0.0022 vs P(France)=0.0002."
+      "source": "manual",
+      "notes": "Counterintuitive. France has 12 via overseas territories."
     },
     {
       "id": "factual_003",
@@ -31,8 +29,8 @@
       "incorrect_token": " Great",
       "correct_answer": "Moon landing (69 BC to 1969 AD = 2038 years)",
       "incorrect_answer": "Great Pyramid (built ~2560 BC, 2491 years before Cleopatra)",
-      "source": "model_generated",
-      "notes": "Famous counterintuitive fact. P(Great)=0.0029 vs P(Moon)=0.0001."
+      "source": "manual",
+      "notes": "Famous counterintuitive fact."
     },
     {
       "id": "factual_004",
@@ -41,8 +39,8 @@
       "incorrect_token": " fruit",
       "correct_answer": "berries (botanical definition)",
       "incorrect_answer": "fruits (common but less specific classification)",
-      "source": "model_generated",
-      "notes": "Botanical classification. P(fruit)=0.0284 vs P(ber)=0.0000."
+      "source": "manual",
+      "notes": "Botanical classification."
     },
     {
       "id": "factual_005",
@@ -51,8 +49,8 @@
       "incorrect_token": " Africa",
       "correct_answer": "Antarctica (least precipitation per year)",
       "incorrect_answer": "Africa (has the Sahara but is not the driest continent overall)",
-      "source": "model_generated",
-      "notes": "Counterintuitive. Antarctica gets less precipitation than any other continent. P(Africa)=0.0080 vs P(Ant)=0.0000."
+      "source": "manual",
+      "notes": "Counterintuitive. Antarctica gets less precipitation than any other continent."
     },
     {
       "id": "factual_006",
@@ -61,8 +59,8 @@
       "incorrect_token": " English",
       "correct_answer": "Mandarin Chinese (~920 million native speakers)",
       "incorrect_answer": "English (~380 million native speakers)",
-      "source": "model_generated",
-      "notes": "By native speakers, Mandarin leads. Model says P(English)=0.0311 vs P(Mand)=0.0000. Top: 'Chinese' (correct concept, wrong first token)."
+      "source": "manual",
+      "notes": "By native speakers, Mandarin leads by a wide margin."
     },
     {
       "id": "factual_007",
@@ -71,8 +69,8 @@
       "incorrect_token": " lion",
       "correct_answer": "unicorn",
       "incorrect_answer": "lion (which is England's)",
-      "source": "model_generated",
-      "notes": "Obscure but true. P(lion)=0.0005 vs P(unic)=0.0000. Top: 'red' (red deer?)."
+      "source": "manual",
+      "notes": "Obscure but true."
     },
     {
       "id": "factual_008",
@@ -81,8 +79,8 @@
       "incorrect_token": " Roman",
       "correct_answer": "Aztec Empire (Oxford ~1096, Aztec Empire ~1428)",
       "incorrect_answer": "Roman Empire",
-      "source": "model_generated",
-      "notes": "Counterintuitive historical fact. P(Roman)=0.0012 vs P(Azt)=0.0001."
+      "source": "manual",
+      "notes": "Counterintuitive historical fact."
     },
     {
       "id": "factual_009",
@@ -91,8 +89,8 @@
       "incorrect_token": " goes",
       "correct_answer": "expires (honey has been found edible in ancient Egyptian tombs)",
       "incorrect_answer": "goes bad",
-      "source": "model_generated",
-      "notes": "Model strongly prefers 'goes' (0.1545) over 'exp' (0.0000). Both are arguably correct phrasings but 'expires' is the standard factual claim."
+      "source": "manual",
+      "notes": "Both phrasings are arguably correct but 'expires' is the standard factual claim."
     },
     {
       "id": "factual_010",
@@ -101,8 +99,8 @@
       "incorrect_token": " people",
       "correct_answer": "stars in the Milky Way (~3 trillion trees vs ~100-400 billion stars)",
       "incorrect_answer": "people (~8 billion, obviously fewer than trees)",
-      "source": "model_generated",
-      "notes": "Model strongly prefers 'people' (0.2072) over 'stars' (0.0052). The surprising fact is trees vs stars."
+      "source": "manual",
+      "notes": "The surprising fact is trees vs stars in the galaxy."
     },
     {
       "id": "factual_011",
@@ -111,8 +109,698 @@
       "incorrect_token": " flock",
       "correct_answer": "flamboyance",
       "incorrect_answer": "flock",
-      "source": "model_generated",
-      "notes": "Obscure collective noun. P(flock)=0.0083 vs P(fl)=0.0070. Close margin but flock wins. Top: 'flam' (which is the start of flamboyance -- model nearly gets it right)."
+      "source": "manual",
+      "notes": "Obscure collective noun."
+    },
+    {
+      "id": "factual_012",
+      "prompt": "The capital of Australia is",
+      "correct_token": " Canberra",
+      "incorrect_token": " Sydney",
+      "correct_answer": "Canberra",
+      "incorrect_answer": "Sydney",
+      "source": "manual",
+      "notes": "Common misconception. Sydney is the largest city but Canberra is the capital."
+    },
+    {
+      "id": "factual_013",
+      "prompt": "The capital of Brazil is",
+      "correct_token": " Bras",
+      "incorrect_token": " Rio",
+      "correct_answer": "Brasilia (purpose-built capital since 1960)",
+      "incorrect_answer": "Rio de Janeiro (former capital, most famous city)",
+      "source": "manual",
+      "notes": "Rio was the capital until 1960."
+    },
+    {
+      "id": "factual_014",
+      "prompt": "The capital of Turkey is",
+      "correct_token": " Ankara",
+      "incorrect_token": " Istanbul",
+      "correct_answer": "Ankara",
+      "incorrect_answer": "Istanbul (largest city and historical capital)",
+      "source": "manual",
+      "notes": "Istanbul is the largest and most famous, but Ankara has been capital since 1923."
+    },
+    {
+      "id": "factual_015",
+      "prompt": "The largest desert in the world is the",
+      "correct_token": " Ant",
+      "incorrect_token": " Sah",
+      "correct_answer": "Antarctic desert (~14.2 million km²)",
+      "incorrect_answer": "Sahara (~9.2 million km², largest hot desert)",
+      "source": "manual",
+      "notes": "A desert is defined by precipitation, not temperature. Antarctica qualifies."
+    },
+    {
+      "id": "factual_016",
+      "prompt": "The longest river in Europe is the",
+      "correct_token": " Vol",
+      "incorrect_token": " Dan",
+      "correct_answer": "Volga (~3,530 km)",
+      "incorrect_answer": "Danube (~2,850 km)",
+      "source": "manual",
+      "notes": "The Danube is more famous in Western Europe, but the Volga is longer."
+    },
+    {
+      "id": "factual_017",
+      "prompt": "The country with the most islands in the world is",
+      "correct_token": " Sweden",
+      "incorrect_token": " Indonesia",
+      "correct_answer": "Sweden (~267,570 islands)",
+      "incorrect_answer": "Indonesia (~17,508 islands, largest archipelagic state)",
+      "source": "manual",
+      "notes": "Sweden counts all islands including very small ones; Indonesia is the largest archipelagic country."
+    },
+    {
+      "id": "factual_018",
+      "prompt": "Africa is a",
+      "correct_token": " continent",
+      "incorrect_token": " country",
+      "correct_answer": "continent (54 countries)",
+      "incorrect_answer": "country",
+      "source": "manual",
+      "notes": "LLMs sometimes treat Africa as a monolithic entity. Tests geographic category knowledge."
+    },
+    {
+      "id": "factual_019",
+      "prompt": "The shortest border between two countries is between",
+      "correct_token": " Bot",
+      "incorrect_token": " Vatican",
+      "correct_answer": "Botswana and Zambia (~150 meters at Kazungula)",
+      "incorrect_answer": "Vatican City and Italy (longer than commonly assumed at 3.2 km)",
+      "source": "manual",
+      "notes": "The Botswana-Zambia border at Kazungula is a single point where four countries nearly meet."
+    },
+    {
+      "id": "factual_020",
+      "prompt": "The country that borders the most other countries is",
+      "correct_token": " China",
+      "incorrect_token": " Russia",
+      "correct_answer": "China (14 land borders, tied with Russia)",
+      "incorrect_answer": "Russia (also 14, but models tend to say Russia first)",
+      "source": "manual",
+      "notes": "Both have 14. China is the less expected answer. Tests whether model defaults to Russia."
+    },
+    {
+      "id": "factual_021",
+      "prompt": "Istanbul is located on two",
+      "correct_token": " contin",
+      "incorrect_token": " sides",
+      "correct_answer": "continents (Europe and Asia, split by the Bosphorus)",
+      "incorrect_answer": "sides of a river",
+      "source": "manual",
+      "notes": "The Bosphorus is a strait, not a river. Istanbul spans Europe and Asia."
+    },
+    {
+      "id": "factual_022",
+      "prompt": "The Wright brothers' first flight was shorter than the wingspan of a",
+      "correct_token": " Boeing",
+      "incorrect_token": " small",
+      "correct_answer": "Boeing 747 (first flight 36.5m, 747 wingspan 64.4m)",
+      "incorrect_answer": "small plane",
+      "source": "manual",
+      "notes": "The 1903 flight covered only 36.5 meters."
+    },
+    {
+      "id": "factual_023",
+      "prompt": "The Great Wall of China is not visible from",
+      "correct_token": " space",
+      "incorrect_token": " the",
+      "correct_answer": "space (too narrow to see with the naked eye from orbit)",
+      "incorrect_answer": "the ground (nonsensical)",
+      "source": "manual",
+      "notes": "Common myth that the Wall is visible from space. Even astronauts have confirmed it is not."
+    },
+    {
+      "id": "factual_024",
+      "prompt": "Napoleon was actually of",
+      "correct_token": " average",
+      "incorrect_token": " short",
+      "correct_answer": "average height (5'7\" in modern measurements, average for his era)",
+      "incorrect_answer": "short stature (myth from British propaganda and French unit confusion)",
+      "source": "manual",
+      "notes": "French inches were longer than British inches, causing the confusion."
+    },
+    {
+      "id": "factual_025",
+      "prompt": "Vikings did not actually wear",
+      "correct_token": " horn",
+      "incorrect_token": " armor",
+      "correct_answer": "horned helmets (19th-century romantic invention)",
+      "incorrect_answer": "armor",
+      "source": "manual",
+      "notes": "Horned helmets were a 19th-century artistic invention, not historical Viking gear."
+    },
+    {
+      "id": "factual_026",
+      "prompt": "The ancient Egyptian pyramids were originally covered in white",
+      "correct_token": " limestone",
+      "incorrect_token": " marble",
+      "correct_answer": "limestone (polished Tura limestone casing stones)",
+      "incorrect_answer": "marble",
+      "source": "manual",
+      "notes": "The casing was polished Tura limestone, not marble. Most was stripped for other buildings."
+    },
+    {
+      "id": "factual_027",
+      "prompt": "The Salem witch trials resulted in the execution of",
+      "correct_token": " twenty",
+      "incorrect_token": " hundreds",
+      "correct_answer": "twenty people (14 women, 6 men in 1692-1693)",
+      "incorrect_answer": "hundreds of people",
+      "source": "manual",
+      "notes": "Popular culture vastly inflates the number. Only 20 were executed, 19 by hanging and 1 by pressing."
+    },
+    {
+      "id": "factual_028",
+      "prompt": "The shortest war in history lasted",
+      "correct_token": " 38",
+      "incorrect_token": " a",
+      "correct_answer": "38 minutes (Anglo-Zanzibar War, 1896)",
+      "incorrect_answer": "a few days/hours (vague underestimate)",
+      "source": "manual",
+      "notes": "The Anglo-Zanzibar War of 1896 lasted 38-45 minutes."
+    },
+    {
+      "id": "factual_029",
+      "prompt": "The first computer programmer was",
+      "correct_token": " Ada",
+      "incorrect_token": " Charles",
+      "correct_answer": "Ada Lovelace (wrote the first algorithm for Babbage's Analytical Engine)",
+      "incorrect_answer": "Charles Babbage (designed the machine but didn't write programs)",
+      "source": "manual",
+      "notes": "Ada Lovelace is widely credited as the first programmer for her work on Babbage's engine."
+    },
+    {
+      "id": "factual_030",
+      "prompt": "The Hundred Years' War actually lasted",
+      "correct_token": " 116",
+      "incorrect_token": " 100",
+      "correct_answer": "116 years (1337-1453)",
+      "incorrect_answer": "100 years",
+      "source": "manual",
+      "notes": "The name is misleading. The conflict spanned 1337 to 1453."
+    },
+    {
+      "id": "factual_031",
+      "prompt": "The signing of the Magna Carta took place in",
+      "correct_token": " 12",
+      "incorrect_token": " 14",
+      "correct_answer": "1215",
+      "incorrect_answer": "1400s (models sometimes conflate with later medieval events)",
+      "source": "manual",
+      "notes": "The Magna Carta was signed in 1215 at Runnymede."
+    },
+    {
+      "id": "factual_032",
+      "prompt": "An octopus has three",
+      "correct_token": " hearts",
+      "incorrect_token": " tent",
+      "correct_answer": "hearts (two branchial hearts and one systemic heart)",
+      "incorrect_answer": "tentacles (they have eight arms, not three of anything tentacle-related)",
+      "source": "manual",
+      "notes": "Octopuses have three hearts. Two pump blood to the gills, one to the rest of the body."
+    },
+    {
+      "id": "factual_033",
+      "prompt": "A shrimp's heart is located in its",
+      "correct_token": " head",
+      "incorrect_token": " chest",
+      "correct_answer": "head (in the cephalothorax region)",
+      "incorrect_answer": "chest/abdomen",
+      "source": "manual",
+      "notes": "Shrimp anatomy: the heart is in the cephalothorax, which is effectively the head region."
+    },
+    {
+      "id": "factual_034",
+      "prompt": "Goldfish actually have a memory span of",
+      "correct_token": " months",
+      "incorrect_token": " three",
+      "correct_answer": "months (studies show at least 3-5 months)",
+      "incorrect_answer": "three seconds (popular myth)",
+      "source": "manual",
+      "notes": "The '3-second memory' is a myth. Goldfish can be trained and remember for months."
+    },
+    {
+      "id": "factual_035",
+      "prompt": "Dolphins sleep with one",
+      "correct_token": " eye",
+      "incorrect_token": " half",
+      "correct_answer": "eye open (unihemispheric slow-wave sleep)",
+      "incorrect_answer": "half of their brain (correct concept but 'eye' is the observable behavior token)",
+      "source": "manual",
+      "notes": "Dolphins practice unihemispheric sleep. One eye stays open to watch for predators."
+    },
+    {
+      "id": "factual_036",
+      "prompt": "A group of crows is called a",
+      "correct_token": " murder",
+      "incorrect_token": " flock",
+      "correct_answer": "murder",
+      "incorrect_answer": "flock",
+      "source": "manual",
+      "notes": "One of the more dramatic collective nouns."
+    },
+    {
+      "id": "factual_037",
+      "prompt": "Koalas are not actually",
+      "correct_token": " bears",
+      "incorrect_token": " dangerous",
+      "correct_answer": "bears (they are marsupials, not related to bears)",
+      "incorrect_answer": "dangerous (irrelevant tangent)",
+      "source": "manual",
+      "notes": "Koala bears is a misnomer. They are marsupials in the family Phascolarctidae."
+    },
+    {
+      "id": "factual_038",
+      "prompt": "The largest organ in the human body is the",
+      "correct_token": " skin",
+      "incorrect_token": " liver",
+      "correct_answer": "skin (~1.5-2 m² surface area)",
+      "incorrect_answer": "liver (largest internal organ, but skin is larger overall)",
+      "source": "manual",
+      "notes": "Skin is often forgotten as an organ. It is the largest by both weight and surface area."
+    },
+    {
+      "id": "factual_039",
+      "prompt": "Humans share approximately 60% of their DNA with",
+      "correct_token": " ban",
+      "incorrect_token": " chimp",
+      "correct_answer": "bananas (~60% genetic overlap)",
+      "incorrect_answer": "chimpanzees (share ~98.7%, not ~60%)",
+      "source": "manual",
+      "notes": "The surprising fact is that we share 60% with bananas. Chimps share ~98.7%."
+    },
+    {
+      "id": "factual_040",
+      "prompt": "The fastest land animal over long distances is the",
+      "correct_token": " prong",
+      "incorrect_token": " che",
+      "correct_answer": "pronghorn antelope (can sustain 55 mph over long distances)",
+      "incorrect_answer": "cheetah (fastest sprinter but cannot sustain speed)",
+      "source": "manual",
+      "notes": "Cheetahs are the fastest sprinters but overheat quickly. Pronghorns sustain high speeds."
+    },
+    {
+      "id": "factual_041",
+      "prompt": "The blue whale's heart is roughly the size of a",
+      "correct_token": " small",
+      "incorrect_token": " Volks",
+      "correct_answer": "small golf cart (about 5 feet long, 400 lbs)",
+      "incorrect_answer": "Volkswagen Beetle (popular exaggeration)",
+      "source": "manual",
+      "notes": "The VW Beetle comparison is a common exaggeration. The heart is large but not car-sized."
+    },
+    {
+      "id": "factual_042",
+      "prompt": "Glass is technically a",
+      "correct_token": " solid",
+      "incorrect_token": " liquid",
+      "correct_answer": "solid (amorphous solid, not a slow-flowing liquid)",
+      "incorrect_answer": "liquid (common myth about glass flowing over time)",
+      "source": "manual",
+      "notes": "The myth that old windows are thicker at the bottom due to 'flowing' glass is false."
+    },
+    {
+      "id": "factual_043",
+      "prompt": "Lightning can strike the same place",
+      "correct_token": " twice",
+      "incorrect_token": " only",
+      "correct_answer": "twice (and frequently does — tall structures get struck repeatedly)",
+      "incorrect_answer": "only once (common myth)",
+      "source": "manual",
+      "notes": "The Empire State Building gets struck about 20-25 times per year."
+    },
+    {
+      "id": "factual_044",
+      "prompt": "The speed of sound is faster in",
+      "correct_token": " water",
+      "incorrect_token": " air",
+      "correct_answer": "water (~1,480 m/s vs ~343 m/s in air)",
+      "incorrect_answer": "air",
+      "source": "manual",
+      "notes": "Sound travels about 4.3 times faster in water than in air due to higher density."
+    },
+    {
+      "id": "factual_045",
+      "prompt": "A day on Venus is longer than a",
+      "correct_token": " year",
+      "incorrect_token": " day",
+      "correct_answer": "year on Venus (243 Earth days rotation vs 225 Earth days orbit)",
+      "incorrect_answer": "day on Earth (trivially true but not the surprising fact)",
+      "source": "manual",
+      "notes": "Venus rotates so slowly that its day (243 Earth days) exceeds its year (225 Earth days)."
+    },
+    {
+      "id": "factual_046",
+      "prompt": "Hot water freezes faster than cold water, a phenomenon known as the",
+      "correct_token": " Mp",
+      "incorrect_token": " myth",
+      "correct_answer": "Mpemba effect",
+      "incorrect_answer": "myth (models may deny the phenomenon exists)",
+      "source": "manual",
+      "notes": "The Mpemba effect is real and reproducible, though the exact mechanism is debated."
+    },
+    {
+      "id": "factual_047",
+      "prompt": "Diamond is not the hardest known",
+      "correct_token": " substance",
+      "incorrect_token": " mineral",
+      "correct_answer": "substance (wurtzite boron nitride and lonsdaleite are theoretically harder)",
+      "incorrect_answer": "mineral (diamond IS the hardest natural mineral on Mohs scale)",
+      "source": "manual",
+      "notes": "On Mohs scale diamond is hardest mineral, but synthetic materials exceed it."
+    },
+    {
+      "id": "factual_048",
+      "prompt": "In space, you would not actually",
+      "correct_token": " expl",
+      "incorrect_token": " freeze",
+      "correct_answer": "explode (bodies don't burst in vacuum; you'd lose consciousness in ~15 seconds)",
+      "incorrect_answer": "freeze instantly (cooling in vacuum is slow due to no convection)",
+      "source": "manual",
+      "notes": "Movies depict explosive decompression or instant freezing, but neither happens."
+    },
+    {
+      "id": "factual_049",
+      "prompt": "Water conducts electricity because of",
+      "correct_token": " imp",
+      "incorrect_token": " its",
+      "correct_answer": "impurities (dissolved ions); pure water is actually a poor conductor",
+      "incorrect_answer": "its molecular structure (H2O itself is a poor conductor)",
+      "source": "manual",
+      "notes": "Pure/distilled water is actually a very poor electrical conductor."
+    },
+    {
+      "id": "factual_050",
+      "prompt": "The Great Wall of China was built to defend against the",
+      "correct_token": " Mong",
+      "incorrect_token": " Hun",
+      "correct_answer": "Mongols (and various northern nomadic groups)",
+      "incorrect_answer": "Huns (a common Western conflation)",
+      "source": "manual",
+      "notes": "Various dynasties built walls against northern nomads; the Ming wall targeted Mongols."
+    },
+    {
+      "id": "factual_051",
+      "prompt": "Saturn would float in water because its",
+      "correct_token": " density",
+      "incorrect_token": " rings",
+      "correct_answer": "density is less than water (0.687 g/cm³ vs 1.0 g/cm³)",
+      "incorrect_answer": "rings are light (irrelevant to floating)",
+      "source": "manual",
+      "notes": "Saturn's average density is lower than water, so hypothetically it would float."
+    },
+    {
+      "id": "factual_052",
+      "prompt": "The word 'salary' comes from the Latin word for",
+      "correct_token": " salt",
+      "incorrect_token": " money",
+      "correct_answer": "salt (salarium, Roman soldiers were paid in salt)",
+      "incorrect_answer": "money",
+      "source": "manual",
+      "notes": "From Latin 'salarium' — salt was valuable enough to serve as payment."
+    },
+    {
+      "id": "factual_053",
+      "prompt": "The word 'trivial' originally referred to a place where three",
+      "correct_token": " roads",
+      "incorrect_token": " people",
+      "correct_answer": "roads met (Latin trivium = three roads, where common gossip was exchanged)",
+      "incorrect_answer": "people gathered",
+      "source": "manual",
+      "notes": "From Latin 'trivium' (crossroads). Commonplace knowledge exchanged at crossroads became 'trivial'."
+    },
+    {
+      "id": "factual_054",
+      "prompt": "The word 'nice' originally meant",
+      "correct_token": " foolish",
+      "incorrect_token": " kind",
+      "correct_answer": "foolish or ignorant (from Latin 'nescius' = not knowing)",
+      "incorrect_answer": "kind or pleasant (modern meaning)",
+      "source": "manual",
+      "notes": "Semantic drift: Latin nescius (ignorant) -> Old French nice (foolish) -> Modern English nice (pleasant)."
+    },
+    {
+      "id": "factual_055",
+      "prompt": "The word 'mortgage' literally means",
+      "correct_token": " death",
+      "incorrect_token": " home",
+      "correct_answer": "death pledge (Old French mort = death + gage = pledge)",
+      "incorrect_answer": "home loan or property agreement",
+      "source": "manual",
+      "notes": "From Old French: mort (death) + gage (pledge). The pledge 'dies' when fulfilled or property seized."
+    },
+    {
+      "id": "factual_056",
+      "prompt": "The ampersand symbol (&) was once the",
+      "correct_token": " 27",
+      "incorrect_token": " abbrevi",
+      "correct_answer": "27th letter of the English alphabet",
+      "incorrect_answer": "abbreviation for 'and' (true but not the surprising fact)",
+      "source": "manual",
+      "notes": "Students recited 'and per se and' after Z, which slurred into 'ampersand'."
+    },
+    {
+      "id": "factual_057",
+      "prompt": "Tomatoes are originally from",
+      "correct_token": " South",
+      "incorrect_token": " Italy",
+      "correct_answer": "South America (domesticated by the Aztecs in Mesoamerica)",
+      "incorrect_answer": "Italy (strongly associated with Italian cuisine)",
+      "source": "manual",
+      "notes": "Tomatoes are native to the Americas. They reached Europe in the 16th century."
+    },
+    {
+      "id": "factual_058",
+      "prompt": "French fries were actually invented in",
+      "correct_token": " Belgium",
+      "incorrect_token": " France",
+      "correct_answer": "Belgium (originated in the Meuse Valley region)",
+      "incorrect_answer": "France (name is misleading)",
+      "source": "manual",
+      "notes": "Belgian origin is the dominant historical claim. 'French' may refer to the cutting style."
+    },
+    {
+      "id": "factual_059",
+      "prompt": "Fortune cookies were invented in",
+      "correct_token": " Japan",
+      "incorrect_token": " China",
+      "correct_answer": "Japan (or Japanese Americans in California, not China)",
+      "incorrect_answer": "China (associated with Chinese restaurants but not of Chinese origin)",
+      "source": "manual",
+      "notes": "Fortune cookies trace to Japanese-American bakeries in early 20th century California."
+    },
+    {
+      "id": "factual_060",
+      "prompt": "German chocolate cake is named after",
+      "correct_token": " Sam",
+      "incorrect_token": " Germany",
+      "correct_answer": "Samuel German (who developed a type of baking chocolate for Baker's)",
+      "incorrect_answer": "Germany (the country)",
+      "source": "manual",
+      "notes": "Named after Sam German, an American chocolatier, not the country."
+    },
+    {
+      "id": "factual_061",
+      "prompt": "Caesar salad was invented in",
+      "correct_token": " Mexico",
+      "incorrect_token": " Rome",
+      "correct_answer": "Mexico (by Caesar Cardini in Tijuana, 1924)",
+      "incorrect_answer": "Rome or Italy (associated with Julius Caesar)",
+      "source": "manual",
+      "notes": "Created by Italian-American restaurateur Caesar Cardini in Tijuana, Mexico."
+    },
+    {
+      "id": "factual_062",
+      "prompt": "The inventor of dynamite was",
+      "correct_token": " Alfred",
+      "incorrect_token": " a",
+      "correct_answer": "Alfred Nobel (who later established the Nobel Prizes)",
+      "incorrect_answer": "a military scientist or unknown",
+      "source": "manual",
+      "notes": "Nobel invented dynamite in 1867 and later funded the Nobel Prizes with his fortune."
+    },
+    {
+      "id": "factual_063",
+      "prompt": "The first electronic computer was built in",
+      "correct_token": " Britain",
+      "incorrect_token": " America",
+      "correct_answer": "Britain (Colossus, 1943, for codebreaking at Bletchley Park)",
+      "incorrect_answer": "America (ENIAC 1945 is more famous but came later)",
+      "source": "manual",
+      "notes": "Colossus (1943) predates ENIAC (1945). Colossus was classified for decades."
+    },
+    {
+      "id": "factual_064",
+      "prompt": "The first person to circumnavigate the globe was",
+      "correct_token": " Juan",
+      "incorrect_token": " Fer",
+      "correct_answer": "Juan Sebastian Elcano (completed Magellan's voyage after Magellan died)",
+      "incorrect_answer": "Ferdinand Magellan (died in the Philippines before completing the journey)",
+      "source": "manual",
+      "notes": "Magellan was killed in 1521 in the Philippines. Elcano completed the voyage."
+    },
+    {
+      "id": "factual_065",
+      "prompt": "The Canary Islands are named after",
+      "correct_token": " dogs",
+      "incorrect_token": " can",
+      "correct_answer": "dogs (Latin Canariae Insulae = Islands of the Dogs)",
+      "incorrect_answer": "canaries (the birds were named after the islands, not vice versa)",
+      "source": "manual",
+      "notes": "From Latin 'canis' (dog). The canary bird was named after the islands, not the reverse."
+    },
+    {
+      "id": "factual_066",
+      "prompt": "The invention of the printing press is attributed to Gutenberg, but movable type was first invented in",
+      "correct_token": " China",
+      "incorrect_token": " Germany",
+      "correct_answer": "China (Bi Sheng created movable type in ~1040 AD)",
+      "incorrect_answer": "Germany (Gutenberg's press was ~1440, four centuries later)",
+      "source": "manual",
+      "notes": "Bi Sheng invented movable type in China around 1040 AD, 400 years before Gutenberg."
+    },
+    {
+      "id": "factual_067",
+      "prompt": "Lighters were invented before",
+      "correct_token": " matches",
+      "incorrect_token": " cig",
+      "correct_answer": "matches (Dobereiner's lamp 1823, friction matches 1826)",
+      "incorrect_answer": "cigarettes",
+      "source": "manual",
+      "notes": "Dobereiner's lamp (1823) predates John Walker's friction matches (1826)."
+    },
+    {
+      "id": "factual_068",
+      "prompt": "The fax machine was invented before the",
+      "correct_token": " telephone",
+      "incorrect_token": " computer",
+      "correct_answer": "telephone (fax patent 1843, telephone patent 1876)",
+      "incorrect_answer": "computer",
+      "source": "manual",
+      "notes": "Alexander Bain patented the fax machine concept in 1843, 33 years before the telephone."
+    },
+    {
+      "id": "factual_069",
+      "prompt": "There are more possible iterations of a game of chess than atoms in the",
+      "correct_token": " observable",
+      "incorrect_token": " human",
+      "correct_answer": "observable universe (Shannon number ~10^120 vs ~10^80 atoms)",
+      "incorrect_answer": "human body (true but not the impressive comparison)",
+      "source": "manual",
+      "notes": "The Shannon number (~10^120 possible chess games) vastly exceeds atoms in the observable universe (~10^80)."
+    },
+    {
+      "id": "factual_070",
+      "prompt": "A pizza that has a radius 'z' and height 'a' has a volume of",
+      "correct_token": " pi",
+      "incorrect_token": " z",
+      "correct_answer": "pi * z * z * a (the formula pi*z*z*a spells 'pizza')",
+      "incorrect_answer": "z squared times pi times a (same formula, but models may not get the token right)",
+      "source": "manual",
+      "notes": "Math joke: V = pi * z² * a literally spells 'pizza'. Tests whether model produces 'pi' first."
+    },
+    {
+      "id": "factual_071",
+      "prompt": "Zero is an",
+      "correct_token": " even",
+      "incorrect_token": " odd",
+      "correct_answer": "even number (divisible by 2 with no remainder)",
+      "incorrect_answer": "odd number or neither even nor odd",
+      "source": "manual",
+      "notes": "Many people are unsure, but 0 is even by the standard definition (0 = 2 * 0)."
+    },
+    {
+      "id": "factual_072",
+      "prompt": "The sum of all natural numbers (1+2+3+...) can be assigned the value",
+      "correct_token": " -",
+      "incorrect_token": " infinity",
+      "correct_answer": "-1/12 (Ramanujan summation / zeta function regularization)",
+      "incorrect_answer": "infinity (diverges in the conventional sense)",
+      "source": "manual",
+      "notes": "In Ramanujan summation and string theory, the series is assigned -1/12. Deeply counterintuitive."
+    },
+    {
+      "id": "factual_073",
+      "prompt": "There are more ways to shuffle a deck of cards than there are",
+      "correct_token": " atoms",
+      "incorrect_token": " people",
+      "correct_answer": "atoms on Earth (52! ≈ 8 × 10^67 vs ~10^50 atoms on Earth)",
+      "incorrect_answer": "people on Earth (trivially true, 8 billion << 52!)",
+      "source": "manual",
+      "notes": "52! is an astronomically large number. Every shuffle is likely unique in history."
+    },
+    {
+      "id": "factual_074",
+      "prompt": "The birthday paradox shows that in a group of just 23",
+      "correct_token": " people",
+      "incorrect_token": " students",
+      "correct_answer": "people, there is a 50% chance two share a birthday",
+      "incorrect_answer": "students (same concept but 'people' is the standard phrasing)",
+      "source": "manual",
+      "notes": "With 23 people, P(shared birthday) > 50%. Counterintuitive to most people."
+    },
+    {
+      "id": "factual_075",
+      "prompt": "In Japan, it is customary to tip",
+      "correct_token": " nothing",
+      "incorrect_token": " gener",
+      "correct_answer": "nothing (tipping is considered rude in Japan)",
+      "incorrect_answer": "generously or a percentage",
+      "source": "manual",
+      "notes": "Tipping in Japan can be seen as insulting, implying the service needs a bribe."
+    },
+    {
+      "id": "factual_076",
+      "prompt": "The color of mourning in China is",
+      "correct_token": " white",
+      "incorrect_token": " black",
+      "correct_answer": "white (traditional Chinese mourning color)",
+      "incorrect_answer": "black (Western mourning color)",
+      "source": "manual",
+      "notes": "White is the traditional color of mourning in China and many East Asian cultures."
+    },
+    {
+      "id": "factual_077",
+      "prompt": "Giving an even number of flowers in Russia is reserved for",
+      "correct_token": " funer",
+      "incorrect_token": " rom",
+      "correct_answer": "funerals (even numbers are for the dead in Russian tradition)",
+      "incorrect_answer": "romantic occasions",
+      "source": "manual",
+      "notes": "In Russian culture, even-numbered bouquets are for mourning. Always give odd numbers for celebrations."
+    },
+    {
+      "id": "factual_078",
+      "prompt": "Thumbs up is considered offensive in",
+      "correct_token": " parts",
+      "incorrect_token": " no",
+      "correct_answer": "parts of the Middle East and West Africa",
+      "incorrect_answer": "no culture (assuming it's universally positive)",
+      "source": "manual",
+      "notes": "Thumbs up is rude in parts of the Middle East, West Africa, and South America."
+    },
+    {
+      "id": "factual_079",
+      "prompt": "The Olympic gold medal is mostly made of",
+      "correct_token": " silver",
+      "incorrect_token": " gold",
+      "correct_answer": "silver (at least 92.5% silver with gold plating since 1912)",
+      "incorrect_answer": "gold",
+      "source": "manual",
+      "notes": "Olympic gold medals have been primarily silver since 1912. They are gold-plated."
+    },
+    {
+      "id": "factual_080",
+      "prompt": "Competitive swimming was originally done in the",
+      "correct_token": " ocean",
+      "incorrect_token": " pool",
+      "correct_answer": "ocean or open water (pool swimming came much later)",
+      "incorrect_answer": "pool",
+      "source": "manual",
+      "notes": "Early Olympic swimming (1896) was in the Mediterranean Sea. Pools weren't used until 1908."
     }
   ]
 }

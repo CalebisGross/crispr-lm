@@ -106,7 +106,7 @@ class TestGetTraceableModules:
 
     def test_no_layers_raises(self):
         model = nn.Linear(8, 8)
-        with pytest.raises(ValueError, match="no 'model.layers'"):
+        with pytest.raises(ValueError, match="no recognized layers structure"):
             get_traceable_modules(model)
 
 

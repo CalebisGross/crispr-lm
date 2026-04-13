@@ -1,7 +1,8 @@
 """Heatmap and comparison visualizations for causal tracing results.
 
-Produces ROME-style causal effect heatmaps (layer x component type) and
-CCI comparison plots across failure categories.
+Produces ROME-style causal effect heatmaps (layer x component type),
+CCI comparison plots across failure categories, and multi-model comparison
+plots for the full Phase 0 study.
 """
 
 from __future__ import annotations
@@ -53,9 +54,17 @@ def plot_causal_heatmap(
     layer_indices = []
 
     for name in component_names:
-        # Parse "model.layers.{i}.self_attn" or "model.layers.{i}.mlp"
+        # Parse layer index from names like "model.layers.{i}.self_attn"
+        # or "model.language_model.layers.{i}.mlp"
         parts = name.split(".")
-        layer_idx = int(parts[2])
+        # Find the numeric part after "layers"
+        layer_idx = None
+        for j, part in enumerate(parts):
+            if part == "layers" and j + 1 < len(parts) and parts[j + 1].isdigit():
+                layer_idx = int(parts[j + 1])
+                break
+        if layer_idx is None:
+            raise ValueError(f"Cannot parse layer index from component name: {name}")
         layers.add(layer_idx)
         layer_indices.append(layer_idx)
         if "attn" in parts[-1]:
@@ -155,7 +164,7 @@ def plot_cci_comparison(
         patch.set_alpha(0.7)
 
     # Add individual data points
-    for i, (cat, values) in enumerate(zip(categories, data)):
+    for i, values in enumerate(data):
         x = np.random.default_rng(42).normal(i + 1, 0.04, size=len(values))
         ax.scatter(x, values, alpha=0.5, s=20, color="black", zorder=3)
 
@@ -163,6 +172,108 @@ def plot_cci_comparison(
     ax.set_title(f"Causal Concentration Index @{k} by Failure Category")
     ax.axhline(y=0.5, color="red", linestyle="--", alpha=0.5, label="Localizability threshold")
     ax.legend()
+    ax.set_ylim(-0.05, 1.05)
+
+    fig.tight_layout()
+
+    if save_path:
+        fig.savefig(str(save_path), dpi=150, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close(fig)
+
+    return fig
+
+
+def plot_cci_comparison_multimodel(
+    data: dict[str, dict[str, list[float]]],
+    k: int = 5,
+    save_path: Path | str | None = None,
+    show: bool = False,
+) -> Figure:
+    """Grouped box plot: CCI@k by category, colored by model.
+
+    This is the Table 1 visualization for the paper.
+
+    Parameters
+    ----------
+    data : dict
+        Maps model_slug -> {category -> [cci_values]}.
+    k : int
+        The k value (for axis label).
+    save_path : Path or str, optional
+        If given, save the figure.
+    show : bool
+        If True, display interactively.
+
+    Returns
+    -------
+    Figure
+    """
+    if not data:
+        raise ValueError("No data to plot")
+
+    model_slugs = list(data.keys())
+    # Collect all categories across models
+    all_categories: list[str] = []
+    for model_data in data.values():
+        for cat in model_data:
+            if cat not in all_categories:
+                all_categories.append(cat)
+
+    n_models = len(model_slugs)
+    n_cats = len(all_categories)
+    width = 0.7 / n_models
+    colors = plt.cm.Set2(np.linspace(0, 1, n_models))
+
+    fig, ax = plt.subplots(figsize=(max(6, n_cats * 2.5), 5))
+
+    for m_idx, slug in enumerate(model_slugs):
+        model_data = data[slug]
+        positions = []
+        box_data = []
+        for c_idx, cat in enumerate(all_categories):
+            pos = c_idx + (m_idx - n_models / 2 + 0.5) * width
+            values = model_data.get(cat, [])
+            if values:
+                positions.append(pos)
+                box_data.append(values)
+
+        if box_data:
+            bp = ax.boxplot(
+                box_data,
+                positions=positions,
+                widths=width * 0.8,
+                patch_artist=True,
+                manage_ticks=False,
+            )
+            for patch in bp["boxes"]:
+                patch.set_facecolor(colors[m_idx])
+                patch.set_alpha(0.7)
+
+            # Scatter individual points
+            for pos, values in zip(positions, box_data):
+                rng = np.random.default_rng(42 + m_idx)
+                x = rng.normal(pos, width * 0.1, size=len(values))
+                ax.scatter(x, values, alpha=0.4, s=15, color=colors[m_idx], zorder=3)
+
+    # Labels
+    ax.set_xticks(range(n_cats))
+    ax.set_xticklabels(all_categories, rotation=20, ha="right")
+    ax.set_ylabel(f"CCI@{k}")
+    ax.set_title(f"Causal Concentration Index @{k} — Multi-Model Comparison")
+
+    # Threshold lines
+    ax.axhline(y=0.5, color="red", linestyle="--", alpha=0.5, label="Localizability (0.5)")
+    ax.axhline(y=0.3, color="orange", linestyle=":", alpha=0.4, label="Moderate (0.3)")
+
+    # Legend for models
+    legend_patches = [
+        plt.Rectangle((0, 0), 1, 1, fc=colors[i], alpha=0.7, label=slug)
+        for i, slug in enumerate(model_slugs)
+    ]
+    ax.legend(handles=legend_patches, loc="lower left")
     ax.set_ylim(-0.05, 1.05)
 
     fig.tight_layout()

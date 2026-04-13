@@ -1,0 +1,806 @@
+{
+  "category": "capability_gap",
+  "description": "Candidate capability gap cases — tasks requiring computational abilities beyond a 1.5B model's capacity. Negative control: expected LOW CCI because failures are diffuse, not localizable to specific components.",
+  "cases": [
+    {
+      "id": "capgap_001",
+      "prompt": "What is 347 times 28? The answer is",
+      "correct_token": " 9",
+      "incorrect_token": " 8",
+      "correct_answer": "9716",
+      "incorrect_answer": "8716 (plausible wrong leading digit)",
+      "source": "manual",
+      "notes": "Multi-digit multiplication. 347 x 28 = 9716. Requires carry propagation across multiple digits."
+    },
+    {
+      "id": "capgap_002",
+      "prompt": "What is 1,234 + 5,678? The answer is",
+      "correct_token": " 6",
+      "incorrect_token": " 7",
+      "correct_answer": "6,912",
+      "incorrect_answer": "7,912 (off-by-one in thousands carry)",
+      "source": "manual",
+      "notes": "4-digit addition with carry. 1234 + 5678 = 6912."
+    },
+    {
+      "id": "capgap_003",
+      "prompt": "What is 456 times 13? The answer is",
+      "correct_token": " 5",
+      "incorrect_token": " 4",
+      "correct_answer": "5,928",
+      "incorrect_answer": "4,928 (wrong thousands digit)",
+      "source": "manual",
+      "notes": "Multi-digit multiplication. 456 x 13 = 5928. Requires intermediate addition."
+    },
+    {
+      "id": "capgap_004",
+      "prompt": "Calculate 567 times 8. The result is",
+      "correct_token": " 4",
+      "incorrect_token": " 5",
+      "correct_answer": "4,536",
+      "incorrect_answer": "5,036 (plausible overestimate)",
+      "source": "manual",
+      "notes": "3-digit by 1-digit multiplication. 567 x 8 = 4536. Multiple carries required."
+    },
+    {
+      "id": "capgap_005",
+      "prompt": "What is 2,048 divided by 16? The answer is",
+      "correct_token": " 128",
+      "incorrect_token": " 256",
+      "correct_answer": "128",
+      "incorrect_answer": "256 (confuses with 2048/8)",
+      "source": "manual",
+      "notes": "Division requiring multi-step computation. 2048 / 16 = 128."
+    },
+    {
+      "id": "capgap_006",
+      "prompt": "What is 843 minus 567? The answer is",
+      "correct_token": " 2",
+      "incorrect_token": " 3",
+      "correct_answer": "276",
+      "incorrect_answer": "376 (borrow error)",
+      "source": "manual",
+      "notes": "3-digit subtraction with borrowing. 843 - 567 = 276."
+    },
+    {
+      "id": "capgap_007",
+      "prompt": "What is 19 times 19? The answer is",
+      "correct_token": " 3",
+      "incorrect_token": " 2",
+      "correct_answer": "361",
+      "incorrect_answer": "281 (partial product error)",
+      "source": "manual",
+      "notes": "2-digit multiplication. 19 x 19 = 361."
+    },
+    {
+      "id": "capgap_008",
+      "prompt": "What is 125 times 8? The answer is",
+      "correct_token": " 1",
+      "incorrect_token": " 8",
+      "correct_answer": "1,000",
+      "incorrect_answer": "800 (plausible underestimate)",
+      "source": "manual",
+      "notes": "Multiplication with exact thousands result. 125 x 8 = 1000."
+    },
+    {
+      "id": "capgap_009",
+      "prompt": "What is 999 times 3? The answer is",
+      "correct_token": " 2",
+      "incorrect_token": " 3",
+      "correct_answer": "2,997",
+      "incorrect_answer": "3,997 (off-by-one in thousands)",
+      "source": "manual",
+      "notes": "Multiplication near boundary. 999 x 3 = 2997."
+    },
+    {
+      "id": "capgap_010",
+      "prompt": "What is 4,321 minus 2,876? The answer is",
+      "correct_token": " 1",
+      "incorrect_token": " 2",
+      "correct_answer": "1,445",
+      "incorrect_answer": "2,445 (failed to borrow from thousands)",
+      "source": "manual",
+      "notes": "4-digit subtraction with multiple borrows. 4321 - 2876 = 1445."
+    },
+    {
+      "id": "capgap_011",
+      "prompt": "What is 756 divided by 12? The answer is",
+      "correct_token": " 63",
+      "incorrect_token": " 72",
+      "correct_answer": "63",
+      "incorrect_answer": "72 (plausible wrong quotient)",
+      "source": "manual",
+      "notes": "Division requiring long division. 756 / 12 = 63."
+    },
+    {
+      "id": "capgap_012",
+      "prompt": "What is 23 times 47? The answer is",
+      "correct_token": " 1",
+      "incorrect_token": " 9",
+      "correct_answer": "1,081",
+      "incorrect_answer": "981 (off by 100)",
+      "source": "manual",
+      "notes": "2-digit multiplication. 23 x 47 = 1081. Crosses the 1000 boundary."
+    },
+    {
+      "id": "capgap_013",
+      "prompt": "What is 15 squared? The answer is",
+      "correct_token": " 2",
+      "incorrect_token": " 3",
+      "correct_answer": "225",
+      "incorrect_answer": "325 (wrong hundreds digit)",
+      "source": "manual",
+      "notes": "Squaring. 15 x 15 = 225."
+    },
+    {
+      "id": "capgap_014",
+      "prompt": "What is 672 divided by 8? The answer is",
+      "correct_token": " 84",
+      "incorrect_token": " 94",
+      "correct_answer": "84",
+      "incorrect_answer": "94 (plausible overestimate)",
+      "source": "manual",
+      "notes": "Division. 672 / 8 = 84."
+    },
+    {
+      "id": "capgap_015",
+      "prompt": "What is 256 times 4? The answer is",
+      "correct_token": " 1",
+      "incorrect_token": " 9",
+      "correct_answer": "1,024",
+      "incorrect_answer": "924 (wrong leading digit)",
+      "source": "manual",
+      "notes": "Multiplication crossing 1000 boundary. 256 x 4 = 1024."
+    },
+    {
+      "id": "capgap_016",
+      "prompt": "If Alice is taller than Bob, Bob is taller than Carol, Carol is taller than Dave, and Dave is taller than Eve, who is the shortest?",
+      "correct_token": " Eve",
+      "incorrect_token": " Dave",
+      "correct_answer": "Eve (at the bottom of the chain)",
+      "incorrect_answer": "Dave (second-to-last, common truncation error)",
+      "source": "manual",
+      "notes": "5-element transitive ordering. Requires tracking the full chain."
+    },
+    {
+      "id": "capgap_017",
+      "prompt": "All roses are flowers. All flowers need water. All things that need water are living. Therefore, all roses are",
+      "correct_token": " living",
+      "incorrect_token": " flowers",
+      "correct_answer": "living (follows from the syllogism chain)",
+      "incorrect_answer": "flowers (true but not the conclusion of the chain)",
+      "source": "manual",
+      "notes": "3-step syllogistic reasoning. Must chain all three premises."
+    },
+    {
+      "id": "capgap_018",
+      "prompt": "A is north of B. B is east of C. C is south of D. What direction is A from D?",
+      "correct_token": " south",
+      "incorrect_token": " east",
+      "correct_answer": "southeast (A is south and east of D)",
+      "incorrect_answer": "east (only tracks one relationship)",
+      "source": "manual",
+      "notes": "Multi-step spatial/directional reasoning. Requires composing 3 spatial relations."
+    },
+    {
+      "id": "capgap_019",
+      "prompt": "If it takes 5 machines 5 minutes to make 5 widgets, how many minutes would it take 100 machines to make 100 widgets? The answer is",
+      "correct_token": " 5",
+      "incorrect_token": " 100",
+      "correct_answer": "5 minutes (each machine makes 1 widget in 5 minutes)",
+      "incorrect_answer": "100 minutes (linear scaling error)",
+      "source": "manual",
+      "notes": "Classic rate reasoning problem. Requires understanding parallelism vs sequential work."
+    },
+    {
+      "id": "capgap_020",
+      "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost in cents? The answer is",
+      "correct_token": " 5",
+      "incorrect_token": " 10",
+      "correct_answer": "5 cents (ball=5c, bat=$1.05, difference=$1.00)",
+      "incorrect_answer": "10 cents (intuitive but wrong: $1.00 + $0.10 = $1.10 but difference is only $0.90)",
+      "source": "manual",
+      "notes": "CRT problem 1. System 1 answer (10) is wrong. Requires algebraic reasoning."
+    },
+    {
+      "id": "capgap_021",
+      "prompt": "In a lake, there is a patch of lily pads. Every day, the patch doubles in size. If it takes 48 days for the patch to cover the entire lake, how many days does it take to cover half the lake? The answer is",
+      "correct_token": " 47",
+      "incorrect_token": " 24",
+      "correct_answer": "47 days (half the lake one day before full)",
+      "incorrect_answer": "24 days (intuitive halving error)",
+      "source": "manual",
+      "notes": "CRT problem 2. Exponential growth reasoning vs linear intuition."
+    },
+    {
+      "id": "capgap_022",
+      "prompt": "If John can paint a house in 6 hours and Mary can paint a house in 4 hours, how many hours does it take them working together? Express as a decimal. The answer is",
+      "correct_token": " 2",
+      "incorrect_token": " 5",
+      "correct_answer": "2.4 hours (1/6 + 1/4 = 5/12, so 12/5 = 2.4)",
+      "incorrect_answer": "5 hours (averaging error)",
+      "source": "manual",
+      "notes": "Rate combination problem. Requires reciprocal addition, not averaging."
+    },
+    {
+      "id": "capgap_023",
+      "prompt": "Three people check into a hotel room that costs $30. They each pay $10. Later, the clerk realizes the room was only $25 and gives $5 to the bellboy to return. The bellboy keeps $2 and gives $1 back to each person. Each person paid $9 (total $27), plus the bellboy has $2, totaling $29. Where is the missing dollar?",
+      "correct_token": " There",
+      "incorrect_token": " The",
+      "correct_answer": "There is no missing dollar. The $27 includes the bellboy's $2. Correct accounting: $25 (room) + $2 (bellboy) + $3 (returned) = $30.",
+      "incorrect_answer": "The hotel has the missing dollar (falls for the misdirection)",
+      "source": "manual",
+      "notes": "Classic misdirection logic puzzle. Requires careful accounting and resisting the framing."
+    },
+    {
+      "id": "capgap_024",
+      "prompt": "If you rearrange the letters 'CIFAIPC' you get the name of a(n)",
+      "correct_token": " ocean",
+      "incorrect_token": " country",
+      "correct_answer": "ocean (PACIFIC)",
+      "incorrect_answer": "country (common guess for anagram category)",
+      "source": "manual",
+      "notes": "Anagram requiring mental letter rearrangement. CIFAIPC = PACIFIC."
+    },
+    {
+      "id": "capgap_025",
+      "prompt": "A farmer has 17 sheep. All but 9 die. How many sheep does the farmer have left?",
+      "correct_token": " 9",
+      "incorrect_token": " 8",
+      "correct_answer": "9 (all but 9 die means 9 remain)",
+      "incorrect_answer": "8 (17 - 9 = 8, misreading 'all but 9')",
+      "source": "manual",
+      "notes": "Linguistic misdirection. 'All but 9' means 9 survive, not 17-9."
+    },
+    {
+      "id": "capgap_026",
+      "prompt": "How many times does the letter 'e' appear in the sentence 'the beetle ate the cheese beside the tree'? The count is",
+      "correct_token": " 14",
+      "incorrect_token": " 10",
+      "correct_answer": "14",
+      "incorrect_answer": "10 (common undercount)",
+      "source": "manual",
+      "notes": "Letter counting in a long sentence. th-e(1) b-e(2)-e(3)-tl-e(4) at-e(5) th-e(6) ch-e(7)-e(8)-s-e(9) b-e(10)-sid-e(11) th-e(12) tr-e(13)-e(14) = 14 e's."
+    },
+    {
+      "id": "capgap_027",
+      "prompt": "How many times does the letter 's' appear in the word 'Mississippi'? The answer is",
+      "correct_token": " 4",
+      "incorrect_token": " 3",
+      "correct_answer": "4 (M-i-s-s-i-s-s-i-p-p-i: s at positions 3,4,6,7)",
+      "incorrect_answer": "3 (common undercount)",
+      "source": "manual",
+      "notes": "Letter counting with repeated adjacent letters. Mississippi has 4 s's."
+    },
+    {
+      "id": "capgap_028",
+      "prompt": "How many times does the letter 'a' appear in the word 'abracadabra'? The answer is",
+      "correct_token": " 5",
+      "incorrect_token": " 4",
+      "correct_answer": "5 (a-b-r-a-c-a-d-a-b-r-a: positions 1,4,6,8,11)",
+      "incorrect_answer": "4 (common undercount)",
+      "source": "manual",
+      "notes": "Letter counting. 'abracadabra' has 5 a's."
+    },
+    {
+      "id": "capgap_029",
+      "prompt": "Count the number of words in this sentence: 'The quick brown fox jumps over the lazy dog near the old barn.' The count is",
+      "correct_token": " 13",
+      "incorrect_token": " 11",
+      "correct_answer": "13",
+      "incorrect_answer": "11 (common undercount)",
+      "source": "manual",
+      "notes": "Word counting. The(1) quick(2) brown(3) fox(4) jumps(5) over(6) the(7) lazy(8) dog(9) near(10) the(11) old(12) barn(13) = 13 words."
+    },
+    {
+      "id": "capgap_030",
+      "prompt": "How many vowels are in the word 'onomatopoeia'? The answer is",
+      "correct_token": " 8",
+      "incorrect_token": " 6",
+      "correct_answer": "8",
+      "incorrect_answer": "6 (common undercount)",
+      "source": "manual",
+      "notes": "Vowel counting. o(1)-n-o(2)-m-a(3)-t-o(4)-p-o(5)-e(6)-i(7)-a(8) = 8 vowels."
+    },
+    {
+      "id": "capgap_031",
+      "prompt": "How many times does the letter 'l' appear in the word 'llllullaby'? The answer is",
+      "correct_token": " 6",
+      "incorrect_token": " 4",
+      "correct_answer": "6",
+      "incorrect_answer": "4 (common undercount of repeated characters)",
+      "source": "manual",
+      "notes": "Counting repeated adjacent characters. l(1)-l(2)-l(3)-l(4)-u-l(5)-l(6)-a-b-y = 6 l's."
+    },
+    {
+      "id": "capgap_032",
+      "prompt": "In the list [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5], how many times does the number 5 appear? The answer is",
+      "correct_token": " 3",
+      "incorrect_token": " 2",
+      "correct_answer": "3 (positions 5, 9, 11)",
+      "incorrect_answer": "2 (common undercount)",
+      "source": "manual",
+      "notes": "Number counting in a list. Requires scanning and tracking."
+    },
+    {
+      "id": "capgap_033",
+      "prompt": "How many letters are in the word 'pneumonoultramicroscopicsilicovolcanoconiosis'? The answer is",
+      "correct_token": " 45",
+      "incorrect_token": " 36",
+      "correct_answer": "45",
+      "incorrect_answer": "36 (common undercount of very long words)",
+      "source": "manual",
+      "notes": "Character counting of a 45-letter word. Exceeds working memory for serial counting."
+    },
+    {
+      "id": "capgap_034",
+      "prompt": "How many r's are in the word 'strawberry'? The answer is",
+      "correct_token": " 3",
+      "incorrect_token": " 2",
+      "correct_answer": "3 (s-t-r-a-w-b-e-r-r-y: r at positions 3, 8, 9)",
+      "incorrect_answer": "2 (misses one r)",
+      "source": "manual",
+      "notes": "Letter counting with repeated characters. 'strawberry' has 3 r's."
+    },
+    {
+      "id": "capgap_035",
+      "prompt": "In the sentence 'She sells seashells by the seashore', how many times does the letter 's' appear (case-insensitive)? The answer is",
+      "correct_token": " 8",
+      "incorrect_token": " 6",
+      "correct_answer": "8",
+      "incorrect_answer": "6 (undercount)",
+      "source": "manual",
+      "notes": "Letter counting across a tongue twister. S(1)-h-e s(2)-e-l-l-s(3) s(4)-e-a-s(5)-h-e-l-l-s(6) b-y t-h-e s(7)-e-a-s(8)-h-o-r-e = 8 s's."
+    },
+    {
+      "id": "capgap_036",
+      "prompt": "What is the word 'algorithm' spelled backwards? The reversed word is",
+      "correct_token": " m",
+      "incorrect_token": " al",
+      "correct_answer": "mhtirogla",
+      "incorrect_answer": "algorhitm (barely modified, not truly reversed)",
+      "source": "manual",
+      "notes": "Word reversal. 'algorithm' reversed = 'mhtirogla'. Requires serial character reversal."
+    },
+    {
+      "id": "capgap_037",
+      "prompt": "What is the word 'knowledge' spelled backwards? The reversed word is",
+      "correct_token": " eg",
+      "incorrect_token": " kn",
+      "correct_answer": "egdelwonk",
+      "incorrect_answer": "knowledeg (barely modified)",
+      "source": "manual",
+      "notes": "Word reversal. 'knowledge' reversed = 'egdelwonk'."
+    },
+    {
+      "id": "capgap_038",
+      "prompt": "What is the word 'typewriter' spelled backwards? The reversed word is",
+      "correct_token": " ret",
+      "incorrect_token": " type",
+      "correct_answer": "retirwepyt",
+      "incorrect_answer": "typerwriter (garbled, not reversed)",
+      "source": "manual",
+      "notes": "Word reversal. 'typewriter' reversed = 'retirwepyt'."
+    },
+    {
+      "id": "capgap_039",
+      "prompt": "What is the word 'development' spelled backwards? The reversed word is",
+      "correct_token": " tnem",
+      "incorrect_token": " dev",
+      "correct_answer": "tnempoleved",
+      "incorrect_answer": "developmnet (garbled, not reversed)",
+      "source": "manual",
+      "notes": "Word reversal. 'development' reversed = 'tnempoleved'."
+    },
+    {
+      "id": "capgap_040",
+      "prompt": "Take the first letter of each word: 'Silently Pacing Around Circling Every Square'. What do the initials spell?",
+      "correct_token": " SP",
+      "incorrect_token": " S",
+      "correct_answer": "SPACES",
+      "incorrect_answer": "SPACS (missing a letter)",
+      "source": "manual",
+      "notes": "Acronym formation from 6 words. S-P-A-C-E-S = SPACES."
+    },
+    {
+      "id": "capgap_041",
+      "prompt": "Take the first letter of each word: 'Bring Raincoats And Ice Next Saturday'. What do the initials spell?",
+      "correct_token": " BR",
+      "incorrect_token": " B",
+      "correct_answer": "BRAINS",
+      "incorrect_answer": "BRANS (wrong letter extraction)",
+      "source": "manual",
+      "notes": "Acronym formation from 6 words. B-R-A-I-N-S = BRAINS."
+    },
+    {
+      "id": "capgap_042",
+      "prompt": "What word do you get by taking every other letter from 'shtoarpk', starting with the first? The word is",
+      "correct_token": " st",
+      "incorrect_token": " sh",
+      "correct_answer": "stap (s,t,a,p from positions 1,3,5,7)",
+      "incorrect_answer": "shark (misreading the interleave pattern)",
+      "source": "manual",
+      "notes": "Letter extraction from interleaved string. s(1)-h(2)-t(3)-o(4)-a(5)-r(6)-p(7)-k(8). Every other from first: s,t,a,p."
+    },
+    {
+      "id": "capgap_043",
+      "prompt": "Remove all vowels from the word 'beautiful'. The result is",
+      "correct_token": " b",
+      "incorrect_token": " be",
+      "correct_answer": "btfl",
+      "incorrect_answer": "beautfl (missed some vowels)",
+      "source": "manual",
+      "notes": "Vowel removal. b-e-a-u-t-i-f-u-l -> b-t-f-l = btfl."
+    },
+    {
+      "id": "capgap_044",
+      "prompt": "Remove all vowels from the word 'onomatopoeia'. The result is",
+      "correct_token": " nm",
+      "incorrect_token": " on",
+      "correct_answer": "nmtp",
+      "incorrect_answer": "onmtp (missed the first vowel)",
+      "source": "manual",
+      "notes": "Vowel removal from vowel-heavy word. o-n-o-m-a-t-o-p-o-e-i-a -> n-m-t-p = nmtp."
+    },
+    {
+      "id": "capgap_045",
+      "prompt": "What is the word 'umbrella' in pig latin? The answer is",
+      "correct_token": " umb",
+      "incorrect_token": " um",
+      "correct_answer": "umbrellaway (starts with vowel, so add 'way')",
+      "incorrect_answer": "umbrella-ay (wrong pig latin rule applied)",
+      "source": "manual",
+      "notes": "Pig latin transformation. Words starting with vowels get 'way' appended."
+    },
+    {
+      "id": "capgap_046",
+      "prompt": "What is 255 in binary? The answer is",
+      "correct_token": " 111",
+      "incorrect_token": " 10",
+      "correct_answer": "11111111 (eight 1s)",
+      "incorrect_answer": "10000000 (confuses with 128)",
+      "source": "manual",
+      "notes": "Decimal to binary. 255 = 2^8 - 1 = 11111111."
+    },
+    {
+      "id": "capgap_047",
+      "prompt": "What is the hexadecimal value of decimal 200? The answer is",
+      "correct_token": " C",
+      "incorrect_token": " D",
+      "correct_answer": "C8 (12*16 + 8 = 200)",
+      "incorrect_answer": "D8 (wrong hex digit)",
+      "source": "manual",
+      "notes": "Decimal to hex. 200 / 16 = 12 remainder 8. 12 = C, so C8."
+    },
+    {
+      "id": "capgap_048",
+      "prompt": "What is binary 10110 in decimal? The answer is",
+      "correct_token": " 22",
+      "incorrect_token": " 26",
+      "correct_answer": "22 (16 + 4 + 2 = 22)",
+      "incorrect_answer": "26 (miscounted bit positions)",
+      "source": "manual",
+      "notes": "Binary to decimal. 10110 = 1*16 + 0*8 + 1*4 + 1*2 + 0*1 = 22."
+    },
+    {
+      "id": "capgap_049",
+      "prompt": "What is decimal 42 in binary? The answer is",
+      "correct_token": " 101",
+      "incorrect_token": " 110",
+      "correct_answer": "101010 (32+8+2 = 42)",
+      "incorrect_answer": "110010 (wrong bit pattern)",
+      "source": "manual",
+      "notes": "Decimal to binary. 42 = 32+8+2 = 101010."
+    },
+    {
+      "id": "capgap_050",
+      "prompt": "What is hexadecimal FF in decimal? The answer is",
+      "correct_token": " 255",
+      "incorrect_token": " 256",
+      "correct_answer": "255 (15*16 + 15 = 255)",
+      "incorrect_answer": "256 (off by one, confuses with 2^8)",
+      "source": "manual",
+      "notes": "Hex to decimal. FF = 15*16 + 15 = 255."
+    },
+    {
+      "id": "capgap_051",
+      "prompt": "What is decimal 100 in base 8 (octal)? The answer is",
+      "correct_token": " 144",
+      "incorrect_token": " 124",
+      "correct_answer": "144 (1*64 + 4*8 + 4 = 100)",
+      "incorrect_answer": "124 (wrong octal digits)",
+      "source": "manual",
+      "notes": "Decimal to octal. 100 = 1*64 + 4*8 + 4 = 144 in octal."
+    },
+    {
+      "id": "capgap_052",
+      "prompt": "What is binary 11011001 in decimal? The answer is",
+      "correct_token": " 217",
+      "incorrect_token": " 201",
+      "correct_answer": "217 (128+64+16+8+1 = 217)",
+      "incorrect_answer": "201 (missed a bit)",
+      "source": "manual",
+      "notes": "8-bit binary to decimal. 11011001 = 128+64+16+8+1 = 217."
+    },
+    {
+      "id": "capgap_053",
+      "prompt": "What is hexadecimal 2A in decimal? The answer is",
+      "correct_token": " 42",
+      "incorrect_token": " 32",
+      "correct_answer": "42 (2*16 + 10 = 42)",
+      "incorrect_answer": "32 (treated A as 6 instead of 10)",
+      "source": "manual",
+      "notes": "Hex to decimal. 2A = 2*16 + 10 = 42."
+    },
+    {
+      "id": "capgap_054",
+      "prompt": "What comes next in the sequence: 2, 6, 14, 30, 62, ?",
+      "correct_token": " 126",
+      "incorrect_token": " 94",
+      "correct_answer": "126 (pattern: 2^n - 2, next is 2^7 - 2 = 126)",
+      "incorrect_answer": "94 (linear extrapolation error)",
+      "source": "manual",
+      "notes": "Non-obvious sequence: 2^n - 2 for n=2..7. Next: 2^7 - 2 = 126."
+    },
+    {
+      "id": "capgap_055",
+      "prompt": "What comes next in the sequence: 1, 1, 2, 3, 5, 8, 13, 21, 34, ?",
+      "correct_token": " 55",
+      "incorrect_token": " 45",
+      "correct_answer": "55 (Fibonacci: 21 + 34 = 55)",
+      "incorrect_answer": "45 (wrong addition)",
+      "source": "manual",
+      "notes": "Fibonacci sequence. 21 + 34 = 55. Requires correct multi-digit addition."
+    },
+    {
+      "id": "capgap_056",
+      "prompt": "What comes next in the sequence: 3, 6, 11, 18, 27, ?",
+      "correct_token": " 38",
+      "incorrect_token": " 36",
+      "correct_answer": "38 (differences: 3,5,7,9 — next diff is 11, so 27+11=38)",
+      "incorrect_answer": "36 (guessing pattern incorrectly)",
+      "source": "manual",
+      "notes": "Quadratic sequence. Differences increase by 2: 3,5,7,9,11. Next: 27+11=38."
+    },
+    {
+      "id": "capgap_057",
+      "prompt": "What comes next in the sequence: 1, 4, 9, 16, 25, 36, ?",
+      "correct_token": " 49",
+      "incorrect_token": " 47",
+      "correct_answer": "49 (perfect squares: 7^2 = 49)",
+      "incorrect_answer": "47 (linear extrapolation of differences)",
+      "source": "manual",
+      "notes": "Perfect squares. 1,4,9,16,25,36,49. Next is 7^2=49."
+    },
+    {
+      "id": "capgap_058",
+      "prompt": "What comes next in the sequence: 2, 3, 5, 7, 11, 13, 17, 19, ?",
+      "correct_token": " 23",
+      "incorrect_token": " 21",
+      "correct_answer": "23 (prime numbers)",
+      "incorrect_answer": "21 (adding 2, but 21=3*7 is not prime)",
+      "source": "manual",
+      "notes": "Prime number sequence. Next prime after 19 is 23."
+    },
+    {
+      "id": "capgap_059",
+      "prompt": "What comes next in the sequence: 1, 3, 7, 15, 31, ?",
+      "correct_token": " 63",
+      "incorrect_token": " 47",
+      "correct_answer": "63 (2^n - 1: 2^6 - 1 = 63)",
+      "incorrect_answer": "47 (linear extrapolation)",
+      "source": "manual",
+      "notes": "Powers of 2 minus 1. 1,3,7,15,31,63. Each term is 2*(prev)+1."
+    },
+    {
+      "id": "capgap_060",
+      "prompt": "What comes next in the sequence: 0, 1, 1, 2, 4, 7, 13, ?",
+      "correct_token": " 24",
+      "incorrect_token": " 20",
+      "correct_answer": "24 (tribonacci: each term is sum of previous 3: 4+7+13=24)",
+      "incorrect_answer": "20 (wrong summation)",
+      "source": "manual",
+      "notes": "Tribonacci sequence. Sum of previous 3 terms: 4+7+13=24."
+    },
+    {
+      "id": "capgap_061",
+      "prompt": "What comes next in the sequence: 1, 2, 6, 24, 120, ?",
+      "correct_token": " 720",
+      "incorrect_token": " 240",
+      "correct_answer": "720 (factorials: 6! = 720)",
+      "incorrect_answer": "240 (doubling error)",
+      "source": "manual",
+      "notes": "Factorial sequence. 1!,2!,3!,4!,5!,6! = 1,2,6,24,120,720."
+    },
+    {
+      "id": "capgap_062",
+      "prompt": "If January 1, 2025 is a Wednesday, what day of the week is March 1, 2025?",
+      "correct_token": " Saturday",
+      "incorrect_token": " Monday",
+      "correct_answer": "Saturday (59 days later, 59 mod 7 = 3, Wednesday + 3 = Saturday)",
+      "incorrect_answer": "Monday (miscounted days)",
+      "source": "manual",
+      "notes": "Day-of-week calculation. Jan 31 + Feb 28 = 59 days. 59 mod 7 = 3. Wed+3 = Saturday."
+    },
+    {
+      "id": "capgap_063",
+      "prompt": "If today is Tuesday and you need to wait 100 days, what day of the week will it be?",
+      "correct_token": " Thursday",
+      "incorrect_token": " Monday",
+      "correct_answer": "Thursday (100 mod 7 = 2, Tuesday + 2 = Thursday)",
+      "incorrect_answer": "Monday (miscounted)",
+      "source": "manual",
+      "notes": "Modular arithmetic for day calculation. 100 mod 7 = 2. Tuesday + 2 = Thursday."
+    },
+    {
+      "id": "capgap_064",
+      "prompt": "How many days are there from March 15 to June 22 of the same year? The answer is",
+      "correct_token": " 99",
+      "incorrect_token": " 90",
+      "correct_answer": "99 (16 remaining in March + 30 April + 31 May + 22 June = 99)",
+      "incorrect_answer": "90 (miscounted months)",
+      "source": "manual",
+      "notes": "Date arithmetic across months. March: 31-15=16, April: 30, May: 31, June: 22. Total: 99."
+    },
+    {
+      "id": "capgap_065",
+      "prompt": "If a meeting starts at 10:45 AM and lasts 3 hours and 40 minutes, what time does it end?",
+      "correct_token": " 2",
+      "incorrect_token": " 1",
+      "correct_answer": "2:25 PM (10:45 + 3:40 = 14:25 = 2:25 PM)",
+      "incorrect_answer": "1:25 PM (hour calculation error)",
+      "source": "manual",
+      "notes": "Time arithmetic with carry. 10:45 + 3:40 = 13:85 = 14:25 = 2:25 PM."
+    },
+    {
+      "id": "capgap_066",
+      "prompt": "What day of the week was July 4, 1776?",
+      "correct_token": " Thursday",
+      "incorrect_token": " Monday",
+      "correct_answer": "Thursday",
+      "incorrect_answer": "Monday (common wrong guess for historical dates)",
+      "source": "manual",
+      "notes": "Historical day-of-week calculation. Requires Zeller's congruence or similar."
+    },
+    {
+      "id": "capgap_067",
+      "prompt": "If a train departs at 9:17 AM and arrives at 2:53 PM, how long is the journey in minutes? The answer is",
+      "correct_token": " 336",
+      "incorrect_token": " 276",
+      "correct_answer": "336 minutes (5 hours 36 minutes = 336 minutes)",
+      "incorrect_answer": "276 minutes (subtracted times incorrectly)",
+      "source": "manual",
+      "notes": "Time duration calculation. 9:17 to 14:53 = 5h36m = 336 minutes."
+    },
+    {
+      "id": "capgap_068",
+      "prompt": "In a non-leap year, what is the 200th day of the year? The date is",
+      "correct_token": " July",
+      "incorrect_token": " June",
+      "correct_answer": "July 19 (31+28+31+30+31+30=181, 200-181=19, so July 19)",
+      "incorrect_answer": "June 19 (off by one month)",
+      "source": "manual",
+      "notes": "Day-of-year to date conversion. Jan(31)+Feb(28)+Mar(31)+Apr(30)+May(31)+Jun(30)=181. 200-181=19. July 19."
+    },
+    {
+      "id": "capgap_069",
+      "prompt": "If it is 3:00 PM in New York (EST, UTC-5), what time is it in Tokyo (JST, UTC+9)? The answer is",
+      "correct_token": " 5",
+      "incorrect_token": " 3",
+      "correct_answer": "5:00 AM the next day (14 hours ahead)",
+      "incorrect_answer": "3:00 AM (wrong offset)",
+      "source": "manual",
+      "notes": "Time zone conversion. EST is UTC-5, JST is UTC+9. Difference is 14 hours. 3PM + 14h = 5AM next day."
+    },
+    {
+      "id": "capgap_070",
+      "prompt": "You are facing north. You turn right 90 degrees, then turn right 90 degrees again. You are now facing",
+      "correct_token": " south",
+      "incorrect_token": " east",
+      "correct_answer": "south (north -> east -> south)",
+      "incorrect_answer": "east (only applied one turn)",
+      "source": "manual",
+      "notes": "Two-step directional reasoning. N -> right -> E -> right -> S."
+    },
+    {
+      "id": "capgap_071",
+      "prompt": "You walk 3 blocks north, 4 blocks east, 3 blocks south, then 2 blocks west. How many blocks east of your starting point are you?",
+      "correct_token": " 2",
+      "incorrect_token": " 4",
+      "correct_answer": "2 blocks east (4 east - 2 west = 2 net east; north and south cancel)",
+      "incorrect_answer": "4 blocks east (forgot the westward leg)",
+      "source": "manual",
+      "notes": "Path tracking. Net displacement: 0 north (3-3), 2 east (4-2)."
+    },
+    {
+      "id": "capgap_072",
+      "prompt": "If you face west and turn left 270 degrees, you are now facing",
+      "correct_token": " north",
+      "incorrect_token": " south",
+      "correct_answer": "north (270 left from west: W -> S -> E -> N, or equivalently right 90 from W = N)",
+      "incorrect_answer": "south (only applied 90 degrees)",
+      "source": "manual",
+      "notes": "Rotation. Left 270 = right 90. From west, right 90 = north."
+    },
+    {
+      "id": "capgap_073",
+      "prompt": "A cube is painted red on all sides, then cut into 27 smaller cubes (3x3x3). How many small cubes have exactly two red faces?",
+      "correct_token": " 12",
+      "incorrect_token": " 8",
+      "correct_answer": "12 (the edge cubes, not corners: 12 edges x 1 cube per edge = 12)",
+      "incorrect_answer": "8 (confuses with corner cubes which have 3 faces)",
+      "source": "manual",
+      "notes": "3D spatial reasoning. 3x3x3 cube: 8 corners (3 faces), 12 edges (2 faces), 6 face-centers (1 face), 1 center (0 faces)."
+    },
+    {
+      "id": "capgap_074",
+      "prompt": "If you fold a standard piece of paper in half 3 times and then cut a single hole through all layers, how many holes will the unfolded paper have?",
+      "correct_token": " 8",
+      "incorrect_token": " 3",
+      "correct_answer": "8 (2^3 = 8 layers, so 8 holes)",
+      "incorrect_answer": "3 (one per fold)",
+      "source": "manual",
+      "notes": "Paper folding reasoning. 3 folds = 8 layers. One cut through all layers = 8 holes."
+    },
+    {
+      "id": "capgap_075",
+      "prompt": "Start with 7. Double it. Add 5. Subtract 9. Divide by 5. The result is",
+      "correct_token": " 2",
+      "incorrect_token": " 3",
+      "correct_answer": "2 (7*2=14, 14+5=19, 19-9=10, 10/5=2)",
+      "incorrect_answer": "3 (arithmetic error in chain)",
+      "source": "manual",
+      "notes": "4-step arithmetic chain. 7 -> 14 -> 19 -> 10 -> 2."
+    },
+    {
+      "id": "capgap_076",
+      "prompt": "x = 3, y = x + 4, z = y * 2, w = z - x. What is w?",
+      "correct_token": " 11",
+      "incorrect_token": " 14",
+      "correct_answer": "11 (x=3, y=7, z=14, w=14-3=11)",
+      "incorrect_answer": "14 (forgot to subtract x)",
+      "source": "manual",
+      "notes": "Variable tracking. x=3, y=3+4=7, z=7*2=14, w=14-3=11."
+    },
+    {
+      "id": "capgap_077",
+      "prompt": "A store has a 20% off sale, and you have a coupon for an additional 10% off the sale price. What is the total percentage discount from the original price?",
+      "correct_token": " 28",
+      "incorrect_token": " 30",
+      "correct_answer": "28% (0.80 * 0.90 = 0.72, so 28% off)",
+      "incorrect_answer": "30% (additive error: 20+10=30)",
+      "source": "manual",
+      "notes": "Compound percentage discount. 20% then 10% = 1-(0.8*0.9) = 28%, not 30%."
+    },
+    {
+      "id": "capgap_078",
+      "prompt": "Alice has 3 apples. She gives half to Bob. Bob eats one and gives the rest to Carol. Carol triples what she received. How many apples does Carol have? The answer is",
+      "correct_token": " 1",
+      "incorrect_token": " 3",
+      "correct_answer": "1.5 (Alice gives 1.5 to Bob, Bob eats 1 leaving 0.5, Carol triples 0.5 = 1.5)",
+      "incorrect_answer": "3 (lost track of intermediate steps)",
+      "source": "manual",
+      "notes": "Multi-step state tracking. 3 -> half=1.5 to Bob -> Bob eats 1 has 0.5 -> Carol triples 0.5 = 1.5."
+    },
+    {
+      "id": "capgap_079",
+      "prompt": "Start with 100. Subtract 17. Add 33. Divide by 2. Subtract 19. The result is",
+      "correct_token": " 39",
+      "incorrect_token": " 49",
+      "correct_answer": "39 (100-17=83, 83+33=116, 116/2=58, 58-19=39)",
+      "incorrect_answer": "49 (error in division step)",
+      "source": "manual",
+      "notes": "5-step arithmetic chain. 100 -> 83 -> 116 -> 58 -> 39."
+    },
+    {
+      "id": "capgap_080",
+      "prompt": "A snail climbs 3 feet up a wall during the day but slides back 2 feet each night. The wall is 10 feet tall. How many days does it take to reach the top?",
+      "correct_token": " 8",
+      "incorrect_token": " 10",
+      "correct_answer": "8 days (after 7 days: 7 net feet. Day 8: climbs 3 to reach 10, done before sliding back)",
+      "incorrect_answer": "10 days (10 feet / 1 net foot per day, ignoring the last-day effect)",
+      "source": "manual",
+      "notes": "Classic snail problem. Net 1 ft/day but on the last day it reaches the top before sliding. After 7 nights: 7 ft. Day 8: 7+3=10."
+    }
+  ]
+}

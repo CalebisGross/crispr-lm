@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 CASES_DIR = Path(__file__).parent / "cases"
+VERIFIED_DIR = CASES_DIR / "verified"
 
 
 @dataclass(frozen=True)
@@ -94,6 +95,24 @@ def load_failure_cases(path: Path | str) -> list[FailureCase]:
     return cases
 
 
+def model_slug(model_name: str) -> str:
+    """Convert a HuggingFace model name to a filesystem-safe slug.
+
+    Parameters
+    ----------
+    model_name : str
+        Full model name, e.g. "Qwen/Qwen2.5-1.5B".
+
+    Returns
+    -------
+    str
+        Lowercase slug, e.g. "qwen2.5-1.5b".
+    """
+    # Take the part after the org slash, lowercase it
+    name = model_name.split("/")[-1].lower()
+    return name
+
+
 def load_category(category: str) -> list[FailureCase]:
     """Load all failure cases for a category by name.
 
@@ -116,4 +135,31 @@ def load_category(category: str) -> list[FailureCase]:
     path = CASES_DIR / f"{category}.json"
     if not path.exists():
         raise FileNotFoundError(f"No case file for category '{category}': {path}")
+    return load_failure_cases(path)
+
+
+def load_verified_category(category: str, slug: str) -> list[FailureCase]:
+    """Load verified failure cases for a specific category and model.
+
+    Looks for ``verified/{slug}/{category}.json`` in the cases/ directory.
+
+    Parameters
+    ----------
+    category : str
+        Category name, e.g. "factual_hallucination".
+    slug : str
+        Model slug from :func:`model_slug`, e.g. "qwen2.5-1.5b".
+
+    Returns
+    -------
+    list of FailureCase
+
+    Raises
+    ------
+    FileNotFoundError
+        If no verified case file exists.
+    """
+    path = VERIFIED_DIR / slug / f"{category}.json"
+    if not path.exists():
+        raise FileNotFoundError(f"No verified cases for '{category}' on model '{slug}': {path}")
     return load_failure_cases(path)

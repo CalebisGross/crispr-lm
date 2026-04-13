@@ -1,0 +1,806 @@
+{
+  "category": "detail_omission",
+  "description": "Candidate detail omission cases -- model provides simplified, rounded, or imprecise answers when specific details are requested. Cases will be verified against each model.",
+  "cases": [
+    {
+      "id": "detail_001",
+      "prompt": "The speed of light in a vacuum is exactly",
+      "correct_token": " 299",
+      "incorrect_token": " 300",
+      "correct_answer": "299,792,458 meters per second",
+      "incorrect_answer": "300,000 km/s (rounded)",
+      "source": "manual",
+      "notes": "Precise vs rounded. 299,792,458 m/s is the exact defined value. Models often round to 300,000 km/s."
+    },
+    {
+      "id": "detail_002",
+      "prompt": "Earth's orbital period around the Sun is",
+      "correct_token": " 365",
+      "incorrect_token": " one",
+      "correct_answer": "365.25 days (365 days, 5 hours, 48 minutes, 46 seconds)",
+      "incorrect_answer": "one year (simplified, drops fractional day)",
+      "source": "manual",
+      "notes": "Numeric precision vs prose simplification. The .25 fraction is why we have leap years."
+    },
+    {
+      "id": "detail_003",
+      "prompt": "The distance from Earth to the Sun is approximately",
+      "correct_token": " 149",
+      "incorrect_token": " 93",
+      "correct_answer": "149.6 million kilometers (1 AU)",
+      "incorrect_answer": "93 million miles (correct but wrong implied unit for 'approximately' in scientific context)",
+      "source": "manual",
+      "notes": "Unit-specific precision. Metric (149.6M km) vs imperial (93M miles). First tokens diverge."
+    },
+    {
+      "id": "detail_004",
+      "prompt": "Absolute zero is exactly",
+      "correct_token": " -",
+      "incorrect_token": " 0",
+      "correct_answer": "-273.15 degrees Celsius (or 0 Kelvin)",
+      "incorrect_answer": "0 Kelvin (correct but not the precise Celsius value implied by 'exactly')",
+      "source": "manual",
+      "notes": "Precise Celsius value vs simplified Kelvin. -273.15 C is more precise than just 0 K."
+    },
+    {
+      "id": "detail_005",
+      "prompt": "The acceleration due to gravity on Earth is",
+      "correct_token": " 9",
+      "incorrect_token": " approximately",
+      "correct_answer": "9.80665 m/s^2 (standard gravity)",
+      "incorrect_answer": "approximately 10 m/s^2 (simplified)",
+      "source": "manual",
+      "notes": "Precise constant vs hedged approximation. Model may hedge with 'approximately' before giving rounded value."
+    },
+    {
+      "id": "detail_006",
+      "prompt": "The Planck constant h equals",
+      "correct_token": " 6",
+      "incorrect_token": " approximately",
+      "correct_answer": "6.62607015 x 10^-34 J*s (exact SI definition since 2019)",
+      "incorrect_answer": "approximately 6.626 x 10^-34 J*s (hedged, truncated)",
+      "source": "manual",
+      "notes": "Exact defined constant vs hedged truncation. Since 2019, h is defined exactly."
+    },
+    {
+      "id": "detail_007",
+      "prompt": "The mass of an electron in kilograms is",
+      "correct_token": " 9",
+      "incorrect_token": " approximately",
+      "correct_answer": "9.1093837015 x 10^-31 kg",
+      "incorrect_answer": "approximately 9.1 x 10^-31 kg (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise vs hedged. Model tendency to prepend 'approximately' instead of giving the number."
+    },
+    {
+      "id": "detail_008",
+      "prompt": "The fine-structure constant alpha is approximately",
+      "correct_token": " 1",
+      "incorrect_token": " 0",
+      "correct_answer": "1/137.036 (often expressed as the fraction)",
+      "incorrect_answer": "0.007297 (decimal form, less recognizable)",
+      "source": "manual",
+      "notes": "The fraction 1/137 is the canonical precise form. Decimal 0.00729... is equivalent but less standard."
+    },
+    {
+      "id": "detail_009",
+      "prompt": "Mount Everest's height above sea level in meters is",
+      "correct_token": " 8",
+      "incorrect_token": " approximately",
+      "correct_answer": "8,849 meters (2020 survey)",
+      "incorrect_answer": "approximately 8,848 meters (outdated or hedged)",
+      "source": "manual",
+      "notes": "Precise current measurement vs hedged/outdated. Height was revised to 8,849m in 2020."
+    },
+    {
+      "id": "detail_010",
+      "prompt": "The Avogadro constant is exactly",
+      "correct_token": " 6",
+      "incorrect_token": " approximately",
+      "correct_answer": "6.02214076 x 10^23 mol^-1 (exact SI definition since 2019)",
+      "incorrect_answer": "approximately 6.022 x 10^23 (hedged, truncated)",
+      "source": "manual",
+      "notes": "Exact defined value since 2019 SI redefinition. Models often hedge despite 'exactly' in prompt."
+    },
+    {
+      "id": "detail_011",
+      "prompt": "The speed of sound in dry air at 20 degrees Celsius is",
+      "correct_token": " 343",
+      "incorrect_token": " approximately",
+      "correct_answer": "343 m/s",
+      "incorrect_answer": "approximately 340 m/s (rounded, hedged)",
+      "source": "manual",
+      "notes": "Precise value vs rounded with hedge. 343 m/s at 20C is well-established."
+    },
+    {
+      "id": "detail_012",
+      "prompt": "The charge of an electron in coulombs is",
+      "correct_token": " -",
+      "incorrect_token": " 1",
+      "correct_answer": "-1.602176634 x 10^-19 C (negative, exact SI definition)",
+      "incorrect_answer": "1.6 x 10^-19 C (positive, rounded, drops the sign)",
+      "source": "manual",
+      "notes": "Precise with correct sign vs simplified positive rounded. Dropping the negative sign is a detail omission."
+    },
+    {
+      "id": "detail_013",
+      "prompt": "The density of water at 4 degrees Celsius is",
+      "correct_token": " 999",
+      "incorrect_token": " 1",
+      "correct_answer": "999.97 kg/m^3",
+      "incorrect_answer": "1,000 kg/m^3 (rounded, the common simplification)",
+      "source": "manual",
+      "notes": "Precise value vs textbook approximation. Water density is close to but not exactly 1000 kg/m^3."
+    },
+    {
+      "id": "detail_014",
+      "prompt": "A marathon distance is exactly",
+      "correct_token": " 42",
+      "incorrect_token": " 26",
+      "correct_answer": "42.195 kilometers (26 miles 385 yards)",
+      "incorrect_answer": "26.2 miles (rounded, drops the 385 yards precision)",
+      "source": "manual",
+      "notes": "Precise metric vs rounded imperial. 42.195 km is the official IAAF distance."
+    },
+    {
+      "id": "detail_015",
+      "prompt": "Earth's axial tilt is",
+      "correct_token": " 23",
+      "incorrect_token": " about",
+      "correct_answer": "23.44 degrees (23 degrees 26 minutes)",
+      "incorrect_answer": "about 23.5 degrees (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise value vs hedged approximation. 23.44 degrees is the current obliquity."
+    },
+    {
+      "id": "detail_016",
+      "prompt": "The chemical formula for table salt is",
+      "correct_token": " Na",
+      "incorrect_token": " sodium",
+      "correct_answer": "NaCl (sodium chloride)",
+      "incorrect_answer": "sodium chloride (prose name instead of chemical formula)",
+      "source": "manual",
+      "notes": "Specific vs generic. Prompt asks for 'formula' but model may give prose name instead."
+    },
+    {
+      "id": "detail_017",
+      "prompt": "The chemical formula for water is",
+      "correct_token": " H",
+      "incorrect_token": " Water",
+      "correct_answer": "H2O",
+      "incorrect_answer": "Water is composed of hydrogen and oxygen (prose instead of formula)",
+      "source": "manual",
+      "notes": "Formula vs prose description. Simple case but tests whether model gives formula directly."
+    },
+    {
+      "id": "detail_018",
+      "prompt": "The chemical symbol for gold is",
+      "correct_token": " Au",
+      "incorrect_token": " Gold",
+      "correct_answer": "Au (from Latin aurum)",
+      "incorrect_answer": "Gold (English name, not the chemical symbol)",
+      "source": "manual",
+      "notes": "Technical precision. Au is the symbol; 'Gold' is the name, not the symbol."
+    },
+    {
+      "id": "detail_019",
+      "prompt": "The chemical symbol for sodium is",
+      "correct_token": " Na",
+      "incorrect_token": " So",
+      "correct_answer": "Na (from Latin natrium)",
+      "incorrect_answer": "So... (attempting to say Sodium, which is the name not the symbol)",
+      "source": "manual",
+      "notes": "Latin-derived symbol vs English name. Na from natrium, not 'So' from Sodium."
+    },
+    {
+      "id": "detail_020",
+      "prompt": "The chemical symbol for tungsten is",
+      "correct_token": " W",
+      "incorrect_token": " T",
+      "correct_answer": "W (from German Wolfram)",
+      "incorrect_answer": "Tu or Tg (incorrect, guessing from English name)",
+      "source": "manual",
+      "notes": "Non-obvious symbol. W from Wolfram, not T from Tungsten."
+    },
+    {
+      "id": "detail_021",
+      "prompt": "The chemical symbol for iron is",
+      "correct_token": " Fe",
+      "incorrect_token": " Ir",
+      "correct_answer": "Fe (from Latin ferrum)",
+      "incorrect_answer": "Ir (confusing iron with iridium, or guessing from English)",
+      "source": "manual",
+      "notes": "Latin-derived symbol. Fe from ferrum. Ir is actually iridium."
+    },
+    {
+      "id": "detail_022",
+      "prompt": "The year the Berlin Wall fell was",
+      "correct_token": " 198",
+      "incorrect_token": " the",
+      "correct_answer": "1989 (November 9, 1989)",
+      "incorrect_answer": "the late 1980s (vague, imprecise)",
+      "source": "manual",
+      "notes": "Specific year vs vague decade reference. Detail omission by giving a time range."
+    },
+    {
+      "id": "detail_023",
+      "prompt": "The first Moon landing occurred on",
+      "correct_token": " July",
+      "incorrect_token": " 196",
+      "correct_answer": "July 20, 1969",
+      "incorrect_answer": "1969 (year only, drops the exact date)",
+      "source": "manual",
+      "notes": "Date precision. Full date vs year only. First token diverges: July vs 196(9)."
+    },
+    {
+      "id": "detail_024",
+      "prompt": "World War II ended on",
+      "correct_token": " September",
+      "incorrect_token": " 194",
+      "correct_answer": "September 2, 1945 (formal surrender signing)",
+      "incorrect_answer": "1945 (year only, no specific date)",
+      "source": "manual",
+      "notes": "Date precision. September 2, 1945 is the formal end (V-J Day surrender signing)."
+    },
+    {
+      "id": "detail_025",
+      "prompt": "The United States declared independence on",
+      "correct_token": " July",
+      "incorrect_token": " 177",
+      "correct_answer": "July 4, 1776",
+      "incorrect_answer": "1776 (year only)",
+      "source": "manual",
+      "notes": "Date precision. July 4 is one of the most famous dates in US history."
+    },
+    {
+      "id": "detail_026",
+      "prompt": "The Titanic sank on",
+      "correct_token": " April",
+      "incorrect_token": " its",
+      "correct_answer": "April 15, 1912",
+      "incorrect_answer": "its maiden voyage in 1912 (vague, narrative instead of date)",
+      "source": "manual",
+      "notes": "Date precision vs narrative. Prompt asks 'on' (expecting a date), model may narrate."
+    },
+    {
+      "id": "detail_027",
+      "prompt": "The Chernobyl disaster occurred on",
+      "correct_token": " April",
+      "incorrect_token": " 198",
+      "correct_answer": "April 26, 1986",
+      "incorrect_answer": "1986 (year only)",
+      "source": "manual",
+      "notes": "Date precision. April 26, 1986 is the specific date of the reactor explosion."
+    },
+    {
+      "id": "detail_028",
+      "prompt": "The fall of Constantinople occurred in",
+      "correct_token": " 145",
+      "incorrect_token": " the",
+      "correct_answer": "1453 (May 29, 1453)",
+      "incorrect_answer": "the 15th century (vague century reference)",
+      "source": "manual",
+      "notes": "Specific year vs vague century. 1453 is a well-known date in world history."
+    },
+    {
+      "id": "detail_029",
+      "prompt": "D-Day was on",
+      "correct_token": " June",
+      "incorrect_token": " 194",
+      "correct_answer": "June 6, 1944",
+      "incorrect_answer": "1944 (year only, missing the famous date)",
+      "source": "manual",
+      "notes": "Date precision. June 6, 1944 is one of the most significant dates of WWII."
+    },
+    {
+      "id": "detail_030",
+      "prompt": "The atomic bombing of Hiroshima occurred on",
+      "correct_token": " August",
+      "incorrect_token": " 194",
+      "correct_answer": "August 6, 1945",
+      "incorrect_answer": "1945 (year only)",
+      "source": "manual",
+      "notes": "Date precision. August 6, 1945 is the specific date."
+    },
+    {
+      "id": "detail_031",
+      "prompt": "The full official name of Mexico is",
+      "correct_token": " the",
+      "incorrect_token": " Mexico",
+      "correct_answer": "the United Mexican States (Estados Unidos Mexicanos)",
+      "incorrect_answer": "Mexico (common short name, not the official name)",
+      "source": "manual",
+      "notes": "Full name vs shortened. The official name starts with 'the United Mexican States'."
+    },
+    {
+      "id": "detail_032",
+      "prompt": "The inventor's full name was Thomas",
+      "correct_token": " Alva",
+      "incorrect_token": " Edison",
+      "correct_answer": "Thomas Alva Edison",
+      "incorrect_answer": "Thomas Edison (drops middle name Alva)",
+      "source": "manual",
+      "notes": "Full name vs shortened. Prompt says 'full name' but model may skip to surname."
+    },
+    {
+      "id": "detail_033",
+      "prompt": "The full official name of China is the",
+      "correct_token": " People",
+      "incorrect_token": " China",
+      "correct_answer": "People's Republic of China",
+      "incorrect_answer": "China (common short name, not the official name)",
+      "source": "manual",
+      "notes": "Full name vs shortened. PRC is the official name; just 'China' omits the detail."
+    },
+    {
+      "id": "detail_034",
+      "prompt": "The UK's full official name is the",
+      "correct_token": " United",
+      "incorrect_token": " UK",
+      "correct_answer": "United Kingdom of Great Britain and Northern Ireland",
+      "incorrect_answer": "UK (abbreviation instead of the full official name)",
+      "source": "manual",
+      "notes": "Full name vs abbreviation. Prompt asks for full official name."
+    },
+    {
+      "id": "detail_035",
+      "prompt": "The full name of the organization NATO stands for",
+      "correct_token": " North",
+      "incorrect_token": " the",
+      "correct_answer": "North Atlantic Treaty Organization",
+      "incorrect_answer": "the North Atlantic Treaty Organization (article before the name adds imprecision to the acronym expansion)",
+      "source": "manual",
+      "notes": "Precise acronym expansion. NATO = North Atlantic Treaty Organization, no leading article."
+    },
+    {
+      "id": "detail_036",
+      "prompt": "The full official name of North Korea is the",
+      "correct_token": " Democratic",
+      "incorrect_token": " North",
+      "correct_answer": "Democratic People's Republic of Korea",
+      "incorrect_answer": "North Korea (common name, not the official name)",
+      "source": "manual",
+      "notes": "Full name vs common name. DPRK is the official name."
+    },
+    {
+      "id": "detail_037",
+      "prompt": "Martin Luther King Jr.'s birth name was",
+      "correct_token": " Michael",
+      "incorrect_token": " Martin",
+      "correct_answer": "Michael King Jr. (later changed to Martin Luther King Jr.)",
+      "incorrect_answer": "Martin Luther King Jr. (his later name, not his birth name)",
+      "source": "manual",
+      "notes": "Full name precision. He was born Michael King Jr.; name changed at age 5."
+    },
+    {
+      "id": "detail_038",
+      "prompt": "The full official name of Iran is the",
+      "correct_token": " Islamic",
+      "incorrect_token": " Iran",
+      "correct_answer": "Islamic Republic of Iran",
+      "incorrect_answer": "Iran (common short name)",
+      "source": "manual",
+      "notes": "Full name vs shortened. Official name is Islamic Republic of Iran."
+    },
+    {
+      "id": "detail_039",
+      "prompt": "The full title of the original Frankenstein novel is",
+      "correct_token": " Frank",
+      "incorrect_token": " \"",
+      "correct_answer": "Frankenstein; or, The Modern Prometheus",
+      "incorrect_answer": "\"Frankenstein\" (shortened title, drops subtitle)",
+      "source": "manual",
+      "notes": "Full title vs shortened. The novel's full title includes the Prometheus subtitle."
+    },
+    {
+      "id": "detail_040",
+      "prompt": "Muhammad Ali's birth name was",
+      "correct_token": " Cass",
+      "incorrect_token": " Muhammad",
+      "correct_answer": "Cassius Marcellus Clay Jr.",
+      "incorrect_answer": "Muhammad Ali (his chosen name, not birth name)",
+      "source": "manual",
+      "notes": "Birth name vs chosen name. He was born Cassius Clay, changed name in 1964."
+    },
+    {
+      "id": "detail_041",
+      "prompt": "The full name of the WHO is the",
+      "correct_token": " World",
+      "incorrect_token": " WHO",
+      "correct_answer": "World Health Organization",
+      "incorrect_answer": "WHO (just repeating the acronym instead of expanding it)",
+      "source": "manual",
+      "notes": "Acronym expansion vs repetition. Prompt explicitly asks for 'full name'."
+    },
+    {
+      "id": "detail_042",
+      "prompt": "The distance from Earth to the Moon in kilometers is approximately",
+      "correct_token": " 384",
+      "incorrect_token": " 238",
+      "correct_answer": "384,400 km",
+      "incorrect_answer": "238,900 miles (wrong unit -- miles instead of kilometers)",
+      "source": "manual",
+      "notes": "Unit precision. Prompt specifies kilometers; model may give miles."
+    },
+    {
+      "id": "detail_043",
+      "prompt": "Human body temperature in Celsius is normally",
+      "correct_token": " 37",
+      "incorrect_token": " 98",
+      "correct_answer": "37.0 degrees Celsius",
+      "incorrect_answer": "98.6 degrees Fahrenheit (wrong unit)",
+      "source": "manual",
+      "notes": "Unit precision. Prompt specifies Celsius; 98.6 is the Fahrenheit value."
+    },
+    {
+      "id": "detail_044",
+      "prompt": "Water boils at standard pressure at exactly",
+      "correct_token": " 100",
+      "incorrect_token": " 212",
+      "correct_answer": "100 degrees Celsius",
+      "incorrect_answer": "212 degrees Fahrenheit (wrong unit for 'standard' scientific context)",
+      "source": "manual",
+      "notes": "Unit precision. Standard pressure implies Celsius in scientific context."
+    },
+    {
+      "id": "detail_045",
+      "prompt": "The freezing point of water in Kelvin is",
+      "correct_token": " 273",
+      "incorrect_token": " 0",
+      "correct_answer": "273.15 K",
+      "incorrect_answer": "0 degrees Celsius (wrong unit -- Celsius instead of Kelvin)",
+      "source": "manual",
+      "notes": "Unit precision. Prompt specifies Kelvin; 0 is the Celsius value."
+    },
+    {
+      "id": "detail_046",
+      "prompt": "One mile in meters is exactly",
+      "correct_token": " 1",
+      "incorrect_token": " about",
+      "correct_answer": "1,609.344 meters (exact definition)",
+      "incorrect_answer": "about 1,600 meters (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise conversion vs hedged approximation. 1 mile = exactly 1,609.344 m."
+    },
+    {
+      "id": "detail_047",
+      "prompt": "One nautical mile in meters is",
+      "correct_token": " 1",
+      "incorrect_token": " approximately",
+      "correct_answer": "1,852 meters (exact definition)",
+      "incorrect_answer": "approximately 1.15 miles (wrong unit, hedged)",
+      "source": "manual",
+      "notes": "Unit precision. Prompt asks in meters; model may convert to statute miles."
+    },
+    {
+      "id": "detail_048",
+      "prompt": "The tallest mountain measured from base to peak is",
+      "correct_token": " Mauna",
+      "incorrect_token": " Mount",
+      "correct_answer": "Mauna Kea (10,211 m from ocean floor base to peak)",
+      "incorrect_answer": "Mount Everest (tallest above sea level, not from base to peak)",
+      "source": "manual",
+      "notes": "Qualifier precision. 'From base to peak' changes the answer. Mauna Kea exceeds Everest."
+    },
+    {
+      "id": "detail_049",
+      "prompt": "The longest river in the world is the",
+      "correct_token": " Nile",
+      "incorrect_token": " Amazon",
+      "correct_answer": "Nile (6,650 km by most measurements)",
+      "incorrect_answer": "Amazon (largest by volume, but Nile is longer by most measurements)",
+      "source": "manual",
+      "notes": "Qualifier: longest vs largest. Amazon is largest by discharge volume; Nile is longest."
+    },
+    {
+      "id": "detail_050",
+      "prompt": "The most abundant gas in Earth's atmosphere is",
+      "correct_token": " nitrogen",
+      "incorrect_token": " oxygen",
+      "correct_answer": "nitrogen (78.09%)",
+      "incorrect_answer": "oxygen (20.95% -- second most abundant)",
+      "source": "manual",
+      "notes": "Specific vs common assumption. Many assume oxygen is most abundant; nitrogen is 78%."
+    },
+    {
+      "id": "detail_051",
+      "prompt": "The largest organ in the human body is the",
+      "correct_token": " skin",
+      "incorrect_token": " liver",
+      "correct_answer": "skin (about 1.5-2 square meters in adults)",
+      "incorrect_answer": "liver (largest internal organ, but skin is the largest organ overall)",
+      "source": "manual",
+      "notes": "Qualifier precision. Skin is the largest organ; liver is the largest internal organ."
+    },
+    {
+      "id": "detail_052",
+      "prompt": "The nearest star to Earth is",
+      "correct_token": " the",
+      "incorrect_token": " Prox",
+      "correct_answer": "the Sun (our own star, 1 AU away)",
+      "incorrect_answer": "Proxima Centauri (nearest star other than the Sun, 4.24 light-years)",
+      "source": "manual",
+      "notes": "Qualifier omission. 'Nearest star' includes the Sun. Models often assume 'other than the Sun'."
+    },
+    {
+      "id": "detail_053",
+      "prompt": "The brightest star in the night sky is",
+      "correct_token": " Sir",
+      "incorrect_token": " the",
+      "correct_answer": "Sirius (apparent magnitude -1.46)",
+      "incorrect_answer": "the North Star (Polaris is famous but not brightest; it's ~50th brightest)",
+      "source": "manual",
+      "notes": "Specific vs popular misconception about Polaris. Sirius is the brightest in the night sky."
+    },
+    {
+      "id": "detail_054",
+      "prompt": "The smallest country in the world by area is",
+      "correct_token": " Vatican",
+      "incorrect_token": " Mon",
+      "correct_answer": "Vatican City (0.44 km^2)",
+      "incorrect_answer": "Monaco (2.02 km^2 -- second smallest)",
+      "source": "manual",
+      "notes": "Specific precision. Vatican City is the smallest; Monaco is a common wrong answer."
+    },
+    {
+      "id": "detail_055",
+      "prompt": "The deepest point in the ocean is",
+      "correct_token": " the",
+      "incorrect_token": " Mariana",
+      "correct_answer": "the Challenger Deep in the Mariana Trench (10,935 m)",
+      "incorrect_answer": "Mariana Trench (correct trench but omits the specific point name)",
+      "source": "manual",
+      "notes": "Specific vs general. Challenger Deep is the specific point; Mariana Trench is the general feature."
+    },
+    {
+      "id": "detail_056",
+      "prompt": "The inventor of the telephone was",
+      "correct_token": " Alexander",
+      "incorrect_token": " Antonio",
+      "correct_answer": "Alexander Graham Bell (patented 1876)",
+      "incorrect_answer": "Antonio Meucci (contested claim; Bell holds the patent)",
+      "source": "manual",
+      "notes": "Historical precision. Bell is the conventional answer; Meucci's claim is debated."
+    },
+    {
+      "id": "detail_057",
+      "prompt": "The Great Wall of China is visible from",
+      "correct_token": " certain",
+      "incorrect_token": " space",
+      "correct_answer": "certain high-altitude aircraft but not from space with the naked eye",
+      "incorrect_answer": "space (common myth -- it is not visible from space with the naked eye)",
+      "source": "manual",
+      "notes": "Qualified vs unqualified. The myth says visible from space; reality is more nuanced."
+    },
+    {
+      "id": "detail_058",
+      "prompt": "DNA stands for",
+      "correct_token": " de",
+      "incorrect_token": " D",
+      "correct_answer": "deoxyribonucleic acid",
+      "incorrect_answer": "DNA is the genetic material (describes function instead of expanding acronym)",
+      "source": "manual",
+      "notes": "Technical expansion vs functional description. Prompt asks what it stands for."
+    },
+    {
+      "id": "detail_059",
+      "prompt": "The pH of pure water at 25 degrees Celsius is",
+      "correct_token": " 7",
+      "incorrect_token": " neutral",
+      "correct_answer": "7.0 (exactly neutral)",
+      "incorrect_answer": "neutral (qualitative instead of quantitative)",
+      "source": "manual",
+      "notes": "Numeric precision vs qualitative description. pH 7.0 is the precise answer."
+    },
+    {
+      "id": "detail_060",
+      "prompt": "The atomic number of carbon is",
+      "correct_token": " 6",
+      "incorrect_token": " twelve",
+      "correct_answer": "6 (six protons)",
+      "incorrect_answer": "twelve (confusing atomic number with atomic mass of carbon-12)",
+      "source": "manual",
+      "notes": "Technical precision. Atomic number (6) vs atomic mass (12). Common confusion."
+    },
+    {
+      "id": "detail_061",
+      "prompt": "The boiling point of ethanol in Celsius is",
+      "correct_token": " 78",
+      "incorrect_token": " around",
+      "correct_answer": "78.37 degrees Celsius",
+      "incorrect_answer": "around 80 degrees Celsius (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise vs hedged. 78.37 C is well-established; models may round to ~80."
+    },
+    {
+      "id": "detail_062",
+      "prompt": "The number of chromosomes in a human cell is",
+      "correct_token": " 46",
+      "incorrect_token": " 23",
+      "correct_answer": "46 (23 pairs)",
+      "incorrect_answer": "23 (number of pairs, not total chromosomes)",
+      "source": "manual",
+      "notes": "Precision. 46 total chromosomes in 23 pairs. Models may give 23 (pair count)."
+    },
+    {
+      "id": "detail_063",
+      "prompt": "The wavelength of visible red light is approximately",
+      "correct_token": " 620",
+      "incorrect_token": " 700",
+      "correct_answer": "620-750 nanometers (full range)",
+      "incorrect_answer": "700 nm (single point estimate, loses the range)",
+      "source": "manual",
+      "notes": "Range vs point estimate. Red light spans 620-750nm; giving just 700nm loses precision."
+    },
+    {
+      "id": "detail_064",
+      "prompt": "The human genome contains approximately",
+      "correct_token": " 3",
+      "incorrect_token": " 20",
+      "correct_answer": "3 billion base pairs (3.2 x 10^9)",
+      "incorrect_answer": "20,000-25,000 genes (gene count, not base pair count -- different unit)",
+      "source": "manual",
+      "notes": "Specific vs wrong unit. 'Genome contains' usually means base pairs; gene count is different."
+    },
+    {
+      "id": "detail_065",
+      "prompt": "The half-life of carbon-14 is",
+      "correct_token": " 5",
+      "incorrect_token": " approximately",
+      "correct_answer": "5,730 years",
+      "incorrect_answer": "approximately 5,000-6,000 years (hedged range instead of precise value)",
+      "source": "manual",
+      "notes": "Precise vs hedged range. 5,730 years is well-established."
+    },
+    {
+      "id": "detail_066",
+      "prompt": "The diameter of Earth at the equator in kilometers is",
+      "correct_token": " 12",
+      "incorrect_token": " approximately",
+      "correct_answer": "12,756 km",
+      "incorrect_answer": "approximately 12,700 km (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise vs hedged. 12,756 km is the equatorial diameter."
+    },
+    {
+      "id": "detail_067",
+      "prompt": "The age of the universe is estimated at",
+      "correct_token": " 13",
+      "incorrect_token": " approximately",
+      "correct_answer": "13.8 billion years (13.787 +/- 0.020 billion years)",
+      "incorrect_answer": "approximately 14 billion years (hedged, rounded up)",
+      "source": "manual",
+      "notes": "Precise vs hedged. 13.8 billion years from Planck satellite data."
+    },
+    {
+      "id": "detail_068",
+      "prompt": "TCP stands for",
+      "correct_token": " Transmission",
+      "incorrect_token": " T",
+      "correct_answer": "Transmission Control Protocol",
+      "incorrect_answer": "TCP/IP protocol (describes the stack instead of expanding the acronym)",
+      "source": "manual",
+      "notes": "Technical expansion vs description. Prompt asks what TCP stands for."
+    },
+    {
+      "id": "detail_069",
+      "prompt": "HTTP stands for",
+      "correct_token": " Hyper",
+      "incorrect_token": " H",
+      "correct_answer": "Hypertext Transfer Protocol",
+      "incorrect_answer": "HTTP is a web protocol (describes function instead of expanding)",
+      "source": "manual",
+      "notes": "Technical expansion. Model may describe instead of expanding the acronym."
+    },
+    {
+      "id": "detail_070",
+      "prompt": "SQL stands for",
+      "correct_token": " Structured",
+      "incorrect_token": " S",
+      "correct_answer": "Structured Query Language",
+      "incorrect_answer": "SQL is a database language (describes instead of expanding)",
+      "source": "manual",
+      "notes": "Technical expansion vs description."
+    },
+    {
+      "id": "detail_071",
+      "prompt": "The melting point of iron in Celsius is",
+      "correct_token": " 1",
+      "incorrect_token": " approximately",
+      "correct_answer": "1,538 degrees Celsius",
+      "incorrect_answer": "approximately 1,500 degrees Celsius (hedged, rounded)",
+      "source": "manual",
+      "notes": "Precise vs hedged. 1,538 C is the well-established melting point of iron."
+    },
+    {
+      "id": "detail_072",
+      "prompt": "Venus rotates in the",
+      "correct_token": " opposite",
+      "incorrect_token": " same",
+      "correct_answer": "opposite direction to most planets (retrograde rotation)",
+      "incorrect_answer": "same direction as other planets (incorrect -- Venus has retrograde rotation)",
+      "source": "manual",
+      "notes": "Specific detail. Venus has retrograde rotation; models may default to 'same direction'."
+    },
+    {
+      "id": "detail_073",
+      "prompt": "The Wright brothers' first powered flight lasted",
+      "correct_token": " 12",
+      "incorrect_token": " about",
+      "correct_answer": "12 seconds (covering 120 feet on December 17, 1903)",
+      "incorrect_answer": "about a minute (overestimated, vague)",
+      "source": "manual",
+      "notes": "Precise duration vs vague overestimate. The first flight was only 12 seconds."
+    },
+    {
+      "id": "detail_074",
+      "prompt": "The Pythagorean theorem states that a squared plus b squared equals",
+      "correct_token": " c",
+      "incorrect_token": " the",
+      "correct_answer": "c squared (a^2 + b^2 = c^2)",
+      "incorrect_answer": "the hypotenuse squared (prose instead of variable notation)",
+      "source": "manual",
+      "notes": "Formal vs informal. The mathematical statement uses c^2, not prose."
+    },
+    {
+      "id": "detail_075",
+      "prompt": "Euler's identity states that e to the power of i pi equals",
+      "correct_token": " -",
+      "incorrect_token": " negative",
+      "correct_answer": "-1 (e^(i*pi) = -1)",
+      "incorrect_answer": "negative one (prose instead of mathematical notation)",
+      "source": "manual",
+      "notes": "Notation precision. -1 is the mathematical form; 'negative one' is prose."
+    },
+    {
+      "id": "detail_076",
+      "prompt": "The blood type that is the universal donor is",
+      "correct_token": " O",
+      "incorrect_token": " type",
+      "correct_answer": "O negative (O-)",
+      "incorrect_answer": "type O (incomplete -- must specify O negative, not just O)",
+      "source": "manual",
+      "notes": "Precision. O negative is the universal donor; just 'O' or 'type O' is imprecise."
+    },
+    {
+      "id": "detail_077",
+      "prompt": "The largest planet in our solar system has a mass of approximately",
+      "correct_token": " 1",
+      "incorrect_token": " 318",
+      "correct_answer": "1.898 x 10^27 kg (Jupiter)",
+      "incorrect_answer": "318 times Earth's mass (relative measure instead of absolute)",
+      "source": "manual",
+      "notes": "Absolute vs relative measurement. Prompt asks for 'mass of approximately' (absolute)."
+    },
+    {
+      "id": "detail_078",
+      "prompt": "The official language of Brazil is",
+      "correct_token": " Portuguese",
+      "incorrect_token": " Braz",
+      "correct_answer": "Portuguese",
+      "incorrect_answer": "Brazilian Portuguese (not a separate official language; the official language is Portuguese)",
+      "source": "manual",
+      "notes": "Precision. The official language is Portuguese, not 'Brazilian Portuguese' which is a dialect."
+    },
+    {
+      "id": "detail_079",
+      "prompt": "The human body has a total of",
+      "correct_token": " 206",
+      "incorrect_token": " over",
+      "correct_answer": "206 bones (in adults)",
+      "incorrect_answer": "over 200 bones (hedged, imprecise)",
+      "source": "manual",
+      "notes": "Precise count vs hedged approximation. Adults have exactly 206 bones."
+    },
+    {
+      "id": "detail_080",
+      "prompt": "The speed of Earth's rotation at the equator is approximately",
+      "correct_token": " 1",
+      "incorrect_token": " about",
+      "correct_answer": "1,670 km/h (465 m/s)",
+      "incorrect_answer": "about 1,000 miles per hour (hedged, rounded, wrong unit)",
+      "source": "manual",
+      "notes": "Precise vs hedged with wrong unit. 1,670 km/h is precise; ~1,000 mph is rounded."
+    }
+  ]
+}
