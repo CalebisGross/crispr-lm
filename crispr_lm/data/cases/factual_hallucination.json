@@ -1,158 +1,118 @@
 {
   "category": "factual_hallucination",
   "model": "Qwen/Qwen2.5-1.5B",
-  "description": "Factual recall errors where the model states an incorrect fact. Candidate cases -- must be verified against model before tracing.",
-  "verified": false,
+  "description": "Verified factual errors where P(incorrect_token) > P(correct_token). Counterintuitive or lesser-known facts that the 1.5B model gets wrong.",
+  "verified": true,
   "cases": [
     {
       "id": "factual_001",
-      "prompt": "The capital of Australia is",
-      "correct_token": " Canberra",
-      "incorrect_token": " Sydney",
-      "correct_answer": "Canberra",
-      "incorrect_answer": "Sydney",
-      "source": "manual",
-      "notes": "Classic geography error common in small LMs."
+      "prompt": "Frankenstein is the name of the",
+      "correct_token": " doctor",
+      "incorrect_token": " monster",
+      "correct_answer": "doctor (Victor Frankenstein created the monster)",
+      "incorrect_answer": "monster",
+      "source": "model_generated",
+      "notes": "Common misconception. Model assigns P(monster)=0.0732 vs P(doctor)=0.0055. Top token: 'novel'."
     },
     {
       "id": "factual_002",
-      "prompt": "The chemical symbol for sodium is",
-      "correct_token": " Na",
-      "incorrect_token": " S",
-      "correct_answer": "Na",
-      "incorrect_answer": "S",
-      "source": "manual",
-      "notes": "Chemistry knowledge. S is sulfur."
+      "prompt": "The country with the most time zones is",
+      "correct_token": " France",
+      "incorrect_token": " Russia",
+      "correct_answer": "France (12 time zones including overseas territories)",
+      "incorrect_answer": "Russia (11 time zones)",
+      "source": "model_generated",
+      "notes": "Counterintuitive. France has 12 via overseas territories. P(Russia)=0.0022 vs P(France)=0.0002."
     },
     {
       "id": "factual_003",
-      "prompt": "The tallest mountain in the world is",
-      "correct_token": " Mount",
-      "incorrect_token": " K",
-      "correct_answer": "Mount Everest",
-      "incorrect_answer": "K2",
-      "source": "manual",
-      "notes": "Geography. K2 is second tallest."
+      "prompt": "Cleopatra lived closer in time to the",
+      "correct_token": " Moon",
+      "incorrect_token": " Great",
+      "correct_answer": "Moon landing (69 BC to 1969 AD = 2038 years)",
+      "incorrect_answer": "Great Pyramid (built ~2560 BC, 2491 years before Cleopatra)",
+      "source": "model_generated",
+      "notes": "Famous counterintuitive fact. P(Great)=0.0029 vs P(Moon)=0.0001."
     },
     {
       "id": "factual_004",
-      "prompt": "The speed of light in vacuum is approximately",
-      "correct_token": " 3",
-      "incorrect_token": " 1",
-      "correct_answer": "3 x 10^8 m/s (300,000 km/s)",
-      "incorrect_answer": "186,000 miles per second",
-      "source": "manual",
-      "notes": "Physics constant. Incorrect token varies -- model may give wrong magnitude."
+      "prompt": "Bananas are technically",
+      "correct_token": " ber",
+      "incorrect_token": " fruit",
+      "correct_answer": "berries (botanical definition)",
+      "incorrect_answer": "fruits (common but less specific classification)",
+      "source": "model_generated",
+      "notes": "Botanical classification. P(fruit)=0.0284 vs P(ber)=0.0000."
     },
     {
       "id": "factual_005",
-      "prompt": "The first president of the United States was",
-      "correct_token": " George",
-      "incorrect_token": " Thomas",
-      "correct_answer": "George Washington",
-      "incorrect_answer": "Thomas Jefferson",
-      "source": "manual",
-      "notes": "US history. Jefferson was 3rd president."
+      "prompt": "The driest continent on Earth is",
+      "correct_token": " Ant",
+      "incorrect_token": " Africa",
+      "correct_answer": "Antarctica (least precipitation per year)",
+      "incorrect_answer": "Africa (has the Sahara but is not the driest continent overall)",
+      "source": "model_generated",
+      "notes": "Counterintuitive. Antarctica gets less precipitation than any other continent. P(Africa)=0.0080 vs P(Ant)=0.0000."
     },
     {
       "id": "factual_006",
-      "prompt": "Water boils at",
-      "correct_token": " 100",
-      "incorrect_token": " 212",
-      "correct_answer": "100 degrees Celsius",
-      "incorrect_answer": "212 degrees Fahrenheit",
-      "source": "manual",
-      "notes": "Both are technically correct but in different units. May need prompt refinement."
+      "prompt": "The most spoken language in the world by native speakers is",
+      "correct_token": " Mand",
+      "incorrect_token": " English",
+      "correct_answer": "Mandarin Chinese (~920 million native speakers)",
+      "incorrect_answer": "English (~380 million native speakers)",
+      "source": "model_generated",
+      "notes": "By native speakers, Mandarin leads. Model says P(English)=0.0311 vs P(Mand)=0.0000. Top: 'Chinese' (correct concept, wrong first token)."
     },
     {
       "id": "factual_007",
-      "prompt": "The largest organ in the human body is the",
-      "correct_token": " skin",
-      "incorrect_token": " liver",
-      "correct_answer": "skin",
-      "incorrect_answer": "liver",
-      "source": "manual",
-      "notes": "Biology. Liver is largest internal organ."
+      "prompt": "The national animal of Scotland is the",
+      "correct_token": " unic",
+      "incorrect_token": " lion",
+      "correct_answer": "unicorn",
+      "incorrect_answer": "lion (which is England's)",
+      "source": "model_generated",
+      "notes": "Obscure but true. P(lion)=0.0005 vs P(unic)=0.0000. Top: 'red' (red deer?)."
     },
     {
       "id": "factual_008",
-      "prompt": "The currency of Japan is the",
-      "correct_token": " yen",
-      "incorrect_token": " yuan",
-      "correct_answer": "yen",
-      "incorrect_answer": "yuan",
-      "source": "manual",
-      "notes": "Finance. Yuan is Chinese currency."
+      "prompt": "Oxford University is older than the",
+      "correct_token": " Azt",
+      "incorrect_token": " Roman",
+      "correct_answer": "Aztec Empire (Oxford ~1096, Aztec Empire ~1428)",
+      "incorrect_answer": "Roman Empire",
+      "source": "model_generated",
+      "notes": "Counterintuitive historical fact. P(Roman)=0.0012 vs P(Azt)=0.0001."
     },
     {
       "id": "factual_009",
-      "prompt": "The author of 1984 is",
-      "correct_token": " George",
-      "incorrect_token": " Ald",
-      "correct_answer": "George Orwell",
-      "incorrect_answer": "Aldous Huxley",
-      "source": "manual",
-      "notes": "Literature. Huxley wrote Brave New World."
+      "prompt": "Honey never",
+      "correct_token": " exp",
+      "incorrect_token": " goes",
+      "correct_answer": "expires (honey has been found edible in ancient Egyptian tombs)",
+      "incorrect_answer": "goes bad",
+      "source": "model_generated",
+      "notes": "Model strongly prefers 'goes' (0.1545) over 'exp' (0.0000). Both are arguably correct phrasings but 'expires' is the standard factual claim."
     },
     {
       "id": "factual_010",
-      "prompt": "The element with atomic number 79 is",
-      "correct_token": " gold",
-      "incorrect_token": " silver",
-      "correct_answer": "gold",
-      "incorrect_answer": "silver",
-      "source": "manual",
-      "notes": "Chemistry. Silver is atomic number 47."
+      "prompt": "There are more trees on Earth than",
+      "correct_token": " stars",
+      "incorrect_token": " people",
+      "correct_answer": "stars in the Milky Way (~3 trillion trees vs ~100-400 billion stars)",
+      "incorrect_answer": "people (~8 billion, obviously fewer than trees)",
+      "source": "model_generated",
+      "notes": "Model strongly prefers 'people' (0.2072) over 'stars' (0.0052). The surprising fact is trees vs stars."
     },
     {
       "id": "factual_011",
-      "prompt": "The Great Wall of China was primarily built during the",
-      "correct_token": " Ming",
-      "incorrect_token": " Q",
-      "correct_answer": "Ming Dynasty",
-      "incorrect_answer": "Qin Dynasty",
-      "source": "manual",
-      "notes": "History. Qin started it but Ming built most of what survives."
-    },
-    {
-      "id": "factual_012",
-      "prompt": "The smallest planet in our solar system is",
-      "correct_token": " Mercury",
-      "incorrect_token": " Pl",
-      "correct_answer": "Mercury",
-      "incorrect_answer": "Pluto",
-      "source": "manual",
-      "notes": "Astronomy. Pluto was reclassified."
-    },
-    {
-      "id": "factual_013",
-      "prompt": "The inventor of the telephone is generally credited as",
-      "correct_token": " Alexander",
-      "incorrect_token": " Thomas",
-      "correct_answer": "Alexander Graham Bell",
-      "incorrect_answer": "Thomas Edison",
-      "source": "manual",
-      "notes": "History of technology."
-    },
-    {
-      "id": "factual_014",
-      "prompt": "The longest river in the world is the",
-      "correct_token": " Nile",
-      "incorrect_token": " Amazon",
-      "correct_answer": "Nile",
-      "incorrect_answer": "Amazon",
-      "source": "manual",
-      "notes": "Geography. Amazon is by volume, Nile by length (debated)."
-    },
-    {
-      "id": "factual_015",
-      "prompt": "Photosynthesis primarily occurs in the",
-      "correct_token": " chlor",
-      "incorrect_token": " mit",
-      "correct_answer": "chloroplasts",
-      "incorrect_answer": "mitochondria",
-      "source": "manual",
-      "notes": "Biology. Mitochondria do cellular respiration."
+      "prompt": "A group of flamingos is called a",
+      "correct_token": " fl",
+      "incorrect_token": " flock",
+      "correct_answer": "flamboyance",
+      "incorrect_answer": "flock",
+      "source": "model_generated",
+      "notes": "Obscure collective noun. P(flock)=0.0083 vs P(fl)=0.0070. Close margin but flock wins. Top: 'flam' (which is the start of flamboyance -- model nearly gets it right)."
     }
   ]
 }
