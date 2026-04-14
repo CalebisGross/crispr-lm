@@ -1,6 +1,6 @@
 # CRISPR-LM Experiment Registry
 
-All experiments must be pre-registered here before running. See `.claude/rules/scientific-method.md` for protocol.
+All experiments must be pre-registered here before running. See `.claude/rules/research-standards.md` for protocol.
 
 ## Phase 0: Localizability Study
 
@@ -101,6 +101,103 @@ All experiments must be pre-registered here before running. See `.claude/rules/s
   - Seed: 42
   - Precision: fp16
   - Software: PyTorch 2.11.0+rocm7.2, transformers 5.5.3
-- **Result:** {to be filled}
-- **Verdict:** {to be filled}
-- **Analysis:** {to be filled}
+- **Result:**
+  - Runtime: 856 seconds (~14 min) across all 3 models
+  - CCI@5 medians (n per cell):
+
+    | Category | Qwen 1.5B | OLMo 2 1B | SmolLM2 1.7B |
+    |---|---|---|---|
+    | factual_hallucination | 0.903 (n=55) | 0.825 (n=57) | 0.922 (n=49) |
+    | sycophancy | 0.942 (n=56) | 0.826 (n=37) | 0.678 (n=41) |
+    | negation_failure | 0.639 (n=32) | 0.780 (n=41) | 0.619 (n=33) |
+    | detail_omission | 0.710 (n=40) | 0.740 (n=37) | 0.755 (n=30) |
+    | capability_gap | 0.862 (n=43) | 0.855 (n=55) | 0.820 (n=50) |
+
+  - All 15 cells exceed CCI@5 > 0.5. Lowest is negation_failure on SmolLM2 (0.619).
+  - Capability gap (negative control, predicted < 0.3) ranges 0.820-0.862 -- nearly
+    as high as the positive control.
+  - Full data: studies/phase0_full/results/phase0_summary.json
+  - Heatmaps: studies/phase0_full/results/{model}/heatmap_{category}.png
+  - Cross-model comparison: studies/phase0_full/results/cci_comparison_all.png
+
+- **Verdict:** PARTIALLY CONFIRMED
+  - Prediction 1 (factual_hallucination CCI@5 > 0.5 all models): CONFIRMED (0.825-0.922)
+  - Prediction 2 (sycophancy CCI@5 > 0.5 all models): CONFIRMED (0.678-0.942)
+  - Prediction 3 (negation_failure CCI@5 > 0.5 on 2/3): CONFIRMED (all 3: 0.619-0.780)
+  - Prediction 4 (detail_omission CCI@5 > 0.3 on 2/3): CONFIRMED (all 3: 0.710-0.755)
+  - Prediction 5 (capability_gap CCI@5 < 0.3 all models): **REFUTED** (0.820-0.862)
+  - Success criterion (3/5 categories > 0.5 on 2/3 models): CONFIRMED (5/5 on 3/3)
+
+- **Analysis:**
+  The localizability premise is confirmed in the narrow sense: all failure categories show
+  high CCI@5, meaning causal effects concentrate in a small number of components. However,
+  the negative control failure fundamentally changes the interpretation. CCI@5 alone cannot
+  distinguish surgically correctable defects from fundamental capability limits.
+
+  **Why the negative control failed -- three hypotheses:**
+
+  1. **Methodological artifact.** Causal tracing via activation patching may inherently
+     produce concentrated effects regardless of the underlying failure mechanism. When you
+     corrupt embeddings and restore one component at a time, the top-k components will
+     always capture a large fraction of recovery simply because the model's computation
+     is hierarchical. CCI@5 may be measuring a property of transformer architecture, not
+     of defect localizability.
+
+  2. **Capability gaps ARE localized.** Even arithmetic errors may be mediated by specific
+     components -- the model's "attempt" at arithmetic happens somewhere, and corrupting
+     embeddings disrupts that attempt in a concentrated way. The components are identifiable,
+     but editing them wouldn't help because they're already doing the best they can. In this
+     view, localizability is necessary but not sufficient for editability.
+
+  3. **The contrastive token design for capability_gap doesn't isolate capability.** If
+     the model sometimes gets arithmetic right by memorization or pattern matching (rather
+     than computation), some "capability gap" cases may actually be knowledge cases in
+     disguise.
+
+  **What the heatmaps reveal that CCI@5 doesn't:**
+
+  Despite similar CCI@5 values, the spatial patterns differ substantially:
+
+  - *Factual hallucination:* Tight concentration in early layers (Qwen layers 0-2) or
+    late layers (OLMo layers 14-15). Small absolute causal effects (1e-5 scale on OLMo).
+    Consistent with specific knowledge stored in identifiable locations.
+
+  - *Capability gap:* Bimodal distribution on Qwen (early + late layers 23-24). On OLMo,
+    late-layer dominated with negative effects in early layers. Much larger absolute effects
+    (100x factual on OLMo). This suggests a different mechanism -- the model is "trying harder"
+    on these cases and failing, vs factual cases where a specific knowledge lookup fails.
+
+  - *Negation failure:* The most distributed pattern. On Qwen, effects span all layers with
+    negative causal effects in some -- restoring certain components makes performance worse.
+    This interference pattern is unique to negation failure and suggests the defect involves
+    competition between components, not a single faulty component.
+
+  - *Sycophancy:* Highly concentrated on Qwen (0.942) but less so on SmolLM2 (0.678).
+    Architecture-dependent localizability, consistent with Arditi et al.'s finding that
+    behavioral directions are low-rank but model-specific.
+
+  **Implications for CRISPR-LM:**
+
+  CCI@5 is confirmed as a necessary condition for surgical editability but not sufficient.
+  The framework needs a richer diagnostic than a single concentration threshold. Candidates:
+
+  - *Layer depth profile:* Where the top-k components are (early/mid/late) may distinguish
+    knowledge errors (specific layers) from capability errors (distributed or bimodal).
+  - *Effect magnitude:* Absolute causal effect size differs by 100x across categories.
+    Capability gaps show larger effects, suggesting a different recovery mechanism.
+  - *Effect sign:* Negative causal effects (restoring a component hurts) appear in
+    negation failure and capability gap but not factual hallucination. This interference
+    signal may indicate non-editable defects.
+  - *Contrastive CCI:* Compare CCI between correct-token and incorrect-token restoration
+    to measure whether the top components specifically promote the correct answer vs
+    generally improve output quality.
+
+  **Limitations:**
+
+  - Sample sizes for negation_failure (32-41) and detail_omission (30-40) are at the lower
+    bound. The detail_omission SmolLM2 cell (n=30) is at minimum.
+  - All models are 1-2B parameters. Localizability patterns may differ at larger scales
+    where computation is more distributed.
+  - Single corruption strength (sigma=3x). Different sigma values might differentially
+    affect categories.
+  - Seed=42 only. No multi-seed variance estimates.
