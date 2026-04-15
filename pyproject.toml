@@ -32,6 +32,11 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP"]
 
+[tool.ruff.lint.per-file-ignores]
+# ROME uses standard linear algebra notation (C, K, W, C_inv, delta_W)
+"crispr_lm/edits/rome.py" = ["N803", "N806", "N815"]
+"tests/test_rome.py" = ["N806"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [

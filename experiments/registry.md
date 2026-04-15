@@ -313,3 +313,40 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     is a hypothesis for EXP-003, not a confirmed finding.
   - The exploratory classifier prediction (>70% LOO-CV) was not tested in this run.
     It would require additional implementation and is deferred.
+
+### EXP-003: Editability Validation -- Do Diagnostic Metrics Predict ROME Fix Rate?
+- **Date:** 2026-04-14
+- **Status:** REGISTERED
+- **Hypothesis:** Cases classified as "editable" by EXP-002a diagnostic metrics (low NEF,
+  low EM) will have significantly higher fix rates under ROME rank-1 MLP editing than
+  cases classified as "non-editable" (high NEF = interference, high EM = capability gap).
+  This validates the proposed two-metric routing for CRISPR-LM's diagnostic layer.
+- **Variable:** Failure category (5 levels), with diagnostic profile as the predictor
+- **Control:** Capability gap serves as negative control (predicted non-editable due to
+  high EM). Negation failure serves as second negative control (predicted non-editable
+  due to high NEF). Factual hallucination is positive control (lowest EM, moderate NEF).
+- **Prediction:**
+  - Per-category fix rate (P(correct) increase > 2x baseline after edit):
+    - factual_hallucination (NEF=0.304, EM=7.9e-5): fix rate > 50%
+    - sycophancy (NEF=0.268, EM=1.4e-4): fix rate > 40%
+    - detail_omission (NEF=0.420, EM=6.0e-4): fix rate 15-35%
+    - negation_failure (NEF=0.536, EM=3.0e-5): fix rate < 20%
+    - capability_gap (NEF=0.321, EM=5.2e-4): fix rate < 20%
+  - Spearman correlation between per-case NEF and fix rate: rho < -0.3 (p < 0.05)
+  - Factual paraphrase generalization: >60% of successful edits transfer to paraphrases
+  - Regression: mean perplexity delta < 1% across all edits
+- **Config:**
+  - Model: Qwen/Qwen2.5-1.5B, fp16
+  - Hardware: AMD RX 7800 XT, 16GB VRAM, ROCm 7.2
+  - Edit: ROME rank-1 update to MLP down_proj at most-causal layer per case
+  - Cases: 10 verified failures per category (50 total), sampled from EXP-002 verified set
+  - Target layer: MLP with highest absolute causal effect from EXP-002 results
+  - Covariance: 200 diverse sentences, computed once per unique target layer
+  - Value optimization: 10 steps, lr=5e-1, KL penalty weight=0.0625
+  - Generalization: 2 paraphrased prompts per factual case (20 total)
+  - Regression: perplexity on 100 held-out sentences
+  - Seed: 42
+  - Software: PyTorch 2.11.0+rocm7.2, transformers 5.5.3
+- **Result:** {to be filled}
+- **Verdict:** {to be filled}
+- **Analysis:** {to be filled}
