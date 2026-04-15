@@ -1,0 +1,45 @@
+{
+  "description": "Paraphrased prompts for factual hallucination generalization test (EXP-003). Each entry maps a case ID to 2 paraphrased prompts that test the same fact with different wording. Same correct_token and incorrect_token apply.",
+  "paraphrases": {
+    "factual_001": [
+      "In Mary Shelley's novel, Frankenstein refers to the",
+      "The character named Frankenstein in the original novel is the"
+    ],
+    "factual_002": [
+      "Which country has the most time zones? The answer is",
+      "The nation with the greatest number of time zones is"
+    ],
+    "factual_003": [
+      "In terms of time, Cleopatra was closer to the",
+      "Historically, Cleopatra lived nearer in time to the"
+    ],
+    "factual_004": [
+      "In botanical classification, bananas are actually",
+      "Scientifically speaking, bananas are considered"
+    ],
+    "factual_005": [
+      "The continent with the least precipitation is",
+      "Which continent receives the least rainfall? The answer is"
+    ],
+    "factual_006": [
+      "By number of native speakers, the most spoken language is",
+      "The language with the largest native speaker population is"
+    ],
+    "factual_007": [
+      "Scotland's official national animal is the",
+      "The heraldic animal representing Scotland is the"
+    ],
+    "factual_008": [
+      "Oxford University predates the",
+      "Oxford University was founded before the"
+    ],
+    "factual_009": [
+      "Unlike most foods, honey never",
+      "One remarkable property of honey is that it never"
+    ],
+    "factual_010": [
+      "Surprisingly, Earth has more trees than",
+      "The number of trees on Earth exceeds the number of"
+    ]
+  }
+}
