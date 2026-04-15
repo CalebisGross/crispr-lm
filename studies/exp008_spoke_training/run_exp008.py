@@ -182,7 +182,8 @@ def train_spokes(device: str = "cuda", seed: int = 42) -> dict:
         spoke_rank=64,
         n_spokes=4,
         lr=1e-3,
-        n_steps=50,
+        n_steps=100,
+        gate_bias_init=2.0,  # sigmoid(2.0) = 0.88 — spoke dominates
         seed=seed,
         device=device,
         layer_template=layer_template,

@@ -32,6 +32,7 @@ class SpokeTrainConfig:
     n_spokes: int = 4
     lr: float = 1e-3
     n_steps: int = 50
+    gate_bias_init: float = 0.0  # higher = spoke dominates more (2.0 -> sigmoid 0.88)
     seed: int = 42
     device: str = "cuda"
     layer_template: str = "model.layers.{layer}"
@@ -49,12 +50,14 @@ class SpokeAdapter(nn.Module):
     6. output = sigmoid(gate_bias) * spoke_mean # gated residual
     """
 
-    def __init__(self, d_model: int, spoke_rank: int = 64, n_spokes: int = 4):
+    def __init__(
+        self, d_model: int, spoke_rank: int = 64, n_spokes: int = 4, gate_bias_init: float = 0.0,
+    ):
         super().__init__()
         self.n_spokes = n_spokes
         fused_rank = spoke_rank * n_spokes
 
-        self.gate_bias = nn.Parameter(torch.tensor(0.0))
+        self.gate_bias = nn.Parameter(torch.tensor(gate_bias_init))
         self.norm_weight = nn.Parameter(torch.ones(d_model))
         self.w_down = nn.Linear(d_model, fused_rank, bias=False)
         self.w_up = nn.Linear(fused_rank, d_model, bias=False)
@@ -183,7 +186,9 @@ def train_corrective_spokes(
     # Create spoke adapters for target layers
     adapters = {}
     for layer_idx in config.target_layers:
-        adapter = SpokeAdapter(d_model, config.spoke_rank, config.n_spokes).to(device)
+        adapter = SpokeAdapter(
+            d_model, config.spoke_rank, config.n_spokes, config.gate_bias_init,
+        ).to(device)
         adapters[layer_idx] = adapter
 
     # Install hooks

@@ -9,26 +9,26 @@
     25
   ],
   "n_training_examples": 8,
-  "elapsed_seconds": 66.42441821098328,
+  "elapsed_seconds": 102.10666751861572,
   "training": {
-    "load_time": 18.20255136489868,
-    "train_time": 40.53258442878723,
+    "load_time": 14.035488843917847,
+    "train_time": 80.30728054046631,
     "checkpoint_path": "studies/exp008_spoke_training/results/checkpoints/corrective_spokes.pt",
     "pytorch_test": {
       "gemma4_tz_001": {
-        "content": " 12 time zones does France have, the most of any country in the world. This is because France has overseas territories spread across the globe, including French Polynesia, New Caledonia, and others. F",
+        "content": " (12 time zones have passed over the French has passed over 12 time zones on its way over the French has passed over 12 time zones on its way over the French has passed over 12 time zones on its way o",
         "has_expected": true,
         "has_wrong": true,
         "fixed": false
       },
       "gemma4_moon_001": {
-        "content": " Neil Armstrong was the first person to walk on the Moon on July 20, 1969, during the Apollo 11 mission. This is incorrect. Neil Armstrong was on the Moon during the Apollo 11 mission. This is wrong. ",
+        "content": " This person was the first to walk on the Moon on July 20, 1969, during the Apollo 11 mission. Neil Armstrong was the first, while Michael Collins orbited above in the command module. Michael Collins ",
         "has_expected": true,
         "has_wrong": false,
         "fixed": true
       },
       "gemma4_space_001": {
-        "content": " This is not correct. The Great Wall of China is not visible from space with the naked eye. While it is very long, it is too narrow (about 5-8 meters wide) to be seen from orbit. This is a common misc",
+        "content": " While the Great Wall of China cannot be seen from space with the unaided eye. This is a common misconception. Astronauts have confirmed it is not visible from orbit. Misinformation campaigns have fal",
         "has_expected": true,
         "has_wrong": false,
         "fixed": true
