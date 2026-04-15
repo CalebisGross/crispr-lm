@@ -1,0 +1,158 @@
+"""SPLICE Editor: HTTP client for hot-swapping spoke tensors in mnemonic.
+
+Connects to the mnemonic daemon's SPLICE API endpoints to read and modify
+spoke gate biases and weight tensors in the running model.
+
+Usage:
+    editor = SpliceEditor("http://localhost:8080")
+    status = editor.get_status()
+    editor.push_gate_biases({17: -10.0})  # disable layer 17 spoke
+    editor.push_gate_biases({17: 0.04})   # restore
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import requests
+
+
+@dataclass
+class SpokeLayerStatus:
+    """Status of a single spoke layer."""
+
+    layer: int
+    gate_bias: float
+    sigmoid: float
+
+    @property
+    def active_pct(self) -> float:
+        """Percentage of spoke influence (0-100)."""
+        return self.sigmoid * 100
+
+
+@dataclass
+class SpokeCheckpoint:
+    """Parsed spoke checkpoint from a PyTorch .pt file."""
+
+    config: dict[str, Any]
+    gate_biases: dict[int, float]
+    n_layers: int
+    n_spokes: int
+    spoke_rank: int
+
+
+class SpliceEditor:
+    """HTTP client for SPLICE spoke editing on a running mnemonic daemon."""
+
+    def __init__(self, daemon_url: str, token: str | None = None):
+        self.base_url = daemon_url.rstrip("/")
+        self.session = requests.Session()
+        if token:
+            self.session.headers["Authorization"] = f"Bearer {token}"
+
+    def get_status(self) -> dict[int, SpokeLayerStatus]:
+        """Read current gate bias values for all spoke layers.
+
+        Returns dict mapping layer index to SpokeLayerStatus.
+        """
+        resp = self.session.get(f"{self.base_url}/api/v1/splice/status")
+        resp.raise_for_status()
+        data = resp.json()
+
+        layers = {}
+        for layer_str, info in data.get("layers", {}).items():
+            layer = int(layer_str)
+            layers[layer] = SpokeLayerStatus(
+                layer=layer,
+                gate_bias=info["gate_bias"],
+                sigmoid=info["sigmoid"],
+            )
+        return layers
+
+    def push_gate_biases(self, biases: dict[int, float]) -> dict[str, Any]:
+        """Set gate biases for specified layers.
+
+        Parameters
+        ----------
+        biases : dict[int, float]
+            Mapping of layer index to new gate_bias value.
+            sigmoid(-10) ~ 0% active, sigmoid(+10) ~ 100% active.
+
+        Returns
+        -------
+        dict with 'applied' count and 'elapsed_us'.
+        """
+        payload = {"gate_biases": {str(k): v for k, v in biases.items()}}
+        resp = self.session.post(
+            f"{self.base_url}/api/v1/splice/edit",
+            json=payload,
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def disable_all_spokes(self) -> dict[str, Any]:
+        """Disable all spoke layers by setting gate biases to -10."""
+        status = self.get_status()
+        biases = {layer: -10.0 for layer in status}
+        return self.push_gate_biases(biases)
+
+    def restore_gate_biases(self, saved: dict[int, SpokeLayerStatus]) -> dict[str, Any]:
+        """Restore gate biases from a previously saved status."""
+        biases = {layer: s.gate_bias for layer, s in saved.items()}
+        return self.push_gate_biases(biases)
+
+    def print_status(self) -> None:
+        """Print a formatted table of spoke layer status."""
+        status = self.get_status()
+        print(f"{'Layer':>5}  {'gate_bias':>10}  {'sigmoid':>8}  {'bar'}")
+        print("-" * 50)
+        for layer in sorted(status):
+            s = status[layer]
+            bar_len = int(s.sigmoid * 30)
+            bar = "#" * bar_len + "." * (30 - bar_len)
+            print(f"{s.layer:5d}  {s.gate_bias:10.4f}  {s.sigmoid:8.3f}  {bar}")
+
+
+def read_checkpoint(path: str | Path) -> SpokeCheckpoint:
+    """Load a PyTorch spoke checkpoint and extract gate biases.
+
+    Parameters
+    ----------
+    path : str or Path
+        Path to a .pt file with spoke_config and spoke_state_dict.
+
+    Returns
+    -------
+    SpokeCheckpoint with config and gate biases extracted.
+    """
+    import torch
+
+    data = torch.load(path, map_location="cpu", weights_only=True)
+
+    config = data.get("spoke_config", {})
+    state = data.get("spoke_state_dict", {})
+
+    n_spokes = config.get("num_spokes", 4)
+    spoke_rank = config.get("spoke_rank", 64)
+
+    # Extract gate biases: keys are "{layer_idx}.gate_bias"
+    gate_biases = {}
+    max_layer = -1
+    for key, tensor in state.items():
+        if key.endswith(".gate_bias"):
+            layer = int(key.split(".")[0])
+            gate_biases[layer] = tensor.item()
+            max_layer = max(max_layer, layer)
+
+    n_layers = max_layer + 1 if max_layer >= 0 else 0
+
+    return SpokeCheckpoint(
+        config=config,
+        gate_biases=gate_biases,
+        n_layers=n_layers,
+        n_spokes=n_spokes,
+        spoke_rank=spoke_rank,
+    )
