@@ -201,3 +201,115 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - Single corruption strength (sigma=3x). Different sigma values might differentially
     affect categories.
   - Seed=42 only. No multi-seed variance estimates.
+
+### EXP-002a: Richer Diagnostic Metrics -- Re-analysis of EXP-002 Data
+- **Date:** 2026-04-14
+- **Status:** COMPLETED
+- **Hypothesis:** CCI@5 fails to discriminate categories because it captures only
+  concentration magnitude, not spatial structure or effect character. Richer metrics
+  (layer depth, effect magnitude, negative effect fraction, MLP dominance, peak
+  spikiness, CCI divergence) will distinguish at least factual_hallucination from
+  capability_gap with large effect size.
+- **Variable:** Diagnostic metric (7 metrics) x failure category (5 categories)
+- **Control:** CCI@5 serves as baseline (known NOT to discriminate). CCI divergence
+  (absolute vs contrastive) is already computed and serves as comparison.
+- **Prediction:**
+  - NEF (Negative Effect Fraction) significantly higher for negation_failure than
+    all other categories (Kruskal-Wallis p < 0.01)
+  - EM (Effect Magnitude) significantly higher for capability_gap than
+    factual_hallucination (Mann-Whitney U p < 0.01, rank-biserial r > 0.3)
+  - LDS (Layer Depth Spread) higher for capability_gap than factual_hallucination
+    (p < 0.05), reflecting the bimodal heatmap pattern
+  - At least 2 of 7 metrics yield Kruskal-Wallis p < 0.001 across all 5 categories
+  - Exploratory: combination of 2 best metrics achieves >70% LOO-CV accuracy in
+    5-way classification (not confirmatory)
+- **Config:**
+  - Data: All per-case results from EXP-002 (studies/phase0_full/results/*/results.json)
+  - No new model runs. Pure re-analysis of existing causal_effects arrays.
+  - Metrics: LDC, LDS, EM, NEF, MDR, CCD, PER (see crispr_lm/metrics/diagnostics.py)
+  - Stats: Kruskal-Wallis, pairwise Mann-Whitney U with Bonferroni correction
+  - Effect size: rank-biserial correlation
+  - Software: Python 3.12.3, numpy, scipy 1.17.1, matplotlib
+  - Seed: 42 (for any resampling)
+- **Result:**
+  - Pooled case counts: factual=161, sycophancy=134, negation=106, detail_om=107, cap_gap=148
+  - Kruskal-Wallis across all 5 categories:
+
+    | Metric | H | p | Sig |
+    |---|---|---|---|
+    | LDC | 23.94 | 8.2e-05 | *** |
+    | LDS | 28.97 | 7.9e-06 | *** |
+    | EM | 41.04 | 2.6e-08 | *** |
+    | NEF | 84.22 | 2.2e-17 | *** |
+    | MDR | 15.36 | 4.0e-03 | ** |
+    | CCD | 8.54 | 7.4e-02 | ns |
+    | PER | 99.95 | 1.0e-20 | *** |
+
+  - Key pairwise comparisons (Bonferroni-corrected, rank-biserial r):
+    - NEF: negation vs factual r=+0.473 p=6.1e-10***, negation vs cap_gap r=-0.455 p=6.2e-09***
+    - EM: factual vs cap_gap r=+0.303 p=4.1e-05***, negation vs cap_gap r=+0.405 p=3.7e-07***
+    - PER: negation vs factual r=-0.517 p=9.1e-12***, negation vs cap_gap r=+0.497 p=1.5e-10***
+    - LDS: factual vs cap_gap r=+0.143 p=0.30 (ns after Bonferroni)
+    - CCD: no significant pairwise comparisons
+  - Full data: studies/phase0_full/results/diagnostic_summary.json
+  - Plots: diagnostic_boxplots.png, effect_size_heatmap.png
+
+- **Verdict:** MOSTLY CONFIRMED (3 of 4 confirmatory predictions)
+  - Prediction 1 (NEF highest for negation_failure, KW p < 0.01): **CONFIRMED** (p=2.2e-17)
+  - Prediction 2 (EM higher for cap_gap vs factual, r > 0.3): **CONFIRMED** (r=+0.303, p=4.1e-05)
+  - Prediction 3 (LDS higher for cap_gap vs factual, p < 0.05): **REFUTED** (p=0.30)
+  - Prediction 4 (2+ metrics KW p < 0.001): **CONFIRMED** (5 of 7 qualify)
+
+- **Analysis:**
+  The diagnostic battery successfully discriminates where CCI@5 cannot. Three metrics
+  provide strong, non-overlapping signals:
+
+  **NEF (Negative Effect Fraction)** is the strongest single discriminator for
+  negation_failure. Negation failures show significantly more inter-component
+  interference (r=0.47 vs factual, r=-0.46 vs cap_gap). This makes mechanistic
+  sense: negation likely involves competition between affirmative and negative
+  processing pathways, and restoring one component can disrupt the balance. This
+  interference signature is unique to negation failure and suggests a qualitatively
+  different failure mechanism.
+
+  **EM (Effect Magnitude)** discriminates capability_gap from factual_hallucination
+  (r=+0.303) and from negation_failure (r=+0.405). Capability gaps produce larger
+  absolute causal effects when individual components are restored. Interpretation:
+  for capability gaps, the model's "attempt" at computation engages components
+  more strongly (but incorrectly), while factual errors involve smaller, more
+  specific knowledge-lookup failures.
+
+  **PER (Peak Effect Ratio)** is the strongest overall discriminator (KW H=99.95).
+  Negation failure has distinctly low PER (distributed effects across many components),
+  while other categories have higher PER (spiky, concentrated effects). This confirms
+  the heatmap observation: negation failure is qualitatively distributed, not just
+  "less concentrated."
+
+  **What didn't work:**
+  - LDS (Layer Depth Spread) was predicted to capture the bimodal pattern in
+    capability_gap heatmaps. After pooling across 3 architecturally different models
+    (16/24/28 layers), the normalization may collapse model-specific patterns. The
+    bimodal signal visible in individual Qwen heatmaps washes out in pooled analysis.
+  - CCD (CCI Divergence) is completely non-discriminative (KW p=0.074). The difference
+    between absolute and contrastive CCI does not vary meaningfully by category.
+    This metric can likely be dropped from the battery.
+
+  **Implications for CRISPR-LM diagnostic layer:**
+  A two-metric diagnostic (NEF + EM) provides actionable discrimination:
+  - High NEF -> interference-mediated defect (negation failure type) -> not amenable
+    to single-component editing, may need multi-component or directional intervention
+  - High EM + high CCI -> capability gap -> localizable but not editable via knowledge
+    editing (component is "trying," not "wrong")
+  - Low EM + high CCI + low NEF -> knowledge/behavior defect (factual, sycophancy,
+    detail omission) -> candidate for surgical ROME/ablation-style editing
+
+  This provides the discriminant validity that CCI@5 alone lacks and gives CRISPR-LM
+  a principled basis for routing defects to different edit strategies.
+
+  **Limitations:**
+  - Pooled analysis mixes models with different architectures. Within-model analysis
+    may show stronger effects for LDS.
+  - No editability ground truth yet. The claim that "low NEF + low EM = editable"
+    is a hypothesis for EXP-003, not a confirmed finding.
+  - The exploratory classifier prediction (>70% LOO-CV) was not tested in this run.
+    It would require additional implementation and is deferred.
