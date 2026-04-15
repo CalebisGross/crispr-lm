@@ -104,6 +104,65 @@ class SpliceEditor:
         biases = {layer: s.gate_bias for layer, s in saved.items()}
         return self.push_gate_biases(biases)
 
+    def push_tensor(self, name: str, data: bytes) -> dict[str, Any]:
+        """Set a spoke tensor by name.
+
+        Parameters
+        ----------
+        name : str
+            GGUF tensor name, e.g. "blk.5.spoke.w_up_fused.weight".
+        data : bytes
+            Raw tensor bytes matching the tensor's type and shape.
+
+        Returns
+        -------
+        dict with 'name', 'bytes', and 'elapsed_us'.
+        """
+        import base64
+
+        payload = {"name": name, "data": base64.b64encode(data).decode("ascii")}
+        resp = self.session.post(
+            f"{self.base_url}/api/v1/splice/tensor",
+            json=payload,
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def push_spoke_weights(
+        self,
+        layer: int,
+        w_up: bytes | None = None,
+        w_down: bytes | None = None,
+        norm: bytes | None = None,
+    ) -> list[dict[str, Any]]:
+        """Push spoke weight tensors for a specific layer.
+
+        Parameters
+        ----------
+        layer : int
+            Layer index (0-34 for Gemma 4).
+        w_up : bytes, optional
+            Raw bytes for blk.{layer}.spoke.w_up_fused.weight.
+        w_down : bytes, optional
+            Raw bytes for blk.{layer}.spoke.w_down_fused.weight.
+        norm : bytes, optional
+            Raw bytes for blk.{layer}.spoke.norm.weight.
+
+        Returns
+        -------
+        list of dicts with results for each tensor pushed.
+        """
+        results = []
+        tensors = {
+            f"blk.{layer}.spoke.w_up_fused.weight": w_up,
+            f"blk.{layer}.spoke.w_down_fused.weight": w_down,
+            f"blk.{layer}.spoke.norm.weight": norm,
+        }
+        for name, raw in tensors.items():
+            if raw is not None:
+                results.append(self.push_tensor(name, raw))
+        return results
+
     def print_status(self) -> None:
         """Print a formatted table of spoke layer status."""
         status = self.get_status()

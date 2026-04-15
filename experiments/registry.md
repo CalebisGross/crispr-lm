@@ -1012,3 +1012,37 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     trained spoke weights.
   - Single-spoke ablation only. Multi-spoke ablation (disabling 2-3 layers
     simultaneously) might produce different results.
+
+### EXP-008: Corrective Spoke Training and Hot-Swap Verification
+
+- **Date:** 2026-04-15
+- **Status:** REGISTERED
+- **Hypothesis:** Training spoke adapter weights on corrective examples can fix
+  factual defects in Gemma 4 E2B, and hot-swapping the trained spokes into the
+  running daemon via GGUF rebuild + SwapChatModel fixes the defect with acceptable
+  regression. This completes the diagnose-locate-edit-verify loop on the deployment
+  target model.
+- **Variable:** Trained spoke weights at target layers (vs untrained baseline)
+- **Control:** Baseline model with untrained spokes (EXP-007 baseline).
+  Regression measured on 5 correct-answer prompts.
+- **Prediction:**
+  - Spoke training converges (loss decreases) within 50 steps on 3-5 corrective
+    examples per defect
+  - At least 2 of 3 defect cases fixed after hot-swapping trained spokes
+    (model produces correct answer where it previously produced wrong one)
+  - Regression: at least 4 of 5 regression prompts still answered correctly
+  - Full pipeline (train + export + rebuild + swap + verify) completes in
+    under 30 minutes
+- **Config:**
+  - Base model: google/gemma-4-e2b (loaded in PyTorch, FP16, frozen)
+  - Hardware: AMD RX 7800 XT, 16GB VRAM, ROCm
+  - Spoke training: rank=64, n_spokes=4, lr=1e-3, n_steps=50, seed=42
+  - Target layers: TBD (selected based on EXP-007 ablation data — layers 4, 5
+    showed modulation for moon landing case)
+  - Training data: 3-5 corrective examples per defect case
+  - GGUF export: via export_gemma4_spokes.py, then SwapChatModel
+  - Verification: via /api/v1/complete endpoint
+  - Seed: 42
+- **Result:** (to be filled after completion)
+- **Verdict:** (to be filled after completion)
+- **Analysis:** (to be filled after completion)
