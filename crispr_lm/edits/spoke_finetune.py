@@ -34,6 +34,7 @@ class SpokeTrainConfig:
     n_steps: int = 50
     seed: int = 42
     device: str = "cuda"
+    layer_template: str = "model.layers.{layer}"
 
 
 class SpokeAdapter(nn.Module):
@@ -70,10 +71,14 @@ class SpokeAdapter(nn.Module):
         -------
         Tensor [batch, seq_len, d_model] — spoke contribution to add to hidden.
         """
+        # Cast to float32 for stable training, then back
+        orig_dtype = hidden.dtype
+        h = hidden.float()
+
         gate = torch.sigmoid(self.gate_bias)
 
         # Down -> Up (low-rank transformation)
-        h = self.w_down(hidden)
+        h = self.w_down(h)
         h = nn.functional.silu(h)
         h = self.w_up(h)
 
@@ -82,7 +87,7 @@ class SpokeAdapter(nn.Module):
         h = h * torch.rsqrt(variance + 1e-6)
         h = h * self.norm_weight
 
-        return gate * h
+        return (gate * h).to(orig_dtype)
 
 
 def install_spoke_hooks(
@@ -161,8 +166,10 @@ def train_corrective_spokes(
     for param in model.parameters():
         param.requires_grad = False
 
-    # Detect hidden dim
-    if hasattr(model.config, "hidden_size"):
+    # Detect hidden dim (multimodal models nest text config)
+    if hasattr(model.config, "text_config") and hasattr(model.config.text_config, "hidden_size"):
+        d_model = model.config.text_config.hidden_size
+    elif hasattr(model.config, "hidden_size"):
         d_model = model.config.hidden_size
     else:
         raise ValueError("Cannot detect hidden_size from model config")
@@ -174,7 +181,7 @@ def train_corrective_spokes(
         adapters[layer_idx] = adapter
 
     # Install hooks
-    handles = install_spoke_hooks(model, adapters)
+    handles = install_spoke_hooks(model, adapters, config.layer_template)
 
     # Collect trainable parameters
     train_params = []

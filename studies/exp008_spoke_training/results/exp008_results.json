@@ -1,0 +1,40 @@
+{
+  "experiment": "EXP-008",
+  "model": "google/gemma-4-E2B-it",
+  "seed": 42,
+  "target_layers": [
+    4,
+    5,
+    15,
+    25
+  ],
+  "n_training_examples": 8,
+  "elapsed_seconds": 53.143677949905396,
+  "training": {
+    "load_time": 4.564851760864258,
+    "train_time": 40.92178463935852,
+    "checkpoint_path": "studies/exp008_spoke_training/results/checkpoints/corrective_spokes.pt",
+    "pytorch_test": {
+      "gemma4_tz_001": {
+        "content": " 12 time zones, the most of any country in the world. This is because France has overseas territories spread across the globe, including French Polynesia, New Caledonia, and others.\n\n***, it ordered t",
+        "has_expected": true,
+        "has_wrong": true,
+        "fixed": false
+      },
+      "gemma4_moon_001": {
+        "content": "\n12 people to walk on the Moon on July 20, 1969, during the Apollo 11 mission. Vietnam was the first to walk on the Moon on July 20, 1969, during Apollo 11. 19,",
+        "has_expected": false,
+        "has_wrong": false,
+        "fixed": false
+      },
+      "gemma4_space_001": {
+        "content": "\n\ufffd\ufffd\ufffd\ufffd\ufffd12**The Great Wall of China is the strongest of China, though has been identified to its head. This is because France has the moment it was seen to be seen from the command. This is because Fran",
+        "has_expected": false,
+        "has_wrong": false,
+        "fixed": false
+      }
+    },
+    "n_layers": 35,
+    "d_model": 1536
+  }
+}
