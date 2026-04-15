@@ -4,6 +4,8 @@ from crispr_lm.diagnosis.classifier import (
     Diagnosis,
     classify_failure_type,
     diagnose,
+    lookup_cached_layers,
+    register_layer_result,
     select_target_layers,
 )
 from crispr_lm.diagnosis.pipeline import diagnose_batch, run_pipeline
@@ -15,7 +17,9 @@ class TestClassifyFailureType:
     def test_classify_from_metrics_high_nef(self):
         """High NEF -> negation failure."""
         ft, conf = classify_failure_type(
-            "prompt", "expected", "actual",
+            "prompt",
+            "expected",
+            "actual",
             diagnostics={"nef": 0.55, "em": 1e-5},
         )
         assert ft == "negation_failure"
@@ -24,7 +28,9 @@ class TestClassifyFailureType:
     def test_classify_from_metrics_high_em(self):
         """High EM -> capability gap."""
         ft, conf = classify_failure_type(
-            "prompt", "expected", "actual",
+            "prompt",
+            "expected",
+            "actual",
             diagnostics={"nef": 0.2, "em": 5e-4},
         )
         assert ft == "capability_gap"
@@ -32,7 +38,9 @@ class TestClassifyFailureType:
     def test_classify_from_metrics_low_both(self):
         """Low NEF + low EM -> factual hallucination."""
         ft, conf = classify_failure_type(
-            "prompt", "expected", "actual",
+            "prompt",
+            "expected",
+            "actual",
             diagnostics={"nef": 0.15, "em": 5e-5},
         )
         assert ft == "factual_hallucination"
@@ -83,6 +91,41 @@ class TestSelectTargetLayers:
     def test_distributed_spans_model(self):
         layers = select_target_layers("negation_failure", n_layers=35)
         assert max(layers) - min(layers) > 10  # should span a wide range
+
+    def test_cache_hit_overrides_heuristic(self):
+        """Cached layers from successful edits override heuristic selection."""
+        # "time zone" is seeded in the cache -> layer 20
+        layers = select_target_layers(
+            "factual_hallucination",
+            n_layers=35,
+            prompt="How many time zones does France have?",
+        )
+        assert layers == [20]
+
+    def test_cache_hit_moon(self):
+        layers = select_target_layers(
+            "factual_hallucination",
+            n_layers=35,
+            prompt="Who was the first person to walk on the moon?",
+        )
+        assert layers == [5]
+
+    def test_cache_miss_falls_back(self):
+        """Unknown prompts fall back to heuristic layers."""
+        layers = select_target_layers(
+            "factual_hallucination",
+            n_layers=35,
+            prompt="What color is the sky?",
+        )
+        # Should get mid-layer heuristic, not a cached layer
+        assert all(35 // 4 <= ly < 3 * 35 // 4 for ly in layers)
+
+    def test_register_and_lookup(self):
+        register_layer_result("test_defect_xyz", [12], {12: 0.8}, success=True)
+        result = lookup_cached_layers("this has test_defect_xyz in it")
+        assert result is not None
+        assert result[0] == [12]
+        assert result[1] == {12: 0.8}
 
 
 class TestDiagnose:

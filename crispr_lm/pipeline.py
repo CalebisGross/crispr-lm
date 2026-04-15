@@ -29,7 +29,7 @@ import requests
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from crispr_lm.diagnosis.classifier import diagnose
+from crispr_lm.diagnosis.classifier import diagnose, lookup_cached_layers, register_layer_result
 from crispr_lm.edits.spoke_finetune import (
     SpokeTrainConfig,
     export_spoke_state_dict,
@@ -124,10 +124,19 @@ def step_diagnose(
     print(f"  Edit: {dx.recommended_edit}")
     print(f"  Layers: {dx.target_layers}")
     print(f"  Escalation: {' -> '.join(dx.escalation_chain)}")
+
+    # Check for cached optimal gate biases from previous successful edits
+    cached = lookup_cached_layers(prompt)
+    cached_gates = None
+    if cached is not None:
+        _, cached_gates = cached
+        print(f"  Cache hit: gate biases {cached_gates}")
+
     return {
         "diagnosis": dx.to_dict(),
         "target_layers": dx.target_layers,
         "recommended_edit": dx.recommended_edit,
+        "cached_gate_biases": cached_gates,
     }
 
 
@@ -409,7 +418,12 @@ def fix(
     gguf_path = step_build_gguf(ckpt)
 
     print("\n[4/5] DEPLOY")
-    gate_biases = {str(ly): gate_bias for ly in target_layers}
+    # Use cached gate biases if available, otherwise uniform
+    if dx.get("cached_gate_biases"):
+        gate_biases = {str(k): v for k, v in dx["cached_gate_biases"].items()}
+        print(f"  Using cached gate biases: {gate_biases}")
+    else:
+        gate_biases = {str(ly): gate_bias for ly in target_layers}
     step_deploy(gguf_path, daemon, gate_biases)
 
     # Wait for model to load after swap
@@ -422,6 +436,16 @@ def fix(
 
     elapsed = time.time() - t0
     print(f"\nPipeline complete in {elapsed:.0f}s")
+
+    # Feedback: register result for future layer selection
+    if result["defect_fixed"]:
+        register_layer_result(
+            defect_key=prompt[:50],
+            layers=target_layers,
+            gate_biases={int(k): float(v) for k, v in gate_biases.items()},
+            success=True,
+        )
+        print("  Registered successful edit in layer cache")
 
     # Swap back to original model
     daemon.swap_model("gemma4-e2b-exp31-spokes-rq4-allquant.gguf")

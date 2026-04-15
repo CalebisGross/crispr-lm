@@ -34,3 +34,6 @@ settings.local.json
 
 # Claude local settings
 .claude/settings.local.json
+studies/exp008_spoke_training/results/*.gguf
+studies/exp008_spoke_training/results/checkpoints/*.pt
+pipeline_runs/

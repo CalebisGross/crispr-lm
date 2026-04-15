@@ -119,6 +119,100 @@ LAYER_HINTS = {
     "distributed": lambda n: list(range(0, n, max(n // 6, 1))),
 }
 
+# ---------------------------------------------------------------------------
+# Empirical layer cache (from EXP-007/008 experiments)
+# ---------------------------------------------------------------------------
+
+# Maps (model_family, defect_pattern) -> (layers, gate_biases)
+# Populated by experimental results. The feedback loop: each successful
+# edit adds to this cache, improving future layer selection.
+_LAYER_CACHE: dict[str, dict] = {}
+
+
+def register_layer_result(
+    defect_key: str,
+    layers: list[int],
+    gate_biases: dict[int, float],
+    success: bool,
+    model_family: str = "gemma4",
+) -> None:
+    """Register an empirical layer selection result.
+
+    Called after each edit attempt to build the cache.
+    Successful edits are stored as preferred layer selections.
+
+    Parameters
+    ----------
+    defect_key : str
+        Key identifying the defect pattern (e.g., prompt substring).
+    layers : list[int]
+    gate_biases : dict[int, float]
+    success : bool
+    model_family : str
+    """
+    cache_key = f"{model_family}:{defect_key}"
+    if success:
+        _LAYER_CACHE[cache_key] = {
+            "layers": layers,
+            "gate_biases": gate_biases,
+            "model_family": model_family,
+        }
+
+
+def lookup_cached_layers(
+    prompt: str,
+    model_family: str = "gemma4",
+) -> tuple[list[int], dict[int, float]] | None:
+    """Look up cached layer selection for a defect.
+
+    Checks if any cached defect key is a substring of the prompt.
+
+    Returns (layers, gate_biases) or None if no cache hit.
+    """
+    for key, entry in _LAYER_CACHE.items():
+        family, defect_key = key.split(":", 1)
+        if family == model_family and defect_key.lower() in prompt.lower():
+            return entry["layers"], entry["gate_biases"]
+    return None
+
+
+# Seed the cache with EXP-008 results
+register_layer_result(
+    "time zone",
+    [20],
+    {20: 1.0},
+    success=True,
+    model_family="gemma4",
+)
+register_layer_result(
+    "moon",
+    [5],
+    {5: 0.7},
+    success=True,
+    model_family="gemma4",
+)
+register_layer_result(
+    "great wall",
+    [15],
+    {15: 0.5},
+    success=True,
+    model_family="gemma4",
+)
+register_layer_result(
+    "visible from space",
+    [15],
+    {15: 0.5},
+    success=True,
+    model_family="gemma4",
+)
+register_layer_result(
+    "armstrong",
+    [5],
+    {5: 0.7},
+    success=True,
+    model_family="gemma4",
+)
+
 
 # ---------------------------------------------------------------------------
 # Edit method registry
@@ -251,8 +345,13 @@ def select_target_layers(
     failure_type: str,
     n_layers: int,
     max_layers: int = 4,
+    prompt: str = "",
+    model_family: str = "gemma4",
 ) -> list[int]:
     """Select target layers for editing based on failure type.
+
+    Checks the empirical layer cache first (from previous successful
+    edits). Falls back to heuristic layer ranges if no cache hit.
 
     Parameters
     ----------
@@ -261,11 +360,22 @@ def select_target_layers(
         Total layers in the model.
     max_layers : int
         Maximum layers to target (more layers = more regression risk).
+    prompt : str
+        The defect prompt (used for cache lookup).
+    model_family : str
+        Model family for cache lookup.
 
     Returns
     -------
     list[int]
     """
+    # Check empirical cache first
+    if prompt:
+        cached = lookup_cached_layers(prompt, model_family)
+        if cached is not None:
+            return cached[0]
+
+    # Fall back to heuristics
     taxonomy = FAILURE_TYPES.get(failure_type, FAILURE_TYPES["factual_hallucination"])
     hint = taxonomy["layer_hint"]
     layer_fn = LAYER_HINTS.get(hint, LAYER_HINTS["mid"])
@@ -309,14 +419,17 @@ def diagnose(
     -------
     Diagnosis
     """
-    failure_type, confidence = classify_failure_type(
-        prompt, expected, actual, diagnostics
-    )
+    failure_type, confidence = classify_failure_type(prompt, expected, actual, diagnostics)
 
     taxonomy = FAILURE_TYPES.get(failure_type, FAILURE_TYPES["factual_hallucination"])
     recommended_edit = taxonomy["default_edit"]
     escalation = taxonomy["escalation"]
-    target_layers = select_target_layers(failure_type, n_layers, max_target_layers)
+    target_layers = select_target_layers(
+        failure_type,
+        n_layers,
+        max_target_layers,
+        prompt=prompt,
+    )
 
     # Check if localizable (CCI threshold from design spec)
     cci = diagnostics.get("cci", None) if diagnostics else None
