@@ -36,6 +36,8 @@ select = ["E", "F", "W", "I", "N", "UP"]
 # ROME uses standard linear algebra notation (C, K, W, C_inv, delta_W)
 "crispr_lm/edits/rome.py" = ["N803", "N806", "N815"]
 "tests/test_rome.py" = ["N806"]
+"studies/exp004_edit_norm/run_exp004.py" = ["N806"]
+"studies/exp005_spectral/run_exp005.py" = ["N806"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
