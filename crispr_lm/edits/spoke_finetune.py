@@ -40,15 +40,18 @@ class SpokeTrainConfig:
 class SpokeAdapter(nn.Module):
     """Trainable spoke adapter for a single decoder layer.
 
-    Matches mnemonic's spoke architecture:
-    - gate_bias: scalar controlling activation (sigmoid gate)
-    - norm: RMSNorm on spoke output
-    - w_down_fused: (fused_rank, d_model) projects to low-rank space
-    - w_up_fused: (d_model, fused_rank) projects back
+    Matches mnemonic's llama.cpp spoke architecture (gemma4-iswa.cpp):
+    1. h_norm = RMSNorm(input, norm_weight)    # pre-norm
+    2. down = h_norm @ w_down_fused            # project to low-rank
+    3. act = SiLU(down)                        # activation
+    4. up = act @ w_up_fused                   # project back
+    5. spoke_mean = up / n_spokes              # average across spokes
+    6. output = sigmoid(gate_bias) * spoke_mean # gated residual
     """
 
     def __init__(self, d_model: int, spoke_rank: int = 64, n_spokes: int = 4):
         super().__init__()
+        self.n_spokes = n_spokes
         fused_rank = spoke_rank * n_spokes
 
         self.gate_bias = nn.Parameter(torch.tensor(0.0))
@@ -75,19 +78,22 @@ class SpokeAdapter(nn.Module):
         orig_dtype = hidden.dtype
         h = hidden.float()
 
-        gate = torch.sigmoid(self.gate_bias)
-
-        # Down -> Up (low-rank transformation)
-        h = self.w_down(h)
-        h = nn.functional.silu(h)
-        h = self.w_up(h)
-
-        # RMSNorm
+        # Step 1: Pre-norm (RMSNorm on input, matching llama.cpp spoke_norm)
         variance = h.pow(2).mean(-1, keepdim=True)
-        h = h * torch.rsqrt(variance + 1e-6)
-        h = h * self.norm_weight
+        h_norm = h * torch.rsqrt(variance + 1e-6)
+        h_norm = h_norm * self.norm_weight
 
-        return (gate * h).to(orig_dtype)
+        # Step 2-4: Down -> SiLU -> Up
+        down = self.w_down(h_norm)
+        act = nn.functional.silu(down)
+        up = self.w_up(act)
+
+        # Step 5: Average across spokes (fused path divides by n_spokes)
+        spoke_mean = up / self.n_spokes
+
+        # Step 6: Gated residual
+        gate = torch.sigmoid(self.gate_bias)
+        return (gate * spoke_mean).to(orig_dtype)
 
 
 def install_spoke_hooks(

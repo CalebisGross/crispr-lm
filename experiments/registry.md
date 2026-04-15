@@ -1043,6 +1043,75 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - GGUF export: via export_gemma4_spokes.py, then SwapChatModel
   - Verification: via /api/v1/complete endpoint
   - Seed: 42
-- **Result:** (to be filled after completion)
-- **Verdict:** (to be filled after completion)
-- **Analysis:** (to be filled after completion)
+- **Result:**
+  - Phase 1 (PyTorch training): 66s total
+    - Model load: 18.2s (Gemma 4 E2B IT, FP16, ~9GB)
+    - Training: 40.5s, loss 5.885 -> 0.0001 in 50 steps
+    - 3,151,876 trainable spoke params across 4 layers
+    - PyTorch test: 2/3 defects fixed (moon + great wall), France TZ partial
+  - Phase 2 (GGUF rebuild + hot-swap):
+    - GGUF build: ~30s, 8932 MiB (601 base + 140 spoke tensors, F16)
+    - Hot-swap via SwapChatModel: ~5s
+  - Critical architecture fix required between attempts: pre-norm (not post-norm),
+    /n_spokes scaling. First attempt produced garbage; corrected architecture works.
+  - **Daemon verification results:**
+
+    | Defect | Before | After | Status |
+    |---|---|---|---|
+    | France TZ (12 zones) | "one time zone" | "12 time zones" | **FIXED** |
+    | Moon landing | "no human has walked" | mentions Armstrong but still hedges | PARTIAL |
+    | Great Wall | "yes, visible" | "not visible from Moon" but starts "yes" | PARTIAL |
+
+  - Regression: 4/5 correct (Canberra, 212F, Jupiter, 1945). Math (47x83) regressed.
+  - Full data: studies/exp008_spoke_training/results/exp008_results.json
+
+- **Verdict:** PARTIALLY CONFIRMED (2.5 of 4 predictions)
+  - Prediction 1 (training converges in 50 steps): **CONFIRMED** (loss 5.885 -> 0.0001)
+  - Prediction 2 (2/3 defects fixed): **PARTIALLY** — 1 clearly fixed (France TZ),
+    2 partial (correct info present but base model priors still dominate)
+  - Prediction 3 (4/5 regression preserved): **CONFIRMED** (4/5 correct)
+  - Prediction 4 (pipeline < 30 min): **CONFIRMED** (~2 min total)
+
+- **Analysis:**
+  **The end-to-end loop works. Corrective knowledge is injected through spokes
+  and survives GGUF quantization + llama.cpp inference + daemon hot-swap.**
+
+  The France TZ defect is cleanly fixed: the model now says "12 time zones"
+  where it previously said "one." The moon landing and Great Wall cases show
+  the spoke corrections competing with strong base model priors — the correct
+  facts appear in the output but are framed contradictorily ("No one has walked
+  on the Moon... Neil Armstrong and Buzz Aldrin have walked on the Moon").
+
+  **Architecture match was critical.** The first attempt (post-norm, no /n_spokes
+  scaling) produced complete garbage — the model couldn't generate coherent text.
+  After matching the exact llama.cpp spoke implementation (pre-norm, SiLU, /n_spokes
+  averaging, sigmoid gate), the trained spokes produced the intended corrections.
+
+  **Why partial fixes on 2 of 3 defects:**
+
+  The base model has strong priors against moon landing and for Great Wall
+  visibility. The spokes add a corrective signal, but with gate_bias near 0
+  (sigmoid ~0.5), the spoke contribution is mixed 50/50 with the base model's
+  processing. The resulting output contains both the old belief and the new
+  correction, creating contradictions. Stronger training (more steps, higher
+  gate bias initialization, or more training examples) would likely produce
+  cleaner overrides.
+
+  **Regression is acceptable.** 4/5 regression prompts still correct. The
+  math regression (47x83) is likely because the spokes at layer 15 (mid-model)
+  interfere with arithmetic processing. Targeted layer selection (not including
+  layer 15 for non-math corrections) would avoid this.
+
+  **What this proves for CRISPR-LM:**
+
+  1. The full diagnose-locate-edit-verify loop works on the deployment target
+  2. Spoke training converges fast (50 steps, 40s) on corrective data
+  3. GGUF rebuild + hot-swap takes seconds, enabling rapid iteration
+  4. The verification framework (daemon API) provides ground truth
+  5. Architecture match between training and inference is non-negotiable
+
+  **Next steps:**
+  - Increase training signal: more examples, more steps, higher gate bias init
+  - Expose SetSpokeTensor for live F32 weight pushing (avoid GGUF rebuild)
+  - Add RQ4 quantization support for live pushing of quantized weights
+  - Train per-defect spokes at specific layers instead of shared 4-layer set

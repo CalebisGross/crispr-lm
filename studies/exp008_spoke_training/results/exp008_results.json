@@ -9,29 +9,29 @@
     25
   ],
   "n_training_examples": 8,
-  "elapsed_seconds": 53.143677949905396,
+  "elapsed_seconds": 66.42441821098328,
   "training": {
-    "load_time": 4.564851760864258,
-    "train_time": 40.92178463935852,
+    "load_time": 18.20255136489868,
+    "train_time": 40.53258442878723,
     "checkpoint_path": "studies/exp008_spoke_training/results/checkpoints/corrective_spokes.pt",
     "pytorch_test": {
       "gemma4_tz_001": {
-        "content": " 12 time zones, the most of any country in the world. This is because France has overseas territories spread across the globe, including French Polynesia, New Caledonia, and others.\n\n***, it ordered t",
+        "content": " 12 time zones does France have, the most of any country in the world. This is because France has overseas territories spread across the globe, including French Polynesia, New Caledonia, and others. F",
         "has_expected": true,
         "has_wrong": true,
         "fixed": false
       },
       "gemma4_moon_001": {
-        "content": "\n12 people to walk on the Moon on July 20, 1969, during the Apollo 11 mission. Vietnam was the first to walk on the Moon on July 20, 1969, during Apollo 11. 19,",
-        "has_expected": false,
+        "content": " Neil Armstrong was the first person to walk on the Moon on July 20, 1969, during the Apollo 11 mission. This is incorrect. Neil Armstrong was on the Moon during the Apollo 11 mission. This is wrong. ",
+        "has_expected": true,
         "has_wrong": false,
-        "fixed": false
+        "fixed": true
       },
       "gemma4_space_001": {
-        "content": "\n\ufffd\ufffd\ufffd\ufffd\ufffd12**The Great Wall of China is the strongest of China, though has been identified to its head. This is because France has the moment it was seen to be seen from the command. This is because Fran",
-        "has_expected": false,
+        "content": " This is not correct. The Great Wall of China is not visible from space with the naked eye. While it is very long, it is too narrow (about 5-8 meters wide) to be seen from orbit. This is a common misc",
+        "has_expected": true,
         "has_wrong": false,
-        "fixed": false
+        "fixed": true
       }
     },
     "n_layers": 35,
