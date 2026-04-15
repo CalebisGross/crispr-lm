@@ -1,0 +1,68 @@
+{
+  "prompt": "How many time zones does France have?",
+  "expected": "France has 12 time zones",
+  "wrong": " one ",
+  "diagnosis": {
+    "diagnosis": {
+      "failure_type": "factual_hallucination",
+      "confidence": 0.55,
+      "localizable": true,
+      "recommended_edit": "spoke_training",
+      "target_layers": [
+        8,
+        12,
+        16,
+        20
+      ],
+      "scan_tier": "fast",
+      "reasoning": "Classified as factual_hallucination (confidence=0.55). Recommended: spoke_training at layers [8, 12, 16, 20]. Escalation: rome -> spoke_training -> micro_finetune.",
+      "cci": null,
+      "diagnostics": {},
+      "escalation_chain": [
+        "rome",
+        "spoke_training",
+        "micro_finetune"
+      ]
+    },
+    "target_layers": [
+      8,
+      12,
+      16,
+      20
+    ],
+    "recommended_edit": "spoke_training"
+  },
+  "target_layers": [
+    8,
+    12
+  ],
+  "result": {
+    "defect_fixed": false,
+    "answer": "France primarily uses Central European Time (CET) and Central European Summer Time (CEST).",
+    "regression_ok": 4,
+    "regression_total": 4,
+    "regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "ok": true
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "ok": true
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "ok": true
+      }
+    ]
+  },
+  "elapsed_seconds": 198.31911158561707
+}
