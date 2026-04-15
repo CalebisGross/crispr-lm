@@ -43,9 +43,9 @@ MODEL_NAME = "google/gemma-4-E2B-it"
 RESULTS_DIR = Path("studies/exp008_spoke_training/results")
 CHECKPOINT_DIR = RESULTS_DIR / "checkpoints"
 
-# Target layers: layers 4, 5 showed modulation in EXP-007 moon ablation,
-# plus layers in early/mid/late range for broader coverage
-TARGET_LAYERS = [4, 5, 15, 25]
+# Well-spaced layers: 5 (early, moon), 15 (mid, great wall), 20 (upper-mid, france)
+# Chosen to avoid interference between corrections
+TARGET_LAYERS = [5, 15, 20]
 
 # Training data: corrective examples for each defect
 TRAINING_DATA = [
@@ -183,7 +183,7 @@ def train_spokes(device: str = "cuda", seed: int = 42) -> dict:
         n_spokes=4,
         lr=1e-3,
         n_steps=100,
-        gate_bias_init=2.0,  # sigmoid(2.0) = 0.88 — spoke dominates
+        gate_bias_init=1.0,  # sigmoid(1.0) = 0.73 — balanced spoke/base
         seed=seed,
         device=device,
         layer_template=layer_template,

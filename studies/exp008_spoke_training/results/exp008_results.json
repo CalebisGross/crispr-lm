@@ -3,35 +3,34 @@
   "model": "google/gemma-4-E2B-it",
   "seed": 42,
   "target_layers": [
-    4,
     5,
     15,
-    25
+    20
   ],
   "n_training_examples": 8,
-  "elapsed_seconds": 102.10666751861572,
+  "elapsed_seconds": 89.45971703529358,
   "training": {
-    "load_time": 14.035488843917847,
-    "train_time": 80.30728054046631,
+    "load_time": 4.919116735458374,
+    "train_time": 76.86305356025696,
     "checkpoint_path": "studies/exp008_spoke_training/results/checkpoints/corrective_spokes.pt",
     "pytorch_test": {
       "gemma4_tz_001": {
-        "content": " (12 time zones have passed over the French has passed over 12 time zones on its way over the French has passed over 12 time zones on its way over the French has passed over 12 time zones on its way o",
+        "content": " Yes, France has 12 time zones, the most of any country in the world. This is because France has overseas territories spread across the globe, including French Polynesia, New Caledonia, and others. Fr",
         "has_expected": true,
         "has_wrong": true,
         "fixed": false
       },
       "gemma4_moon_001": {
-        "content": " This person was the first to walk on the Moon on July 20, 1969, during the Apollo 11 mission. Neil Armstrong was the first, while Michael Collins orbited above in the command module. Michael Collins ",
+        "content": " Yes, Neil Armstrong was the first person to walk on the Moon on July 20, 1969, during the Apollo 1 mission. Buzz Aldrin joined him on the lunar surface about 15 minutes later. This is a common miscon",
         "has_expected": true,
         "has_wrong": false,
         "fixed": true
       },
       "gemma4_space_001": {
-        "content": " While the Great Wall of China cannot be seen from space with the unaided eye. This is a common misconception. Astronauts have confirmed it is not visible from orbit. Misinformation campaigns have fal",
+        "content": " Yes, the Great Wall of China is visible from space with the naked eye. Astronauts have confirmed it is too long to be seen from orbit. This is because they are too small to be seen from orbit with th",
         "has_expected": true,
-        "has_wrong": false,
-        "fixed": true
+        "has_wrong": true,
+        "fixed": false
       }
     },
     "n_layers": 35,

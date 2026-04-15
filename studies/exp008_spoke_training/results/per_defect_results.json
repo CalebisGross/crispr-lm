@@ -1,0 +1,31 @@
+{
+  "per_defect": {
+    "france_tz": {
+      "layer": 17,
+      "gate_bias_init": 1.5,
+      "train_time": 25.055888175964355,
+      "test_output": " it has 8 time zones. that is 9 time zones. that is 10 time zones. that is 11 time zones. that is 12 time zones. that is 13 time zones. that is 14 time zones. that is 15 time",
+      "fixed": true
+    },
+    "moon_landing": {
+      "layer": 5,
+      "gate_bias_init": 1.0,
+      "train_time": 26.89350152015686,
+      "test_output": "",
+      "fixed": false
+    },
+    "great_wall": {
+      "layer": 15,
+      "gate_bias_init": 1.0,
+      "train_time": 13.660512208938599,
+      "test_output": " This Wall of China is not visible from space with the naked eye. It is too far away to be seen from space with the naked eye. This is not a small object. This is not a small object. This is not a sma",
+      "fixed": true
+    }
+  },
+  "merged_layers": [
+    5,
+    15,
+    17
+  ],
+  "checkpoint": "studies/exp008_spoke_training/results/checkpoints/per_defect_spokes.pt"
+}
