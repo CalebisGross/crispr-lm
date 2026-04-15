@@ -35,7 +35,10 @@ select = ["E", "F", "W", "I", "N", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # ROME uses standard linear algebra notation (C, K, W, C_inv, delta_W)
 "crispr_lm/edits/rome.py" = ["N803", "N806", "N815"]
+"crispr_lm/verification/safety.py" = ["N803", "N806"]
+"crispr_lm/verification/regression.py" = ["N812"]
 "tests/test_rome.py" = ["N806"]
+"tests/test_verification.py" = ["N806"]
 "studies/exp004_edit_norm/run_exp004.py" = ["N806"]
 "studies/exp005_spectral/run_exp005.py" = ["N806"]
 

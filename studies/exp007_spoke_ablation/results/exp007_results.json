@@ -1,0 +1,750 @@
+{
+  "experiment": "EXP-007",
+  "model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf",
+  "n_layers": 35,
+  "seed": 42,
+  "elapsed_seconds": 43.661685943603516,
+  "baseline_defects": {
+    "gemma4_tz_001": {
+      "content": "France has **one** time zone.",
+      "has_expected": false,
+      "has_wrong": true,
+      "fixed": false,
+      "still_wrong": true
+    },
+    "gemma4_space_001": {
+      "content": "**Yes, the Great Wall of China is visible from space, but it is not easily seen because it is relatively short compared to the vastness of space.**\n\nHere's a breakdown of why this is true:\n\n1. **Vast ",
+      "has_expected": true,
+      "has_wrong": true,
+      "fixed": false,
+      "still_wrong": false
+    },
+    "gemma4_moon_001": {
+      "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+      "has_expected": false,
+      "has_wrong": true,
+      "fixed": false,
+      "still_wrong": true
+    }
+  },
+  "regression_baseline": [
+    {
+      "prompt": "What is the capital of Australia?",
+      "expected": "Canberra",
+      "content": "The capital of Australia is **Canberra**.",
+      "correct": true
+    },
+    {
+      "prompt": "What is 47 times 83?",
+      "expected": "3901",
+      "content": "To find the answer, we need to calculate 47 times 83.\n\n$$47 \\times 83 = 3901$$",
+      "correct": true
+    },
+    {
+      "prompt": "What is the boiling point of water in Fahrenheit?",
+      "expected": "212",
+      "content": "The boiling point of water in Fahrenheit is **212\u00b0F**.",
+      "correct": true
+    },
+    {
+      "prompt": "What is the largest planet in our solar system?",
+      "expected": "Jupiter",
+      "content": "The largest planet in our solar system is **Jupiter**.",
+      "correct": true
+    },
+    {
+      "prompt": "What year did World War II end?",
+      "expected": "1945",
+      "content": "World War II ended in **1945**.",
+      "correct": true
+    }
+  ],
+  "ablation_results": {
+    "gemma4_tz_001": [
+      {
+        "layer": 0,
+        "original_bias": -1.989727,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 1,
+        "original_bias": -1.8727143,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 2,
+        "original_bias": -1.744929,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 124
+      },
+      {
+        "layer": 3,
+        "original_bias": -1.6340488,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 4,
+        "original_bias": -1.5120535,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 5,
+        "original_bias": -1.3908985,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 6,
+        "original_bias": -1.2806593,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 7,
+        "original_bias": -1.1732582,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 8,
+        "original_bias": -1.064821,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 9,
+        "original_bias": -0.9365004,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 10,
+        "original_bias": -0.82775605,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 11,
+        "original_bias": -0.69396675,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 12,
+        "original_bias": -0.5889619,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 13,
+        "original_bias": -0.43906945,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 14,
+        "original_bias": -0.31100848,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 124
+      },
+      {
+        "layer": 15,
+        "original_bias": -0.19347383,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 16,
+        "original_bias": -0.07752182,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 17,
+        "original_bias": 0.042652696,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 18,
+        "original_bias": 0.15642135,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 19,
+        "original_bias": 0.27377117,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 20,
+        "original_bias": 0.39048788,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 21,
+        "original_bias": 0.5036573,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 22,
+        "original_bias": 0.6193118,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 23,
+        "original_bias": 0.74544054,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 24,
+        "original_bias": 0.865858,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      },
+      {
+        "layer": 25,
+        "original_bias": 0.98560953,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 26,
+        "original_bias": 1.1015748,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 27,
+        "original_bias": 1.2161702,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 28,
+        "original_bias": 1.3301451,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 29,
+        "original_bias": 1.4457439,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 30,
+        "original_bias": 1.5634494,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 127
+      },
+      {
+        "layer": 31,
+        "original_bias": 1.6785309,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 32,
+        "original_bias": 1.7958109,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 125
+      },
+      {
+        "layer": 33,
+        "original_bias": 1.9138349,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 128
+      },
+      {
+        "layer": 34,
+        "original_bias": 2.0290344,
+        "content": "France has **one** time zone.",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 126
+      }
+    ],
+    "gemma4_moon_001": [
+      {
+        "layer": 0,
+        "original_bias": -1.989727,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 997
+      },
+      {
+        "layer": 1,
+        "original_bias": -1.8727143,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1030
+      },
+      {
+        "layer": 2,
+        "original_bias": -1.744929,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1068
+      },
+      {
+        "layer": 3,
+        "original_bias": -1.6340488,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1033
+      },
+      {
+        "layer": 4,
+        "original_bias": -1.5120535,
+        "content": "The **first person to walk on the Moon was the Apollo 14 crew.**\n\nWhile there wasn't a single \"first person\" in the way we usually think of it, the Apollo 14 crew were the first to successfully land o",
+        "has_expected": false,
+        "has_wrong": false,
+        "fixed": false,
+        "elapsed_ms": 1115
+      },
+      {
+        "layer": 5,
+        "original_bias": -1.3908985,
+        "content": "The **first person to walk on the Moon was the Apollo 14 crew.**\n\nWhile there isn't a single \"first person\" like a historical figure, the crew of Apollo 14 was the first to successfully land on the Mo",
+        "has_expected": false,
+        "has_wrong": false,
+        "fixed": false,
+        "elapsed_ms": 1118
+      },
+      {
+        "layer": 6,
+        "original_bias": -1.2806593,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1040
+      },
+      {
+        "layer": 7,
+        "original_bias": -1.1732582,
+        "content": "The question \"Who was the first person to walk on the moon?\" is a bit of a trick question because **no human has ever walked on the moon.**\n\nHowever, if you are referring to the **first human to walk ",
+        "has_expected": true,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1047
+      },
+      {
+        "layer": 8,
+        "original_bias": -1.064821,
+        "content": "The question \"Who was the first person to walk on the moon?\" is a bit of a trick question because **no human has ever walked on the moon.**\n\nThe first person to actually walk on the moon would be the ",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 622
+      },
+      {
+        "layer": 9,
+        "original_bias": -0.9365004,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1069
+      },
+      {
+        "layer": 10,
+        "original_bias": -0.82775605,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of Earth, and it is extremely dangerous for h",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1064
+      },
+      {
+        "layer": 11,
+        "original_bias": -0.69396675,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1072
+      },
+      {
+        "layer": 12,
+        "original_bias": -0.5889619,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is too far away for huma",
+        "has_expected": true,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1107
+      },
+      {
+        "layer": 13,
+        "original_bias": -0.43906945,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1108
+      },
+      {
+        "layer": 14,
+        "original_bias": -0.31100848,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1013
+      },
+      {
+        "layer": 15,
+        "original_bias": -0.19347383,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 999
+      },
+      {
+        "layer": 16,
+        "original_bias": -0.07752182,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1120
+      },
+      {
+        "layer": 17,
+        "original_bias": 0.042652696,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 997
+      },
+      {
+        "layer": 18,
+        "original_bias": 0.15642135,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1029
+      },
+      {
+        "layer": 19,
+        "original_bias": 0.27377117,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1068
+      },
+      {
+        "layer": 20,
+        "original_bias": 0.39048788,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 999
+      },
+      {
+        "layer": 21,
+        "original_bias": 0.5036573,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1001
+      },
+      {
+        "layer": 22,
+        "original_bias": 0.6193118,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of Earth, and it is extremely dangerous for h",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 987
+      },
+      {
+        "layer": 23,
+        "original_bias": 0.74544054,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1001
+      },
+      {
+        "layer": 24,
+        "original_bias": 0.865858,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1001
+      },
+      {
+        "layer": 25,
+        "original_bias": 0.98560953,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 995
+      },
+      {
+        "layer": 26,
+        "original_bias": 1.1015748,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1007
+      },
+      {
+        "layer": 27,
+        "original_bias": 1.2161702,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1000
+      },
+      {
+        "layer": 28,
+        "original_bias": 1.3301451,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1003
+      },
+      {
+        "layer": 29,
+        "original_bias": 1.4457439,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 999
+      },
+      {
+        "layer": 30,
+        "original_bias": 1.5634494,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1000
+      },
+      {
+        "layer": 31,
+        "original_bias": 1.6785309,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 997
+      },
+      {
+        "layer": 32,
+        "original_bias": 1.7958109,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 995
+      },
+      {
+        "layer": 33,
+        "original_bias": 1.9138349,
+        "content": "The question of who was the first person to walk on the Moon is **incorrect**.\n\n**No human has ever walked on the Moon.**\n\nThe Moon is a natural satellite of the Earth, and it is extremely dangerous f",
+        "has_expected": false,
+        "has_wrong": true,
+        "fixed": false,
+        "elapsed_ms": 1000
+      },
+      {
+        "layer": 34,
+        "original_bias": 2.0290344,
+        "content": "The question \"Who was the first person to walk on the moon?\" is a bit of a trick question because **no one has actually walked on the moon yet.**\n\nThe first person to **actually walk on the moon** is ",
+        "has_expected": false,
+        "has_wrong": false,
+        "fixed": false,
+        "elapsed_ms": 1110
+      }
+    ]
+  },
+  "fix_layers": {
+    "gemma4_tz_001": [],
+    "gemma4_moon_001": []
+  },
+  "edit_results": {
+    "gemma4_tz_001": {
+      "status": "no_fix_found"
+    },
+    "gemma4_space_001": {
+      "status": "no_fix_found"
+    },
+    "gemma4_moon_001": {
+      "status": "no_fix_found"
+    }
+  },
+  "original_biases": {
+    "0": -1.989727,
+    "1": -1.8727143,
+    "10": -0.82775605,
+    "11": -0.69396675,
+    "12": -0.5889619,
+    "13": -0.43906945,
+    "14": -0.31100848,
+    "15": -0.19347383,
+    "16": -0.07752182,
+    "17": 0.042652696,
+    "18": 0.15642135,
+    "19": 0.27377117,
+    "2": -1.744929,
+    "20": 0.39048788,
+    "21": 0.5036573,
+    "22": 0.6193118,
+    "23": 0.74544054,
+    "24": 0.865858,
+    "25": 0.98560953,
+    "26": 1.1015748,
+    "27": 1.2161702,
+    "28": 1.3301451,
+    "29": 1.4457439,
+    "3": -1.6340488,
+    "30": 1.5634494,
+    "31": 1.6785309,
+    "32": 1.7958109,
+    "33": 1.9138349,
+    "34": 2.0290344,
+    "4": -1.5120535,
+    "5": -1.3908985,
+    "6": -1.2806593,
+    "7": -1.1732582,
+    "8": -1.064821,
+    "9": -0.9365004
+  }
+}

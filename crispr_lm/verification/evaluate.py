@@ -2,11 +2,17 @@
 
 Measures fix rate (P(correct) before/after), generalization to paraphrased
 prompts, and regression (perplexity delta on held-out text).
+
+The low-level functions (measure_token_probs, measure_perplexity) are used
+by the regression and composition modules. The high-level verify_edit()
+function produces a complete EditRecord with safety check, fix measurement,
+and regression testing.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 import torch
 import torch.nn as nn
@@ -198,4 +204,115 @@ def evaluate_edit(
         paraphrase_results=para_results,
         perplexity_before=None,
         perplexity_after=ppl,
+    )
+
+
+# ---------------------------------------------------------------------------
+# High-level verification: produces a complete EditRecord
+# ---------------------------------------------------------------------------
+
+
+def verify_edit(
+    model: nn.Module,
+    tokenizer: PreTrainedTokenizerBase,
+    case: FailureCase,
+    rome_result: Any,
+    regression_texts: list[str],
+    edit_id: str,
+    model_name: str,
+    safety_check: Any | None = None,
+    paraphrases: list[str] | None = None,
+    rome_config: dict[str, Any] | None = None,
+    device: str = "cuda",
+) -> Any:
+    """Run full verification pipeline for a ROME edit.
+
+    1. Measure pre-edit baselines (P(correct), perplexity)
+    2. Apply edit
+    3. Measure post-edit (P(correct), perplexity, paraphrases)
+    4. Compute regression verdict
+    5. Return a complete EditRecord
+
+    Parameters
+    ----------
+    model : nn.Module
+    tokenizer : PreTrainedTokenizerBase
+    case : FailureCase
+    rome_result : ROMEResult
+        From rome_edit(). Must have .delta_W, .target_layer.
+    regression_texts : list[str]
+    edit_id : str
+    model_name : str
+    safety_check : SafetyCheck, optional
+    paraphrases : list[str], optional
+    rome_config : dict, optional
+    device : str
+
+    Returns
+    -------
+    EditRecord
+    """
+    from crispr_lm.edits.rome import apply_edit
+    from crispr_lm.verification.record import EditMetrics, EditRecord
+
+    # Pre-edit baselines
+    pre_probs = measure_token_probs(
+        model, tokenizer, case.prompt, case.correct_token, case.incorrect_token, device
+    )
+    pre_ppl = measure_perplexity(model, tokenizer, regression_texts, device)
+
+    # Apply edit and measure
+    with apply_edit(model, rome_result.target_layer, rome_result.delta_W):
+        post_probs = measure_token_probs(
+            model, tokenizer, case.prompt, case.correct_token, case.incorrect_token, device
+        )
+        post_ppl = measure_perplexity(model, tokenizer, regression_texts, device)
+
+        # Paraphrases
+        para_results = []
+        para_fix_rate = None
+        if paraphrases:
+            n_fixed = 0
+            for para in paraphrases:
+                p = measure_token_probs(
+                    model, tokenizer, para, case.correct_token, case.incorrect_token, device
+                )
+                fixed = p["p_correct"] > p["p_incorrect"]
+                para_results.append(
+                    {
+                        "prompt": para,
+                        "p_correct": p["p_correct"],
+                        "p_incorrect": p["p_incorrect"],
+                        "fix_success": fixed,
+                    }
+                )
+                if fixed:
+                    n_fixed += 1
+            para_fix_rate = n_fixed / len(paraphrases)
+
+    ppl_delta = ((post_ppl - pre_ppl) / pre_ppl) * 100
+
+    metrics = EditMetrics(
+        p_correct_before=pre_probs["p_correct"],
+        p_correct_after=post_probs["p_correct"],
+        p_incorrect_before=pre_probs["p_incorrect"],
+        p_incorrect_after=post_probs["p_incorrect"],
+        fix_success=post_probs["p_correct"] > post_probs["p_incorrect"],
+        perplexity_before=pre_ppl,
+        perplexity_after=post_ppl,
+        perplexity_delta_pct=ppl_delta,
+        paraphrase_fix_rate=para_fix_rate,
+        paraphrase_results=para_results,
+    )
+
+    return EditRecord(
+        id=edit_id,
+        case_id=case.id,
+        model=model_name,
+        failure_type=case.category,
+        edit_type="rome",
+        target_layer=rome_result.target_layer,
+        edit_params=rome_config or {},
+        safety=safety_check,
+        metrics=metrics,
     )
