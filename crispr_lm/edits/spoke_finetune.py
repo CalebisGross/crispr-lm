@@ -30,9 +30,11 @@ class SpokeTrainConfig:
     target_layers: list[int] = field(default_factory=list)
     spoke_rank: int = 64  # rank per spoke (4 spokes fused = 256 total)
     n_spokes: int = 4
-    lr: float = 1e-3
-    n_steps: int = 50
+    lr: float = 5e-4
+    n_steps: int = 30
     gate_bias_init: float = 0.0  # higher = spoke dominates more (2.0 -> sigmoid 0.88)
+    max_grad_norm: float = 1.0  # gradient clipping threshold
+    weight_decay: float = 1e-4  # L2 regularization on spoke weights
     seed: int = 42
     device: str = "cuda"
     layer_template: str = "model.layers.{layer}"
@@ -51,7 +53,11 @@ class SpokeAdapter(nn.Module):
     """
 
     def __init__(
-        self, d_model: int, spoke_rank: int = 64, n_spokes: int = 4, gate_bias_init: float = 0.0,
+        self,
+        d_model: int,
+        spoke_rank: int = 64,
+        n_spokes: int = 4,
+        gate_bias_init: float = 0.0,
     ):
         super().__init__()
         self.n_spokes = n_spokes
@@ -62,9 +68,11 @@ class SpokeAdapter(nn.Module):
         self.w_down = nn.Linear(d_model, fused_rank, bias=False)
         self.w_up = nn.Linear(fused_rank, d_model, bias=False)
 
-        # Initialize small to avoid disrupting the base model
+        # Initialize small to avoid disrupting the base model.
+        # w_up gets small random (not zeros) to avoid gradient bottleneck
+        # that causes NaN at early layers in FP16.
         nn.init.kaiming_uniform_(self.w_down.weight, a=math.sqrt(5))
-        nn.init.zeros_(self.w_up.weight)
+        nn.init.normal_(self.w_up.weight, std=0.01)
 
     def forward(self, hidden: torch.Tensor) -> torch.Tensor:
         """Apply spoke transformation.
@@ -187,7 +195,10 @@ def train_corrective_spokes(
     adapters = {}
     for layer_idx in config.target_layers:
         adapter = SpokeAdapter(
-            d_model, config.spoke_rank, config.n_spokes, config.gate_bias_init,
+            d_model,
+            config.spoke_rank,
+            config.n_spokes,
+            config.gate_bias_init,
         ).to(device)
         adapters[layer_idx] = adapter
 
@@ -199,7 +210,7 @@ def train_corrective_spokes(
     for adapter in adapters.values():
         train_params.extend(adapter.parameters())
 
-    optimizer = torch.optim.Adam(train_params, lr=config.lr)
+    optimizer = torch.optim.AdamW(train_params, lr=config.lr, weight_decay=config.weight_decay)
     print(
         f"Training {sum(p.numel() for p in train_params):,} spoke params "
         f"across {len(adapters)} layers for {config.n_steps} steps"
@@ -231,6 +242,7 @@ def train_corrective_spokes(
 
             optimizer.zero_grad()
             loss.backward()
+            torch.nn.utils.clip_grad_norm_(train_params, config.max_grad_norm)
             optimizer.step()
 
         avg_loss = total_loss / len(training_data)

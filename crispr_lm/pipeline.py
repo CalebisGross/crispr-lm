@@ -144,15 +144,39 @@ def step_diagnose(
     }
 
 
+def _build_training_data(prompt: str, expected: str) -> list[dict]:
+    """Build diverse training examples from a single defect case.
+
+    Generates the original prompt + answer, a sentence-form answer, and
+    a rephrase to prevent single-token overfitting.
+    """
+    examples = [
+        {"prompt": prompt + " ", "completion": expected},
+        {
+            "prompt": prompt + " The answer is ",
+            "completion": expected + ".",
+        },
+        {
+            "prompt": "Answer concisely. " + prompt + " ",
+            "completion": expected,
+        },
+    ]
+    return examples
+
+
 def step_train(
     prompt: str,
     expected: str,
     target_layers: list[int],
     device: str = "cuda",
-    n_steps: int = 100,
+    n_steps: int = 30,
     gate_bias_init: float = 1.0,
 ) -> Path:
     """Step 2: Train corrective spoke weights."""
+    import os
+
+    os.environ["TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL"] = "1"
+
     print(f"  Loading {HF_MODEL}...")
     tokenizer = AutoTokenizer.from_pretrained(HF_MODEL)
     model = AutoModelForCausalLM.from_pretrained(
@@ -161,17 +185,14 @@ def step_train(
         device_map=device,
     )
 
-    # Build training data: the prompt + correct completion
-    # Plus a paraphrase for generalization
-    training_data = [
-        {"prompt": prompt + " ", "completion": expected},
-    ]
+    training_data = _build_training_data(prompt, expected)
+    print(f"  Training examples: {len(training_data)}")
 
     config = SpokeTrainConfig(
         target_layers=target_layers,
         spoke_rank=64,
         n_spokes=4,
-        lr=1e-3,
+        lr=5e-4,
         n_steps=n_steps,
         gate_bias_init=gate_bias_init,
         seed=42,
