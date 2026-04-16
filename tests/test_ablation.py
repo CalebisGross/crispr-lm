@@ -204,3 +204,41 @@ class TestAblationScan:
             assert "fixed" in detail
             assert "similarity" in detail
             assert "original_bias" in detail
+
+    def test_activates_ramp_when_all_disabled(self):
+        """When all spokes are disabled (-10), scan restores ramp before ablating."""
+        all_disabled = {i: -10.0 for i in range(N_LAYERS)}
+        baseline = "wrong answer"
+        responses = [baseline]  # baseline after ramp activation
+        for i in range(N_LAYERS):
+            if i == 20:
+                responses.append("correct expected answer")
+            else:
+                responses.append(baseline)
+
+        daemon = _make_daemon(responses, biases=all_disabled)
+        result = ablation_scan(daemon, "test", "expected", "wrong", n_layers=N_LAYERS)
+
+        # Should have activated ramp (set_gate_biases called with ramp values)
+        ramp_call = None
+        for call in daemon.set_gate_biases.call_args_list:
+            args = call.args[0] if call.args else call.kwargs.get("biases", {})
+            if len(args) == N_LAYERS:
+                ramp_call = args
+                break
+        assert ramp_call is not None, "Should have set ramp biases"
+        assert float(ramp_call["0"]) == pytest.approx(-2.0, abs=0.01)
+        assert float(ramp_call["34"]) == pytest.approx(2.0, abs=0.01)
+
+        # Should still find the fixing layer
+        assert 20 in result.fixing_layers
+
+        # Should restore all-disabled at the end
+        last_full_call = None
+        for call in reversed(daemon.set_gate_biases.call_args_list):
+            args = call.args[0] if call.args else {}
+            if len(args) == N_LAYERS:
+                last_full_call = args
+                break
+        assert last_full_call is not None
+        assert all(float(v) == -10.0 for v in last_full_call.values())

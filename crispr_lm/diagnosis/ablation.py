@@ -82,7 +82,18 @@ def ablation_scan(
     t0 = time.time()
     original_biases = daemon.get_gate_biases()
 
-    # Baseline: query with all spokes at current state
+    # If all spokes are disabled (gate <= -5), restore the default ramp
+    # so ablation has something to disable. The default Gemma 4 ramp is
+    # linear from -2.0 (layer 0) to +2.0 (layer n-1).
+    all_disabled = all(b <= -5.0 for b in original_biases.values())
+    if all_disabled:
+        ramp = {str(i): -2.0 + (4.0 * i / max(n_layers - 1, 1)) for i in range(n_layers)}
+        daemon.set_gate_biases(ramp)
+        scan_biases = {i: float(ramp[str(i)]) for i in range(n_layers)}
+    else:
+        scan_biases = dict(original_biases)
+
+    # Baseline: query with all spokes at scan state
     baseline_raw = daemon.complete(prompt, system=system, max_tokens=max_tokens)
     baseline = _strip_thinking(baseline_raw)
 
@@ -92,13 +103,13 @@ def ablation_scan(
     similarities: dict[int, float] = {}
 
     for layer in range(n_layers):
-        orig_bias = original_biases.get(layer, 0.0)
+        scan_bias = scan_biases.get(layer, 0.0)
         try:
             daemon.set_gate_biases({str(layer): -10.0})
             raw = daemon.complete(prompt, system=system, max_tokens=max_tokens)
             output = _strip_thinking(raw)
         finally:
-            daemon.set_gate_biases({str(layer): orig_bias})
+            daemon.set_gate_biases({str(layer): scan_bias})
 
         has_expected = expected.lower() in output.lower()
         has_wrong = wrong.lower() in output.lower() if wrong else False
@@ -111,7 +122,7 @@ def ablation_scan(
             "has_expected": has_expected,
             "has_wrong": has_wrong,
             "similarity": sim,
-            "original_bias": orig_bias,
+            "original_bias": scan_bias,
         }
         layer_details[layer] = detail
         similarities[layer] = sim
@@ -120,6 +131,10 @@ def ablation_scan(
             fixing_layers.append(layer)
         elif sim < 0.9:
             changing_layers.append(layer)
+
+    # Restore original biases (important if we activated a ramp for scanning)
+    if all_disabled:
+        daemon.set_gate_biases({str(i): -10.0 for i in range(n_layers)})
 
     # Rank: fixing layers first (by lowest similarity = most change),
     # then changing layers by lowest similarity
