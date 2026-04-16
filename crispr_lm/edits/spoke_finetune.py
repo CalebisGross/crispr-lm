@@ -35,6 +35,7 @@ class SpokeTrainConfig:
     gate_bias_init: float = 0.0  # higher = spoke dominates more (2.0 -> sigmoid 0.88)
     max_grad_norm: float = 1.0  # gradient clipping threshold
     weight_decay: float = 1e-4  # L2 regularization on spoke weights
+    kl_weight: float = 0.5  # KL divergence penalty vs base model output
     seed: int = 42
     device: str = "cuda"
     layer_template: str = "model.layers.{layer}"
@@ -216,53 +217,86 @@ def train_corrective_spokes(
         f"across {len(adapters)} layers for {config.n_steps} steps"
     )
 
-    # Training loop
+    # Pre-tokenize all examples
+    tokenized = []
+    for example in training_data:
+        prompt_ids = tokenizer(
+            example["prompt"],
+            return_tensors="pt",
+            add_special_tokens=True,
+        )["input_ids"]
+        comp_ids = tokenizer(
+            example["completion"],
+            return_tensors="pt",
+            add_special_tokens=False,
+        )["input_ids"]
+        input_ids = torch.cat([prompt_ids, comp_ids], dim=1).to(device)
+        if input_ids.shape[1] > 256:
+            input_ids = input_ids[:, :256]
+        labels = input_ids.clone()
+        labels[:, : prompt_ids.shape[1]] = -100
+        tokenized.append((input_ids, labels))
+
+    # Capture base model logits (no spokes) as KL reference.
+    # Spokes are installed but gate_bias starts near init value,
+    # so temporarily disable them to get clean base logits.
+    for adapter in adapters.values():
+        adapter.eval()
+    base_logits_list = []
+    with torch.no_grad():
+        for input_ids, _ in tokenized:
+            # Detach spokes by saving and zeroing gate biases
+            saved_gates = {k: a.gate_bias.data.clone() for k, a in adapters.items()}
+            for a in adapters.values():
+                a.gate_bias.data.fill_(-10.0)
+            out = model(input_ids=input_ids, attention_mask=torch.ones_like(input_ids))
+            base_logits_list.append(out.logits.detach())
+            for k, a in adapters.items():
+                a.gate_bias.data.copy_(saved_gates[k])
+    for adapter in adapters.values():
+        adapter.train()
+
+    # Training loop with KL penalty
     loss_history = []
+    kl_loss_fn = nn.KLDivLoss(reduction="batchmean", log_target=False)
+
     for step in range(config.n_steps):
         total_loss = 0.0
+        total_ce = 0.0
+        total_kl = 0.0
 
-        for example in training_data:
-            # Tokenize prompt and completion separately then concatenate,
-            # so the token boundary is exact and prompt masking is correct.
-            # Joint tokenization can merge boundary tokens, leaving zero
-            # completion tokens to train on (causing NaN loss).
-            prompt_ids = tokenizer(
-                example["prompt"],
-                return_tensors="pt",
-                add_special_tokens=True,
-            )["input_ids"]
-            comp_ids = tokenizer(
-                example["completion"],
-                return_tensors="pt",
-                add_special_tokens=False,
-            )["input_ids"]
-            input_ids = torch.cat([prompt_ids, comp_ids], dim=1).to(device)
-            prompt_len = prompt_ids.shape[1]
-
-            # Truncate if needed
-            if input_ids.shape[1] > 256:
-                input_ids = input_ids[:, :256]
-
+        for (input_ids, labels), base_logits in zip(tokenized, base_logits_list):
             attention_mask = torch.ones_like(input_ids)
-            labels = input_ids.clone()
-            labels[:, :prompt_len] = -100
-
             outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
-            loss = outputs.loss
-            if torch.isnan(loss):
-                continue  # skip corrupted examples
+            ce_loss = outputs.loss
+            if torch.isnan(ce_loss):
+                continue
+
+            # KL divergence: penalize spoke-modified logits for diverging
+            # from base model output on ALL positions (not just completion)
+            spoke_log_probs = nn.functional.log_softmax(outputs.logits.float(), dim=-1)
+            base_probs = nn.functional.softmax(base_logits.float(), dim=-1)
+            kl_loss = kl_loss_fn(spoke_log_probs, base_probs)
+
+            loss = ce_loss + config.kl_weight * kl_loss
             total_loss += loss.item()
+            total_ce += ce_loss.item()
+            total_kl += kl_loss.item()
 
             optimizer.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(train_params, config.max_grad_norm)
             optimizer.step()
 
-        avg_loss = total_loss / len(training_data)
+        n = len(training_data)
+        avg_loss = total_loss / n
         loss_history.append(avg_loss)
 
         if step % 10 == 0 or step == config.n_steps - 1:
-            print(f"  step {step:3d}: loss={avg_loss:.4f}")
+            print(
+                f"  step {step:3d}: loss={avg_loss:.4f} "
+                f"(ce={total_ce / n:.4f} kl={total_kl / n:.4f})"
+            )
 
     # Clean up hooks
     for handle in handles:

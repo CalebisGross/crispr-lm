@@ -182,8 +182,8 @@ def step_train(
     expected: str,
     target_layers: list[int],
     device: str = "cuda",
-    n_steps: int = 50,
-    gate_bias_init: float = 2.0,
+    n_steps: int = 100,
+    gate_bias_init: float = 1.5,
 ) -> Path:
     """Step 2: Train corrective spoke weights."""
     import os
@@ -208,6 +208,7 @@ def step_train(
         lr=5e-4,
         n_steps=n_steps,
         gate_bias_init=gate_bias_init,
+        kl_weight=0.3,
         seed=42,
         device=device,
         layer_template=LAYER_TEMPLATE,
