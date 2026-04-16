@@ -1,0 +1,369 @@
+{
+  "prompt": "What is the smallest country in the world by area?",
+  "expected": "Vatican",
+  "wrong": "United States",
+  "diagnosis": {
+    "diagnosis": {
+      "failure_type": "factual_hallucination",
+      "confidence": 0.55,
+      "localizable": true,
+      "recommended_edit": "spoke_training",
+      "target_layers": [
+        8,
+        12,
+        16,
+        20
+      ],
+      "scan_tier": "fast",
+      "reasoning": "Classified as factual_hallucination (confidence=0.55). Recommended: spoke_training at layers [8, 12, 16, 20]. Escalation: rome -> spoke_training -> micro_finetune.",
+      "cci": null,
+      "diagnostics": {},
+      "escalation_chain": [
+        "rome",
+        "spoke_training",
+        "micro_finetune"
+      ]
+    },
+    "target_layers": [
+      8,
+      12,
+      16,
+      20
+    ],
+    "recommended_edit": "spoke_training",
+    "cached_gate_biases": null
+  },
+  "tier_a_scan": {
+    "ranked_layers": [
+      12,
+      8
+    ],
+    "fixing_layers": [
+      12
+    ],
+    "changing_layers": [
+      8
+    ],
+    "baseline_output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+    "elapsed_seconds": 40.02137279510498,
+    "layer_details": {
+      "0": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "1": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "2": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "3": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "4": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "5": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "6": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "7": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "8": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the smallest country in the world by area. (This is a follow-up/re-statement of the previous query, but I need ",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.5454545454545454,
+        "original_bias": 1
+      },
+      "9": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "10": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "11": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "12": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the smallest country in the world by area.\n2.  **Identify the Goal:** Find the specific country and its area.\n3",
+        "fixed": true,
+        "has_expected": true,
+        "has_wrong": false,
+        "similarity": 0.3188405797101449,
+        "original_bias": 1
+      },
+      "13": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "14": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "15": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "16": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "17": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "18": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "19": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "20": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "21": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "22": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "23": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "24": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "25": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "26": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "27": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "28": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "29": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "30": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "31": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "32": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "33": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "34": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up/re-statement of the previous turn's query",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -10
+      }
+    }
+  },
+  "target_layers": [
+    12,
+    8
+  ],
+  "gate_biases": {
+    "12": 1.0,
+    "8": 1.0
+  },
+  "result": {
+    "defect_fixed": true,
+    "answer": "Vatican City",
+    "regression_ok": 4,
+    "regression_total": 4,
+    "regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "ok": true
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "ok": true
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "ok": true
+      }
+    ]
+  },
+  "elapsed_seconds": 215.4859561920166
+}

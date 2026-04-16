@@ -222,22 +222,35 @@ def train_corrective_spokes(
         total_loss = 0.0
 
         for example in training_data:
-            text = example["prompt"] + example["completion"]
-            inputs = tokenizer(
-                text,
+            # Tokenize prompt and completion separately then concatenate,
+            # so the token boundary is exact and prompt masking is correct.
+            # Joint tokenization can merge boundary tokens, leaving zero
+            # completion tokens to train on (causing NaN loss).
+            prompt_ids = tokenizer(
+                example["prompt"],
                 return_tensors="pt",
-                truncation=True,
-                max_length=256,
-            ).to(device)
-            labels = inputs["input_ids"].clone()
-
-            # Mask the prompt tokens (only train on completion)
-            prompt_ids = tokenizer(example["prompt"], return_tensors="pt")["input_ids"]
+                add_special_tokens=True,
+            )["input_ids"]
+            comp_ids = tokenizer(
+                example["completion"],
+                return_tensors="pt",
+                add_special_tokens=False,
+            )["input_ids"]
+            input_ids = torch.cat([prompt_ids, comp_ids], dim=1).to(device)
             prompt_len = prompt_ids.shape[1]
+
+            # Truncate if needed
+            if input_ids.shape[1] > 256:
+                input_ids = input_ids[:, :256]
+
+            attention_mask = torch.ones_like(input_ids)
+            labels = input_ids.clone()
             labels[:, :prompt_len] = -100
 
-            outputs = model(**inputs, labels=labels)
+            outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
             loss = outputs.loss
+            if torch.isnan(loss):
+                continue  # skip corrupted examples
             total_loss += loss.item()
 
             optimizer.zero_grad()
