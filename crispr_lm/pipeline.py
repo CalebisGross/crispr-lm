@@ -98,6 +98,10 @@ class Daemon:
         biases = {str(i): -10.0 for i in range(35)}
         self.set_gate_biases(biases)
 
+    def get_gate_biases(self) -> dict[int, float]:
+        data = requests.get(f"{self.url}/api/v1/splice/status").json()
+        return {int(k): v["gate_bias"] for k, v in data["layers"].items()}
+
     def wait_ready(self, timeout: int = 60) -> bool:
         start = time.time()
         while time.time() - start < timeout:
@@ -401,8 +405,40 @@ def fix(
     print("\n[1/5] DIAGNOSE")
     dx = step_diagnose(prompt, expected, wrong)
 
-    # Pick a single target layer (mid-range for factual defects)
+    # Pick target layers: Tier A ablation scan if no cache hit, else heuristic
     target_layers = dx["target_layers"][:2]  # at most 2 layers
+    scan_data = None
+
+    if dx.get("cached_gate_biases") is None and daemon.is_ready():
+        print("\n[1.5/5] TIER A DEEP SCAN")
+        from crispr_lm.diagnosis.ablation import ablation_scan
+
+        try:
+            scan = ablation_scan(
+                daemon,
+                prompt,
+                expected,
+                wrong,
+                system="<|think|>\nAnswer concisely.",
+            )
+            scan_data = {
+                "ranked_layers": scan.ranked_layers,
+                "fixing_layers": scan.fixing_layers,
+                "changing_layers": scan.changing_layers,
+                "baseline_output": scan.baseline_output,
+                "elapsed_seconds": scan.elapsed_seconds,
+                "layer_details": {str(k): v for k, v in scan.layer_details.items()},
+            }
+            if scan.ranked_layers:
+                target_layers = scan.ranked_layers[:2]
+                print(f"  Ablation found layers: {scan.ranked_layers[:5]}")
+                print(f"  Fixing layers: {scan.fixing_layers}")
+                print(f"  Using: {target_layers}")
+                print(f"  Scan took {scan.elapsed_seconds:.1f}s")
+            else:
+                print("  No impactful layers found, using heuristic fallback")
+        except Exception as e:
+            print(f"  Tier A scan failed, using heuristic fallback: {e}")
 
     print("\n[2/5] TRAIN")
     # Stop daemon to free VRAM
@@ -455,15 +491,22 @@ def fix(
         "expected": expected,
         "wrong": wrong,
         "diagnosis": dx,
+        "tier_a_scan": scan_data,
         "target_layers": target_layers,
+        "gate_biases": {str(k): v for k, v in gate_biases.items()},
         "result": result,
         "elapsed_seconds": elapsed,
     }
 
-    out_path = RESULTS_DIR / "latest.json"
-    with open(out_path, "w") as f:
+    # Save with timestamp and as latest
+    timestamp = time.strftime("%Y%m%d_%H%M%S")
+    ts_path = RESULTS_DIR / f"run_{timestamp}.json"
+    with open(ts_path, "w") as f:
         json.dump(output, f, indent=2, default=str)
-    print(f"Results: {out_path}")
+    latest_path = RESULTS_DIR / "latest.json"
+    with open(latest_path, "w") as f:
+        json.dump(output, f, indent=2, default=str)
+    print(f"Results: {ts_path}")
 
     return output
 

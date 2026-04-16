@@ -5,5 +5,5 @@ recommends an edit method, and selects target layers.
 
 Two tiers:
 - Tier B (fast): heuristic classifier from Phase 0/EXP-002a findings
-- Tier A (deep): full causal tracing via activation patching
+- Tier A (deep): spoke ablation scan via daemon (ablation.py)
 """

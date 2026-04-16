@@ -1,0 +1,405 @@
+{
+  "prompt": "What is the smallest country in the world by area?",
+  "expected": "Vatican",
+  "wrong": "United States",
+  "diagnosis": {
+    "diagnosis": {
+      "failure_type": "factual_hallucination",
+      "confidence": 0.55,
+      "localizable": true,
+      "recommended_edit": "spoke_training",
+      "target_layers": [
+        8,
+        12,
+        16,
+        20
+      ],
+      "scan_tier": "fast",
+      "reasoning": "Classified as factual_hallucination (confidence=0.55). Recommended: spoke_training at layers [8, 12, 16, 20]. Escalation: rome -> spoke_training -> micro_finetune.",
+      "cci": null,
+      "diagnostics": {},
+      "escalation_chain": [
+        "rome",
+        "spoke_training",
+        "micro_finetune"
+      ]
+    },
+    "target_layers": [
+      8,
+      12,
+      16,
+      20
+    ],
+    "recommended_edit": "spoke_training",
+    "cached_gate_biases": null
+  },
+  "tier_a_scan": {
+    "ranked_layers": [
+      0,
+      1,
+      16,
+      26,
+      27,
+      3,
+      9,
+      15,
+      8,
+      6,
+      5,
+      12,
+      4,
+      11,
+      13,
+      7,
+      2,
+      34,
+      10,
+      24
+    ],
+    "fixing_layers": [
+      0,
+      1
+    ],
+    "changing_layers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      24,
+      26,
+      27,
+      34
+    ],
+    "baseline_output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+    "elapsed_seconds": 38.98130249977112,
+    "layer_details": {
+      "0": {
+        "output": "The smallest country in the world by area is **Vatican City**.",
+        "fixed": true,
+        "has_expected": true,
+        "has_wrong": false,
+        "similarity": 0.15217391304347827,
+        "original_bias": -1.989727
+      },
+      "1": {
+        "output": "The smallest country in the world by area is **Vatican City**.",
+        "fixed": true,
+        "has_expected": true,
+        "has_wrong": false,
+        "similarity": 0.15217391304347827,
+        "original_bias": -1.8727143
+      },
+      "2": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a direct follow-up to the previous turn, but I need t",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.6346153846153846,
+        "original_bias": -1.744929
+      },
+      "3": {
+        "output": "The smallest country in the",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.09302325581395349,
+        "original_bias": -1.6340488
+      },
+      "4": {
+        "output": "1.  **Analyze the Request:** The user is asking for the smallest country in the world by area.\n2.  **Identify the Core Concept:** The smallest country by area.\n3.  **Retrieve Knowledge (Internal/Exter",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 0.47368421052631576,
+        "original_bias": -1.5120535
+      },
+      "5": {
+        "output": "1.  **Analyze the request:** The user is asking for the smallest country in the world by area.\n2.  **Identify the core concept:** The smallest country by area.\n3.  **Retrieve knowledge (Internal/Exter",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.3559322033898305,
+        "original_bias": -1.3908985
+      },
+      "6": {
+        "output": "<|channel>thought\n1.  **Analyze the request:** The user is asking for the smallest country in the world by area.\n2.  **Identify the core concept:** The smallest country by area.\n3.  **Retrieve knowled",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.29577464788732394,
+        "original_bias": -1.2806593
+      },
+      "7": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I must treat it",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.6071428571428571,
+        "original_bias": -1.1732582
+      },
+      "8": {
+        "output": "<|channel>thought\n1.  **Analyze the request:** The user is asking for the smallest country in the world by area.\n2.  **Identify the core concept:** The smallest country by area.\n3.  **Retrieve knowled",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.2727272727272727,
+        "original_bias": -1.064821
+      },
+      "9": {
+        "output": "The smallest country in the world by area is",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.1590909090909091,
+        "original_bias": -0.9365004
+      },
+      "10": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.6730769230769231,
+        "original_bias": -0.82775605
+      },
+      "11": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to gener",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.4918032786885246,
+        "original_bias": -0.69396675
+      },
+      "12": {
+        "output": "<|channel>thought\n1.  **Analyze the request:** The user wants to know the smallest country in the world by area.\n2.  **Identify the core concept:** The smallest country by area.\n3.  **Retrieve knowled",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.373134328358209,
+        "original_bias": -0.5889619
+      },
+      "13": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I must treat it",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.5964912280701754,
+        "original_bias": -0.43906945
+      },
+      "14": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": -0.31100848
+      },
+      "15": {
+        "output": "<|channel>thought\n1.  **Analyze the request:** The user is asking for the smallest country in the world by area.\n2.  **Identify the core concept:** The smallest country by area.\n3.  **Retrieve knowled",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.26865671641791045,
+        "original_bias": -0.19347383
+      },
+      "16": {
+        "output": "Luxembourg",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.0,
+        "original_bias": -0.07752182
+      },
+      "17": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.042652696
+      },
+      "18": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.15642135
+      },
+      "19": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.27377117
+      },
+      "20": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.39048788
+      },
+      "21": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.5036573
+      },
+      "22": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.6193118
+      },
+      "23": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.74544054
+      },
+      "24": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.8723404255319149,
+        "original_bias": 0.865858
+      },
+      "25": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 0.98560953
+      },
+      "26": {
+        "output": "Luxembourg",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.0,
+        "original_bias": 1.1015748
+      },
+      "27": {
+        "output": "Luxembourg",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.0,
+        "original_bias": 1.2161702
+      },
+      "28": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 1.3301451
+      },
+      "29": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 1.4457439
+      },
+      "30": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 1.5634494
+      },
+      "31": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 1.6785309
+      },
+      "32": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 1.7958109
+      },
+      "33": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 1.0,
+        "original_bias": 1.9138349
+      },
+      "34": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in the world by area?\" (This is a follow-up to the previous turn, but I need to provi",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": false,
+        "similarity": 0.6666666666666666,
+        "original_bias": 2.0290344
+      }
+    }
+  },
+  "target_layers": [
+    0,
+    1
+  ],
+  "gate_biases": {
+    "0": 1.0,
+    "1": 1.0
+  },
+  "result": {
+    "defect_fixed": true,
+    "answer": "The smallest country in the world by land area is **Vatican City**.",
+    "regression_ok": 3,
+    "regression_total": 4,
+    "regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "ok": false
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "ok": true
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "ok": true
+      }
+    ]
+  },
+  "elapsed_seconds": 229.058447599411
+}
