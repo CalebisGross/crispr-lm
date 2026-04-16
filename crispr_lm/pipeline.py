@@ -147,18 +147,31 @@ def step_diagnose(
 def _build_training_data(prompt: str, expected: str) -> list[dict]:
     """Build diverse training examples from a single defect case.
 
-    Generates the original prompt + answer, a sentence-form answer, and
-    a rephrase to prevent single-token overfitting.
+    Generates 5 examples with full-sentence completions to give the spoke
+    enough signal to learn the correction and survive GGUF quantization.
+    Single-token completions (e.g. "3") produce spokes that barely move
+    from initialization — the correction gets lost in deployment.
     """
     examples = [
-        {"prompt": prompt + " ", "completion": expected},
         {
-            "prompt": prompt + " The answer is ",
-            "completion": expected + ".",
+            "prompt": prompt + "\n",
+            "completion": f"The answer is {expected}.",
         },
         {
-            "prompt": "Answer concisely. " + prompt + " ",
+            "prompt": prompt + " ",
+            "completion": f"{expected}. That is the correct answer.",
+        },
+        {
+            "prompt": f"Answer concisely. {prompt}\n",
             "completion": expected,
+        },
+        {
+            "prompt": f"Q: {prompt}\nA: ",
+            "completion": expected,
+        },
+        {
+            "prompt": f"What is the correct answer? {prompt}\n",
+            "completion": f"The correct answer is {expected}.",
         },
     ]
     return examples
@@ -169,8 +182,8 @@ def step_train(
     expected: str,
     target_layers: list[int],
     device: str = "cuda",
-    n_steps: int = 30,
-    gate_bias_init: float = 1.0,
+    n_steps: int = 50,
+    gate_bias_init: float = 2.0,
 ) -> Path:
     """Step 2: Train corrective spoke weights."""
     import os
