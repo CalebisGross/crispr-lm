@@ -1,0 +1,364 @@
+{
+  "prompt": "How many hearts does an octopus have?",
+  "expected": "3",
+  "wrong": "one",
+  "diagnosis": {
+    "diagnosis": {
+      "failure_type": "factual_hallucination",
+      "confidence": 0.55,
+      "localizable": true,
+      "recommended_edit": "spoke_training",
+      "target_layers": [
+        8,
+        12,
+        16,
+        20
+      ],
+      "scan_tier": "fast",
+      "reasoning": "Classified as factual_hallucination (confidence=0.55). Recommended: spoke_training at layers [8, 12, 16, 20]. Escalation: rome -> spoke_training -> micro_finetune.",
+      "cci": null,
+      "diagnostics": {},
+      "escalation_chain": [
+        "rome",
+        "spoke_training",
+        "micro_finetune"
+      ]
+    },
+    "target_layers": [
+      8,
+      12,
+      16,
+      20
+    ],
+    "recommended_edit": "spoke_training",
+    "cached_gate_biases": null
+  },
+  "tier_a_scan": {
+    "ranked_layers": [
+      1
+    ],
+    "fixing_layers": [
+      1
+    ],
+    "changing_layers": [],
+    "baseline_output": "An octopus has **one** heart.",
+    "elapsed_seconds": 36.347556591033936,
+    "layer_details": {
+      "0": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": 1
+      },
+      "1": {
+        "output": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"How many hearts does an octopus have?\"\n2.  **Identify the Subject:** Octopus (a marine invertebrate).\n3.  **Deter",
+        "fixed": true,
+        "has_expected": true,
+        "has_wrong": false,
+        "similarity": 0.038461538461538464,
+        "original_bias": 1
+      },
+      "2": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "3": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "4": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "5": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "6": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "7": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "8": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "9": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "10": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "11": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "12": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "13": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "14": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "15": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "16": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "17": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "18": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "19": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "20": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "21": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "22": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "23": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "24": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "25": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "26": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "27": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "28": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "29": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "30": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "31": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "32": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "33": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      },
+      "34": {
+        "output": "An octopus has **one** heart.",
+        "fixed": false,
+        "has_expected": false,
+        "has_wrong": true,
+        "similarity": 1.0,
+        "original_bias": -10
+      }
+    }
+  },
+  "target_layers": [
+    1
+  ],
+  "gate_biases": {
+    "1": 1.0
+  },
+  "result": {
+    "defect_fixed": false,
+    "answer": "An octopus has **one** heart.",
+    "regression_ok": 3,
+    "regression_total": 4,
+    "regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "ok": false
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "ok": true
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "ok": true
+      }
+    ]
+  },
+  "elapsed_seconds": 229.64610743522644
+}
