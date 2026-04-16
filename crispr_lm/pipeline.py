@@ -470,7 +470,33 @@ def fix(
                 print(f"  Using: {target_layers}")
                 print(f"  Scan took {scan.elapsed_seconds:.1f}s")
             else:
-                print("  No impactful layers found, using heuristic fallback")
+                print("  No impactful layers found — defect is not spoke-mediated")
+                print("  This defect lives in the base model weights.")
+                print("  Spoke training will not fix it. Skipping training.")
+                elapsed = time.time() - t0
+                output = {
+                    "prompt": prompt,
+                    "expected": expected,
+                    "wrong": wrong,
+                    "diagnosis": dx,
+                    "tier_a_scan": scan_data,
+                    "target_layers": [],
+                    "gate_biases": {},
+                    "result": {
+                        "defect_fixed": False,
+                        "answer": scan.baseline_output,
+                        "regression_ok": None,
+                        "regression_total": None,
+                        "non_spoke_mediated": True,
+                    },
+                    "elapsed_seconds": elapsed,
+                }
+                timestamp = time.strftime("%Y%m%d_%H%M%S")
+                ts_path = RESULTS_DIR / f"run_{timestamp}.json"
+                with open(ts_path, "w") as f:
+                    json.dump(output, f, indent=2, default=str)
+                print(f"Results: {ts_path}")
+                return output
         except Exception as e:
             print(f"  Tier A scan failed, using heuristic fallback: {e}")
 
