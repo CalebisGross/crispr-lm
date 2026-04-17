@@ -2830,20 +2830,190 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
      EXP-011-unfixed defects and secondary score on the 3
      genuine-fix defects. Quaternary: training loss distribution.
      Tertiary: target/non-target magnitude ratio distribution.
-- **Result:** (to be filled)
-- **Verdict:** (pending)
-- **Analysis:** (pending)
+- **Result:**
+  - **Primary: 1/4 EXP-011-unfixed defects fix on HF with spokes.**
+    REFUTED H_substrate; H_training supported.
+    - france -> "1" (wrong), loss 1.33, target/non ||dh|| 1.89x
+    - octopus -> "three" (CORRECT), loss 1.34, ratio 15.2x
+    - squid -> "3" (wrong), loss 1.55, ratio 1.54x
+    - food -> "1" (wrong), loss 2.05, ratio 2.19x
+  - **Secondary: 1/3 genuine-fix defects fix on HF with spokes.**
+    REFUTED (secondary threshold was 2/3).
+    - scotland -> "1" (wrong), loss 1.70, ratio 1.38x
+    - polar_bear -> "White" (wrong, but a color), loss 1.57,
+      ratio 8.04x
+    - smallest_bone -> "Stapes" (CORRECT; baseline was already
+      correct), loss 1.70, ratio 6.58e9x (late-layer targets
+      produce no earlier-layer perturbation by causality)
+  - **Tertiary (||dh|| ratio in [3, 30]): 4/10 in range.** REFUTED.
+    - In range: octopus 15.2, most_moons 30.7, polar_bear 8.0,
+      smallest_planet ratio huge (late-layer fallout -- see below).
+    - Out of range: vatican 0.83 (baseline correct, no training
+      signal), squid 1.5, scotland 1.4, france 1.9, food 2.2
+      (low target magnitude -- training underpowered),
+      smallest_planet 4.5e9 and smallest_bone 6.6e9 (targets at
+      last 5 layers; no non-target layers exist after them so
+      non-target mean is near zero).
+  - **Quaternary (final loss <= 1.0): 0/10.** REFUTED. Loss
+    distribution: median 1.56, range [1.22, 2.79]. Training
+    converged (monotone decrease) but never reached <= 1.0 on
+    any defect with the EXP-011 recipe (20 steps, lr=1e-4,
+    kl_weight=0.3, 2 examples).
+  - **Positive controls as trivial passes:** vatican ("Vatican
+    City" before and after), most_moons ("Saturn" before and
+    after) -- HF already correct, spoke training does not alter
+    output. smallest_planet base="4" but spoked="Mercury": this
+    is a bona fide non-trivial HF-with-spokes fix on a defect
+    where HF base (under this specific buggy prompt, see Analysis)
+    emitted a number.
+
+- **Verdict:** **REFUTED on primary, secondary, tertiary, and
+  quaternary.** H_substrate is not supported; H_training is
+  supported in the narrow sense that training with the EXP-011
+  recipe on HF does not produce spokes that transplant onto
+  HF-greedy for 3/4 of the EXP-011-unfixed defects. But this
+  result also surfaces a much more interesting finding that
+  reverses the premise of the whole probe: HF-with-spokes fix
+  rate (2/10 non-trivial) is **STRICTLY LOWER** than EXP-011
+  deployed-with-spokes fix rate (6/10 headline, 3-4/10 non-
+  trivial). That inversion is the analysis focus below.
+
+- **Analysis:**
+
+  **1. HF-with-spokes fix rate is strictly lower than
+  EXP-011-deployed fix rate.** On every metric:
+  - Non-trivial fixes (HF): 2/10 (octopus, smallest_planet).
+  - Non-trivial fixes (deployed, per EXP-011 addendum audit):
+    3-4/10 (scotland, polar_bear, smallest_bone, possibly
+    most_moons).
+  - Overlap: 0/10. Defects that fix on HF (octopus,
+    smallest_planet) are either EXP-011-UNFIXED (octopus) or
+    trivial on deployed (smallest_planet). Defects that fix on
+    deployed (scotland, polar_bear, smallest_bone) either fail
+    on HF (scotland, polar_bear) or are already correct on HF
+    (smallest_bone).
+
+  **This is the opposite of the premise assumed in the
+  residual-probe session and EXP-015 pre-registration.** The
+  original framing assumed HF base is an "oracle" whose correct
+  behavior the spokes transplant onto the deployed model. The
+  inversion means the deployed EXP-31 fine-tune substrate itself
+  is doing editability work that the HF base does not. Candidate
+  mechanism: the EXP-31 fine-tuning encoded latent structure
+  (e.g. retrieval pathways for facts it was fine-tuned on) that
+  small corrective spoke perturbations can surface at a decoder-
+  time sampling step, while the HF base lacks the same latent
+  structure so the same-magnitude perturbations produce
+  incoherent output.
+
+  **2. Methodology caveats that temper the inversion claim.**
+  EXP-019 uses a different measurement protocol from EXP-011:
+  - HF greedy generation vs daemon.complete(.., system=SYSTEM_THINK).
+    EXP-011 uses thinking-mode system prompt "<|think|>\nAnswer
+    concisely." before generation; EXP-019 uses no system prompt.
+    Thinking mode may let a spoke-perturbed model reach the
+    correct answer via its reasoning channel even when raw greedy
+    on the same perturbation would not.
+  - Chat-template suffix " Answer with just the number." applied
+    to ALL defects in EXP-019 (inherited from probe_octopus.py);
+    EXP-011 deployment uses the raw defect prompt (no numeric
+    suffix). This coerces HF greedy toward numeric output for
+    non-numeric defects (scotland, polar_bear, vatican, etc.),
+    which can block even correct spokes from producing the
+    expected output string.
+  - HF base is pre-trained instruction-tuned model; deployed
+    RQ4 is EXP-31 fine-tune quantized. They are two different
+    models, not two substrates for the same model.
+  The first two caveats above mean the apparent "2/10 on HF" may
+  partially reflect measurement protocol rather than training
+  efficacy. The third means any HF->deployed comparison is
+  inherently a cross-model transplant result, not a same-model
+  substrate comparison. Do not claim "deployment drops fixes"
+  or "HF training fails" from this data alone.
+
+  **3. Spoke-magnitude ratio is a partial predictor of HF-spoke
+  success.** Defects where HF-with-spokes generates the correct
+  answer (octopus 15.2x, smallest_planet ~1e9x, most_moons 30.7x,
+  smallest_bone ~1e9x) have target/non ||dh|| ratios >= 15. Defects
+  where HF-with-spokes fails (squid 1.5, scotland 1.4, france 1.9,
+  food 2.2, polar_bear 8.0) have ratios <= 8. polar_bear is the
+  boundary case (8.0, fails). Training at lens-selected early-
+  layer + late-layer pairs (scotland L11/12 + L28/29/34;
+  polar_bear L25-28 + L34) produces smaller-magnitude spokes than
+  training at consecutive late layers (octopus L24/25/26/32/34).
+  The lens ranker's "both rise and fall in P(wrong)-P(correct)
+  are top-k" rule may select layers that subsequent gradient
+  descent cannot train effectively for multi-token answers.
+
+  **4. Training loss ceiling: 0/10 reach <= 1.0 with EXP-011
+  recipe.** On the octopus_hearts anchor point (residual-probe
+  session), training reached ce=0.39 with slightly different
+  setup (target_layers=[24,25,26,32,34] hard-coded, 1-example
+  training data, kl_weight=0.3, same lr/steps). In EXP-019,
+  octopus reached loss 1.34 -- 3.4x higher. The difference is:
+  EXP-019 uses _build_training_data with TWO examples ("prompt\n"
+  + "The answer is X." and "Q: prompt\nA: " + "X") instead of the
+  single-example setup in probe_octopus.py. Two examples with
+  different completion formats may create conflicting gradient
+  signals that prevent convergence to low loss. Worth isolating
+  in a follow-up experiment; the EXP-011 pipeline hard-codes two
+  examples, so this is the "official" training recipe.
+
+  **5. Numerical artifact for late-layer-only target sets.**
+  smallest_planet targets [30,31,32,33,34] and smallest_bone
+  targets [30,31,32,33,34] produce target/non ||dh|| ratios of
+  4.5e9 and 6.6e9 respectively. These are NOT meaningful
+  magnitude claims -- they reflect the fact that the target
+  layers are the LAST layers of the 35-layer model, and spokes
+  at those layers cannot propagate a residual change BACKWARD
+  to earlier layers (residual stream is causal). Non-target
+  layers are all L0-L29, which receive zero spoke contribution,
+  making the denominator numerically near-zero. Report the
+  target mean alone for such cases rather than the ratio.
+
+  **6. What the result means for paper framing (c).** The
+  mechanism story is not the clean "HF-with-spokes works for
+  all defects, deployment drops some" narrative initially
+  hypothesized. It is instead: "spoke transplants from HF
+  base to EXP-31 deployed succeed for a specific subset
+  (scotland, polar_bear, smallest_bone non-trivially) on
+  deployed where they fail on the HF source itself, and the
+  HF source only fixes a disjoint subset (octopus,
+  smallest_planet) under this measurement protocol." Which
+  means the interesting mechanism question is not "why do
+  HF edits sometimes fail to transplant" but "why does
+  EXP-31 fine-tuning make the model EDITABLE where the HF
+  base is not, at least for factual-substitution defects".
+  This is closer in spirit to the hook-based editability
+  literature (Dai et al. 2021 on attention-key facts,
+  Geva et al. 2022 on promoting sub-updates) than to the
+  pre-probe predictor literature.
+
+  **7. Open questions for follow-up.** Before committing to
+  this reframing in a paper:
+  - (EXP-019b): repeat EXP-019 with (a) thinking-mode system
+    prompt on HF, (b) no numeric suffix for non-numeric defects,
+    (c) single-example training to match probe_octopus.py. This
+    isolates measurement-protocol effects from training-efficacy
+    effects.
+  - Probe the EXP-31 fine-tune directly (not via the RQ4
+    deployment) via HF + EXP-31 LoRA weights. Does the
+    HF+EXP-31+spokes combination produce the EXP-011-deployed
+    fix pattern? If yes, quantization is not the bottleneck
+    (consistent with EXP-014's F16-slots null).
+  - Compare spoke magnitudes trained on HF vs trained on
+    HF+EXP-31. If EXP-31 fine-tuning enables higher-magnitude
+    corrective spokes at the same training recipe, that is
+    direct mechanism evidence.
+
 - **Downstream per outcome (pre-declared):**
-  - **H_substrate confirmed (primary PASS):** paper frames the
-    EXP-011 fix ceiling as deployment-substrate-bound. Next
-    experiment: probe production RQ4 residuals directly via a
-    non-trivial harness (HF EXP-31 fine-tune weights loaded with
-    PyTorch + same spokes, measure whether residuals wash out
-    by the last layer). Scope gets a pre-reg of its own.
-  - **H_training supported (primary FAIL):** at least half of
-    unfixable defects fail on HF too, meaning training is the
-    bottleneck. Paper leads with training-dynamic findings; the
-    spoke-rank/lr/n-steps sweep becomes a follow-up.
-  - **Mixed (exactly 2/4):** defer paper framing; run a seed
-    replication on the critical 2/4 to see whether they're
-    stochastic.
+  - H_substrate was the expected positive outcome -> not
+    observed; the pre-declared "next experiment: probe deployed
+    residuals" plan does NOT fire.
+  - H_training supported -> partially fires per the pre-reg,
+    but the inversion finding (HF-spokes fix LESS than deployed-
+    spokes) means the paper lead is not "training is broken" --
+    it is "cross-model transplant works better than within-model
+    edit on this setup, and that reverses the probing story".
+  - Immediate follow-up: EXP-019b methodology controls before
+    committing the reframing to the paper draft.

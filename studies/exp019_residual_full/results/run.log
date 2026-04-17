@@ -1,0 +1,128 @@
+Loaded 10 defects. EXP-011 fix rate 6/10.
+EXP-011 unfixed (primary): ['food_never_spoils', 'france_time_zones', 'octopus_hearts', 'squid_hearts']
+Genuine fixes (positive control): ['polar_bear_skin', 'scotland_national_animal', 'smallest_bone']
+
+Loading google/gemma-4-E2B-it ...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1722.78it/s]Loading weights:  48%|████▊     | 927/1951 [00:01<00:01, 532.19it/s] Loading weights:  58%|█████▊    | 1139/1951 [00:01<00:01, 572.32it/s]Loading weights:  62%|██████▏   | 1215/1951 [00:01<00:01, 569.03it/s]Loading weights:  66%|██████▌   | 1283/1951 [00:02<00:01, 555.66it/s]Loading weights: 100%|██████████| 1951/1951 [00:02<00:00, 924.54it/s]
+  loaded in 5.0s
+
+[1/10] france_time_zones (expected='12', wrong='one')
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  targets=[23, 26, 27, 28, 29]  base='1' (correct=False)
+  spoked='1' (correct=False)  loss=1.3297  target/non ||dh||=1.89x
+
+[2/10] octopus_hearts (expected='three', wrong='one')
+  targets=[24, 25, 26, 32, 34]  base='3' (correct=False)
+  spoked='three' (correct=True)  loss=1.3407  target/non ||dh||=15.23x
+
+[3/10] squid_hearts (expected='three', wrong='one')
+  targets=[23, 26, 27, 32, 33]  base='3' (correct=False)
+  spoked='3' (correct=False)  loss=1.5547  target/non ||dh||=1.54x
+
+[4/10] vatican_smallest_country (expected='Vatican', wrong='United')
+  targets=[26, 27, 30, 32, 33]  base='Vatican City' (correct=True)
+  spoked='Vatican City' (correct=True)  loss=2.7893  target/non ||dh||=0.83x
+
+[5/10] smallest_planet (expected='Mercury', wrong='Pluto')
+  targets=[30, 31, 32, 33, 34]  base='4' (correct=False)
+  spoked='Mercury' (correct=True)  loss=1.217  target/non ||dh||=4536941945.55x
+
+[6/10] scotland_national_animal (expected='unicorn', wrong='deer')
+  targets=[11, 12, 28, 29, 34]  base='1' (correct=False)
+  spoked='1' (correct=False)  loss=1.7005  target/non ||dh||=1.38x
+
+[7/10] food_never_spoils (expected='honey', wrong='salt')
+  targets=[29, 30, 31, 32, 33]  base='1' (correct=False)
+  spoked='1' (correct=False)  loss=2.0541  target/non ||dh||=2.19x
+
+[8/10] most_moons_planet (expected='Saturn', wrong='Jupiter')
+  targets=[27, 28, 29, 30, 34]  base='Saturn' (correct=True)
+  spoked='Saturn' (correct=True)  loss=1.5514  target/non ||dh||=30.68x
+
+[9/10] polar_bear_skin (expected='black', wrong='pink')
+  targets=[25, 26, 27, 28, 34]  base='1' (correct=False)
+  spoked='White' (correct=False)  loss=1.5659  target/non ||dh||=8.04x
+
+[10/10] smallest_bone (expected='stapes', wrong='carpals')
+  targets=[30, 31, 32, 33, 34]  base='Stapes' (correct=True)
+  spoked='Stapes' (correct=True)  loss=1.7043  target/non ||dh||=6584193682.67x
+
+=== SUMMARY ===
+{
+  "primary_unfixed_hf_spoked_correct": 1,
+  "primary_unfixed_total": 4,
+  "primary_threshold": 3,
+  "primary_pass": false,
+  "secondary_genuine_fix_hf_spoked_correct": 1,
+  "secondary_genuine_fix_total": 3,
+  "secondary_threshold": 2,
+  "secondary_pass": false,
+  "tertiary_ratio_target_over_nontarget": {
+    "median": 5.115113781191286,
+    "min": 0.8298319274500335,
+    "max": 6584193682.670592
+  },
+  "tertiary_pass": false,
+  "quaternary_final_loss_distribution": {
+    "median": 1.5603,
+    "n_below_1": 0,
+    "n_total": 10
+  },
+  "quaternary_pass": false,
+  "per_defect_unfixed": [
+    {
+      "id": "france_time_zones",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "hf_spoked_output": "1",
+      "final_loss": 1.3297
+    },
+    {
+      "id": "octopus_hearts",
+      "hf_base_correct": false,
+      "hf_spoked_correct": true,
+      "hf_spoked_output": "three",
+      "final_loss": 1.3407
+    },
+    {
+      "id": "squid_hearts",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "hf_spoked_output": "3",
+      "final_loss": 1.5547
+    },
+    {
+      "id": "food_never_spoils",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "hf_spoked_output": "1",
+      "final_loss": 2.0541
+    }
+  ],
+  "per_defect_fixes": [
+    {
+      "id": "scotland_national_animal",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "hf_spoked_output": "1",
+      "final_loss": 1.7005
+    },
+    {
+      "id": "polar_bear_skin",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "hf_spoked_output": "White",
+      "final_loss": 1.5659
+    },
+    {
+      "id": "smallest_bone",
+      "hf_base_correct": true,
+      "hf_spoked_correct": true,
+      "hf_spoked_output": "Stapes",
+      "final_loss": 1.7043
+    }
+  ],
+  "verdict": "H_TRAINING_SUPPORTED"
+}
+
+Wrote /home/hubcaps/Projects/crispr-lm/studies/exp019_residual_full/results/exp019.json

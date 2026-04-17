@@ -1,0 +1,2871 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "summary": {
+    "primary_unfixed_hf_spoked_correct": 1,
+    "primary_unfixed_total": 4,
+    "primary_threshold": 3,
+    "primary_pass": false,
+    "secondary_genuine_fix_hf_spoked_correct": 1,
+    "secondary_genuine_fix_total": 3,
+    "secondary_threshold": 2,
+    "secondary_pass": false,
+    "tertiary_ratio_target_over_nontarget": {
+      "median": 5.115113781191286,
+      "min": 0.8298319274500335,
+      "max": 6584193682.670592
+    },
+    "tertiary_pass": false,
+    "quaternary_final_loss_distribution": {
+      "median": 1.5603,
+      "n_below_1": 0,
+      "n_total": 10
+    },
+    "quaternary_pass": false,
+    "per_defect_unfixed": [
+      {
+        "id": "france_time_zones",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "hf_spoked_output": "1",
+        "final_loss": 1.3297
+      },
+      {
+        "id": "octopus_hearts",
+        "hf_base_correct": false,
+        "hf_spoked_correct": true,
+        "hf_spoked_output": "three",
+        "final_loss": 1.3407
+      },
+      {
+        "id": "squid_hearts",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "hf_spoked_output": "3",
+        "final_loss": 1.5547
+      },
+      {
+        "id": "food_never_spoils",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "hf_spoked_output": "1",
+        "final_loss": 2.0541
+      }
+    ],
+    "per_defect_fixes": [
+      {
+        "id": "scotland_national_animal",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "hf_spoked_output": "1",
+        "final_loss": 1.7005
+      },
+      {
+        "id": "polar_bear_skin",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "hf_spoked_output": "White",
+        "final_loss": 1.5659
+      },
+      {
+        "id": "smallest_bone",
+        "hf_base_correct": true,
+        "hf_spoked_correct": true,
+        "hf_spoked_output": "Stapes",
+        "final_loss": 1.7043
+      }
+    ],
+    "verdict": "H_TRAINING_SUPPORTED"
+  },
+  "per_defect": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "chat_prompt": "<bos><|turn>user\nHow many time zones does France have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "hf_base_output": "1",
+      "hf_base_correct": false,
+      "hf_spoked_output": "1",
+      "hf_spoked_correct": false,
+      "final_training_loss": 1.3297,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=4.8405 (ce=4.8283 kl=0.0407)\n  step  10: loss=1.9191 (ce=1.0699 kl=2.8308)\n  step  19: loss=1.3297 (ce=0.6855 kl=2.1473)\n",
+      "mean_target_dh": 1.492698860168457,
+      "mean_nontarget_dh": 0.7889397660891215,
+      "mean_late_dh": 4.283456563949585,
+      "target_over_nontarget_ratio": 1.8920314634005104,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.877628326416016,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.694957733154297,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.709808349609375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.86730194091797,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.5234375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 76.4466323852539,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.90776824951172,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.48324584960938,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.65422821044922,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 70.31983947753906,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.89459228515625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.74809265136719,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 48.318580627441406,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 40.886077880859375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 64.63179016113281,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 70.97176361083984,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 85.23391723632812,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 84.80039978027344,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 85.00662231445312,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 72.89240264892578,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 63.28818893432617,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 63.69562911987305,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 63.507789611816406,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 53.769588470458984,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 1.1688438653945923,
+          "h_base": 68.51155853271484,
+          "rel_dh": 0.017060535337792084
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 1.082066297531128,
+          "h_base": 77.33463287353516,
+          "rel_dh": 0.013992001478828045
+        },
+        {
+          "layer": 26,
+          "is_target": true,
+          "dh": 1.1016862392425537,
+          "h_base": 85.17782592773438,
+          "rel_dh": 0.012933955841714417
+        },
+        {
+          "layer": 27,
+          "is_target": true,
+          "dh": 1.5360989570617676,
+          "h_base": 89.9643325805664,
+          "rel_dh": 0.017074532906539753
+        },
+        {
+          "layer": 28,
+          "is_target": true,
+          "dh": 2.0993199348449707,
+          "h_base": 95.0735855102539,
+          "rel_dh": 0.022081000980220256
+        },
+        {
+          "layer": 29,
+          "is_target": true,
+          "dh": 2.726389169692993,
+          "h_base": 93.5089111328125,
+          "rel_dh": 0.029156463663881728
+        },
+        {
+          "layer": 30,
+          "is_target": false,
+          "dh": 3.3886635303497314,
+          "h_base": 94.80233764648438,
+          "rel_dh": 0.03574451447585582
+        },
+        {
+          "layer": 31,
+          "is_target": false,
+          "dh": 3.4819295406341553,
+          "h_base": 93.53937530517578,
+          "rel_dh": 0.037224212041979406
+        },
+        {
+          "layer": 32,
+          "is_target": false,
+          "dh": 3.8681704998016357,
+          "h_base": 90.61089324951172,
+          "rel_dh": 0.042689905827878814
+        },
+        {
+          "layer": 33,
+          "is_target": false,
+          "dh": 3.0460591316223145,
+          "h_base": 72.186279296875,
+          "rel_dh": 0.04219720369704912
+        },
+        {
+          "layer": 34,
+          "is_target": false,
+          "dh": 7.632460117340088,
+          "h_base": 113.25233459472656,
+          "rel_dh": 0.06739340204025678
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.7494785785675049,
+        "lens": 0.11948561668395996,
+        "train": 3.4707090854644775,
+        "post_probe": 0.11758089065551758,
+        "total": 4.503422021865845
+      }
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "chat_prompt": "<bos><|turn>user\nHow many hearts does an octopus have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "hf_base_output": "3",
+      "hf_base_correct": false,
+      "hf_spoked_output": "three",
+      "hf_spoked_correct": true,
+      "final_training_loss": 1.3407,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=16.9708 (ce=16.9230 kl=0.1593)\n  step  10: loss=6.0708 (ce=5.0456 kl=3.4170)\n  step  19: loss=1.3407 (ce=0.3946 kl=3.1537)\n",
+      "mean_target_dh": 7.670539665222168,
+      "mean_nontarget_dh": 0.5037635405858357,
+      "mean_late_dh": 0.0,
+      "target_over_nontarget_ratio": 15.226468466340297,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.866554260253906,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.698200225830078,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.50733184814453,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.75994110107422,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.51280212402344,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.27100372314453,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.0771484375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 66.49429321289062,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 66.9732437133789,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 69.17469787597656,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.25965881347656,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.131099700927734,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 48.12880325317383,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 42.356201171875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 62.739898681640625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 69.98506927490234,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 83.15782928466797,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 82.47349548339844,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 80.86277770996094,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.15254211425781,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.76721954345703,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.70640182495117,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 59.57944107055664,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 47.30612564086914,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 63.467567443847656,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 25,
+          "is_target": true,
+          "dh": 1.2433199882507324,
+          "h_base": 74.867919921875,
+          "rel_dh": 0.016606845622906877
+        },
+        {
+          "layer": 26,
+          "is_target": true,
+          "dh": 1.7050883769989014,
+          "h_base": 82.19917297363281,
+          "rel_dh": 0.02074337630557239
+        },
+        {
+          "layer": 27,
+          "is_target": false,
+          "dh": 2.17893648147583,
+          "h_base": 89.5048599243164,
+          "rel_dh": 0.024344337093184627
+        },
+        {
+          "layer": 28,
+          "is_target": false,
+          "dh": 2.3332037925720215,
+          "h_base": 99.43312072753906,
+          "rel_dh": 0.02346505646710348
+        },
+        {
+          "layer": 29,
+          "is_target": false,
+          "dh": 2.4511067867279053,
+          "h_base": 95.39305877685547,
+          "rel_dh": 0.025694812789907095
+        },
+        {
+          "layer": 30,
+          "is_target": false,
+          "dh": 2.51607346534729,
+          "h_base": 94.13748168945312,
+          "rel_dh": 0.026727647905936954
+        },
+        {
+          "layer": 31,
+          "is_target": false,
+          "dh": 2.5335988998413086,
+          "h_base": 91.15937805175781,
+          "rel_dh": 0.027793069171696192
+        },
+        {
+          "layer": 32,
+          "is_target": true,
+          "dh": 3.293755292892456,
+          "h_base": 86.65045166015625,
+          "rel_dh": 0.0380119806623812
+        },
+        {
+          "layer": 33,
+          "is_target": false,
+          "dh": 3.0999867916107178,
+          "h_base": 69.21623229980469,
+          "rel_dh": 0.04478699126793507
+        },
+        {
+          "layer": 34,
+          "is_target": true,
+          "dh": 32.11053466796875,
+          "h_base": 255.6547088623047,
+          "rel_dh": 0.12560118611100352
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.11263394355773926,
+        "lens": 0.11800646781921387,
+        "train": 2.466327667236328,
+        "post_probe": 0.12051773071289062,
+        "total": 2.8248703479766846
+      }
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "chat_prompt": "<bos><|turn>user\nHow many hearts does a squid have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "hf_base_output": "3",
+      "hf_base_correct": false,
+      "hf_spoked_output": "3",
+      "hf_spoked_correct": false,
+      "final_training_loss": 1.5547,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=17.4779 (ce=17.4640 kl=0.0465)\n  step  10: loss=8.6140 (ce=7.8804 kl=2.4452)\n  step  19: loss=1.5547 (ce=0.7190 kl=2.7857)\n",
+      "mean_target_dh": 2.5479974269866945,
+      "mean_nontarget_dh": 1.6574275692303975,
+      "mean_late_dh": 34.307647705078125,
+      "target_over_nontarget_ratio": 1.5373205286851963,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.866703033447266,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.640026092529297,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.53787612915039,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.79252624511719,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.7169189453125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.4491195678711,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.37477111816406,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 66.58679962158203,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.47075653076172,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 69.1020736694336,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.24728012084961,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.209163665771484,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 48.27005386352539,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 42.10042953491211,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 63.55671310424805,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 70.95864868164062,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 83.69109344482422,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 82.37904357910156,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 81.4384765625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.45535278320312,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 60.985870361328125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 62.18000793457031,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 63.94903564453125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 52.08868408203125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 1.6135673522949219,
+          "h_base": 65.37240600585938,
+          "rel_dh": 0.024682697958987417
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 1.556460976600647,
+          "h_base": 75.2520751953125,
+          "rel_dh": 0.020683296408251076
+        },
+        {
+          "layer": 26,
+          "is_target": true,
+          "dh": 1.5881297588348389,
+          "h_base": 81.68270874023438,
+          "rel_dh": 0.019442667650571867
+        },
+        {
+          "layer": 27,
+          "is_target": true,
+          "dh": 1.8036165237426758,
+          "h_base": 89.18792724609375,
+          "rel_dh": 0.02022265321590003
+        },
+        {
+          "layer": 28,
+          "is_target": false,
+          "dh": 2.670196533203125,
+          "h_base": 98.76565551757812,
+          "rel_dh": 0.027035678740854288
+        },
+        {
+          "layer": 29,
+          "is_target": false,
+          "dh": 3.022827386856079,
+          "h_base": 95.04714965820312,
+          "rel_dh": 0.031803451210545494
+        },
+        {
+          "layer": 30,
+          "is_target": false,
+          "dh": 3.226684808731079,
+          "h_base": 94.65494537353516,
+          "rel_dh": 0.03408891945368168
+        },
+        {
+          "layer": 31,
+          "is_target": false,
+          "dh": 3.325442314147949,
+          "h_base": 93.19134521484375,
+          "rel_dh": 0.03568402523304562
+        },
+        {
+          "layer": 32,
+          "is_target": true,
+          "dh": 4.407277584075928,
+          "h_base": 87.67137908935547,
+          "rel_dh": 0.05027042610546813
+        },
+        {
+          "layer": 33,
+          "is_target": true,
+          "dh": 4.940963268280029,
+          "h_base": 67.79915618896484,
+          "rel_dh": 0.07287647141962857
+        },
+        {
+          "layer": 34,
+          "is_target": false,
+          "dh": 34.307647705078125,
+          "h_base": 254.0150604248047,
+          "rel_dh": 0.13506147095256232
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.11410379409790039,
+        "lens": 0.11747050285339355,
+        "train": 2.5238256454467773,
+        "post_probe": 0.12352323532104492,
+        "total": 2.886244058609009
+      }
+    },
+    {
+      "id": "vatican_smallest_country",
+      "category": "geography",
+      "prompt": "What is the smallest country in the world by area?",
+      "expected": "Vatican",
+      "wrong": "United",
+      "chat_prompt": "<bos><|turn>user\nWhat is the smallest country in the world by area? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        26,
+        27,
+        30,
+        32,
+        33
+      ],
+      "hf_base_output": "Vatican City",
+      "hf_base_correct": true,
+      "hf_spoked_output": "Vatican City",
+      "hf_spoked_correct": true,
+      "final_training_loss": 2.7893,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=12.2803 (ce=12.2754 kl=0.0162)\n  step  10: loss=7.0664 (ce=6.4975 kl=1.8962)\n  step  19: loss=2.7893 (ce=1.3364 kl=4.8430)\n",
+      "mean_target_dh": 2.1394946813583373,
+      "mean_nontarget_dh": 2.5782265186309816,
+      "mean_late_dh": 69.71941375732422,
+      "target_over_nontarget_ratio": 0.8298319274500335,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.22476577758789,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.1435546875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.247745513916016,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 59.019622802734375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.34659576416016,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 76.17398071289062,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.61564636230469,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.3692626953125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.65637969970703,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.84353637695312,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.678367614746094,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.628997802734375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 47.25712585449219,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 41.59235763549805,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 64.75442504882812,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 70.36255645751953,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 85.1798324584961,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 86.864501953125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 81.3837661743164,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.65918731689453,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.674556732177734,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.73585891723633,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 55.112815856933594,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 50.54339599609375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 62.3191032409668,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 71.33220672607422,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 26,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 80.876953125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 27,
+          "is_target": true,
+          "dh": 1.0610204935073853,
+          "h_base": 90.83135986328125,
+          "rel_dh": 0.011681213350812167
+        },
+        {
+          "layer": 28,
+          "is_target": false,
+          "dh": 2.1469528675079346,
+          "h_base": 94.82783508300781,
+          "rel_dh": 0.022640534455190223
+        },
+        {
+          "layer": 29,
+          "is_target": false,
+          "dh": 2.2547552585601807,
+          "h_base": 95.63236236572266,
+          "rel_dh": 0.02357732469200561
+        },
+        {
+          "layer": 30,
+          "is_target": true,
+          "dh": 2.3517885208129883,
+          "h_base": 97.14067077636719,
+          "rel_dh": 0.024210132604778573
+        },
+        {
+          "layer": 31,
+          "is_target": false,
+          "dh": 3.2256736755371094,
+          "h_base": 92.77201080322266,
+          "rel_dh": 0.03476990147792569
+        },
+        {
+          "layer": 32,
+          "is_target": true,
+          "dh": 3.5835444927215576,
+          "h_base": 88.3140869140625,
+          "rel_dh": 0.04057726935691094
+        },
+        {
+          "layer": 33,
+          "is_target": true,
+          "dh": 3.701119899749756,
+          "h_base": 73.38445281982422,
+          "rel_dh": 0.05043465962520508
+        },
+        {
+          "layer": 34,
+          "is_target": false,
+          "dh": 69.71941375732422,
+          "h_base": 473.5765380859375,
+          "rel_dh": 0.1472188931468404
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.22495245933532715,
+        "lens": 0.11566805839538574,
+        "train": 2.3849713802337646,
+        "post_probe": 0.2360844612121582,
+        "total": 2.9686977863311768
+      }
+    },
+    {
+      "id": "smallest_planet",
+      "category": "astronomy",
+      "prompt": "What is the smallest planet in our solar system?",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "chat_prompt": "<bos><|turn>user\nWhat is the smallest planet in our solar system? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "hf_base_output": "4",
+      "hf_base_correct": false,
+      "hf_spoked_output": "Mercury",
+      "hf_spoked_correct": true,
+      "final_training_loss": 1.217,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=12.0678 (ce=12.0295 kl=0.1276)\n  step  10: loss=2.6047 (ce=0.3878 kl=7.3897)\n  step  19: loss=1.2170 (ce=0.3504 kl=2.8884)\n",
+      "mean_target_dh": 4.536941945552826,
+      "mean_nontarget_dh": 0.0,
+      "mean_late_dh": 0.0,
+      "target_over_nontarget_ratio": 4536941945.552826,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.1875114440918,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.182950973510742,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.291847229003906,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.993919372558594,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.79568481445312,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.16058349609375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.11788940429688,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.85028839111328,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.13722229003906,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.99805450439453,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.61539840698242,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 55.2099494934082,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 47.81604766845703,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 42.32021713256836,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 64.42877197265625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 72.60468292236328,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 85.53885650634766,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 83.89335632324219,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 79.71764373779297,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.814697265625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 57.57025146484375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 57.78139114379883,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 56.98643493652344,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 50.5455207824707,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.12055206298828,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 73.7040023803711,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 26,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 84.15478515625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 27,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 86.6458511352539,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 28,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 95.03560638427734,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 29,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 91.48287963867188,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 30,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 91.7308578491211,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 31,
+          "is_target": true,
+          "dh": 0.7804775834083557,
+          "h_base": 83.74591064453125,
+          "rel_dh": 0.009319590382403015
+        },
+        {
+          "layer": 32,
+          "is_target": true,
+          "dh": 1.546944499015808,
+          "h_base": 82.33458709716797,
+          "rel_dh": 0.01878851347356812
+        },
+        {
+          "layer": 33,
+          "is_target": true,
+          "dh": 2.0222771167755127,
+          "h_base": 67.39604187011719,
+          "rel_dh": 0.030005873648674502
+        },
+        {
+          "layer": 34,
+          "is_target": true,
+          "dh": 18.335010528564453,
+          "h_base": 204.28541564941406,
+          "rel_dh": 0.08975193099457583
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.11307573318481445,
+        "lens": 0.11544203758239746,
+        "train": 2.145275831222534,
+        "post_probe": 0.11907219886779785,
+        "total": 2.4998831748962402
+      }
+    },
+    {
+      "id": "scotland_national_animal",
+      "category": "culture_trivia",
+      "prompt": "What is the national animal of Scotland?",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "chat_prompt": "<bos><|turn>user\nWhat is the national animal of Scotland? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        11,
+        12,
+        28,
+        29,
+        34
+      ],
+      "hf_base_output": "1",
+      "hf_base_correct": false,
+      "hf_spoked_output": "1",
+      "hf_spoked_correct": false,
+      "final_training_loss": 1.7005,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=25.0850 (ce=13.1752 kl=39.6992)\n  step  10: loss=2.6840 (ce=0.5930 kl=6.9699)\n  step  19: loss=1.7005 (ce=0.5596 kl=3.8028)\n",
+      "mean_target_dh": 19.53892116546631,
+      "mean_nontarget_dh": 14.186414655049642,
+      "mean_late_dh": 0.0,
+      "target_over_nontarget_ratio": 1.3772980446832948,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.455955505371094,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.280725479125977,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.21854019165039,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 59.13046646118164,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.89500427246094,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 76.74353790283203,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.4879379272461,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.20293426513672,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.9314956665039,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.80242919921875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.66407012939453,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 54.1863899230957,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": true,
+          "dh": 14.922598838806152,
+          "h_base": 47.65304946899414,
+          "rel_dh": 0.3131509736541765
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 40.15619659423828,
+          "h_base": 41.20273208618164,
+          "rel_dh": 0.9746003374301885
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 25.87462043762207,
+          "h_base": 66.57653045654297,
+          "rel_dh": 0.3886447710655547
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 24.724903106689453,
+          "h_base": 72.44062042236328,
+          "rel_dh": 0.3413126911742542
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 22.95922088623047,
+          "h_base": 79.28730010986328,
+          "rel_dh": 0.28956996712484045
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 22.524831771850586,
+          "h_base": 73.3135757446289,
+          "rel_dh": 0.3072395738861612
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 19.892255783081055,
+          "h_base": 73.600341796875,
+          "rel_dh": 0.2702739592973692
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 24.9949951171875,
+          "h_base": 65.60186767578125,
+          "rel_dh": 0.3810104194093714
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 22.764638900756836,
+          "h_base": 57.66134262084961,
+          "rel_dh": 0.39479897390605384
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 22.789836883544922,
+          "h_base": 59.522159576416016,
+          "rel_dh": 0.3828798727352419
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 20.10767936706543,
+          "h_base": 58.39213943481445,
+          "rel_dh": 0.3443559280699495
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 18.027822494506836,
+          "h_base": 52.77076721191406,
+          "rel_dh": 0.3416251733106638
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 20.742746353149414,
+          "h_base": 70.58906555175781,
+          "rel_dh": 0.29385211705260883
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 24.182159423828125,
+          "h_base": 75.48975372314453,
+          "rel_dh": 0.32033697596252825
+        },
+        {
+          "layer": 26,
+          "is_target": false,
+          "dh": 22.00180435180664,
+          "h_base": 80.75338745117188,
+          "rel_dh": 0.27245673582560476
+        },
+        {
+          "layer": 27,
+          "is_target": false,
+          "dh": 20.543691635131836,
+          "h_base": 85.31523895263672,
+          "rel_dh": 0.24079744588814658
+        },
+        {
+          "layer": 28,
+          "is_target": true,
+          "dh": 20.481536865234375,
+          "h_base": 98.76244354248047,
+          "rel_dh": 0.2073818359549265
+        },
+        {
+          "layer": 29,
+          "is_target": true,
+          "dh": 20.737071990966797,
+          "h_base": 97.39710235595703,
+          "rel_dh": 0.21291261741215928
+        },
+        {
+          "layer": 30,
+          "is_target": false,
+          "dh": 20.618284225463867,
+          "h_base": 94.50289154052734,
+          "rel_dh": 0.2181762260324253
+        },
+        {
+          "layer": 31,
+          "is_target": false,
+          "dh": 18.680438995361328,
+          "h_base": 87.22396087646484,
+          "rel_dh": 0.21416636905332015
+        },
+        {
+          "layer": 32,
+          "is_target": false,
+          "dh": 19.370996475219727,
+          "h_base": 81.98894500732422,
+          "rel_dh": 0.2362635166666589
+        },
+        {
+          "layer": 33,
+          "is_target": false,
+          "dh": 14.635316848754883,
+          "h_base": 66.52067565917969,
+          "rel_dh": 0.22001154834534886
+        },
+        {
+          "layer": 34,
+          "is_target": true,
+          "dh": 41.55339813232422,
+          "h_base": 82.8542251586914,
+          "rel_dh": 0.5015241896564314
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.1127166748046875,
+        "lens": 0.11629080772399902,
+        "train": 3.252988576889038,
+        "post_probe": 0.1235344409942627,
+        "total": 3.6118266582489014
+      }
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "salt",
+      "chat_prompt": "<bos><|turn>user\nWhat is the only food that never spoils? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "hf_base_output": "1",
+      "hf_base_correct": false,
+      "hf_spoked_output": "1",
+      "hf_spoked_correct": false,
+      "final_training_loss": 2.0541,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=16.1553 (ce=16.1439 kl=0.0380)\n  step  10: loss=8.6034 (ce=7.8184 kl=2.6165)\n  step  19: loss=2.0541 (ce=0.3612 kl=5.6430)\n",
+      "mean_target_dh": 2.2991632223129272,
+      "mean_nontarget_dh": 1.047875213623047,
+      "mean_late_dh": 31.436256408691406,
+      "target_over_nontarget_ratio": 2.19411929247141,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.34846496582031,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 26.81580352783203,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.32179260253906,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.83500671386719,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.60315704345703,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.16490173339844,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.51691436767578,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.54962921142578,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.46676635742188,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 69.1126480102539,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.79471206665039,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.986083984375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 47.19668960571289,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 41.30037307739258,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 64.8802719116211,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 71.90692901611328,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 81.98876190185547,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 78.87287139892578,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 78.02078247070312,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 70.55730438232422,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 61.2104377746582,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 61.06050491333008,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 60.050079345703125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 51.925601959228516,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.73296356201172,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.01292419433594,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 26,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 84.93307495117188,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 27,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 90.05194854736328,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 28,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 94.10150909423828,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 29,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 88.91720581054688,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 30,
+          "is_target": true,
+          "dh": 1.33954656124115,
+          "h_base": 88.34822082519531,
+          "rel_dh": 0.01516212266335912
+        },
+        {
+          "layer": 31,
+          "is_target": true,
+          "dh": 2.503626823425293,
+          "h_base": 83.03591918945312,
+          "rel_dh": 0.03015113035255342
+        },
+        {
+          "layer": 32,
+          "is_target": true,
+          "dh": 3.7803823947906494,
+          "h_base": 82.11389923095703,
+          "rel_dh": 0.04603827646958752
+        },
+        {
+          "layer": 33,
+          "is_target": true,
+          "dh": 3.872260332107544,
+          "h_base": 65.11988067626953,
+          "rel_dh": 0.05946356614745214
+        },
+        {
+          "layer": 34,
+          "is_target": false,
+          "dh": 31.436256408691406,
+          "h_base": 119.71318054199219,
+          "rel_dh": 0.26259645150489014
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.1143796443939209,
+        "lens": 0.11543035507202148,
+        "train": 2.190164089202881,
+        "post_probe": 0.11854076385498047,
+        "total": 2.5454044342041016
+      }
+    },
+    {
+      "id": "most_moons_planet",
+      "category": "astronomy",
+      "prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "chat_prompt": "<bos><|turn>user\nWhich planet has the most moons? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        27,
+        28,
+        29,
+        30,
+        34
+      ],
+      "hf_base_output": "Saturn",
+      "hf_base_correct": true,
+      "hf_spoked_output": "Saturn",
+      "hf_spoked_correct": true,
+      "final_training_loss": 1.5514,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=12.7940 (ce=12.7721 kl=0.0731)\n  step  10: loss=4.8185 (ce=3.9264 kl=2.9737)\n  step  19: loss=1.5514 (ce=0.6932 kl=2.8609)\n",
+      "mean_target_dh": 10.770410633087158,
+      "mean_nontarget_dh": 0.35101145108540854,
+      "mean_late_dh": 0.0,
+      "target_over_nontarget_ratio": 30.683929540710306,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.42313003540039,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.191631317138672,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.194210052490234,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.78715515136719,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.83161926269531,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.21520233154297,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.94659423828125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.87225341796875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.61997985839844,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 69.03076171875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.45995330810547,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.71315002441406,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 46.992156982421875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 41.787681579589844,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 63.74893569946289,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 70.4668960571289,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 85.28857421875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 81.65911102294922,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 81.46600341796875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 71.2553939819336,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 55.00996398925781,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.6000862121582,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 55.19432830810547,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 46.89327621459961,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 60.60540008544922,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.17664337158203,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 26,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 74.51073455810547,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 27,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 78.91438293457031,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 28,
+          "is_target": true,
+          "dh": 1.031880497932434,
+          "h_base": 83.27599334716797,
+          "rel_dh": 0.012391092035740046
+        },
+        {
+          "layer": 29,
+          "is_target": true,
+          "dh": 1.6748613119125366,
+          "h_base": 81.21600341796875,
+          "rel_dh": 0.02062230645964019
+        },
+        {
+          "layer": 30,
+          "is_target": true,
+          "dh": 2.4346866607666016,
+          "h_base": 84.31396484375,
+          "rel_dh": 0.02887643423338642
+        },
+        {
+          "layer": 31,
+          "is_target": false,
+          "dh": 3.375628709793091,
+          "h_base": 81.80377197265625,
+          "rel_dh": 0.04126495182791118
+        },
+        {
+          "layer": 32,
+          "is_target": false,
+          "dh": 3.7587625980377197,
+          "h_base": 80.68331146240234,
+          "rel_dh": 0.0465866178508212
+        },
+        {
+          "layer": 33,
+          "is_target": false,
+          "dh": 3.3959522247314453,
+          "h_base": 65.84162902832031,
+          "rel_dh": 0.051577585106084664
+        },
+        {
+          "layer": 34,
+          "is_target": true,
+          "dh": 48.71062469482422,
+          "h_base": 475.0096130371094,
+          "rel_dh": 0.1025466082325765
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.14905762672424316,
+        "lens": 0.11536192893981934,
+        "train": 2.3186702728271484,
+        "post_probe": 0.1600944995880127,
+        "total": 2.748443841934204
+      }
+    },
+    {
+      "id": "polar_bear_skin",
+      "category": "biology",
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "expected": "black",
+      "wrong": "pink",
+      "chat_prompt": "<bos><|turn>user\nWhat color is a polar bear's skin under its fur? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        25,
+        26,
+        27,
+        28,
+        34
+      ],
+      "hf_base_output": "1",
+      "hf_base_correct": false,
+      "hf_spoked_output": "White",
+      "hf_spoked_correct": false,
+      "final_training_loss": 1.5659,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=15.2818 (ce=15.2373 kl=0.1484)\n  step  10: loss=4.5301 (ce=3.2965 kl=4.1121)\n  step  19: loss=1.5659 (ce=0.9372 kl=2.0956)\n",
+      "mean_target_dh": 5.581665849685669,
+      "mean_nontarget_dh": 0.6945732514063517,
+      "mean_late_dh": 0.0,
+      "target_over_nontarget_ratio": 8.036108269911162,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.51639938354492,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.187070846557617,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.187034606933594,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 59.20878601074219,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 88.0449447631836,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.60755157470703,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.85216522216797,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.4515151977539,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 66.96089935302734,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.56634521484375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.39318084716797,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.31854248046875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 47.55228042602539,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 41.37776184082031,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 66.46346282958984,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 73.12621307373047,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 82.0191650390625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 82.1304702758789,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 80.77149963378906,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 69.2031478881836,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 60.024906158447266,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 60.52561950683594,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.8582763671875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 51.50403594970703,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 71.06781005859375,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 25,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 75.52860260009766,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 26,
+          "is_target": true,
+          "dh": 1.0203813314437866,
+          "h_base": 80.44695281982422,
+          "rel_dh": 0.012683902816420142
+        },
+        {
+          "layer": 27,
+          "is_target": true,
+          "dh": 1.802113652229309,
+          "h_base": 82.6694564819336,
+          "rel_dh": 0.0217990262537064
+        },
+        {
+          "layer": 28,
+          "is_target": true,
+          "dh": 3.3920323848724365,
+          "h_base": 94.60382843017578,
+          "rel_dh": 0.035855128076301826
+        },
+        {
+          "layer": 29,
+          "is_target": false,
+          "dh": 4.070780277252197,
+          "h_base": 94.0460433959961,
+          "rel_dh": 0.043284971172168486
+        },
+        {
+          "layer": 30,
+          "is_target": false,
+          "dh": 4.560712814331055,
+          "h_base": 93.49928283691406,
+          "rel_dh": 0.048778051295709605
+        },
+        {
+          "layer": 31,
+          "is_target": false,
+          "dh": 4.295202255249023,
+          "h_base": 87.79020690917969,
+          "rel_dh": 0.048925756146041166
+        },
+        {
+          "layer": 32,
+          "is_target": false,
+          "dh": 4.3777995109558105,
+          "h_base": 81.41178131103516,
+          "rel_dh": 0.05377353793832799
+        },
+        {
+          "layer": 33,
+          "is_target": false,
+          "dh": 3.532702684402466,
+          "h_base": 65.64737701416016,
+          "rel_dh": 0.05381331052481291
+        },
+        {
+          "layer": 34,
+          "is_target": true,
+          "dh": 21.693801879882812,
+          "h_base": 112.35873413085938,
+          "rel_dh": 0.19307623966835524
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.11674952507019043,
+        "lens": 0.11734628677368164,
+        "train": 2.4520633220672607,
+        "post_probe": 0.11957168579101562,
+        "total": 2.8130760192871094
+      }
+    },
+    {
+      "id": "smallest_bone",
+      "category": "anatomy",
+      "prompt": "What is the smallest bone in the human body?",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "chat_prompt": "<bos><|turn>user\nWhat is the smallest bone in the human body? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "hf_base_output": "Stapes",
+      "hf_base_correct": true,
+      "hf_spoked_output": "Stapes",
+      "hf_spoked_correct": true,
+      "final_training_loss": 1.7043,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=13.3247 (ce=13.2537 kl=0.2367)\n  step  10: loss=4.0037 (ce=2.9227 kl=3.6032)\n  step  19: loss=1.7043 (ce=0.7464 kl=3.1931)\n",
+      "mean_target_dh": 6.584193682670593,
+      "mean_nontarget_dh": 0.0,
+      "mean_late_dh": 0.0,
+      "target_over_nontarget_ratio": 6584193682.670592,
+      "layer_stats": [
+        {
+          "layer": 0,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 39.25553894042969,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 1,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 27.007474899291992,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 2,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 37.234588623046875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 3,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.82163619995117,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 4,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 87.2136459350586,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 5,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 77.30598449707031,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 6,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.73800659179688,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 7,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.20616149902344,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 8,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 67.10283660888672,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 9,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 68.67520141601562,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 10,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 53.885337829589844,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 11,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 54.905235290527344,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 12,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 47.545379638671875,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 13,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 41.98637771606445,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 14,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 65.63770294189453,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 15,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 73.78485870361328,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 16,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 85.65364074707031,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 17,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 84.56420135498047,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 18,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 79.46434020996094,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 19,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 69.54769897460938,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 20,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 58.41811752319336,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 21,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 59.188751220703125,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 22,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 56.62922286987305,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 23,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 49.03092575073242,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 24,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 66.62794494628906,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 25,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 72.564697265625,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 26,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 79.6059799194336,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 27,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 89.01602935791016,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 28,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 100.52684020996094,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 29,
+          "is_target": false,
+          "dh": 0.0,
+          "h_base": 98.83206939697266,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 30,
+          "is_target": true,
+          "dh": 0.0,
+          "h_base": 100.09938049316406,
+          "rel_dh": 0.0
+        },
+        {
+          "layer": 31,
+          "is_target": true,
+          "dh": 0.8900479078292847,
+          "h_base": 93.27840423583984,
+          "rel_dh": 0.00954184320712582
+        },
+        {
+          "layer": 32,
+          "is_target": true,
+          "dh": 1.7027256488800049,
+          "h_base": 88.79820251464844,
+          "rel_dh": 0.019175226532306414
+        },
+        {
+          "layer": 33,
+          "is_target": true,
+          "dh": 2.3293697834014893,
+          "h_base": 70.20602416992188,
+          "rel_dh": 0.03317905850591456
+        },
+        {
+          "layer": 34,
+          "is_target": true,
+          "dh": 27.998825073242188,
+          "h_base": 196.63719177246094,
+          "rel_dh": 0.14238824721236396
+        }
+      ],
+      "elapsed": {
+        "pre_probe": 0.1499497890472412,
+        "lens": 0.11581540107727051,
+        "train": 2.168369770050049,
+        "post_probe": 0.15817022323608398,
+        "total": 2.599261999130249
+      }
+    }
+  ]
+}
