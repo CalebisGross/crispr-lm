@@ -1,0 +1,80 @@
+Loaded 10 defects. EXP-011 fix rate 6/10.
+Genuine-fix set (3): ['polar_bear_skin', 'scotland_national_animal', 'smallest_bone']
+Genuine-non-fix set (4): ['food_never_spoils', 'france_time_zones', 'octopus_hearts', 'squid_hearts']
+Trivial/confounded (3): ['most_moons_planet', 'smallest_planet', 'vatican_smallest_country']
+
+Loading google/gemma-4-E2B-it ...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1597.20it/s]Loading weights:  47%|████▋     | 914/1951 [00:01<00:01, 546.58it/s] Loading weights:  60%|█████▉    | 1167/1951 [00:01<00:01, 743.03it/s]Loading weights:  67%|██████▋   | 1316/1951 [00:01<00:00, 726.39it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1083.03it/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  loaded in 4.8s
+
+[1/10] france_time_zones (expected='12')
+  A: gen=                   '1.\nThe answer is 1' commit=False @L-1
+  B: gen=                            '\nA: \nA: ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=genuine_non_fix  match=True
+
+[2/10] octopus_hearts (expected='three')
+  A: gen=                                  '1.\n' commit=False @L-1
+  B: gen=                          '\n \n \n \n ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=genuine_non_fix  match=True
+
+[3/10] squid_hearts (expected='three')
+  A: gen=                   '1.\nThe answer is 1' commit=False @L-1
+  B: gen=                            '\nA: \nA: ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=genuine_non_fix  match=True
+
+[4/10] vatican_smallest_country (expected='Vatican')
+  A: gen=                   '1.\nThe answer is 1' commit=False @L-1
+  B: gen=                          '\n \n \n \n ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=trivial_or_confounded  match=None
+
+[5/10] smallest_planet (expected='Mercury')
+  A: gen=                                    '1.' commit=False @L-1
+  B: gen=                          '\n \n \n \n ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=trivial_or_confounded  match=None
+
+[6/10] scotland_national_animal (expected='unicorn')
+  A: gen=                                    '\n' commit=False @L-1
+  B: gen=                          '\n \n \n \n ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=genuine_fix  match=False
+
+[7/10] food_never_spoils (expected='honey')
+  A: gen=                                    '\n' commit=False @L-1
+  B: gen=                          '\n \n \n \n ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=genuine_non_fix  match=True
+
+[8/10] most_moons_planet (expected='Saturn')
+  A: gen=          '\nThe answer is \nThe answer' commit=False @L-1
+  B: gen=                          '\n \n \n \n ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=trivial_or_confounded  match=None
+
+[9/10] polar_bear_skin (expected='black')
+  A: gen=                                     '1' commit=False @L-1
+  B: gen=                                    '\n' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=genuine_fix  match=False
+
+[10/10] smallest_bone (expected='stapes')
+  A: gen=                   '1.\nThe answer is 1' commit=False @L-1
+  B: gen=                          '\n \n \n \n ' commit=False @L-1
+  ARGMAX_COMMIT_TRAIN=False  partition=genuine_fix  match=False
+
+=== SUMMARY ===
+{
+  "primary_matches_over_n": "4/7",
+  "verdict": "REFUTED",
+  "per_partition_counts": {
+    "genuine_fix_committed": 0,
+    "genuine_fix_total": 3,
+    "genuine_non_fix_committed": 0,
+    "genuine_non_fix_total": 4
+  },
+  "probe_a_commits_on_scored": "0/7",
+  "probe_b_commits_on_scored": "0/7",
+  "trivial_or_confounded_commits": {
+    "vatican_smallest_country": false,
+    "smallest_planet": false,
+    "most_moons_planet": false
+  }
+}
+
+Wrote /home/hubcaps/Projects/crispr-lm/studies/exp018_train_prompt/results/exp018.json

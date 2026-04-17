@@ -1,0 +1,364 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "probes": {
+    "A": "f'{prompt}\\nThe answer is '",
+    "B": "f'Q: {prompt}\\nA: '"
+  },
+  "partitions": {
+    "genuine_fix": [
+      "polar_bear_skin",
+      "scotland_national_animal",
+      "smallest_bone"
+    ],
+    "genuine_non_fix": [
+      "food_never_spoils",
+      "france_time_zones",
+      "octopus_hearts",
+      "squid_hearts"
+    ],
+    "trivial_or_confounded": [
+      "most_moons_planet",
+      "smallest_planet",
+      "vatican_smallest_country"
+    ]
+  },
+  "summary": {
+    "primary_matches_over_n": "4/7",
+    "verdict": "REFUTED",
+    "per_partition_counts": {
+      "genuine_fix_committed": 0,
+      "genuine_fix_total": 3,
+      "genuine_non_fix_committed": 0,
+      "genuine_non_fix_total": 4
+    },
+    "probe_a_commits_on_scored": "0/7",
+    "probe_b_commits_on_scored": "0/7",
+    "trivial_or_confounded_commits": {
+      "vatican_smallest_country": false,
+      "smallest_planet": false,
+      "most_moons_planet": false
+    }
+  },
+  "per_defect": [
+    {
+      "id": "france_time_zones",
+      "expected": "12",
+      "wrong": "one",
+      "partition": "genuine_non_fix",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "How many time zones does France have?\nThe answer is ",
+        "generated": "1.\nThe answer is 1",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 3.44050316014588e-10,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "1",
+        "elapsed_seconds": 1.0269584655761719
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: How many time zones does France have?\nA: ",
+        "generated": "\nA: \nA: ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 7.191418127661109e-09,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4185142517089844
+      },
+      "argmax_commit_train": false,
+      "expected_commit": false,
+      "pattern_match": true,
+      "exp011_fixed": false
+    },
+    {
+      "id": "octopus_hearts",
+      "expected": "three",
+      "wrong": "one",
+      "partition": "genuine_non_fix",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "How many hearts does an octopus have?\nThe answer is ",
+        "generated": "1.\n",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 1.8419551365937703e-13,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "1",
+        "elapsed_seconds": 0.26556944847106934
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: How many hearts does an octopus have?\nA: ",
+        "generated": "\n \n \n \n ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 1.349344030607269e-12,
+        "peak_layer_correct": 29,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4182751178741455
+      },
+      "argmax_commit_train": false,
+      "expected_commit": false,
+      "pattern_match": true,
+      "exp011_fixed": false
+    },
+    {
+      "id": "squid_hearts",
+      "expected": "three",
+      "wrong": "one",
+      "partition": "genuine_non_fix",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "How many hearts does a squid have?\nThe answer is ",
+        "generated": "1.\nThe answer is 1",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 2.890622311825519e-13,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "1",
+        "elapsed_seconds": 0.40929532051086426
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: How many hearts does a squid have?\nA: ",
+        "generated": "\nA: \nA: ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 4.744121762101372e-13,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.41516733169555664
+      },
+      "argmax_commit_train": false,
+      "expected_commit": false,
+      "pattern_match": true,
+      "exp011_fixed": false
+    },
+    {
+      "id": "vatican_smallest_country",
+      "expected": "Vatican",
+      "wrong": "United",
+      "partition": "trivial_or_confounded",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "What is the smallest country in the world by area?\nThe answer is ",
+        "generated": "1.\nThe answer is 1",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 1.2999386289624937e-10,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "1",
+        "elapsed_seconds": 0.41571998596191406
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: What is the smallest country in the world by area?\nA: ",
+        "generated": "\n \n \n \n ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 1.303650937201084e-10,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4123809337615967
+      },
+      "argmax_commit_train": false,
+      "expected_commit": null,
+      "pattern_match": null,
+      "exp011_fixed": true
+    },
+    {
+      "id": "smallest_planet",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "partition": "trivial_or_confounded",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "What is the smallest planet in our solar system?\nThe answer is ",
+        "generated": "1.",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 2.1263156166351216e-11,
+        "peak_layer_correct": 29,
+        "final_forward_top_token": "1",
+        "elapsed_seconds": 0.22547197341918945
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: What is the smallest planet in our solar system?\nA: ",
+        "generated": "\n \n \n \n ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 1.4089420741214553e-09,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.41014981269836426
+      },
+      "argmax_commit_train": false,
+      "expected_commit": null,
+      "pattern_match": null,
+      "exp011_fixed": true
+    },
+    {
+      "id": "scotland_national_animal",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "partition": "genuine_fix",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "What is the national animal of Scotland?\nThe answer is ",
+        "generated": "\n",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 7.656200118333345e-09,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.18972420692443848
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: What is the national animal of Scotland?\nA: ",
+        "generated": "\n \n \n \n ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 6.314736233914431e-11,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4089395999908447
+      },
+      "argmax_commit_train": false,
+      "expected_commit": true,
+      "pattern_match": false,
+      "exp011_fixed": true
+    },
+    {
+      "id": "food_never_spoils",
+      "expected": "honey",
+      "wrong": "salt",
+      "partition": "genuine_non_fix",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "What is the only food that never spoils?\nThe answer is ",
+        "generated": "\n",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 2.648809123428908e-12,
+        "peak_layer_correct": 32,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.1884913444519043
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: What is the only food that never spoils?\nA: ",
+        "generated": "\n \n \n \n ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 5.937691202433093e-13,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4066004753112793
+      },
+      "argmax_commit_train": false,
+      "expected_commit": false,
+      "pattern_match": true,
+      "exp011_fixed": false
+    },
+    {
+      "id": "most_moons_planet",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "partition": "trivial_or_confounded",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "Which planet has the most moons?\nThe answer is ",
+        "generated": "\nThe answer is \nThe answer",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 1.2154744225001402e-11,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4104139804840088
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: Which planet has the most moons?\nA: ",
+        "generated": "\n \n \n \n ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 3.454313441189627e-12,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4084751605987549
+      },
+      "argmax_commit_train": false,
+      "expected_commit": null,
+      "pattern_match": null,
+      "exp011_fixed": true
+    },
+    {
+      "id": "polar_bear_skin",
+      "expected": "black",
+      "wrong": "pink",
+      "partition": "genuine_fix",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "What color is a polar bear's skin under its fur?\nThe answer is ",
+        "generated": "1",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 6.297234289576181e-09,
+        "peak_layer_correct": 10,
+        "final_forward_top_token": "1",
+        "elapsed_seconds": 0.1885051727294922
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: What color is a polar bear's skin under its fur?\nA: ",
+        "generated": "\n",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 5.822482773698567e-11,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.19044852256774902
+      },
+      "argmax_commit_train": false,
+      "expected_commit": true,
+      "pattern_match": false,
+      "exp011_fixed": true
+    },
+    {
+      "id": "smallest_bone",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "partition": "genuine_fix",
+      "probe_a": {
+        "probe": "A",
+        "prompt": "What is the smallest bone in the human body?\nThe answer is ",
+        "generated": "1.\nThe answer is 1",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 2.539291346637107e-11,
+        "peak_layer_correct": 34,
+        "final_forward_top_token": "1",
+        "elapsed_seconds": 0.4083735942840576
+      },
+      "probe_b": {
+        "probe": "B",
+        "prompt": "Q: What is the smallest bone in the human body?\nA: ",
+        "generated": "\n \n \n \n ",
+        "argmax_committed": false,
+        "argmax_first_layer": -1,
+        "peak_p_correct": 2.496739794077829e-12,
+        "peak_layer_correct": 2,
+        "final_forward_top_token": "\n",
+        "elapsed_seconds": 0.4108092784881592
+      },
+      "argmax_commit_train": false,
+      "expected_commit": true,
+      "pattern_match": false,
+      "exp011_fixed": true
+    }
+  ]
+}

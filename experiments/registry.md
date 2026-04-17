@@ -2597,17 +2597,135 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
      - Genuine-non-fix (4): france, octopus, squid, food.
      - Trivial/confounded (3): vatican, smallest_planet, most_moons
        (report-only).
-- **Result:** (to be filled)
-- **Verdict:** (pending)
-- **Analysis:** (pending)
-- **Decision rule (pre-declared):**
-  - **CONFIRMED (7/7):** publish train-eval prompt mismatch as
-    the mechanism behind EXP-011's fix pattern. The paper's
-    mechanism section has a clean story: edits succeed when
-    the training prompt induces HF commitment; edits fail when
-    HF has no commitment to transfer under any prompt.
-  - **INCONCLUSIVE (6/7):** report the partial support and
-    the specific miss; do not lead with the mechanism claim.
-  - **REFUTED (<= 5/7):** the prompt mismatch is not the
-    primary mechanism. Close the HF-pre-probe-predicts-fix
-    direction entirely. Revise paper scope further.
+- **Result:**
+  - **Primary: 4/7 matches. REFUTED** (pre-reg REFUTED at <= 5/7).
+    Pattern breaks in the uniform direction: zero defects commit
+    under any training-prompt probe.
+  - **Per-partition counts (scored set n=7):**
+    - genuine_fix: 0/3 committed (scotland, polar_bear,
+      smallest_bone all FAIL to commit under either probe).
+    - genuine_non_fix: 0/4 committed (france, octopus, squid,
+      food all do not commit, as predicted).
+    - Matches come entirely from the genuine-non-fix partition
+      being correctly predicted; all 3 genuine-fix mismatches
+      are the direction "predicted commit, observed no commit".
+  - **Probe decomposition:** probe A (completion-prefix) commits
+    0/7; probe B (Q/A) commits 0/7. Zero signal in either probe.
+  - **Trivial/confounded partition:** vatican, smallest_planet,
+    most_moons all argmax_commit_train=False too. No defect in
+    the 10-set commits under either training prompt.
+  - **Verdict:** **REFUTED.**
+  - **HF greedy output under training prompts (from run.log):**
+    - france probe A: "1.\nThe answer is 1" (model emits wrong
+      "1", then a period+newline, then parrot-appends "The
+      answer is 1" -- recursive format imitation).
+    - france probe B: "\nA: \nA: " (emits empty content, then
+      another Q/A prompt token).
+    - octopus probe A: "1.\n" (wrong numeric answer, early stop).
+    - scotland probe A: "\n" (just a newline).
+    - polar_bear probe A: "1" (numeric parrot even for a color
+      answer).
+    - smallest_bone probe A: "1.\nThe answer is 1".
+    None of these are fluent natural-language responses. The
+    IT model is visibly confused by non-chat-template inputs.
+
+- **Analysis:**
+  The pattern refutes train-eval prompt mismatch as the mechanism
+  behind EXP-011's fix pattern, but not in the direction anticipated.
+  The pre-reg expected scotland/polar_bear/smallest_bone to commit
+  under training prompts (explaining fix success) and
+  france/octopus/squid/food to not commit (explaining fix failure).
+  Observation: NO defect commits under either training prompt,
+  because Gemma-4 E2B-IT (an instruction-tuned variant) generates
+  degenerate output on raw, non-chat-template prompts. Probes A and B
+  do not use the chat template, so the model falls back to format-
+  parroting ("1.\nThe answer is 1") or empty/whitespace outputs
+  ("\nA: \nA: ", "\n").
+
+  **1. Why the base model misbehaves on training prompts.** Gemma-4
+  E2B-IT is tuned to respond to user turns inside the Gemma chat
+  template (<start_of_turn>user ... <start_of_turn>model). When
+  presented with "Q: ...\nA: " or "{prompt}\nThe answer is " as
+  plain text, there is no user/model turn marker; the model treats
+  the input as a bare text fragment and its generation head falls
+  back to low-quality completion. The EXP-011 spoke trainer bypasses
+  this because it uses teacher forcing with the expected completion
+  string -- gradient descent minimizes cross-entropy to the correct
+  token whether the model "naturally" wanted to produce it or not.
+
+  **2. EXP-011's fix mechanism cannot be characterized by pre-edit
+  HF behavior under any prompt.** Three successive falsifications
+  (EXP-015 theta-rule under eval prompt, EXP-017 argmax-rule under
+  eval prompt, EXP-018 argmax-rule under both training prompts)
+  establish this:
+  - Under eval prompt with chat template: HF commits to some
+    defects (octopus L24/33, smallest_planet L30/33, smallest_bone
+    L33) but this commitment does not predict fix outcomes
+    (octopus doesn't fix; smallest_planet is trivial; smallest_bone
+    fixes).
+  - Under training prompt without chat template: HF commits to
+    nothing, yet edits succeed on 3 defects.
+  The HF model's pre-edit next-token-prediction signal is orthogonal
+  to whether a spoke trained by KL-regularized gradient descent can
+  be transplanted through F32->RQ4 deployment. The predictor itself
+  is not well-defined.
+
+  **3. The EXP-011 training recipe succeeds in spite of, not because
+  of, HF base behavior.** The training loss is cross-entropy on the
+  teacher-forced completion. The spokes learn to add a residual
+  perturbation that makes the next-token distribution emit the
+  target token, regardless of where HF's base logits point. For
+  scotland, training produces spokes that, when hot-swapped into
+  production RQ4 at the lens-selected layers, raise "unicorn"
+  probability enough to flip the generate-time argmax. The HF
+  lens never points to "unicorn" because HF is coerced toward
+  numeric output by the eval prompt and toward format-parroting
+  by the training prompt. Neither behavior is a pre-requisite
+  for training to produce transplantable spokes.
+
+  **4. Three independent falsifications together close the
+  HF-pre-probe-predicts-fix direction.** Under the pre-registered
+  decision rule (REFUTED at <= 5/7), EXP-018 fires the "close the
+  direction entirely" branch. No further pre-registrations on any
+  HF pre-probe that attempts to predict EXP-011 fix outcomes on
+  Gemma-4 E2B + EXP-31.
+
+  **5. What the accumulated negatives imply about the paper.** At
+  the end of this session (EXP-011 through EXP-018), the story for
+  a paper is:
+  - **Positive methodology:** EXP-010 logit lens as a layer selector
+    for corrective spoke training; F32->RQ4 direct tensor push for
+    deployment without GGUF rebuild; ~15-60 s edit turnaround.
+  - **Positive empirics:** 3 out of 10 diverse factual defects
+    fix non-trivially (scotland, polar_bear, smallest_bone). 2-3
+    additional defects were trivial passes in EXP-011's headline.
+    Three defects consistently resist editing (octopus, squid,
+    france, food depending on criteria).
+  - **Mechanism demonstration:** residual probe shows spokes DO
+    modify the residual stream at target layers on HF (||dh|| ~15x
+    baseline), so failure on the unfixable defects is NOT a
+    training convergence problem.
+  - **Orthogonal negatives:** gate-bias amplification (EXP-012),
+    hybrid F16-slot GGUF (EXP-014), regime trichotomy with theta
+    rule (EXP-015), regime trichotomy with argmax rule + cold-
+    baseline gate (EXP-017), train-eval prompt mismatch (EXP-018)
+    -- all refuted as single-factor explanations for the fix-rate
+    ceiling.
+  - **Open question (not a paper claim):** what DOES distinguish
+    editable from unfixable defects on this substrate, given that
+    HF base behavior, training convergence, gate amplification,
+    slot precision, and prompt format are all ruled out as the
+    discriminator?
+
+- **Ship gate outcomes after EXP-018 (no further HF-pre-probe
+  experiments on this substrate):**
+  - The paper cannot be framed around a pre-edit predictor of
+    fix success.
+  - The paper can be framed as: (a) a methodological
+    contribution (the pipeline), (b) a descriptive empirical
+    report (what fixes on Gemma-4 E2B + EXP-31 and what does
+    not), or (c) a mechanism paper focused on the residual-probe
+    finding plus the three orthogonal negatives as a "failure
+    landscape" characterization.
+  - Caleb's decision point: pick the paper framing (a/b/c)
+    before committing any more GPU time.
