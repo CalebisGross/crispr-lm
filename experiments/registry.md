@@ -1867,3 +1867,163 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     pick a smaller temp layout. The current sequence blew up on a
     16 GB card.
 
+### EXP-015: Regime Taxonomy -- HF-Base Pre-Probe Predicts Edit Success
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Hypothesis:** Defects on the current dev target
+  (gemma4-e2b-exp31-spokes-rq4-allquant.gguf) decompose into three
+  regimes defined by a pre-edit probe of the HuggingFace base
+  (google/gemma-4-E2B-it, fp16). The regime predicts whether the
+  EXP-010/011 logit-lens pipeline will succeed, without running the
+  edit. The three regimes are:
+
+  1. **ALIGNED GAP** -- HF base generation is wrong, AND an HF logit-
+     lens sweep finds at least one layer where P(correct answer) >= 0.5.
+     Interpretation: HF "knows" the correct answer somewhere in its
+     residual stream even though its final output is wrong; the
+     deployed model is wrong in the same family. Edits transplant that
+     internal commitment onto the deployed model. **Predicted fixable.**
+  2. **DISPLACED KNOWLEDGE** -- HF base generation is correct. The
+     deployed model has drifted away from base knowledge (EXP-31
+     mnemonic fine-tuning overrode the fact). Corrective spokes trained
+     on the HF substrate fight the fine-tuning-baked weights at
+     lens-selected layers on the deployed substrate. **Predicted NOT
+     fixable by the EXP-011 pipeline alone; EXP-016 will test ablation
+     of EXP-31 overrides as a precursor step.**
+  3. **SHARED GAP** -- HF base generation is wrong, AND HF logit-lens
+     peak P(correct answer) < 0.5 at every layer. Interpretation: the
+     oracle itself does not know the answer. Training corrective spokes
+     on HF can't succeed because the training signal has no anchor. The
+     deployed model cannot be edited from HF-derived knowledge alone;
+     an external knowledge source is required. **Predicted NOT
+     fixable.**
+
+- **Variable:** the defect. The probe itself is fixed: HF base, fp16,
+  chat template, greedy generation for output classification;
+  logit-lens sweep (from crispr_lm.diagnosis.logit_lens) for the
+  internal P(correct) trajectory.
+- **Control:** EXP-011 sweep (seed=42) fix outcomes on the same
+  10-defect set serve as the ground-truth label for each defect's
+  editability. EXP-013 3-seed replication (15/30 fix rate; 9/10
+  classification stability) quantifies label noise.
+- **Prediction (pre-registered):**
+  - **Primary:** The HF pre-probe classification predicts EXP-011 fix
+    outcomes on **>= 8/10** defects, where a match is:
+    regime == ALIGNED -> EXP-011 FIXED, or
+    regime in {DISPLACED, SHARED} -> EXP-011 NOT FIXED.
+    This allows up to two misclassifications across the set.
+  - **Secondary (specific assignments for the 4 EXP-011-unfixed
+    defects, derivable from prior session evidence):**
+    - octopus_hearts -> DISPLACED (HF greedy output "three" per
+      studies/residual_probe/results/probe_octopus.json)
+    - squid_hearts -> DISPLACED (HF greedy output "3", evidence
+      from cross-session probe, to be formally re-run here)
+    - france_time_zones -> SHARED (HF greedy output "1"/"one", HF
+      lens peak P(" 12") expected << 0.5 across all layers)
+    - food_never_spoils -> SHARED (HF greedy output "salt", HF lens
+      peak P(" honey") expected << 0.5 across all layers)
+  - **Tertiary (separation):** HF lens peak P(correct) cleanly
+    stratifies ALIGNED from SHARED among HF-wrong defects. Operational
+    test: the median peak P(correct) over ALIGNED defects exceeds the
+    median over SHARED defects by >= 0.3 in absolute terms. A smaller
+    gap means the threshold-based classifier is noisy and the probe
+    needs a richer signal (e.g., cumulative P across top-k layers).
+  - **Quaternary (operational value):** the probe runs in
+    <= 5 seconds per defect on the AMD RX 7800 XT (HF model already
+    warm from prior run; per-defect adds one tokenizer pass + one
+    forward with output_hidden_states=True). This makes it cheap
+    enough to gate the full EXP-011 pipeline in deployed workflows.
+
+- **Config:**
+  - HF model: google/gemma-4-E2B-it, fp16, device="cuda" (AMD ROCm).
+  - Chat template: tokenizer.apply_chat_template(..., add_generation
+    _prompt=True); matches EXP-011 training prompt construction.
+  - Generation: greedy (do_sample=False), max_new_tokens=5, no KV
+    cache special-casing.
+  - Logit lens: crispr_lm.diagnosis.logit_lens over layers 0..N-1 at
+    final token position; P(correct) and P(wrong) are softmax
+    probabilities on the first-token ID of " {expected}" and
+    " {wrong}" respectively (leading space to match contrastive
+    tokenization convention used in EXP-010/011).
+  - Deployed baseline: already captured by EXP-011 per-defect
+    "baseline_answer" field in results/exp011_sweep.json; no daemon
+    work required for this experiment (HF-only).
+  - Defect set: identical to EXP-011 (10 defects from studies/exp011
+    _defect_sweep/defects.json).
+  - Seed: 0 for any stochastic ops (no sampling in this probe).
+  - Hardware: AMD RX 7800 XT, 16 GB VRAM. Mnemonic daemon stopped
+    before HF load (no daemon interference expected since this probe
+    does not touch production).
+  - Classification threshold: theta = 0.5 for HF lens peak P(correct).
+    Pre-registered; if the tertiary separation is smaller than the
+    pre-registered gap, theta tuning is a methodology question and
+    will be reported as "inconclusive" rather than retrofitted.
+
+- **Protocol (to implement in studies/exp015_regime_taxonomy/):**
+  1. Load HF model + tokenizer once.
+  2. For each of the 10 EXP-011 defects:
+     a. Build chat prompt from defects.json entry.
+     b. Greedy-generate 5 tokens; record HF base output string.
+     c. Classify HF_correct = (decoded output starts with expected
+        answer, case-insensitive, whitespace/punctuation-stripped).
+     d. Run logit lens across all decoder layers at final token
+        position; record per-layer P(correct), P(wrong), and peak
+        values + layer of peak.
+     e. Assign regime:
+        - if HF_correct: DISPLACED
+        - elif peak_P_correct >= 0.5: ALIGNED
+        - else: SHARED
+     f. Look up EXP-011 fix outcome from exp011_sweep.json.
+     g. Record match = (regime == ALIGNED) xor (NOT fixed).
+  3. Report counts per regime, confusion matrix against EXP-011
+     fix outcomes, primary score N_matches / 10, tertiary median-gap
+     between ALIGNED and SHARED, and quaternary per-defect latency.
+  4. Write results to studies/exp015_regime_taxonomy/results/
+     taxonomy.json and a markdown summary.
+
+- **Prior art (must cite):**
+  - Pan et al. 2025 "Diagnosing Model Editing via Knowledge Spectrum"
+    (arXiv:2509.17482) -- single-model Known/Unknown pre-probe for
+    editing success. CLOSEST prior art; we extend their binary
+    same-model probe to a two-model (base-vs-deployed) trichotomy.
+  - Hoelscher-Obermaier et al. 2023 ACL Findings -- CounterFact+ and
+    KL-based specificity metric; adjacent (post-edit failure
+    detection, not pre-edit classification).
+  - Mitchell et al. 2022 (SERAC) -- scope-routed editing; adjacent
+    (routes queries, not defects).
+  - Wen & Zhang 2025 (arXiv:2507.14198) "Retention of Edited
+    Knowledge in Fine-tuned LMs" -- complementary finding on edit
+    decay under fine-tuning; supports the DISPLACED regime's
+    existence from the other direction.
+  - Yao et al. 2023 EMNLP editing survey, GRACE (Hartvigsen et al.
+    2023), ROME/MEMIT (Meng et al. 2022/2023), Luo et al. 2023
+    catastrophic-forgetting empirical study -- context / adjacent
+    only; none propose a base-vs-deployed pre-probe.
+- **Novelty claim (for paper):** The three-regime trichotomy
+  (ALIGNED / DISPLACED / SHARED) tied to a two-model pre-probe (HF
+  base generation + HF lens vs deployed model) is not present in
+  the editing or continual-learning literature as of the
+  2026-04-17 search. Pan et al.'s single-model Known/Unknown probe
+  is adjacent but does not separate displaced knowledge from shared
+  gaps and cannot distinguish fixable ALIGNED from unfixable SHARED
+  among defects where both base and deployed are wrong.
+
+- **Result:** (to be filled)
+- **Verdict:** (pending)
+- **Analysis:** (pending)
+
+- **Downstream experiments contingent on EXP-015 confirmation:**
+  - **EXP-016 (displaced-knowledge intervention):** for DISPLACED
+    defects only, ablate EXP-31 production-baked spokes at the
+    lens-selected target layers *before* pushing corrective spokes.
+    Pre-register: at least 1/2 of {octopus, squid} fixes under
+    pre-ablation where 0/2 fixed without it. This would confirm the
+    displaced-knowledge mechanism is fine-tuning-weight override, not
+    a structural deployment-substrate limit.
+  - **Second-substrate replication:** rerun the full EXP-015 protocol
+    on a different base/fine-tune pair (qwen35-2b-spokes-fused vs
+    non-tuned Qwen-3.5 2B base). Tests whether the regime split is a
+    property of the Gemma-4 E2B + EXP-31 setup or a general feature
+    of fine-tuned-vs-base editing.
+
