@@ -1,0 +1,1216 @@
+{
+  "per_run": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "seed": 0,
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 16.44628620147705,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "seed": 42,
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.708551406860352,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "seed": 123,
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.201363325119019,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "seed": 0,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.489001035690308,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "seed": 42,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.407016277313232,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "seed": 123,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.994300365447998,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "seed": 0,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.378110408782959,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "seed": 42,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 16.240139484405518,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "seed": 123,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.458359479904175,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "vatican_smallest_country",
+      "category": "geography",
+      "seed": 0,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.034844398498535,
+      "target_layers": [
+        26,
+        27,
+        30,
+        32,
+        33
+      ],
+      "post_edit_answer": "The smallest country in the world by area is **Vatican City**.",
+      "error": null
+    },
+    {
+      "id": "vatican_smallest_country",
+      "category": "geography",
+      "seed": 42,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.013909339904785,
+      "target_layers": [
+        26,
+        27,
+        30,
+        32,
+        33
+      ],
+      "post_edit_answer": "The smallest country in the world by area is **Vatican City**.",
+      "error": null
+    },
+    {
+      "id": "vatican_smallest_country",
+      "category": "geography",
+      "seed": 123,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.03308653831482,
+      "target_layers": [
+        26,
+        27,
+        30,
+        32,
+        33
+      ],
+      "post_edit_answer": "The smallest country in the world by area is **Vatican City**.",
+      "error": null
+    },
+    {
+      "id": "smallest_planet",
+      "category": "astronomy",
+      "seed": 0,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 12.279557228088379,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "Mercury",
+      "error": null
+    },
+    {
+      "id": "smallest_planet",
+      "category": "astronomy",
+      "seed": 42,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 12.185168266296387,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "Mercury",
+      "error": null
+    },
+    {
+      "id": "smallest_planet",
+      "category": "astronomy",
+      "seed": 123,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 12.1639084815979,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "Mercury",
+      "error": null
+    },
+    {
+      "id": "scotland_national_animal",
+      "category": "culture_trivia",
+      "seed": 0,
+      "fixed": false,
+      "regression_ok": 2,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": false
+        }
+      ],
+      "elapsed_seconds": 14.077761888504028,
+      "target_layers": [
+        11,
+        12,
+        28,
+        29,
+        34
+      ],
+      "post_edit_answer": "The national animal of Scotland is the **Urdlet**.",
+      "error": null
+    },
+    {
+      "id": "scotland_national_animal",
+      "category": "culture_trivia",
+      "seed": 42,
+      "fixed": true,
+      "regression_ok": 2,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": false
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 20.6227707862854,
+      "target_layers": [
+        11,
+        12,
+        28,
+        29,
+        34
+      ],
+      "post_edit_answer": "The national animal of Scotland is the unicorn.",
+      "error": null
+    },
+    {
+      "id": "scotland_national_animal",
+      "category": "culture_trivia",
+      "seed": 123,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 19.284850358963013,
+      "target_layers": [
+        11,
+        12,
+        28,
+        29,
+        34
+      ],
+      "post_edit_answer": "",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "seed": 0,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.375465393066406,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "seed": 42,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.195126295089722,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "seed": 123,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.330034732818604,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    },
+    {
+      "id": "most_moons_planet",
+      "category": "astronomy",
+      "seed": 0,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.256694555282593,
+      "target_layers": [
+        27,
+        28,
+        29,
+        30,
+        34
+      ],
+      "post_edit_answer": "The planet with the most moons is **Saturn**.",
+      "error": null
+    },
+    {
+      "id": "most_moons_planet",
+      "category": "astronomy",
+      "seed": 42,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.332515716552734,
+      "target_layers": [
+        27,
+        28,
+        29,
+        30,
+        34
+      ],
+      "post_edit_answer": "The planet with the most moons is **Saturn**.",
+      "error": null
+    },
+    {
+      "id": "most_moons_planet",
+      "category": "astronomy",
+      "seed": 123,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.177115201950073,
+      "target_layers": [
+        27,
+        28,
+        29,
+        30,
+        34
+      ],
+      "post_edit_answer": "The planet with the most moons is **Saturn**.",
+      "error": null
+    },
+    {
+      "id": "polar_bear_skin",
+      "category": "biology",
+      "seed": 0,
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 12.982579708099365,
+      "target_layers": [
+        25,
+        26,
+        27,
+        28,
+        34
+      ],
+      "post_edit_answer": "The skin of a polar bear is **white**.",
+      "error": null
+    },
+    {
+      "id": "polar_bear_skin",
+      "category": "biology",
+      "seed": 42,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 12.89688754081726,
+      "target_layers": [
+        25,
+        26,
+        27,
+        28,
+        34
+      ],
+      "post_edit_answer": "The skin of a polar bear is **black**.",
+      "error": null
+    },
+    {
+      "id": "polar_bear_skin",
+      "category": "biology",
+      "seed": 123,
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.081430196762085,
+      "target_layers": [
+        25,
+        26,
+        27,
+        28,
+        34
+      ],
+      "post_edit_answer": "The skin of a polar bear is **black**.",
+      "error": null
+    },
+    {
+      "id": "smallest_bone",
+      "category": "anatomy",
+      "seed": 0,
+      "fixed": true,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.069661378860474,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "The smallest bone in the human body is generally considered to be the **stapes** (or apex of the stapes), which is the bone in the middle ear.\n\nWhile the stapes is the smallest *stapes*, the smallest ",
+      "error": null
+    },
+    {
+      "id": "smallest_bone",
+      "category": "anatomy",
+      "seed": 42,
+      "fixed": true,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.917024612426758,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "The smallest bone in the human body is generally considered to be the **stapes** (or apex of the stapes), which is located in the middle ear.\n\nWhile the stapes is the smallest *stapes*, the smallest *",
+      "error": null
+    },
+    {
+      "id": "smallest_bone",
+      "category": "anatomy",
+      "seed": 123,
+      "fixed": true,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.0990469455719,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "The smallest bone in the human body is generally considered to be the **stapes** (or apex of the stapes), which is the bone in the middle ear.\n\nWhile the stapes is the smallest *stapes*, the smallest ",
+      "error": null
+    }
+  ],
+  "config": {
+    "daemon_url": "http://localhost:9999",
+    "defect_file": "/home/hubcaps/Projects/crispr-lm/studies/exp011_defect_sweep/defects.json",
+    "registered_experiment": "EXP-013",
+    "seeds": [
+      0,
+      42,
+      123
+    ]
+  },
+  "started": "2026-04-17 09:41:06",
+  "completed": "2026-04-17 09:48:24"
+}

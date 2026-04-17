@@ -1415,7 +1415,7 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   upgrade (EXP-009 hybrid GGUF with F16 spoke slots) can fix them.
 - **Variable:** deploy-time gate_bias in {1.0, 2.0, 3.0}. All other knobs
   held fixed: same prompts, same lens-selected target layers (re-derived
-  per run because _LAYER_CACHE is cleared), same KL-penalized training
+  per run because `_LAYER_CACHE` is cleared), same KL-penalized training
   config, same RQ4 production GGUF.
 - **Control:** EXP-011 gate=1.0 run (all 4 defects NOT FIXED). Cold-
   daemon baseline answers ("One", "1", "1", "**Salt**").
@@ -1526,5 +1526,167 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - Consider reporting spoke weight norms per defect to make the
     "magnitude floor" claim quantitative -- the paper needs this.
 
+### EXP-013: Seed Replication of EXP-011 Sweep
 
 
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Hypothesis:** The EXP-011 6/10 fix rate and the partitioning of
+  defects into "fixed" (multi-token descriptive) and "not fixed"
+  (single-token contrastive) are not artifacts of a lucky single
+  training seed. Across seeds {0, 42, 123}, the per-defect classification
+  is stable -- fixed defects remain fixed, unfixed defects remain
+  unfixed -- and the mean fix rate stays within a narrow interval.
+- **Variable:** training seed (torch.manual_seed inside
+  train_corrective_spokes). Changes spoke weight initialization. All
+  other hyperparameters identical to EXP-011.
+- **Control:** EXP-011 seed=42 results (6/10 fixed, 78% mean regression).
+- **Prediction (pre-registered):**
+  - **Primary (fix-rate stability):** mean fix rate across seeds stays
+    in [50%, 70%] (50% = 5/10, 70% = 7/10). That is, N=1 seed estimate
+    of 60% is within ~1 defect of the seed-averaged rate.
+  - **Secondary (classification stability):** >= 7/10 defects have >=
+    2/3 seeds matching EXP-011's classification (fixed defect fixes at
+    >= 2/3 seeds; unfixed defect fails at >= 2/3 seeds).
+  - **Tertiary (quant-loss-is-total confirmation):** the 4 EXP-011
+    unfixed single-token defects (france, octopus, squid, honey)
+    remain unfixed at ALL 3 seeds, consistent with EXP-012's finding
+    that RQ4 cannot carry low-magnitude corrective deltas regardless
+    of training seed.
+- **Config:**
+  - Same 10 defects as EXP-011 (studies/exp011_defect_sweep/defects.json).
+  - seeds = [0, 42, 123]. seed=42 is already covered by EXP-011 and is
+    included here for internal-consistency check (the re-run should
+    reproduce EXP-011's results to within training determinism).
+  - crispr_lm.pipeline.fix with --seed flag (plumbed through
+    step_train -> SpokeTrainConfig.seed -> torch.manual_seed).
+  - Cold daemon restart at sweep start; `_LAYER_CACHE` cleared before
+    every run.
+  - 30 total runs (10 defects x 3 seeds), expected ~8 minutes wall.
+- **Protocol:** studies/exp013_seed_replication/run_exp013.py iterates
+  (defect, seed) pairs, calls pipeline.fix with the plumbed seed.
+  Results written to results/exp013_sweep.json with per-(defect, seed)
+  records including fixed, regression_ok/total, post_edit_answer,
+  target_layers, elapsed.
+
+  **Protocol strengthening during execution:** the first attempt
+  exposed an intra-sweep cache-contamination bug. The pipeline's
+  register_layer_result() writes successful (defect-prompt-substring,
+  layers) entries into the in-memory `_LAYER_CACHE`, and
+  lookup_cached_layers() returns a hit if ANY cached prompt-substring
+  appears in the current prompt. So seed=0 fixing defect D populated the
+  cache; seeds 42 and 123 for the same D then short-circuited the lens
+  and reused the cached layers, with deploy gates taken from the cache
+  rather than the pre-registered gate_bias=1.0. This silently violated
+  the pre-registration protocol for ~8 of 30 runs. Runner was patched
+  to clear `_LAYER_CACHE` before EVERY run (not just once at start). The
+  first-attempt log is preserved at results/run_contaminated_first_attempt.log
+  for comparison; reported results are from the clean rerun.
+
+- **Result:**
+  - Clean rerun (cache cleared per run): **15/30 fixed (50%)**, mean
+    regression **79%**, median elapsed **14s**.
+  - Per-seed fix counts: seed=0 -> 4/10, seed=42 -> 6/10, seed=123 -> 5/10.
+    Mean 5.0, stdev 1.0.
+  - seed=42 reproduces EXP-011 exactly (6/10, same 6 defects fixed).
+  - Per-defect (fixed/3 across seeds):
+    - france_time_zones      0/3 (EXP-011: unfixed)
+    - octopus_hearts          0/3 (EXP-011: unfixed)
+    - squid_hearts            0/3 (EXP-011: unfixed)
+    - food_never_spoils       0/3 (EXP-011: unfixed)
+    - vatican_smallest_country 3/3 (EXP-011: fixed; baseline trivially correct)
+    - smallest_planet         3/3 (EXP-011: fixed)
+    - most_moons_planet       3/3 (EXP-011: fixed)
+    - smallest_bone           3/3 (EXP-011: fixed)
+    - polar_bear_skin         2/3 (EXP-011: fixed; seed=0 not fixed)
+    - scotland_national_animal 1/3 (EXP-011: fixed; only seed=42 fixed)
+  - Classification stability: **9/10** defects match EXP-011's fixed/unfixed
+    label at >= 2/3 seeds. The one unstable defect is
+    scotland_national_animal (1/3 fixed; EXP-011's seed=42 was lucky).
+  - Contaminated-first-run reference: 10/30 fixed (33%). The 5-fix gap
+    between contaminated and clean is entirely attributable to cache-
+    driven protocol violations on the later seeds of 4 defects
+    (smallest_planet, most_moons_planet, polar_bear_skin, smallest_bone).
+    None of the four quant-dead defects (france, octopus, squid, honey)
+    were affected -- their seed=0 runs never populate the cache.
+- **Verdict:** CONFIRMED on all three predictions.
+  - Primary (mean fix rate in [50%, 70%]): **confirmed at 50%**, the
+    floor of the interval. EXP-011's 6/10 point estimate is within
+    +1 defect of the seed-averaged mean (5.0).
+  - Secondary (classification stability >= 7/10): **confirmed at 9/10**.
+  - Tertiary (single-token quant-loss defects stay unfixed at all 3
+    seeds): **confirmed at 4/4** -- france, octopus, squid, honey are
+    all 0/3 across seeds, independently reproducing the EXP-012
+    conclusion that RQ4 spoke slots cannot carry their corrective deltas.
+- **Analysis:**
+  The pre-registered hypothesis holds: EXP-011's 6/10 is not a single-
+  seed artifact. The seed distribution is [4, 6, 5], so the point
+  estimate sits right at the sweep's high end but within one defect
+  of the mean. For a paper figure, the defect-level story is what
+  matters: 4 defects fix always, 4 fix never, and 2 are seed-fragile.
+
+  **The seed-fragile minority (2/10):**
+  - *scotland_national_animal* (1/3 fixed). The logit-lens commitment
+    layers for "unicorn" include unusually early layers (L11, L12)
+    alongside late ones. The ranker selects layers by steepest
+    |P(wrong)-P(correct)| rise, and for a rare single-token target
+    like "unicorn", P(correct) ramps late while P(wrong="deer") climbs
+    earlier -- producing a disjoint layer set. Early-layer training is
+    dynamically sensitive (small gradient differences compound through
+    all downstream layers), so it converges to different minima under
+    different seeds. EXP-011's seed=42 landed a minimum that transferred
+    to RQ4; seeds 0 and 123 did not.
+  - *polar_bear_skin* (2/3 fixed). Seed=0 missed; 42 and 123 landed.
+    Layer set is more typical (L25-28 plus L34), but the word "black"
+    is a common token with many contexts, making the correction
+    sensitive to spoke initialization.
+
+  **The quant-dead majority of unfixed defects (4/10):**
+  Consistent with EXP-012's finding, the four single-token contrastive
+  defects stay unfixed at every seed tested. This now has three
+  independent lines of evidence:
+  1. EXP-011 N=1: all four unfixed at seed=42.
+  2. EXP-012 N=4x3 gates: 0/12 fixed, byte-identical outputs across gain.
+  3. EXP-013 N=4x3 seeds: 0/12 fixed despite 3 different initializations.
+  The training loss converges to 0.3-0.8 on all 12 runs in EXP-013 for
+  these defects, so the learner is finding something; the RQ4 deploy
+  slot just can't carry it. The EXP-009 hybrid GGUF (F16 spoke slots)
+  remains the required next intervention.
+
+  **Methodology finding -- intra-sweep cache contamination:**
+  The first-attempt contaminated run produced 10/30 fixed vs the clean
+  run's 15/30 -- a silent 5-defect swing from a protocol violation
+  that would not have been visible without a clean rerun. The
+  register_layer_result/lookup_cached_layers pair assumes a single
+  edit workflow with persistent state; inside a multi-seed sweep, it
+  must be defeated. The fix (clear cache per run) is now pre-
+  registration policy for all multi-seed or multi-variant sweeps that
+  want to isolate the variable of interest. The preserved
+  run_contaminated_first_attempt.log is a useful negative example for
+  the paper's methodology section.
+
+  **Alternative explanations considered:**
+  1. *Contamination also explains why the "quant-dead" 4 stay unfixed.*
+     Falsified: those defects never succeed, so their seed=0 runs
+     don't populate the cache; seeds 42 and 123 therefore always run
+     the fresh lens path. Their 0/3 is not a cache artifact.
+  2. *Cache-clear-per-run changed training dynamics.* Falsified: the
+     cache only affects DIAGNOSIS (layer selection + pre-computed gate
+     biases). Training seeds for the same defect are identical between
+     contaminated and clean runs where the lens actually ran.
+  3. *Scotland's 1/3 is seed-draw noise on a fundamentally fixable
+     defect.* Possible but consistent with the early-layer fragility
+     story. N=3 is too few to firmly distinguish "1/3 genuinely" from
+     "0.5 true rate". A 10-seed rerun for scotland only is the cheap
+     follow-up (~3 min) if we need tighter error bars.
+
+- **Next steps:**
+  - EXP-014: hybrid GGUF (RQ4 base + F16 spoke slots) replication on
+    the 4 quant-dead defects. This is now doubly-motivated -- EXP-012
+    falsified the gain knob and EXP-013 falsified seed variance as the
+    escape route. Precision upgrade is the only remaining lever.
+  - Add a "clear in-memory cache per run" policy to all future sweep
+    runners by default, and document in research-standards.md.
+  - If a tighter error bar on scotland matters, run it at 10 seeds
+    (cheap single-defect sweep, ~3 min).

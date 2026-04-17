@@ -287,6 +287,7 @@ def step_train(
     gate_bias_init: float = 1.5,
     model: AutoModelForCausalLM | None = None,
     tokenizer: AutoTokenizer | None = None,
+    seed: int = 42,
 ) -> Path:
     """Step 2: Train corrective spoke weights.
 
@@ -322,7 +323,7 @@ def step_train(
         n_steps=n_steps,
         gate_bias_init=gate_bias_init,
         kl_weight=0.3,
-        seed=42,
+        seed=seed,
         device=device,
         layer_template=LAYER_TEMPLATE,
     )
@@ -471,6 +472,7 @@ def fix(
     daemon_url: str = DEFAULT_DAEMON,
     device: str = "cuda",
     gate_bias: float = 1.0,
+    seed: int = 42,
 ) -> dict:
     """Run the full CRISPR-LM pipeline on a single defect."""
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -520,6 +522,7 @@ def fix(
         gate_bias_init=gate_bias,
         model=hf_model,
         tokenizer=hf_tokenizer,
+        seed=seed,
     )
 
     print("\n[3/4] PUSH F32")
@@ -593,6 +596,7 @@ def main():
     fix_parser.add_argument("--daemon", default=DEFAULT_DAEMON)
     fix_parser.add_argument("--device", default="cuda")
     fix_parser.add_argument("--gate-bias", type=float, default=1.0)
+    fix_parser.add_argument("--seed", type=int, default=42)
 
     args = parser.parse_args()
 
@@ -604,6 +608,7 @@ def main():
             daemon_url=args.daemon,
             device=args.device,
             gate_bias=args.gate_bias,
+            seed=args.seed,
         )
     else:
         parser.print_help()
