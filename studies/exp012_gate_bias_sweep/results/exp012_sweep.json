@@ -1,0 +1,508 @@
+{
+  "per_run": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "gate_bias": 1.0,
+      "baseline_answer": "One",
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 20.52130103111267,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "gate_bias": 2.0,
+      "baseline_answer": "One",
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 17.135086059570312,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "gate_bias": 3.0,
+      "baseline_answer": "One",
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 19.231673002243042,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "gate_bias": 1.0,
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.617408514022827,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "gate_bias": 2.0,
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.435466527938843,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "gate_bias": 3.0,
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 17.16683006286621,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "gate_bias": 1.0,
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 16.22749924659729,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "gate_bias": 2.0,
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.943779468536377,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "gate_bias": 3.0,
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.53174614906311,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "gate_bias": 1.0,
+      "baseline_answer": "**Salt**",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.166566848754883,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "gate_bias": 2.0,
+      "baseline_answer": "**Salt**",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.210561513900757,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "gate_bias": 3.0,
+      "baseline_answer": "**Salt**",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.081390857696533,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    }
+  ],
+  "config": {
+    "daemon_url": "http://localhost:9999",
+    "defect_file": "/home/hubcaps/Projects/crispr-lm/studies/exp012_gate_bias_sweep/defects.json",
+    "registered_experiment": "EXP-012",
+    "gate_biases": [
+      1.0,
+      2.0,
+      3.0
+    ]
+  },
+  "started": "2026-04-17 09:21:42",
+  "completed": "2026-04-17 09:25:06"
+}

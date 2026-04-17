@@ -1,0 +1,42 @@
+{
+  "source": "EXP-011 unfixed subset (2026-04-17)",
+  "defects": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "exp011_baseline_answer": "One",
+      "exp011_post_edit_answer_gate_1_0": "One"
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "exp011_baseline_answer": "1",
+      "exp011_post_edit_answer_gate_1_0": "1"
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "exp011_baseline_answer": "1",
+      "exp011_post_edit_answer_gate_1_0": "One"
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "salt",
+      "exp011_baseline_answer": "**Salt**",
+      "exp011_post_edit_answer_gate_1_0": "The answer to that riddle is **salt**."
+    }
+  ],
+  "gate_biases": [1.0, 2.0, 3.0]
+}

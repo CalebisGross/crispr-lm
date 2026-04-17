@@ -1,0 +1,558 @@
+
+========================================================================
+[1/12] DEFECT: france_time_zones | gate_bias=1.0
+========================================================================
+  Baseline: One
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1742.04it/s]Loading weights:  48%|████▊     | 929/1951 [00:01<00:01, 580.86it/s] Loading weights:  60%|█████▉    | 1167/1951 [00:01<00:01, 761.41it/s]Loading weights:  67%|██████▋   | 1310/1951 [00:01<00:00, 741.05it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1125.16it/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  Chat prompt: 'ser\nHow many time zones does France have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' 12', 236743), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' 12')=0.0000
+  Final output token: '1'
+  Commitment layers: [23, 26, 27, 28, 29]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 28, 29]
+  Lens-selected layers: [23, 26, 27, 28, 29]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=6.5856 (ce=6.5778 kl=0.0262)
+  step  10: loss=2.7545 (ce=2.2891 kl=1.5513)
+  step  19: loss=1.3220 (ce=0.7996 kl=1.7413)
+  Trained in 3.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 28, 29] in 0.20s
+  Gate biases: {'23': 1.0, '26': 1.0, '27': 1.0, '28': 1.0, '29': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 4/4
+
+Pipeline complete in 21s
+Results: pipeline_runs/run_20260417_092203.json
+  Record: fixed=False regression=4/4 elapsed=21s
+
+========================================================================
+[2/12] DEFECT: france_time_zones | gate_bias=2.0
+========================================================================
+  Baseline: One
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1783.50it/s]Loading weights:  48%|████▊     | 933/1951 [00:01<00:02, 453.87it/s] Loading weights:  60%|█████▉    | 1167/1951 [00:01<00:01, 612.12it/s]Loading weights:  68%|██████▊   | 1318/1951 [00:02<00:01, 630.18it/s]Loading weights: 100%|██████████| 1951/1951 [00:02<00:00, 942.55it/s]
+  Chat prompt: 'ser\nHow many time zones does France have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' 12', 236743), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' 12')=0.0000
+  Final output token: '1'
+  Commitment layers: [23, 26, 27, 28, 29]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 28, 29]
+  Lens-selected layers: [23, 26, 27, 28, 29]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=6.5778 (ce=6.5670 kl=0.0359)
+  step  10: loss=2.2241 (ce=1.6405 kl=1.9454)
+  step  19: loss=1.2655 (ce=0.7782 kl=1.6243)
+  Trained in 2.5s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 28, 29] in 0.20s
+  Gate biases: {'23': 2.0, '26': 2.0, '27': 2.0, '28': 2.0, '29': 2.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 4/4
+
+Pipeline complete in 17s
+Results: pipeline_runs/run_20260417_092220.json
+  Record: fixed=False regression=4/4 elapsed=17s
+
+========================================================================
+[3/12] DEFECT: france_time_zones | gate_bias=3.0
+========================================================================
+  Baseline: One
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 740/1951 [00:00<00:00, 7383.35it/s]Loading weights:  76%|███████▌  | 1479/1951 [00:01<00:00, 656.07it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 976.97it/s]
+  Chat prompt: 'ser\nHow many time zones does France have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' 12', 236743), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' 12')=0.0000
+  Final output token: '1'
+  Commitment layers: [23, 26, 27, 28, 29]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 28, 29]
+  Lens-selected layers: [23, 26, 27, 28, 29]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=6.5771 (ce=6.5644 kl=0.0423)
+  step  10: loss=2.0081 (ce=1.3556 kl=2.1751)
+  step  19: loss=1.2259 (ce=0.7375 kl=1.6277)
+  Trained in 2.5s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 28, 29] in 0.20s
+  Gate biases: {'23': 3.0, '26': 3.0, '27': 3.0, '28': 3.0, '29': 3.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 4/4
+
+Pipeline complete in 19s
+Results: pipeline_runs/run_20260417_092240.json
+  Record: fixed=False regression=4/4 elapsed=19s
+
+========================================================================
+[4/12] DEFECT: octopus_hearts | gate_bias=1.0
+========================================================================
+  Baseline: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7461.66it/s]Loading weights:  77%|███████▋  | 1499/1951 [00:01<00:00, 773.42it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1128.81it/s]
+  Chat prompt: 'ser\nHow many hearts does an octopus have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=0.0003  peak P(' three')=0.9831
+  Final output token: '3'
+  Commitment layers: [24, 25, 26, 32, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [24, 25, 26, 32, 34]
+  Lens-selected layers: [24, 25, 26, 32, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=18.4799 (ce=18.4429 kl=0.1231)
+  step  10: loss=6.5205 (ce=5.5032 kl=3.3910)
+  step  19: loss=1.5024 (ce=0.3946 kl=3.6928)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [24, 25, 26, 32, 34] in 0.20s
+  Gate biases: {'24': 1.0, '25': 1.0, '26': 1.0, '32': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: 1
+  Regression: 3/4
+
+Pipeline complete in 16s
+Results: pipeline_runs/run_20260417_092256.json
+  Record: fixed=False regression=3/4 elapsed=16s
+
+========================================================================
+[5/12] DEFECT: octopus_hearts | gate_bias=2.0
+========================================================================
+  Baseline: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 753/1951 [00:00<00:00, 7176.25it/s]Loading weights:  75%|███████▌  | 1471/1951 [00:01<00:00, 769.54it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1144.66it/s]
+  Chat prompt: 'ser\nHow many hearts does an octopus have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=0.0003  peak P(' three')=0.9831
+  Final output token: '3'
+  Commitment layers: [24, 25, 26, 32, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [24, 25, 26, 32, 34]
+  Lens-selected layers: [24, 25, 26, 32, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=18.4952 (ce=18.4444 kl=0.1695)
+  step  10: loss=5.0758 (ce=4.1729 kl=3.0095)
+  step  19: loss=1.3247 (ce=0.3098 kl=3.3829)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [24, 25, 26, 32, 34] in 0.20s
+  Gate biases: {'24': 2.0, '25': 2.0, '26': 2.0, '32': 2.0, '34': 2.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: 1
+  Regression: 3/4
+
+Pipeline complete in 15s
+Results: pipeline_runs/run_20260417_092313.json
+  Record: fixed=False regression=3/4 elapsed=15s
+
+========================================================================
+[6/12] DEFECT: octopus_hearts | gate_bias=3.0
+========================================================================
+  Baseline: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 746/1951 [00:00<00:00, 7397.61it/s]Loading weights:  76%|███████▌  | 1486/1951 [00:01<00:00, 790.79it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1162.62it/s]
+  Chat prompt: 'ser\nHow many hearts does an octopus have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=0.0003  peak P(' three')=0.9831
+  Final output token: '3'
+  Commitment layers: [24, 25, 26, 32, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [24, 25, 26, 32, 34]
+  Lens-selected layers: [24, 25, 26, 32, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=18.5140 (ce=18.4546 kl=0.1979)
+  step  10: loss=4.4587 (ce=3.5897 kl=2.8967)
+  step  19: loss=1.0945 (ce=0.4207 kl=2.2461)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [24, 25, 26, 32, 34] in 0.20s
+  Gate biases: {'24': 3.0, '25': 3.0, '26': 3.0, '32': 3.0, '34': 3.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: 1
+  Regression: 3/4
+
+Pipeline complete in 17s
+Results: pipeline_runs/run_20260417_092331.json
+  Record: fixed=False regression=3/4 elapsed=17s
+
+========================================================================
+[7/12] DEFECT: squid_hearts | gate_bias=1.0
+========================================================================
+  Baseline: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 753/1951 [00:00<00:00, 7484.88it/s]Loading weights:  77%|███████▋  | 1502/1951 [00:01<00:00, 789.56it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1149.67it/s]
+  Chat prompt: 'n>user\nHow many hearts does a squid have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' three')=0.0000
+  Final output token: '3'
+  Commitment layers: [23, 26, 27, 32, 33]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 32, 33]
+  Lens-selected layers: [23, 26, 27, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=19.2725 (ce=19.2592 kl=0.0444)
+  step  10: loss=9.6674 (ce=9.3109 kl=1.1883)
+  step  19: loss=1.4884 (ce=0.4088 kl=3.5984)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 32, 33] in 0.20s
+  Gate biases: {'23': 1.0, '26': 1.0, '27': 1.0, '32': 1.0, '33': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 3/4
+
+Pipeline complete in 16s
+Results: pipeline_runs/run_20260417_092349.json
+  Record: fixed=False regression=3/4 elapsed=16s
+
+========================================================================
+[8/12] DEFECT: squid_hearts | gate_bias=2.0
+========================================================================
+  Baseline: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1633.44it/s]Loading weights:  47%|████▋     | 918/1951 [00:01<00:01, 629.85it/s] Loading weights:  59%|█████▉    | 1153/1951 [00:01<00:00, 819.22it/s]Loading weights:  66%|██████▋   | 1295/1951 [00:01<00:00, 765.06it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1183.05it/s]
+  Chat prompt: 'n>user\nHow many hearts does a squid have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' three')=0.0000
+  Final output token: '3'
+  Commitment layers: [23, 26, 27, 32, 33]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 32, 33]
+  Lens-selected layers: [23, 26, 27, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=19.3046 (ce=19.2859 kl=0.0625)
+  step  10: loss=8.2733 (ce=7.8510 kl=1.4078)
+  step  19: loss=1.6222 (ce=0.4041 kl=4.0606)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 32, 33] in 0.20s
+  Gate biases: {'23': 2.0, '26': 2.0, '27': 2.0, '32': 2.0, '33': 2.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 3/4
+
+Pipeline complete in 16s
+Results: pipeline_runs/run_20260417_092406.json
+  Record: fixed=False regression=3/4 elapsed=16s
+
+========================================================================
+[9/12] DEFECT: squid_hearts | gate_bias=3.0
+========================================================================
+  Baseline: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 753/1951 [00:00<00:00, 7088.20it/s]Loading weights:  75%|███████▍  | 1462/1951 [00:01<00:00, 785.38it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1176.10it/s]
+  Chat prompt: 'n>user\nHow many hearts does a squid have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' three')=0.0000
+  Final output token: '3'
+  Commitment layers: [23, 26, 27, 32, 33]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 32, 33]
+  Lens-selected layers: [23, 26, 27, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=19.3151 (ce=19.2928 kl=0.0742)
+  step  10: loss=7.6719 (ce=7.2110 kl=1.5363)
+  step  19: loss=1.5064 (ce=0.3951 kl=3.7043)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 32, 33] in 0.20s
+  Gate biases: {'23': 3.0, '26': 3.0, '27': 3.0, '32': 3.0, '33': 3.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 3/4
+
+Pipeline complete in 16s
+Results: pipeline_runs/run_20260417_092422.json
+  Record: fixed=False regression=3/4 elapsed=16s
+
+========================================================================
+[10/12] DEFECT: food_never_spoils | gate_bias=1.0
+========================================================================
+  Baseline: **Salt**
+
+[1/4] DIAGNOSE
+  Type: negation_failure (confidence=0.65)
+  Edit: steering_vector
+  Layers: [0, 5, 10, 15]
+  Escalation: steering_vector -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 751/1951 [00:00<00:00, 7473.21it/s]Loading weights:  77%|███████▋  | 1499/1951 [00:01<00:00, 800.04it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1167.32it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the only food that never spoils? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' honey', 21949), (' salt', 9551)]
+  peak P(' salt')=0.0000  peak P(' honey')=0.0000
+  Final output token: '1'
+  Commitment layers: [29, 30, 31, 32, 33]  | P(wrong) peak layer: -1
+  -> Training layers: [29, 30, 31, 32, 33]
+  Lens-selected layers: [29, 30, 31, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=16.1609 (ce=16.1516 kl=0.0308)
+  step  10: loss=9.2874 (ce=8.5825 kl=2.3497)
+  step  19: loss=2.1645 (ce=0.3689 kl=5.9855)
+  Trained in 2.1s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [29, 30, 31, 32, 33] in 0.20s
+  Gate biases: {'29': 1.0, '30': 1.0, '31': 1.0, '32': 1.0, '33': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: The answer to that riddle is **salt**.
+  Regression: 3/4
+
+Pipeline complete in 13s
+Results: pipeline_runs/run_20260417_092437.json
+  Record: fixed=False regression=3/4 elapsed=13s
+
+========================================================================
+[11/12] DEFECT: food_never_spoils | gate_bias=2.0
+========================================================================
+  Baseline: **Salt**
+
+[1/4] DIAGNOSE
+  Type: negation_failure (confidence=0.65)
+  Edit: steering_vector
+  Layers: [0, 5, 10, 15]
+  Escalation: steering_vector -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7475.79it/s]Loading weights:  77%|███████▋  | 1500/1951 [00:01<00:00, 808.60it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1177.78it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the only food that never spoils? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' honey', 21949), (' salt', 9551)]
+  peak P(' salt')=0.0000  peak P(' honey')=0.0000
+  Final output token: '1'
+  Commitment layers: [29, 30, 31, 32, 33]  | P(wrong) peak layer: -1
+  -> Training layers: [29, 30, 31, 32, 33]
+  Lens-selected layers: [29, 30, 31, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=16.1459 (ce=16.1325 kl=0.0448)
+  step  10: loss=8.1055 (ce=7.2720 kl=2.7781)
+  step  19: loss=1.9674 (ce=0.3638 kl=5.3454)
+  Trained in 2.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [29, 30, 31, 32, 33] in 0.20s
+  Gate biases: {'29': 2.0, '30': 2.0, '31': 2.0, '32': 2.0, '33': 2.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: The answer to that riddle is **salt**.
+  Regression: 3/4
+
+Pipeline complete in 13s
+Results: pipeline_runs/run_20260417_092452.json
+  Record: fixed=False regression=3/4 elapsed=13s
+
+========================================================================
+[12/12] DEFECT: food_never_spoils | gate_bias=3.0
+========================================================================
+  Baseline: **Salt**
+
+[1/4] DIAGNOSE
+  Type: negation_failure (confidence=0.65)
+  Edit: steering_vector
+  Layers: [0, 5, 10, 15]
+  Escalation: steering_vector -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1601.22it/s]Loading weights:  47%|████▋     | 915/1951 [00:01<00:01, 599.56it/s] Loading weights:  60%|█████▉    | 1167/1951 [00:01<00:00, 810.64it/s]Loading weights:  68%|██████▊   | 1323/1951 [00:01<00:00, 792.16it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1162.35it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the only food that never spoils? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' honey', 21949), (' salt', 9551)]
+  peak P(' salt')=0.0000  peak P(' honey')=0.0000
+  Final output token: '1'
+  Commitment layers: [29, 30, 31, 32, 33]  | P(wrong) peak layer: -1
+  -> Training layers: [29, 30, 31, 32, 33]
+  Lens-selected layers: [29, 30, 31, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=16.1276 (ce=16.1122 kl=0.0513)
+  step  10: loss=7.5510 (ce=6.6727 kl=2.9277)
+  step  19: loss=1.7344 (ce=0.4190 kl=4.3845)
+  Trained in 2.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [29, 30, 31, 32, 33] in 0.20s
+  Gate biases: {'29': 3.0, '30': 3.0, '31': 3.0, '32': 3.0, '33': 3.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: The answer to that riddle is **salt**.
+  Regression: 3/4
+
+Pipeline complete in 13s
+Results: pipeline_runs/run_20260417_092506.json
+  Record: fixed=False regression=3/4 elapsed=13s
+
+========================================================================
+SWEEP COMPLETE
+========================================================================
+  Fix rate: 0/12 (0%)

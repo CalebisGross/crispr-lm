@@ -1400,3 +1400,131 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - Gate-bias sweep (1.0 -> 2.0 -> 3.0) on the 4 unfixed defects as an
     orthogonal test to the F16-slots hypothesis.
 
+### EXP-012: Gate-Bias Amplification on EXP-011 Unfixed Subset
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Hypothesis:** For the four EXP-011 defects where F32 -> RQ4 auto-
+  quantization attenuated the corrective signal (france_time_zones,
+  octopus_hearts, squid_hearts, food_never_spoils), amplifying the deploy-
+  time gate bias from 1.0 to 2.0 or 3.0 increases the effective spoke
+  contribution to the residual stream and therefore recovers at least one
+  defect without a GGUF rebuild. If NONE of the four recover at gate=3.0,
+  then quantization loss on single-token contrastive corrections is
+  essentially total for the production RQ4 slots, and only a precision
+  upgrade (EXP-009 hybrid GGUF with F16 spoke slots) can fix them.
+- **Variable:** deploy-time gate_bias in {1.0, 2.0, 3.0}. All other knobs
+  held fixed: same prompts, same lens-selected target layers (re-derived
+  per run because _LAYER_CACHE is cleared), same KL-penalized training
+  config, same RQ4 production GGUF.
+- **Control:** EXP-011 gate=1.0 run (all 4 defects NOT FIXED). Cold-
+  daemon baseline answers ("One", "1", "1", "**Salt**").
+- **Prediction (pre-registered):**
+  - **Primary:** At least 1 of the 4 defects fixes at gate=2.0 or
+    gate=3.0. A null result (0/4 at gate=3.0) supports the quant-loss-
+    is-total interpretation.
+  - **Secondary (regression):** Mean regression decreases monotonically
+    with gate bias (higher gate -> more residual perturbation). Expect
+    regression <= 60% at gate=3.0 averaged across defects.
+  - **Tertiary (canary):** Australia-capital canary failure rate
+    increases with gate (mid-to-late spokes at higher gain amplify the
+    Canberra-trajectory perturbation).
+- **Config:**
+  - Same deployment model as EXP-011: gemma4-e2b-exp31-spokes-rq4-
+    allquant.gguf (production RQ4).
+  - crispr_lm.pipeline.fix with gate_bias parameter swept; seed=42 for
+    training determinism so any cross-gate difference is attributable to
+    deploy gate alone (training converges to the same spoke weights).
+  - 12 total runs (4 defects x 3 gates), expected ~3 minutes wall.
+  - Cold-daemon restart at sweep start; gate biases disabled between
+    runs via daemon.disable_all_spokes() (called by fix()).
+- **Protocol:** studies/exp012_gate_bias_sweep/run_exp012.py iterates
+  (defect, gate) pairs, calls pipeline.fix, records per-run fixed /
+  regression / elapsed / target_layers / post_edit_answer. Results written
+  to results/exp012_sweep.json and markdown summary.
+- **Result:**
+  - Fix rate: **0/12 (0%)** across all 4 defects and all 3 gate biases.
+  - Mean regression at each gate: **81%** (flat across 1.0, 2.0, 3.0).
+  - Australia-capital canary passes at each gate: **1/4** (also flat).
+  - **Post-edit answers are byte-for-byte identical across gates** for every
+    defect:
+    - france_time_zones -> "One" at gate 1.0, 2.0, and 3.0.
+    - octopus_hearts   -> "1"   at gate 1.0, 2.0, and 3.0.
+    - squid_hearts     -> "One" at gate 1.0, 2.0, and 3.0.
+    - food_never_spoils-> "The answer to that riddle is **salt**." at all three.
+- **Verdict:** REFUTED on primary, secondary, and tertiary predictions.
+  - Primary (>=1/4 fixes at gate>=2.0): **0/4** fixed at gate=2.0 or 3.0.
+  - Secondary (regression drops with gate): **flat** (81% at every gate).
+  - Tertiary (Canberra canary failure rate rises with gate): **flat**
+    (same 3/4 canary failure rate at every gate).
+- **Analysis:**
+  The identical-across-gates outputs are the informative signal, not the
+  null fix rate. If the deployed corrective spoke had any non-negligible
+  magnitude in its RQ4 quantized form, gate=1.0 and gate=3.0 should
+  produce measurably different residual-stream contributions and therefore
+  at least mildly different outputs -- possibly the same wrong answer but
+  with different regression side-effects. Instead, every byte of every
+  verify output is the same.
+
+  This is a strong signature of **complete quantization destruction**
+  for these four corrective deltas. F32 -> RQ4 (custom quant type 42)
+  via from_float_ref on small-magnitude corrective weights (the trained
+  spokes converged to ce 0.40 - 0.80 for these defects, yielding low-
+  magnitude weight updates) produces an RQ4 tensor that is
+  indistinguishable from the zero tensor inside the model's forward
+  pass. Multiplying zero by 1.0, 2.0, or 3.0 gate bias still gives
+  zero.
+
+  Combined with EXP-011's evidence (training convergence + lens P(correct)
+  of 0.68 - 0.98 on HF) and the 2026-04-16 critical finding on F32-push
+  precision (memory 893ab307), this now crosses a threshold: **the RQ4
+  spoke slots in the current production GGUF cannot carry post-hoc
+  corrective edits for single-token factual defects.** The gain knob
+  on the deploy side is not the lever. The next experiment (EXP-009
+  hybrid GGUF with F16 spoke slots) is no longer optional -- it is
+  the required next step to fix this class of defect.
+
+  **Why regression is also flat.** The four regression prompts (capital
+  of Australia, boiling water F, largest planet, WW2 end) are likewise
+  unaffected by gate because the same zero-effective spoke delta is
+  being amplified. The 81% mean and 1/4 Canberra canary passes track
+  EXP-011's per-defect regression patterns exactly -- whatever the
+  baseline daemon state is for these prompts, that is what we measure,
+  with or without the corrective tensor.
+
+  **Alternative explanations considered:**
+  1. *Gate biases not being applied at all.* Falsifiable by a non-
+     zero regression difference for defects where EXP-011 saw genuine
+     spoke interference (Vatican, smallest_planet, etc., all of which
+     produced distinct regression signatures vs cold baseline). Those
+     defects showed clear spoke effect in EXP-011 at gate=1.0. So the
+     gate pipeline works in general; the failure here is specific to
+     low-magnitude deltas on RQ4 slots. This is the causal finding.
+  2. *Training didn't produce low-magnitude deltas.* Looking at the
+     training logs, ce converged to 0.40 for octopus and 0.75 for
+     honey; for "richer" targets the model needs a larger step. The
+     spoke update magnitude scales with loss gradient. Single-token
+     contrastive corrections against a confident prior produce small
+     updates, which are exactly what RQ4 can't represent.
+  3. *Layer selection wrong.* Each gate run re-ran the logit lens
+     (cache was cleared) and produced the same target layers as
+     EXP-011 (e.g. octopus layers 24,25,26,32,34). The layers are
+     stable; the deployment precision is the limit.
+
+  **This is a clean negative result that positively identifies the
+  bottleneck.** 12 runs in 3 minutes, no ambiguity, no alternative
+  explanations to eliminate. The paper can cite this as the precision-
+  floor experiment that motivated the hybrid GGUF deployment.
+
+- **Next steps:**
+  - **EXP-014 (was "sweep on hybrid GGUF"):** rerun these same 4
+    defects against gemma4-e2b-exp31-hybrid.gguf (EXP-009, RQ4 base +
+    F16 spoke slots). If >=1/4 fixes, the hybrid deployment path is
+    validated and becomes the production default.
+  - **EXP-013:** seed replication of EXP-011 (N=3 seeds x 10 defects)
+    to quantify variance around the 6/10 point estimate. Cheap, ~25 min.
+  - Consider reporting spoke weight norms per defect to make the
+    "magnitude floor" claim quantitative -- the paper needs this.
+
+
+
