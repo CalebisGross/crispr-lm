@@ -1,0 +1,85 @@
+Loading google/gemma-4-E2B-it ...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 753/1951 [00:00<00:00, 7257.70it/s]Loading weights:  76%|███████▌  | 1479/1951 [00:02<00:00, 544.28it/s]Loading weights:  92%|█████████▏| 1797/1951 [00:02<00:00, 670.18it/s]Loading weights: 100%|██████████| 1951/1951 [00:02<00:00, 722.42it/s]
+/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:92: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:323.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:92: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:383.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  correct token: ' three' (id=1806)
+  wrong token:   ' one' (id=886)
+  digit-1 token: ' ' (id=236743)
+Chat prompt: '<bos><|turn>user\nHow many hearts does an octopus have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n' ...
+
+[1/3] Forward pass without spokes ...
+  Captured 35 residuals (d_model=1536)
+  Base final P(' three') = 0.0000
+  Base final P(' one')   = 0.0000
+  Base final P(' ')   = 0.0000
+
+[2/3] Training corrective spokes at layers [24, 25, 26, 32, 34] ...
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=30.4307 (ce=30.3924 kl=0.1275)
+  step  10: loss=9.5928 (ce=8.8237 kl=2.5637)
+  step  19: loss=3.4312 (ce=0.7855 kl=8.8192)
+
+[3/3] Forward pass with spokes installed ...
+  Spoked P(correct=' three') = 0.0000
+  Spoked P(wrong=' one')   = 0.0000
+  Spoked P(digit-1=' ')   = 0.0000
+
+[3b] Generating with spokes to check HF-level output ...
+  HF+spokes generation: 'three<turn|>'
+
+=== PER-LAYER RESIDUAL + LOGIT-LENS DIAGNOSTICS ===
+
+  L |   ||Δh|| | ||h_base|| |     rel | P_base(correct) | P_spoke(correct) | P_base(wrong) | P_spoke(wrong)
+-----------------------------------------------------------------------------------------------------------
+  0 |    0.000 |     39.866 |  0.0000 |      2.6729e-34 |       2.6729e-34 |    1.2315e-31 |     1.2315e-31
+  1 |    0.000 |     27.688 |  0.0000 |      1.9523e-35 |       1.9523e-35 |    8.2367e-34 |     8.2367e-34
+  2 |    0.000 |     37.507 |  0.0000 |      8.4651e-36 |       8.4651e-36 |    3.6113e-25 |     3.6113e-25
+  3 |    0.000 |     58.761 |  0.0000 |      1.1381e-34 |       1.1381e-34 |    3.3763e-37 |     3.3763e-37
+  4 |    0.000 |     87.512 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    4.0075e-34 |     4.0075e-34
+  5 |    0.000 |     77.269 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    1.9762e-34 |     1.9762e-34
+  6 |    0.000 |     68.050 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    8.7217e-38 |     8.7217e-38
+  7 |    0.000 |     66.495 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    4.1810e-32 |     4.1810e-32
+  8 |    0.000 |     66.979 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    5.4526e-37 |     5.4526e-37
+  9 |    0.000 |     69.176 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    0.0000e+00 |     0.0000e+00
+ 10 |    0.000 |     53.257 |  0.0000 |      1.4428e-30 |       1.4428e-30 |    4.3330e-36 |     4.3330e-36
+ 11 |    0.000 |     54.124 |  0.0000 |      3.4540e-35 |       3.4540e-35 |    1.0412e-38 |     1.0412e-38
+ 12 |    0.000 |     48.130 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    0.0000e+00 |     0.0000e+00
+ 13 |    0.000 |     42.352 |  0.0000 |      3.0354e-21 |       3.0354e-21 |    1.3805e-26 |     1.3805e-26
+ 14 |    0.000 |     62.717 |  0.0000 |      1.5705e-38 |       1.5705e-38 |    1.3518e-35 |     1.3518e-35
+ 15 |    0.000 |     70.019 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    1.0657e-37 |     1.0657e-37
+ 16 |    0.000 |     83.197 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    2.4919e-37 |     2.4919e-37
+ 17 |    0.000 |     82.503 |  0.0000 |      0.0000e+00 |       0.0000e+00 |    0.0000e+00 |     0.0000e+00
+ 18 |    0.000 |     80.889 |  0.0000 |      5.4193e-32 |       5.4193e-32 |    3.7855e-28 |     3.7855e-28
+ 19 |    0.000 |     68.159 |  0.0000 |      5.5590e-16 |       5.5590e-16 |    6.2464e-20 |     6.2464e-20
+ 20 |    0.000 |     58.754 |  0.0000 |      2.1568e-08 |       2.1568e-08 |    6.4045e-18 |     6.4045e-18
+ 21 |    0.000 |     58.698 |  0.0000 |      4.9726e-08 |       4.9726e-08 |    4.1188e-27 |     4.1188e-27
+ 22 |    0.000 |     59.573 |  0.0000 |      1.3774e-11 |       1.3774e-11 |    1.1375e-24 |     1.1375e-24
+ 23 |    0.000 |     47.302 |  0.0000 |      1.3728e-03 |       1.3728e-03 |    3.7059e-10 |     3.7059e-10
+ 24 |    0.000 |     63.420 |  0.0000 |      8.8701e-01 |       8.8701e-01 |    3.3718e-04 |     3.3718e-04 <-
+ 25 |    1.021 |     74.849 |  0.0136 |      5.1099e-01 |       6.4427e-01 |    3.7127e-08 |     2.5056e-08 <-
+ 26 |    1.461 |     82.199 |  0.0178 |      1.2714e-01 |       2.5725e-01 |    9.3295e-08 |     8.6427e-08 <-
+ 27 |    1.820 |     89.498 |  0.0203 |      1.8735e-28 |       7.2469e-27 |    1.7627e-31 |     1.5213e-30
+ 28 |    1.878 |     99.424 |  0.0189 |      1.2822e-12 |       4.5448e-11 |    2.2639e-24 |     1.6820e-23
+ 29 |    2.020 |     95.382 |  0.0212 |      8.4388e-07 |       1.6327e-05 |    4.2689e-19 |     3.7813e-18
+ 30 |    2.147 |     94.127 |  0.0228 |      3.6192e-05 |       6.2439e-04 |    9.5929e-17 |     5.3729e-16
+ 31 |    2.088 |     91.152 |  0.0229 |      2.2723e-05 |       2.4366e-04 |    1.5868e-16 |     2.4513e-16
+ 32 |    3.015 |     86.644 |  0.0348 |      7.9815e-01 |       8.8719e-01 |    6.1493e-21 |     3.4031e-22 <-
+ 33 |    2.748 |     69.211 |  0.0397 |      9.8409e-01 |       9.8409e-01 |    2.5010e-32 |     1.8221e-34
+ 34 |   26.433 |    255.707 |  0.1034 |      4.2027e-38 |       2.2428e-32 |    0.0000e+00 |     0.0000e+00 <-
+
+=== SUMMARY ===
+Mean ||Δh|| at target layers      : 6.386
+Mean ||Δh|| at non-target layers  : 0.423
+P(correct) shift at FINAL layer    : +0.0000
+Max P(correct) shift at TARGETS    : +0.1333
+
+Interpretation:
+  Q1 -> Spokes DO change residual at targets.
+  Q2 -> But the shift is ABSORBED by later layers (late-layer override).
+        This is a mechanism, not a knob. Spoke locator is misaligned with
+        production's causally-determining layers.
+
+Saved: /home/hubcaps/Projects/crispr-lm/studies/residual_probe/results/probe_octopus.json
