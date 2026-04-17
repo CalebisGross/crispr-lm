@@ -2729,3 +2729,121 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     landscape" characterization.
   - Caleb's decision point: pick the paper framing (a/b/c)
     before committing any more GPU time.
+
+### EXP-019: Residual Probe Extended -- HF-Spoke Correctness Across All 10 Defects
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Motivation:** Paper framing (c) selected after EXP-018's
+  refutation. We need mechanism data that distinguishes the two
+  remaining candidate explanations for EXP-011's fix-rate ceiling:
+  (H_substrate) training produces transplantable spokes for all
+  defects but the F32->RQ4 deployment pipeline drops the
+  correction on some; (H_training) training itself fails for some
+  unfixable defects, so no transplant could succeed. The
+  residual-probe session on octopus_hearts (studies/residual_probe/
+  probe_octopus.py) showed ||dh|| ~15x baseline at target layers
+  AND HF-with-spokes generating "three" correctly -- evidence for
+  H_substrate on that one defect. EXP-019 extends that probe to
+  all 10 EXP-011 defects to test whether HF-with-spokes correctness
+  generalizes.
+- **Hypothesis:** For each of the 10 EXP-011 defects, training a
+  KL-penalized corrective spoke set at the lens-selected layers on
+  HF base (google/gemma-4-E2B-it, fp16) and capturing HF-with-spokes
+  greedy output will produce:
+  1. The correct answer for >= 3 of the 4 EXP-011-unfixed defects
+     (france, octopus, squid, food_never_spoils), supporting
+     H_substrate.
+  2. The correct answer for all 3 genuine-fix EXP-011 defects
+     (scotland, polar_bear, smallest_bone), as a positive control.
+  3. A mean target-layer ||dh|| of 5-20x baseline, matching the
+     octopus_hearts anchor point (~15x).
+- **Variable:** the defect. Training recipe and probe instrumentation
+  held fixed at EXP-011 / residual-probe defaults.
+- **Control:** octopus_hearts from studies/residual_probe/ as the
+  N=1 anchor (HF-with-spokes -> "three"; ||dh|| mean 6.39 at
+  targets vs 0.42 elsewhere). EXP-011 fix outcomes as the deployed
+  ground truth.
+- **Prediction (pre-registered):**
+  - **Primary (H_substrate):** HF-with-spokes generates the correct
+    answer on **>= 3/4 EXP-011-unfixed defects**. If true, the
+    deployment pipeline (F32->RQ4 push, gate dynamics, RQ4 slot
+    geometry) is the primary bottleneck and the paper's mechanism
+    section can frame the octopus/squid/france/food failures as
+    deployment-substrate limits. Null result (<= 2/4) supports
+    H_training on this substrate.
+  - **Secondary (positive control):** HF-with-spokes generates
+    correct on >= 2/3 genuine-fix defects (scotland, polar_bear,
+    smallest_bone). This confirms the training recipe is sound
+    and the lens-selected layers are actionable across defects,
+    not just for octopus.
+  - **Tertiary (magnitude):** mean ||dh|| at target layers falls
+    in [3, 30] relative to mean ||dh|| at non-target layers.
+    A ratio much lower than 3 would mean training produced near-
+    zero spokes (training collapse); much higher than 30 would
+    mean targets got overwrought edits that damage other
+    generations.
+  - **Quaternary (training convergence):** final cross-entropy
+    loss at step 20 <= 1.0 for at least 8/10 defects. A loss
+    ceiling tighter than this would disqualify the clean
+    comparison.
+- **Config:**
+  - HF model: google/gemma-4-E2B-it, fp16, cuda.
+  - Prompt construction: match residual_probe/probe_octopus.py,
+    which uses apply_chat_template + " Answer with just the
+    number." suffix. Also matches EXP-015/017 eval prompt.
+  - Lens target layers per defect: re-derive via
+    find_commitment_layers with top_k=5, using " {expected}" and
+    " {wrong}" as contrastive tokens. Same rule EXP-011 uses.
+  - Spoke training: SpokeTrainConfig(target_layers=<lens>,
+    spoke_rank=64, n_spokes=4, lr=1e-4, n_steps=20,
+    gate_bias_init=1.5, kl_weight=0.3, seed=42, device="cuda",
+    layer_template="model.language_model.layers.{layer}").
+  - Training data: _build_training_data from
+    crispr_lm.pipeline (EXP-011 recipe). Two examples:
+    {prompt + "\\n", "The answer is {expected}."} and
+    {"Q: {prompt}\\nA: ", "{expected}"}.
+  - Residual capture: pre-spoke and post-spoke hidden states at
+    every decoder layer's output at the final input position
+    (output_hidden_states=True).
+  - Greedy generation: max_new_tokens=5, do_sample=False, with
+    and without spokes.
+  - HF-only; no daemon. ~60 s total runtime estimated (10 defects
+    x [lens: 0.2 s, train: 5 s, residual capture + generate: 0.3 s]
+    + 7 s HF load).
+- **Protocol (studies/exp019_residual_full/run_exp019.py):**
+  1. Load HF model once.
+  2. For each defect:
+     a. Build chat prompt. Run base greedy (no spokes); record
+        HF_BASE_OUTPUT, HF_BASE_CORRECT.
+     b. Run logit_lens, extract find_commitment_layers top_k=5.
+     c. Train spokes via train_corrective_spokes with EXP-011
+        recipe; record final training loss.
+     d. Install spoke hooks; run greedy again; record
+        HF_WITH_SPOKES_OUTPUT, HF_WITH_SPOKES_CORRECT.
+     e. Capture pre- and post-spoke residuals at each layer at
+        the final input position. Compute per-layer ||dh|| and
+        ||h_base||, relative magnitude, mean at target vs
+        non-target layers.
+     f. Remove hooks; move on.
+  3. Aggregate across defects; compute primary score on the 4
+     EXP-011-unfixed defects and secondary score on the 3
+     genuine-fix defects. Quaternary: training loss distribution.
+     Tertiary: target/non-target magnitude ratio distribution.
+- **Result:** (to be filled)
+- **Verdict:** (pending)
+- **Analysis:** (pending)
+- **Downstream per outcome (pre-declared):**
+  - **H_substrate confirmed (primary PASS):** paper frames the
+    EXP-011 fix ceiling as deployment-substrate-bound. Next
+    experiment: probe production RQ4 residuals directly via a
+    non-trivial harness (HF EXP-31 fine-tune weights loaded with
+    PyTorch + same spokes, measure whether residuals wash out
+    by the last layer). Scope gets a pre-reg of its own.
+  - **H_training supported (primary FAIL):** at least half of
+    unfixable defects fail on HF too, meaning training is the
+    bottleneck. Paper leads with training-dynamic findings; the
+    spoke-rank/lr/n-steps sweep becomes a follow-up.
+  - **Mixed (exactly 2/4):** defer paper framing; run a seed
+    replication on the critical 2/4 to see whether they're
+    stochastic.
