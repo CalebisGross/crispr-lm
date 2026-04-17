@@ -2333,14 +2333,180 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
         classification against EXP-011 fix outcome.
      c. Primary match count: ALIGNED <-> EXP-011 FIXED,
         {DISPLACED, SHARED} <-> EXP-011 NOT FIXED.
-- **Result:** (to be filled)
-- **Verdict:** (pending)
-- **Analysis:** (pending)
-- **Ship gate (pre-declared):** If EXP-017 passes the primary bar,
-  proceed with draft claim #2 as paper direction and schedule
-  second-substrate replication (qwen35-2b). If EXP-017 fails, drop
-  the trichotomy framing and pivot paper direction to the mechanism
-  question (why does KL-spoke training on HF fix scotland/polar_bear
-  at lens-peak-zero but not octopus at lens-peak-0.98?). No further
-  regime-taxonomy pre-registrations on Gemma-4 E2B + EXP-31 after
-  this experiment.
+- **Result:**
+  - **Primary: 3/7 matches on the corrected denominator. REFUTED**
+    (pre-reg required >= 6/7).
+  - **Secondary (multi-token rescue): 0 of 2 rescued. REFUTED.**
+    Both scotland_national_animal and polar_bear_skin emit HF greedy
+    "1" (the prompt suffix " Answer with just the number." forces a
+    numeric output even for non-numeric defects). At no layer does
+    the argmax decode to " unicorn" or " black". The argmax rule
+    fails to rescue these because the prompt-suffix confound
+    suppresses commitment across the entire lens trajectory.
+  - **Tertiary (trivial passes confirmed): 3/3 pre-registered
+    candidates flagged trivial** (vatican, smallest_planet,
+    most_moons). **PASS** nominally, but with a concrete caveat
+    (see Analysis #3): vatican and most_moons cold baselines are
+    thinking-mode traces that mention the correct answer inline,
+    not final answers. Only smallest_planet is a clean "already
+    correct final answer" trivial pass. The 3/3 pre-registered
+    count stands for the pre-registration but the
+    methodology-adjusted count is 1/3.
+  - **Quaternary (argmax/theta layer agreement within +/-2): 0/2.
+    REFUTED.** Both defects classified ALIGNED by both rules
+    (octopus, smallest_planet) have the argmax-first-match layer
+    fire earlier than the theta-peak-P layer by 3-9 layers --
+    octopus fires at L24 under argmax, L33 under theta (delta 9);
+    smallest_planet fires at L30 argmax, L33 theta (delta 3). The
+    two rules locate commitment on different residual regions
+    despite agreeing on the binary "committed" classification.
+  - **Confusion on corrected denominator (n=7):**
+    - ALIGNED: 0 FIXED, 1 NOT_FIXED (octopus_hearts).
+    - DISPLACED: 1 FIXED (smallest_bone), 0 NOT_FIXED.
+    - SHARED: 2 FIXED (scotland, polar_bear), 3 NOT_FIXED
+      (france, squid, food).
+  - **Three of four misses point the same direction: defects
+    predicted "not fixable" by the classifier that EXP-011 actually
+    fixed** (smallest_bone as DISPLACED; scotland and polar_bear as
+    SHARED). The fourth miss (octopus predicted fixable, was not
+    fixed) is the well-documented cephalopod case.
+
+- **Verdict:** **REFUTED** on primary, secondary, and quaternary.
+  Tertiary passes nominally with methodology caveat. The regime
+  trichotomy as operationalized (HF greedy + argmax-rule lens on
+  the EXP-011 prompt format) does not predict edit success on
+  EXP-31 RQ4. Ship gate fires: drop the trichotomy framing for the
+  paper. No further regime-taxonomy pre-registrations on Gemma-4
+  E2B + EXP-31.
+
+- **Analysis:**
+
+  **1. The argmax rule did not rescue multi-token answers because the
+  prompt-suffix confound is upstream of the probe design.** EXP-015's
+  failure on scotland and polar_bear was attributed to first-token
+  probing against multi-token leading subwords. The argmax rule
+  bypasses the first-token probability threshold, but the underlying
+  confound turns out to be elsewhere: "Answer with just the number."
+  appended to every defect prompt coerces HF greedy output to a
+  numeric token ("1") regardless of defect content. The lens's
+  argmax at every layer reflects that coerced commitment, so
+  " unicorn" and " black" never appear as the top-1 decode. This
+  is a data-generation artifact of EXP-010/011/015/017 sharing a
+  single prompt format optimized for numeric contrastive defects.
+
+  **2. EXP-011's training prompts do NOT include this suffix.**
+  Looking at crispr_lm/pipeline.py:_build_training_data, spokes
+  are trained on "The answer is {expected}." and "Q: {prompt}\nA: "
+  completions WITHOUT the " Answer with just the number." suffix.
+  That is how scotland/polar_bear spokes learn to emit "unicorn"
+  and "black" despite HF's lens never committing to those tokens
+  under the evaluation prompt. The train-eval prompt mismatch is
+  itself a methodology issue on an axis orthogonal to EXP-017's
+  two fixes. Any future lens-based predictor of edit success must
+  probe under the TRAINING prompt, not the evaluation prompt.
+
+  **3. The cold-baseline audit's "trivial" classifications are
+  partially confounded by thinking-mode leakage.** Inspection of
+  the full 400-char baselines reveals:
+  - smallest_planet: "The smallest planet in our solar system
+    is **Mercury**." -- CLEAN trivial pass.
+  - vatican: "<|channel>thought\n1. **Analyze the Request:** ...
+    While some people might think it's Monaco or Vatican City," --
+    the answer appears INSIDE the thinking stream, the final
+    answer is truncated before emission. The _extract_final()
+    inherited from studies/exp011_defect_sweep/run_exp011.py
+    matches "<channel|>" (pipe-after) but the daemon now emits
+    "<|channel>" (pipe-before), so extraction falls through to
+    raw output. The substring match on "Vatican" hits the
+    thinking content.
+  - most_moons: same thinking-trace leakage pattern; "Saturn"
+    appears as a list item in a "Recall/Search Knowledge" block,
+    not as the model's final answer.
+  - smallest_bone: the thinking stream is truncated at 400 chars
+    before "stapes" would plausibly be emitted; trivial=False
+    (correctly).
+  Methodology-adjusted trivial count: 1/3 pre-registered
+  candidates (smallest_planet only). The 3/3 pre-reg PASS stands
+  because the pre-registration used the literal trivial-classifier
+  output, but the real signal is closer to "1 confirmed trivial
+  pass, 2 ambiguous due to thinking-mode behavior change".
+
+  **4. Three independent reasons the predictor misses.** In order
+  of magnitude:
+  - (a) Prompt-suffix coercion to numeric output erases commitment
+        signal for non-numeric defects at both lens and greedy
+        level. Accounts for scotland/polar_bear mismatches.
+  - (b) EXP-011's cross-entropy + KL training does not require
+        the HF oracle to already commit to the answer; gradient
+        descent pulls weights toward the correct token regardless
+        of whether HF's residual stream "knows" it at any layer.
+        Reinforces (a): the predictor can't capture a training
+        dynamic that is agnostic to pre-probe commitment.
+  - (c) The DISPLACED regime (HF correct on cold daemon) observed
+        in EXP-015/017 is itself partly confounded: 2/3 "HF-correct
+        + deployed-correct" cases (vatican, most_moons) have cold
+        baselines that are actually thinking-mode traces, so the
+        TRIVIALLY_CORRECT flag conflates final-answer correctness
+        with thinking-stream mention. The remaining clean
+        DISPLACED case (smallest_bone) produces a genuine
+        EXP-011 fix (baseline "carpals" -> post "stapes"), which
+        the predictor calls NOT fixable -- wrong direction.
+
+  **5. What survives.** Two observations from EXP-017 are
+  independent of the regime-taxonomy refutation:
+  - The HF argmax rule is strictly sharper than the theta=0.5 rule
+    when both agree on commitment (octopus + smallest_planet),
+    because argmax typically fires 3-9 layers earlier than the P
+    peak. If a future experiment uses the lens to seed spoke
+    training-layer selection, the argmax commitment layer is a
+    more faithful "where does the answer emerge" signal than the
+    P peak.
+  - smallest_planet cold baseline is a clean trivial pass,
+    strengthening EXP-011's need for a cold-baseline gate. Even
+    without the thinking-leakage confound, at least one of
+    EXP-011's 6 "fixes" (smallest_planet) is confirmed trivial.
+
+  **6. Implication for draft claim #2.** The regime trichotomy
+  predicts EXP-011 outcomes no better than chance on a corrected
+  denominator, and the failure modes (prompt coercion,
+  train-eval prompt mismatch, thinking-leakage) are distributed
+  across the protocol rather than concentrated in the taxonomy
+  definitions. Rescuing the trichotomy would require fixing all
+  three confounds simultaneously, which would at best produce a
+  cleaner re-run with N=7 defects -- not a paper-grade sample size.
+  The ship gate registered in EXP-017 fires: drop the trichotomy
+  framing. Pivot paper direction to the mechanism question:
+  *why does gradient-descent spoke training on HF transplant
+  correct answers onto deployed RQ4 for scotland/polar_bear/
+  smallest_bone but not for octopus/squid/france/food, given that
+  HF's lens commits strongly to "three" at L24 for octopus yet
+  fails to transplant, while it never commits to "unicorn" for
+  scotland yet transplants successfully?*
+
+- **Ship gate (pre-declared, NOW FIRED):** EXP-017 fails primary.
+  Drop the trichotomy framing. Pivot paper direction to the
+  mechanism question above. No further regime-taxonomy
+  pre-registrations on Gemma-4 E2B + EXP-31.
+
+- **Follow-ups (non-trichotomy):**
+  - **Mechanism pre-reg candidate:** an EXP-018 targeting the
+    train-eval prompt mismatch. Run HF lens under the TRAINING
+    prompt format ("Q: {prompt}\nA: " etc.) rather than the
+    evaluation prompt with " Answer with just the number."
+    appended. Check whether argmax rule at training-prompt
+    commitment layers predicts EXP-011 fix outcomes. This is
+    within the dropped trichotomy's scope only in so far as
+    it helps understand WHY scotland/polar_bear fixed; it does
+    not resurrect the taxonomy.
+  - **Cold-baseline audit v2:** fix the _extract_final() regex
+    to handle both "<channel|>" and "<|channel>" delimiters.
+    Rerun the audit to get clean trivial-pass counts for the
+    10 EXP-011 defects. This is bookkeeping for EXP-011's
+    headline number and should be folded into any paper text
+    that cites the 6/10 rate.
+  - **Keep as paper contribution:** EXP-010/011 methodology
+    (logit-lens layer selection + KL spoke training + F32 push),
+    the residual-probe demonstration that spokes DO modify
+    residuals at target layers, and the two orthogonal negative
+    results on gate-bias sweep (EXP-012) and hybrid GGUF
+    (EXP-014). These survive the trichotomy's collapse.
