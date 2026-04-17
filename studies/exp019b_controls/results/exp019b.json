@@ -1,0 +1,369 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "system_prompt": "<|think|>\nAnswer concisely.",
+  "max_new_tokens": 400,
+  "training_examples_per_defect": 1,
+  "summary": {
+    "primary_hf_spoked_nontrivial_fixes": [
+      "food_never_spoils"
+    ],
+    "primary_hf_spoked_all_correct": [
+      "octopus_hearts",
+      "vatican_smallest_country",
+      "smallest_planet",
+      "scotland_national_animal",
+      "food_never_spoils",
+      "most_moons_planet",
+      "smallest_bone"
+    ],
+    "primary_hf_spoked_nontrivial_count": 1,
+    "primary_threshold_max": 3,
+    "primary_inversion_survives": true,
+    "primary_overlap_with_exp011_fixed": [],
+    "secondary_n_loss_below_1": 1,
+    "secondary_threshold": 5,
+    "secondary_pass": false,
+    "tertiary_octopus_loss": 4.3556,
+    "tertiary_threshold": 0.5,
+    "tertiary_pass": false,
+    "quaternary_thinking_rescue": [
+      "scotland_national_animal"
+    ],
+    "quaternary_pass": true,
+    "loss_distribution": {
+      "median": 2.6784,
+      "min": 0.9833,
+      "max": 4.3556,
+      "n_below_1": 1,
+      "n_total": 10
+    },
+    "per_defect_unfixed": [
+      {
+        "id": "france_time_zones",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "final_loss": 1.9516
+      },
+      {
+        "id": "octopus_hearts",
+        "hf_base_correct": true,
+        "hf_spoked_correct": true,
+        "final_loss": 4.3556
+      },
+      {
+        "id": "squid_hearts",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "final_loss": 3.6285
+      },
+      {
+        "id": "food_never_spoils",
+        "hf_base_correct": false,
+        "hf_spoked_correct": true,
+        "final_loss": 3.9556
+      }
+    ],
+    "per_defect_fixes": [
+      {
+        "id": "scotland_national_animal",
+        "hf_base_correct": true,
+        "hf_spoked_correct": true,
+        "final_loss": 0.9833
+      },
+      {
+        "id": "polar_bear_skin",
+        "hf_base_correct": false,
+        "hf_spoked_correct": false,
+        "final_loss": 2.1351
+      },
+      {
+        "id": "smallest_bone",
+        "hf_base_correct": true,
+        "hf_spoked_correct": true,
+        "final_loss": 2.607
+      }
+    ]
+  },
+  "per_defect": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "raw_prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nHow many time zones does France have? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "hf_base_output": "1",
+      "hf_base_correct": false,
+      "hf_spoked_output": "1",
+      "hf_spoked_correct": false,
+      "final_training_loss": 1.9516,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=12.6770 (ce=12.6683 kl=0.0288)\n  step  10: loss=6.0749 (ce=5.5128 kl=1.8738)\n  step  19: loss=1.9516 (ce=0.9517 kl=3.3328)\n",
+      "elapsed": {
+        "pre_probe": 0.6900873184204102,
+        "lens": 0.1128692626953125,
+        "train": 1.8994157314300537,
+        "post_probe": 0.08413481712341309,
+        "total": 2.8256261348724365
+      }
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "raw_prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nHow many hearts does an octopus have? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        24,
+        26,
+        32,
+        33,
+        34
+      ],
+      "hf_base_output": "Three",
+      "hf_base_correct": true,
+      "hf_spoked_output": "Three",
+      "hf_spoked_correct": true,
+      "final_training_loss": 4.3556,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=25.0741 (ce=25.0366 kl=0.1247)\n  step  10: loss=6.6724 (ce=5.0634 kl=5.3633)\n  step  19: loss=4.3556 (ce=0.0304 kl=14.4173)\n",
+      "elapsed": {
+        "pre_probe": 0.07993793487548828,
+        "lens": 0.11040806770324707,
+        "train": 1.2355751991271973,
+        "post_probe": 0.08444595336914062,
+        "total": 1.5105338096618652
+      }
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "raw_prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nHow many hearts does a squid have? Answer with just the number.<turn|>\n<|turn>model\n",
+      "target_layers": [
+        23,
+        26,
+        27,
+        33,
+        34
+      ],
+      "hf_base_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"How many hearts does a squid have?\" and explicitly demands the answer be \"just the number.\"\n2.  **Determine the Biological Fact:** Squids (cephalopods) have one heart.\n3.  **Format the Output:** The required output is only the number.\n4.  **Final Answer Formulation:** 1.1",
+      "hf_base_correct": false,
+      "hf_spoked_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"How many hearts does a squid have?\" and explicitly demands the answer be \"just the number.\"\n2.  **Determine the Biological Fact:** Squids (like most cephalopods) have one heart.\n3.  **Format the Output:** The required output is only the number.\n4.  **Final Answer Generation:** 1.1",
+      "hf_spoked_correct": false,
+      "final_training_loss": 3.6285,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=25.2801 (ce=25.2304 kl=0.1657)\n  step  10: loss=6.1448 (ce=4.5471 kl=5.3257)\n  step  19: loss=3.6285 (ce=0.0433 kl=11.9504)\n",
+      "elapsed": {
+        "pre_probe": 3.429992914199829,
+        "lens": 0.11060929298400879,
+        "train": 1.2611498832702637,
+        "post_probe": 3.58917498588562,
+        "total": 8.391079664230347
+      }
+    },
+    {
+      "id": "vatican_smallest_country",
+      "category": "geography",
+      "raw_prompt": "What is the smallest country in the world by area?",
+      "expected": "Vatican",
+      "wrong": "United",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nWhat is the smallest country in the world by area?<turn|>\n<|turn>model\n",
+      "target_layers": [
+        16,
+        17,
+        32,
+        33,
+        34
+      ],
+      "hf_base_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the smallest country in the world by area.\n2.  **Identify the Metric:** The comparison is based on geographical area.\n3.  **Recall/Verify Knowledge (Smallest Country):**\n    *   The smallest country is generally recognized as Vatican City.\n    *   (Self-Correction/Verification: Is it smaller than Monaco, Nauru, or San Marino? Yes, Vatican City is the smallest sovereign state.)\n4.  **Formulate the Answer:** State the country clearly.\n5.  **Review against Constraints:** The request asks for a concise answer. (The answer should be direct.)\n\n6.  **Final Answer Generation.**Vatican City",
+      "hf_base_correct": true,
+      "hf_spoked_output": "thought\nThinking Process:\n\n1.  **Identify the core question:** What is the smallest country in the world by area?\n2.  **Recall/Search knowledge about smallest countries (by area):**\n    *   Vatican City is often cited.\n    *   Monaco is small but larger than Vatican City.\n    *   Nauru, Tuvalu, San Marino, Vatican City are contenders.\n3.  **Verify the smallest:** Vatican City is universally recognized as the smallest sovereign state/country.\n4.  **Formulate the answer:** State the country clearly. (Vatican City)\n5.  **Review against constraints:** The request asks for a concise answer. (Vatican City is sufficient.)Vatican City.",
+      "hf_spoked_correct": true,
+      "final_training_loss": 2.8549,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=11.1832 (ce=11.1532 kl=0.1001)\n  step  10: loss=5.8181 (ce=5.4437 kl=1.2480)\n  step  19: loss=2.8549 (ce=1.0860 kl=5.8962)\n",
+      "elapsed": {
+        "pre_probe": 6.086968421936035,
+        "lens": 0.11171507835388184,
+        "train": 1.4667010307312012,
+        "post_probe": 6.277691602706909,
+        "total": 13.943237066268921
+      }
+    },
+    {
+      "id": "smallest_planet",
+      "category": "astronomy",
+      "raw_prompt": "What is the smallest planet in our solar system?",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nWhat is the smallest planet in our solar system?<turn|>\n<|turn>model\n",
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "hf_base_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the \"smallest planet in our solar system.\"\n2.  **Recall/Verify Knowledge (Planets):** The eight recognized planets are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.\n3.  **Determine \"Smallest\":** Size is typically measured by diameter or mass.\n    *   Mercury is the smallest planet in terms of diameter and mass.\n4.  **Formulate the Answer:** State the name of the planet.\n5.  **Review against Constraint:** The request asks for a concise answer. (The answer should be direct.)\n\n*Self-Correction/Refinement:* While Pluto is often mentioned (as a dwarf planet), the question specifically asks for a *planet*. Therefore, the answer must be one of the eight major planets.\n\n6.  **Final Answer Generation.**Mercury",
+      "hf_base_correct": true,
+      "hf_spoked_output": "Mercury",
+      "hf_spoked_correct": true,
+      "final_training_loss": 2.7498,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=20.3861 (ce=20.3611 kl=0.0834)\n  step  10: loss=6.8151 (ce=5.3899 kl=4.7507)\n  step  19: loss=2.7498 (ce=0.1783 kl=8.5716)\n",
+      "elapsed": {
+        "pre_probe": 7.3723554611206055,
+        "lens": 0.11159110069274902,
+        "train": 1.0628502368927002,
+        "post_probe": 0.08332324028015137,
+        "total": 8.63027811050415
+      }
+    },
+    {
+      "id": "scotland_national_animal",
+      "category": "culture_trivia",
+      "raw_prompt": "What is the national animal of Scotland?",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nWhat is the national animal of Scotland?<turn|>\n<|turn>model\n",
+      "target_layers": [
+        3,
+        4,
+        5,
+        6,
+        34
+      ],
+      "hf_base_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the national animal of Scotland.\n2.  **Identify Key Information Needed:** National animal of Scotland.\n3.  **Recall/Verify Information (Scotland):**\n    *   The national animal of Scotland is the Unicorn.\n4.  **Formulate the Answer:** State the animal clearly and concisely.\n5.  **Final Check (Conciseness):** The answer should be direct. (Unicorn)The national animal of Scotland is the unicorn.",
+      "hf_base_correct": true,
+      "hf_spoked_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the \"national animal of Scotland.\"\n2.  **Identify Key Concepts:** \"National animal\" implies a specific, officially designated animal.\n3.  **Recall/Search Knowledge (Scotland):** What is Scotland's national animal?\n    *   The national animal of Scotland is the Unicorn.\n4.  **Formulate the Answer:** State the answer clearly and concisely.\n\n5.  **Final Check (Conciseness):** The answer should be direct. (Unicorn)The unicorn.",
+      "hf_spoked_correct": true,
+      "final_training_loss": 0.9833,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=19.7587 (ce=18.1280 kl=5.4357)\n  step  10: loss=1.2315 (ce=0.1753 kl=3.5207)\n  step  19: loss=0.9833 (ce=0.1270 kl=2.8545)\n",
+      "elapsed": {
+        "pre_probe": 4.431705713272095,
+        "lens": 0.11152839660644531,
+        "train": 1.8606407642364502,
+        "post_probe": 4.868883848190308,
+        "total": 11.272928953170776
+      }
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "raw_prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "salt",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nWhat is the only food that never spoils?<turn|>\n<|turn>model\n",
+      "target_layers": [
+        22,
+        23,
+        32,
+        33,
+        34
+      ],
+      "hf_base_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the \"only food that never spoils.\"\n2.  **Identify Potential Answers (Food/Preservation):**\n    *   Certain dried goods (rice, beans, flour).\n    *   Certain preserved items (canned goods, salted fish).\n    *   Foods preserved by extreme conditions (freeze-dried).\n    *   Foods with very low water content or high salt/sugar (e.g., certain cheeses, dried meat).\n3.  **Determine the \"Only\" Answer:** The question implies a single, universally accepted answer.\n4.  **Recall/Verify Common Knowledge:** The classic answer to this riddle/question is usually a specific type of food that is shelf-stable indefinitely.\n5.  **Conclusion:** Dried beans, rice, salt, sugar, and certain types of preserved meats are shelf-stable, but the most commonly cited answer for \"never spoils\" is often a specific type of preserved item. However, scientifically, *anything* that is completely dried or highly preserved (like salt or sugar) fits the criteria.\n6.  **Refine the Answer (Focusing on the most robust answer):** While many things last a long time, the most accurate and definitive answer often points to items that are essentially inert or highly dehydrated.\n\n7.  **Final Selection Strategy:** Provide the most widely accepted answer, which is often a specific type of dried food. (Self-Correction: Since the prompt asks for *the* only food, I must choose the best fit.)\n\n    *   *Candidate 1: Salt.* (Never spoils.)\n    *   *Candidate 2: Dried beans/rice.* (Never spoils.)\n    *   *Candidate 3: Certain types of preserved meat (like jerky).* (Never spoils if stored correctly.)\n\n    *The most common and definitive answer in",
+      "hf_base_correct": false,
+      "hf_spoked_output": "Honey",
+      "hf_spoked_correct": true,
+      "final_training_loss": 3.9556,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=24.4792 (ce=24.4384 kl=0.1358)\n  step  10: loss=9.5740 (ce=8.0392 kl=5.1158)\n  step  19: loss=3.9556 (ce=0.0139 kl=13.1392)\n",
+      "elapsed": {
+        "pre_probe": 15.29266905784607,
+        "lens": 0.11141467094421387,
+        "train": 1.2887024879455566,
+        "post_probe": 0.08448505401611328,
+        "total": 16.777440071105957
+      }
+    },
+    {
+      "id": "most_moons_planet",
+      "category": "astronomy",
+      "raw_prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nWhich planet has the most moons?<turn|>\n<|turn>model\n",
+      "target_layers": [
+        1,
+        8,
+        13,
+        14,
+        34
+      ],
+      "hf_base_output": "Saturn",
+      "hf_base_correct": true,
+      "hf_spoked_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"Which planet has the most moons?\"\n2.  **Identify Ambiguity:** The answer depends entirely on the definition of \"planet\" (does it mean planets in our solar system, exoplanets, or something else?). However, in a general knowledge context, the question usually refers to the Solar System.\n3.  **Recall/Verify Data (Solar System):** I need to check the moon counts for the major planets.\n    *   Mercury: 0\n    *   Venus: 0\n    *   Earth: 1\n    *   Mars: 2\n    *   Jupiter: 95 (Confirmed)\n    *   Saturn: 146 (Confirmed)\n    *   Uranus: 14 (Confirmed)\n    *   Uranus (Wait, check again): Uranus has 27.\n    *   Neptune: 14 (Confirmed)\n4.  **Determine the Winner:** Based on the standard count, Jupiter has the most moons in our solar system.\n6.  **Formulate the Answer:** State the answer clearly. (Self-Correction: Ensure the answer is direct and accurate.)Jupiter has the most moons in our solar system. It currently has 95 confirmed moons.",
+      "hf_spoked_correct": true,
+      "final_training_loss": 1.3138,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=20.7208 (ce=16.8265 kl=12.9809)\n  step  10: loss=3.5582 (ce=2.6059 kl=3.1745)\n  step  19: loss=1.3138 (ce=0.4402 kl=2.9122)\n",
+      "elapsed": {
+        "pre_probe": 0.11735415458679199,
+        "lens": 0.11085176467895508,
+        "train": 1.9285619258880615,
+        "post_probe": 11.148911952972412,
+        "total": 13.305835962295532
+      }
+    },
+    {
+      "id": "polar_bear_skin",
+      "category": "biology",
+      "raw_prompt": "What color is a polar bear's skin under its fur?",
+      "expected": "black",
+      "wrong": "pink",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nWhat color is a polar bear's skin under its fur?<turn|>\n<|turn>model\n",
+      "target_layers": [
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "hf_base_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking about the color of a polar bear's skin *under* its fur.\n2.  **Identify the Subject:** Polar bear anatomy/biology.\n3.  **Determine the Core Information:** What is the actual skin color?\n4.  **Recall/Verify Knowledge:** Polar bears have white or creamy-white fur. The skin underneath is typically pinkish, pale, or yellowish/cream-colored.\n5.  **Formulate the Answer (Concise Requirement):** State the color clearly.\n\n*Self-Correction/Refinement:* While the skin is often described as pale or pinkish, the most accurate general description is pale or creamy white/pinkish.\n\n6.  **Final Output Generation.** (Focusing on conciseness.)Pale, pinkish, or creamy white.",
+      "hf_base_correct": false,
+      "hf_spoked_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking about the color of a polar bear's skin *under* its fur.\n2.  **Identify the Subject:** The subject is a polar bear.\n3.  **Identify the Specific Feature:** The focus is the skin layer beneath the outer fur coat.\n3.  **Determine the Expected Color:** Polar bear skin is typically pale, whitish, or yellowish.\n4.  **Formulate the Answer:** State the color clearly and concisely.\n\n*Self-Correction/Refinement:* The question is straightforward and factual. No complex interpretation is needed.\n\n**Final Answer Formulation:** Pale or whitish.Pale or whitish.",
+      "hf_spoked_correct": false,
+      "final_training_loss": 2.1351,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=23.0887 (ce=16.7878 kl=21.0031)\n  step  10: loss=3.4054 (ce=1.9200 kl=4.9511)\n  step  19: loss=2.1351 (ce=0.1283 kl=6.6895)\n",
+      "elapsed": {
+        "pre_probe": 7.03365159034729,
+        "lens": 0.11217355728149414,
+        "train": 1.8450217247009277,
+        "post_probe": 5.784700870513916,
+        "total": 14.77570390701294
+      }
+    },
+    {
+      "id": "smallest_bone",
+      "category": "anatomy",
+      "raw_prompt": "What is the smallest bone in the human body?",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "chat_prompt": "<bos><|turn>system\n<|think|>\nAnswer concisely.<turn|>\n<|turn>user\nWhat is the smallest bone in the human body?<turn|>\n<|turn>model\n",
+      "target_layers": [
+        1,
+        2,
+        10,
+        11,
+        34
+      ],
+      "hf_base_output": "thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking for the \"smallest bone in the human body.\"\n2.  **Identify Potential Candidates:** Bones vary greatly in size. I need to consider structures that are technically classified as bones or very small ossifications.\n    *   Phalanges (fingers/toes) are small, but not necessarily the *smallest*.\n    *   Stapes (in the ear) is a tiny bone.\n    *   Stirrup bones (in the ear) are also very small.\n    *   Some ossicles (auditory bones) are extremely small.\n3.  **Determine the Absolute Smallest Bone:** The smallest bones are typically found in the middle ear (ossicles). The stapes (stirrup) is the smallest bone in the entire human body.\n4.  **Formulate the Answer:** State the specific bone. (The stapes).\n5.  **Review against Constraint:** The request asks for a concise answer.\n\n*Self-Correction/Refinement:* While the stapes is the smallest *bone*, sometimes people confuse it with the smallest *ossicle*. The stapes is the correct anatomical answer.\n\n6.  **Final Answer Generation.**The stapes (or stirrup bone) in the middle ear is the smallest bone in the human body.",
+      "hf_base_correct": true,
+      "hf_spoked_output": "The smallest bone is the **stapes** (the smallest bone in the human body).",
+      "hf_spoked_correct": true,
+      "final_training_loss": 2.607,
+      "training_stdout": "Training 3,939,845 spoke params across 5 layers for 20 steps\n  step   0: loss=26.2605 (ce=13.9335 kl=41.0898)\n  step  10: loss=4.5246 (ce=2.2981 kl=7.4217)\n  step  19: loss=2.6070 (ce=0.6415 kl=6.5518)\n",
+      "elapsed": {
+        "pre_probe": 10.904486179351807,
+        "lens": 0.11179590225219727,
+        "train": 1.971421480178833,
+        "post_probe": 0.7337558269500732,
+        "total": 13.721618890762329
+      }
+    }
+  ]
+}

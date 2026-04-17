@@ -1,0 +1,121 @@
+Loaded 10 defects. EXP-011 fix rate 6/10.
+
+Loading google/gemma-4-E2B-it ...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7499.23it/s]Loading weights:  77%|███████▋  | 1502/1951 [00:01<00:00, 733.34it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1070.45it/s]
+  loaded in 4.9s
+
+[1/10] france_time_zones (expected='12')
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  targets=[23, 26, 27, 28, 29]  base_correct=False  spoked_correct=False  loss=1.9516  elapsed=2.8s
+
+[2/10] octopus_hearts (expected='three')
+  targets=[24, 26, 32, 33, 34]  base_correct=True  spoked_correct=True  loss=4.3556  elapsed=1.5s
+
+[3/10] squid_hearts (expected='three')
+  targets=[23, 26, 27, 33, 34]  base_correct=False  spoked_correct=False  loss=3.6285  elapsed=8.4s
+
+[4/10] vatican_smallest_country (expected='Vatican')
+  targets=[16, 17, 32, 33, 34]  base_correct=True  spoked_correct=True  loss=2.8549  elapsed=13.9s
+
+[5/10] smallest_planet (expected='Mercury')
+  targets=[30, 31, 32, 33, 34]  base_correct=True  spoked_correct=True  loss=2.7498  elapsed=8.6s
+
+[6/10] scotland_national_animal (expected='unicorn')
+  targets=[3, 4, 5, 6, 34]  base_correct=True  spoked_correct=True  loss=0.9833  elapsed=11.3s
+
+[7/10] food_never_spoils (expected='honey')
+  targets=[22, 23, 32, 33, 34]  base_correct=False  spoked_correct=True  loss=3.9556  elapsed=16.8s
+
+[8/10] most_moons_planet (expected='Saturn')
+  targets=[1, 8, 13, 14, 34]  base_correct=True  spoked_correct=True  loss=1.3138  elapsed=13.3s
+
+[9/10] polar_bear_skin (expected='black')
+  targets=[4, 5, 6, 8, 9]  base_correct=False  spoked_correct=False  loss=2.1351  elapsed=14.8s
+
+[10/10] smallest_bone (expected='stapes')
+  targets=[1, 2, 10, 11, 34]  base_correct=True  spoked_correct=True  loss=2.607  elapsed=13.7s
+
+=== SUMMARY ===
+{
+  "primary_hf_spoked_nontrivial_fixes": [
+    "food_never_spoils"
+  ],
+  "primary_hf_spoked_all_correct": [
+    "octopus_hearts",
+    "vatican_smallest_country",
+    "smallest_planet",
+    "scotland_national_animal",
+    "food_never_spoils",
+    "most_moons_planet",
+    "smallest_bone"
+  ],
+  "primary_hf_spoked_nontrivial_count": 1,
+  "primary_threshold_max": 3,
+  "primary_inversion_survives": true,
+  "primary_overlap_with_exp011_fixed": [],
+  "secondary_n_loss_below_1": 1,
+  "secondary_threshold": 5,
+  "secondary_pass": false,
+  "tertiary_octopus_loss": 4.3556,
+  "tertiary_threshold": 0.5,
+  "tertiary_pass": false,
+  "quaternary_thinking_rescue": [
+    "scotland_national_animal"
+  ],
+  "quaternary_pass": true,
+  "loss_distribution": {
+    "median": 2.6784,
+    "min": 0.9833,
+    "max": 4.3556,
+    "n_below_1": 1,
+    "n_total": 10
+  },
+  "per_defect_unfixed": [
+    {
+      "id": "france_time_zones",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "final_loss": 1.9516
+    },
+    {
+      "id": "octopus_hearts",
+      "hf_base_correct": true,
+      "hf_spoked_correct": true,
+      "final_loss": 4.3556
+    },
+    {
+      "id": "squid_hearts",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "final_loss": 3.6285
+    },
+    {
+      "id": "food_never_spoils",
+      "hf_base_correct": false,
+      "hf_spoked_correct": true,
+      "final_loss": 3.9556
+    }
+  ],
+  "per_defect_fixes": [
+    {
+      "id": "scotland_national_animal",
+      "hf_base_correct": true,
+      "hf_spoked_correct": true,
+      "final_loss": 0.9833
+    },
+    {
+      "id": "polar_bear_skin",
+      "hf_base_correct": false,
+      "hf_spoked_correct": false,
+      "final_loss": 2.1351
+    },
+    {
+      "id": "smallest_bone",
+      "hf_base_correct": true,
+      "hf_spoked_correct": true,
+      "final_loss": 2.607
+    }
+  ]
+}
+
+Wrote /home/hubcaps/Projects/crispr-lm/studies/exp019b_controls/results/exp019b.json

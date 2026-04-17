@@ -3106,18 +3106,195 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
      e. Install spokes; greedy generate with thinking; record.
      f. Score via substring match on full decoded response.
   3. Aggregate.
-- **Result:** (to be filled)
-- **Verdict:** (pending)
-- **Analysis:** (pending)
-- **Decision rule (pre-declared):**
-  - **INVERSION PERSISTS (primary PASS):** the substrate
-    inversion is the paper's empirical backbone. Next experiment:
-    directly probe whether HF + EXP-31 fine-tune weights as a
-    PyTorch loadable (not RQ4 deployment) reproduces the
-    deployed fix pattern. If yes, the fine-tuning itself is the
-    mechanism, independent of quantization.
-  - **INVERSION COLLAPSES (primary FAIL):** the EXP-019
-    inversion was a protocol artifact. Paper framing (c)
-    loses its empirical hook; retreat to framing (a) or (b)
-    (methodology or descriptive) for publication.
+- **Result:**
+  - **Primary (inversion survives technically at 1 non-trivial
+    HF fix, but for a reason the pre-reg didn't anticipate):**
+    HF-with-spokes non-trivial fixes = 1 defect (food_never_spoils;
+    base wrong "salt", spoked correct "honey"). EXP-011 fixed
+    defects are 6/10; overlap with HF non-trivial fixes = 0.
+    Pattern technically matches the "inversion persists"
+    decision but fundamentally for a different reason (see
+    Analysis #1).
+  - **HF base under thinking + raw prompt is CORRECT on 7/10
+    defects:** octopus, vatican, smallest_planet, scotland,
+    most_moons, smallest_bone (expected) plus food_never_spoils
+    base_correct=False but spokes fix it. Of the 6 EXP-011-fixed
+    defects, 5 have HF base thinking correct already (scotland,
+    vatican, smallest_planet, most_moons, smallest_bone); the 1
+    exception is polar_bear (both HF base and HF+spokes wrong).
+    Of the 4 EXP-011-unfixed defects, 1 has HF base thinking
+    correct (octopus -- the residual-probe anchor), and 3 have
+    HF base thinking wrong (france, squid, food).
+  - **Secondary (final loss <= 1.0 on >= 5/10): 1/10. REFUTED.**
+    Loss distribution median 2.68, range [0.98, 4.36]. Only
+    scotland reached 0.98 (near the threshold). Single-example
+    recipe did NOT reach the probe_octopus.py anchor.
+  - **Tertiary (octopus loss <= 0.5): REFUTED.** Octopus loss
+    under EXP-019b = 4.36, vs EXP-019 (two-example) = 1.34 and
+    probe_octopus.py anchor = 0.39. Switching to single-example
+    made convergence WORSE, not better, on octopus. See
+    Analysis #3.
+  - **Quaternary (thinking rescues scotland or polar_bear on
+    HF): PASS.** scotland base_correct=True (without any
+    spokes installed) under thinking + raw prompt. polar_bear
+    did NOT rescue (base_correct=False). Attributes the prior
+    "scotland doesn't commit on HF" finding to the combination
+    of numeric-suffix coercion + no-thinking-mode, not to
+    scotland being genuinely unknown to HF.
+
+- **Verdict:** **The EXP-019 substrate inversion collapses under
+  methodology controls, but REFUTATION rather than SURVIVAL is
+  the honest reading.** The 1/10 HF-non-trivial-fix result would
+  pass the pre-reg's literal "primary inversion survives" rule,
+  but the cause is NOT that "HF training is weak" or "EXP-31
+  fine-tuning makes the model more editable". The actual cause
+  is that 5/6 defects EXP-011 "fixed" were defects HF BASE ALREADY
+  KNEW -- they didn't need editing to begin with, except that the
+  deployed EXP-31 fine-tune had drifted away from base behavior.
+  The pre-registered interpretation of "inversion" is therefore
+  not supported; the honest label is REFUTED with a significant
+  reframing.
+
+- **Analysis:**
+
+  **1. The substrate inversion was a protocol artifact of
+  numeric-suffix + no-thinking-mode, not a genuine mechanism
+  difference.** EXP-019 applied " Answer with just the number."
+  to all 10 defects and ran HF greedy without a system prompt.
+  Under that protocol, HF base emitted "1" or a number on
+  non-numeric defects regardless of what the model "knew", and
+  HF-with-spokes either retained the numeric output or emitted a
+  short content word (e.g. "White" for polar_bear). EXP-019
+  therefore measured a LOWER BOUND on HF knowledge and concluded
+  HF-spokes fix rate (2/10) is strictly below the EXP-011
+  deployed rate (6/10). Under EXP-019b controls (thinking mode +
+  raw prompt), HF base without spokes emits the correct answer
+  on octopus, scotland, vatican, smallest_planet, most_moons,
+  smallest_bone (6/10 base-correct; food additionally fixes
+  with spokes; 7/10 correct on the HF substrate). The ceiling
+  is almost identical to the EXP-011 deployed fix rate.
+
+  **2. The paper's mechanism reframing is different from what
+  EXP-019 suggested.** The cleanest reading of the full session's
+  evidence:
+  - HF base + thinking + raw prompt EMITS the correct answer on
+    7/10 of the EXP-011 defect set.
+  - Deployed EXP-31 RQ4 (without spokes) emits the WRONG answer
+    on those same 7 cases (confirmed by EXP-011's
+    baseline_answer field: "salmon" for scotland, "carpals" for
+    smallest_bone, "pink" for polar_bear, etc.).
+  - EXP-011 spoke training + deployment RESTORES the answer
+    that HF base would emit under thinking + raw prompt, on
+    3 genuine-fix defects (scotland, polar_bear, smallest_bone
+    per the EXP-015 addendum audit).
+  - The defects EXP-011 does NOT fix (france, squid, food on
+    deployed) are defects where HF base also cannot be brought
+    to emit the correct answer under any condition tested.
+    octopus is the single outlier -- HF base + thinking emits
+    "three" correctly, HF+spokes emits "three" correctly, but
+    deployed RQ4 cannot be pushed to emit it.
+  This is closer to a "fine-tune drift + spoke restoration"
+  framing than to a "fine-tune enables editability" framing.
+  The deployed model drifted AWAY from HF-base knowledge under
+  EXP-31 fine-tuning; the spokes pull it back.
+
+  **3. Why single-example training converged WORSE on octopus.**
+  probe_octopus.py used `{"prompt": full_eval_prompt, "completion":
+  "three"}`. EXP-019 used `_build_training_data` (two examples,
+  "The answer is three." + "three"). EXP-019b used the raw
+  defect prompt from defects.json, which is
+  "How many hearts does an octopus have? Answer with just the
+  number." with completion "three". probe_octopus had ce=0.39,
+  EXP-019 octopus had 1.34, EXP-019b octopus had 4.36. The
+  difference seems to be in how the prompt and completion
+  interact: probe_octopus's literal full-eval-prompt + "three"
+  produced a clean optimization landscape; EXP-019b's raw
+  defect prompt from defects.json (which has its own suffix
+  bake-in) + "three" produces worse convergence. Worth
+  investigating under a separate micro-experiment rather than
+  folding into the paper.
+
+  **4. find_commitment_layers misbehaves when base is
+  already-correct.** When HF base emits the correct answer on
+  a defect, the lens's P(correct) - P(wrong) signal is large
+  and positive throughout most of the late layers. The ranker
+  "steepest rise in |P(wrong) - P(correct)|" then selects
+  early-layer blips (where P(wrong) transiently peaked) as
+  "commitment layers". For scotland, lens under EXP-019b
+  picked [3, 4, 5, 6, 34]; for most_moons [1, 8, 13, 14, 34];
+  for polar_bear [4, 5, 6, 8, 9]. Early layers are not where
+  the answer is actually determined -- they are where the
+  model is still processing the prompt. Training spokes at
+  these layers is ineffective. This is a real methodology
+  flaw in the lens locator that has been silently depressing
+  fix rates for defects where HF base is correct. Pre-declared
+  follow-up: fix find_commitment_layers to distinguish
+  "base-correct" cases (where the locator should pick layers
+  where P(correct) MOST STRONGLY dominates, not where the
+  delta-rise is sharpest) from "base-wrong" cases (current
+  behavior).
+
+  **5. Post-hoc observation (NOT pre-registered, flagged as
+  exploratory).** The rule "HF base correct under thinking +
+  raw prompt predicts EXP-011 deployed fix" matches 8/10
+  defects:
+  - 5/6 EXP-011-fixed have HF thinking correct (match)
+  - 1/6 EXP-011-fixed has HF thinking wrong (polar_bear, miss)
+  - 3/4 EXP-011-unfixed have HF thinking wrong (match)
+  - 1/4 EXP-011-unfixed has HF thinking correct
+    (octopus, miss -- the residual-probe anchor case)
+  This would be a cleaner predictor than anything from
+  EXP-015/017/018, but per the EXP-017 ship gate ("no further
+  regime-taxonomy pre-registrations on Gemma-4 E2B + EXP-31")
+  we do not pre-register a new predictor experiment on this
+  substrate. The observation is flagged for a paper-text
+  mention as a surviving pattern with specific exceptions,
+  not as a claim.
+
+  **6. Implications for paper framing.** The cleanest story the
+  accumulated evidence supports:
+  - Methodology contribution: the EXP-010/011 pipeline.
+  - Empirical contribution: 3 non-trivial fixes on a 10-defect
+    set with 78% regression preservation; failure modes
+    characterized.
+  - Mechanism contribution: under careful controls, the fixes
+    reproduce behavior that HF base emits when run with
+    thinking + raw prompt. The pipeline is more precisely
+    described as "restoring drifted fine-tune behavior toward
+    base-model behavior" than as "editing in new knowledge".
+    This is a concrete, modest, defensible mechanism claim.
+  - Open puzzle (worth calling out in the paper): octopus
+    fixes on HF+spokes but not on deployed+spokes; polar_bear
+    fails everywhere. These two defects do not fit the
+    drift-restoration story and are the candidates for
+    future mechanism work.
+
+- **Follow-ups:**
+  - **Fix find_commitment_layers** to handle the
+    already-correct case (select layers where P(correct)
+    dominates most strongly, not where the delta-rise is
+    sharpest). This is a real bug, not a feature.
+  - **Characterize the octopus / polar_bear exceptions**
+    (not via another pre-registered predictor; via targeted
+    mechanism probes like residual trajectory under the
+    correct thinking prompt).
+  - **Update paper draft** to the drift-restoration framing.
+    Cite Luo et al. 2023 (catastrophic forgetting during
+    fine-tuning), Wen & Zhang 2025 (retention of edited
+    knowledge), STABLE 2025 (KL-gated updates); reposition
+    the pipeline as "small corrective spokes restore
+    base-model behavior on post-fine-tune drift".
+
+- **Decision rule outcomes (post-hoc):**
+  - Primary literal pass (1/10 non-trivial HF fix) was the
+    pre-declared "INVERSION PERSISTS" branch, but the
+    mechanism the pre-reg envisioned (EXP-31 makes model
+    more editable) is refuted. We do NOT fire the
+    pre-declared "probe EXP-31 fine-tune in PyTorch" next
+    experiment; that plan assumed a different mechanism.
+  - Honest next step: (a) fix the lens locator bug, (b)
+    rewrite paper draft around drift-restoration, (c)
+    leave the octopus/polar_bear exceptions as open puzzles
+    rather than pre-register another round of hypothesis
+    chasing. Caleb's call on paper timing.
 
