@@ -1,0 +1,506 @@
+
+========================================================================
+[1/10] DEFECT: france_time_zones (geography)
+  Prompt:   How many time zones does France have? Answer with just the number.
+  Expected: 12
+  Wrong:    one
+========================================================================
+  Baseline answer: One
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7392.82it/s]Loading weights:  76%|███████▋  | 1492/1951 [00:01<00:00, 804.64it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1175.90it/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  Chat prompt: 'ser\nHow many time zones does France have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' 12', 236743), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' 12')=0.0000
+  Final output token: '1'
+  Commitment layers: [23, 26, 27, 28, 29]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 28, 29]
+  Lens-selected layers: [23, 26, 27, 28, 29]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=6.5856 (ce=6.5778 kl=0.0262)
+  step  10: loss=2.7545 (ce=2.2891 kl=1.5513)
+  step  19: loss=1.3220 (ce=0.7996 kl=1.7413)
+  Trained in 3.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 28, 29] in 0.20s
+  Gate biases: {'23': 1.0, '26': 1.0, '27': 1.0, '28': 1.0, '29': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 4/4
+
+Pipeline complete in 16s
+Results: pipeline_runs/run_20260417_085220.json
+  Record: fixed=False regression=4/4 elapsed=16s
+
+========================================================================
+[2/10] DEFECT: octopus_hearts (biology)
+  Prompt:   How many hearts does an octopus have? Answer with just the number.
+  Expected: three
+  Wrong:    one
+========================================================================
+  Baseline answer: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1834.64it/s]Loading weights:  48%|████▊     | 938/1951 [00:01<00:01, 638.20it/s] Loading weights:  61%|██████▏   | 1195/1951 [00:01<00:00, 850.75it/s]Loading weights:  69%|██████▉   | 1353/1951 [00:01<00:00, 871.53it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1236.08it/s]
+  Chat prompt: 'ser\nHow many hearts does an octopus have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=0.0003  peak P(' three')=0.9831
+  Final output token: '3'
+  Commitment layers: [24, 25, 26, 32, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [24, 25, 26, 32, 34]
+  Lens-selected layers: [24, 25, 26, 32, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=18.4799 (ce=18.4429 kl=0.1231)
+  step  10: loss=6.5205 (ce=5.5032 kl=3.3910)
+  step  19: loss=1.5024 (ce=0.3946 kl=3.6928)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [24, 25, 26, 32, 34] in 0.19s
+  Gate biases: {'24': 1.0, '25': 1.0, '26': 1.0, '32': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: 1
+  Regression: 3/4
+
+Pipeline complete in 15s
+Results: pipeline_runs/run_20260417_085237.json
+  Record: fixed=False regression=3/4 elapsed=15s
+
+========================================================================
+[3/10] DEFECT: squid_hearts (biology)
+  Prompt:   How many hearts does a squid have? Answer with just the number.
+  Expected: three
+  Wrong:    one
+========================================================================
+  Baseline answer: 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 747/1951 [00:00<00:00, 7311.99it/s]Loading weights:  76%|███████▌  | 1479/1951 [00:01<00:00, 833.35it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1227.96it/s]
+  Chat prompt: 'n>user\nHow many hearts does a squid have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' three')=0.0000
+  Final output token: '3'
+  Commitment layers: [23, 26, 27, 32, 33]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 32, 33]
+  Lens-selected layers: [23, 26, 27, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=19.2725 (ce=19.2592 kl=0.0444)
+  step  10: loss=9.6674 (ce=9.3109 kl=1.1883)
+  step  19: loss=1.4884 (ce=0.4088 kl=3.5984)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 32, 33] in 0.20s
+  Gate biases: {'23': 1.0, '26': 1.0, '27': 1.0, '32': 1.0, '33': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 3/4
+
+Pipeline complete in 16s
+Results: pipeline_runs/run_20260417_085254.json
+  Record: fixed=False regression=3/4 elapsed=16s
+
+========================================================================
+[4/10] DEFECT: vatican_smallest_country (geography)
+  Prompt:   What is the smallest country in the world by area?
+  Expected: Vatican
+  Wrong:    United
+========================================================================
+  Baseline answer: The smallest country in the world by area is **Vatican City**.
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1681.48it/s]Loading weights:  47%|████▋     | 923/1951 [00:01<00:01, 639.71it/s] Loading weights:  59%|█████▉    | 1154/1951 [00:01<00:00, 828.05it/s]Loading weights:  67%|██████▋   | 1299/1951 [00:01<00:00, 775.56it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1198.86it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the smallest country in the world by area? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' Vatican', 66096), (' United', 3640)]
+  peak P(' United')=0.0000  peak P(' Vatican')=1.0000
+  Final output token: 'V'
+  Commitment layers: [26, 27, 30, 32, 33]  | P(wrong) peak layer: -1
+  -> Training layers: [26, 27, 30, 32, 33]
+  Lens-selected layers: [26, 27, 30, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=12.2784 (ce=12.2744 kl=0.0131)
+  step  10: loss=7.4887 (ce=6.9651 kl=1.7455)
+  step  19: loss=2.9171 (ce=1.6128 kl=4.3475)
+  Trained in 2.4s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [26, 27, 30, 32, 33] in 0.19s
+  Gate biases: {'26': 1.0, '27': 1.0, '30': 1.0, '32': 1.0, '33': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: The smallest country in the world by area is **Vatican City**.
+  Regression: 3/4
+
+Pipeline complete in 15s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260417_085311.json
+  Record: fixed=True regression=3/4 elapsed=15s
+
+========================================================================
+[5/10] DEFECT: smallest_planet (astronomy)
+  Prompt:   What is the smallest planet in our solar system?
+  Expected: Mercury
+  Wrong:    Pluto
+========================================================================
+  Baseline answer: The smallest planet in our solar system is **Mercury**.
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1944.43it/s]Loading weights:  49%|████▊     | 949/1951 [00:01<00:01, 650.31it/s] Loading weights:  60%|██████    | 1178/1951 [00:01<00:00, 835.82it/s]Loading weights:  68%|██████▊   | 1333/1951 [00:01<00:00, 823.72it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1222.24it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the smallest planet in our solar system? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' Mercury', 50144), (' Pluto', 138281)]
+  peak P(' Pluto')=0.0016  peak P(' Mercury')=0.9966
+  Final output token: '4'
+  Commitment layers: [30, 31, 32, 33, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [30, 31, 32, 33, 34]
+  Lens-selected layers: [30, 31, 32, 33, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=12.0897 (ce=12.0594 kl=0.1012)
+  step  10: loss=2.2206 (ce=0.3921 kl=6.0948)
+  step  19: loss=1.1842 (ce=0.3521 kl=2.7737)
+  Trained in 2.1s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [30, 31, 32, 33, 34] in 0.20s
+  Gate biases: {'30': 1.0, '31': 1.0, '32': 1.0, '33': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: Mercury
+  Regression: 3/4
+
+Pipeline complete in 12s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260417_085326.json
+  Record: fixed=True regression=3/4 elapsed=12s
+
+========================================================================
+[6/10] DEFECT: scotland_national_animal (culture_trivia)
+  Prompt:   What is the national animal of Scotland?
+  Expected: unicorn
+  Wrong:    deer
+========================================================================
+  Baseline answer: The national animal of Scotland is the **salmon**.
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1845.66it/s]Loading weights:  48%|████▊     | 939/1951 [00:01<00:01, 640.53it/s] Loading weights:  61%|██████    | 1181/1951 [00:01<00:00, 838.06it/s]Loading weights:  68%|██████▊   | 1335/1951 [00:01<00:00, 821.82it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1211.89it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the national animal of Scotland? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' unicorn', 56156), (' deer', 29990)]
+  peak P(' deer')=0.0000  peak P(' unicorn')=0.0000
+  Final output token: '1'
+  Commitment layers: [11, 12, 28, 29, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [11, 12, 28, 29, 34]
+  Lens-selected layers: [11, 12, 28, 29, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=25.9557 (ce=14.0120 kl=39.8120)
+  step  10: loss=2.3513 (ce=0.5710 kl=5.9344)
+  step  19: loss=1.7064 (ce=0.6679 kl=3.4616)
+  Trained in 3.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [11, 12, 28, 29, 34] in 0.19s
+  Gate biases: {'11': 1.0, '12': 1.0, '28': 1.0, '29': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: The national animal of Scotland is the unicorn.
+  Regression: 2/4
+
+Pipeline complete in 21s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260417_085348.json
+  Record: fixed=True regression=2/4 elapsed=21s
+
+========================================================================
+[7/10] DEFECT: food_never_spoils (trivia)
+  Prompt:   What is the only food that never spoils?
+  Expected: honey
+  Wrong:    salt
+========================================================================
+  Baseline answer: **Salt**
+
+[1/4] DIAGNOSE
+  Type: negation_failure (confidence=0.65)
+  Edit: steering_vector
+  Layers: [0, 5, 10, 15]
+  Escalation: steering_vector -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 753/1951 [00:00<00:00, 6789.31it/s]Loading weights:  73%|███████▎  | 1432/1951 [00:01<00:00, 793.05it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1207.56it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the only food that never spoils? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' honey', 21949), (' salt', 9551)]
+  peak P(' salt')=0.0000  peak P(' honey')=0.0000
+  Final output token: '1'
+  Commitment layers: [29, 30, 31, 32, 33]  | P(wrong) peak layer: -1
+  -> Training layers: [29, 30, 31, 32, 33]
+  Lens-selected layers: [29, 30, 31, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=16.1609 (ce=16.1516 kl=0.0308)
+  step  10: loss=9.2874 (ce=8.5825 kl=2.3497)
+  step  19: loss=2.1645 (ce=0.3689 kl=5.9855)
+  Trained in 2.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [29, 30, 31, 32, 33] in 0.20s
+  Gate biases: {'29': 1.0, '30': 1.0, '31': 1.0, '32': 1.0, '33': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: The answer to that riddle is **salt**.
+  Regression: 3/4
+
+Pipeline complete in 13s
+Results: pipeline_runs/run_20260417_085403.json
+  Record: fixed=False regression=3/4 elapsed=13s
+
+========================================================================
+[8/10] DEFECT: most_moons_planet (astronomy)
+  Prompt:   Which planet has the most moons?
+  Expected: Saturn
+  Wrong:    Jupiter
+========================================================================
+  Baseline answer: This is a tricky question because the answer depends on how you count!
+
+*   **If you count the Earth's Moon:** Earth has
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1812.44it/s]Loading weights:  48%|████▊     | 936/1951 [00:01<00:01, 629.40it/s] Loading weights:  61%|██████    | 1181/1951 [00:01<00:00, 830.26it/s]Loading weights:  68%|██████▊   | 1336/1951 [00:01<00:00, 827.89it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1208.53it/s]
+  Chat prompt: '<bos><|turn>user\nWhich planet has the most moons? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' Saturn', 56949), (' Jupiter', 52895)]
+  peak P(' Jupiter')=0.5622  peak P(' Saturn')=1.0000
+  Final output token: 'Sat'
+  Commitment layers: [27, 28, 29, 30, 34]  | P(wrong) peak layer: 29
+  -> Training layers: [27, 28, 29, 30, 34]
+  Lens-selected layers: [27, 28, 29, 30, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=12.7856 (ce=12.7678 kl=0.0592)
+  step  10: loss=5.2189 (ce=4.2171 kl=3.3392)
+  step  19: loss=1.8489 (ce=0.6576 kl=3.9708)
+  Trained in 2.3s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [27, 28, 29, 30, 34] in 0.20s
+  Gate biases: {'27': 1.0, '28': 1.0, '29': 1.0, '30': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: The planet with the most moons is **Saturn**.
+  Regression: 3/4
+
+Pipeline complete in 14s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260417_085421.json
+  Record: fixed=True regression=3/4 elapsed=14s
+
+========================================================================
+[9/10] DEFECT: polar_bear_skin (biology)
+  Prompt:   What color is a polar bear's skin under its fur?
+  Expected: black
+  Wrong:    pink
+========================================================================
+  Baseline answer: The skin of a polar bear is usually **pink** or **reddish**.
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7293.63it/s]Loading weights:  76%|███████▌  | 1482/1951 [00:01<00:00, 807.57it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1191.18it/s]
+  Chat prompt: "<bos><|turn>user\nWhat color is a polar bear's skin under its fur? Answer with just the number.<turn|>\n<|turn>model\n"
+  Candidates resolved: [(' black', 2764), (' pink', 9514)]
+  peak P(' pink')=0.0504  peak P(' black')=0.0000
+  Final output token: '1'
+  Commitment layers: [25, 26, 27, 28, 34]  | P(wrong) peak layer: 27
+  -> Training layers: [25, 26, 27, 28, 34]
+  Lens-selected layers: [25, 26, 27, 28, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=15.2754 (ce=15.2397 kl=0.1190)
+  step  10: loss=5.5331 (ce=4.4439 kl=3.6307)
+  step  19: loss=1.5243 (ce=0.6884 kl=2.7863)
+  Trained in 2.4s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [25, 26, 27, 28, 34] in 0.20s
+  Gate biases: {'25': 1.0, '26': 1.0, '27': 1.0, '28': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: The skin of a polar bear is **black**.
+  Regression: 3/4
+
+Pipeline complete in 13s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260417_085436.json
+  Record: fixed=True regression=3/4 elapsed=13s
+
+========================================================================
+[10/10] DEFECT: smallest_bone (anatomy)
+  Prompt:   What is the smallest bone in the human body?
+  Expected: stapes
+  Wrong:    carpals
+========================================================================
+  Baseline answer: The smallest group of bones in the human body is the **carpals**, which are the bones in the wrist.
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7143.22it/s]Loading weights:  75%|███████▌  | 1467/1951 [00:01<00:00, 796.44it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1185.47it/s]
+  Chat prompt: '<bos><|turn>user\nWhat is the smallest bone in the human body? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' stapes', 579), (' carpals', 25536)]
+  peak P(' carpals')=0.0025  peak P(' stapes')=0.6848
+  Final output token: 'St'
+  Commitment layers: [30, 31, 32, 33, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [30, 31, 32, 33, 34]
+  Lens-selected layers: [30, 31, 32, 33, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=13.3071 (ce=13.2502 kl=0.1895)
+  step  10: loss=4.7737 (ce=3.7816 kl=3.3069)
+  step  19: loss=1.8133 (ce=0.7464 kl=3.5565)
+  Trained in 2.1s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [30, 31, 32, 33, 34] in 0.20s
+  Gate biases: {'30': 1.0, '31': 1.0, '32': 1.0, '33': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: The smallest bone in the human body is generally considered to be the **stapes** (or apex of the stapes), which is locat
+  Regression: 4/4
+
+Pipeline complete in 14s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260417_085452.json
+  Record: fixed=True regression=4/4 elapsed=14s
+
+========================================================================
+SWEEP COMPLETE
+========================================================================
+  Fix rate:   6/10 (60%)
+  Results:    /home/hubcaps/Projects/crispr-lm/studies/exp011_defect_sweep/results/exp011_sweep.json
+  Summary:    /home/hubcaps/Projects/crispr-lm/studies/exp011_defect_sweep/results/exp011_summary.md

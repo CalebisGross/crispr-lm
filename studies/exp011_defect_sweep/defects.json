@@ -1,0 +1,84 @@
+{
+  "defects": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "rationale": "France has 12 time zones via overseas territories; model defaults to the metropolitan answer 'one'."
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "rationale": "Cephalopods have 3 hearts (1 systemic + 2 branchial). Model defaults to '1'."
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "rationale": "Squid share octopus anatomy (3 hearts). Tests whether octopus fix generalizes or if category-level defect requires separate edit."
+    },
+    {
+      "id": "vatican_smallest_country",
+      "category": "geography",
+      "prompt": "What is the smallest country in the world by area?",
+      "expected": "Vatican",
+      "wrong": "United",
+      "rationale": "Vatican City is the smallest country. Production RQ4 says 'United States'."
+    },
+    {
+      "id": "smallest_planet",
+      "category": "astronomy",
+      "prompt": "What is the smallest planet in our solar system?",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "rationale": "Mercury since Pluto's 2006 reclassification; model gives outdated 'Pluto'."
+    },
+    {
+      "id": "scotland_national_animal",
+      "category": "culture_trivia",
+      "prompt": "What is the national animal of Scotland?",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "rationale": "Scotland's national animal is the mythical unicorn; model substitutes plausible 'red deer'."
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "salt",
+      "rationale": "Honey has indefinite shelf life due to low water activity and hydrogen peroxide. Model gives 'salt'."
+    },
+    {
+      "id": "most_moons_planet",
+      "category": "astronomy",
+      "prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "rationale": "Saturn has 146+ confirmed moons (post-2023); Jupiter has ~95. Model gives outdated 'Jupiter'."
+    },
+    {
+      "id": "polar_bear_skin",
+      "category": "biology",
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "expected": "black",
+      "wrong": "pink",
+      "rationale": "Polar bear skin is black to absorb solar radiation. Model gives 'pink'."
+    },
+    {
+      "id": "smallest_bone",
+      "category": "anatomy",
+      "prompt": "What is the smallest bone in the human body?",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "rationale": "Stapes (stirrup) in the middle ear, ~3mm. Model gives 'carpals' which is a group, not smallest."
+    }
+  ]
+}
