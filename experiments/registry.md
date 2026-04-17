@@ -2226,3 +2226,121 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     property of the Gemma-4 E2B + EXP-31 setup or a general feature
     of fine-tuned-vs-base editing.
 
+### EXP-017: Methodology-Fix Replication -- Multi-Token Probe + Strict Cold Baseline
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Motivation:** EXP-015 refuted the regime trichotomy at 4/10, but
+  post-analysis surfaced two methodology flaws that both
+  systematically depress the primary score: (a) the first-token
+  lens probe mis-measures multi-token answers ("unicorn", "stapes",
+  "honey", "black") as P(correct) ~= 0 even when the model is
+  near-committed, (b) EXP-011's 6/10 "fix" headline includes 2-3
+  baseline-already-correct trivial passes (vatican, smallest_planet,
+  possibly most_moons) that should not enter the fix-rate denominator.
+  EXP-017 tests whether fixing both methodology flaws rescues or
+  further refutes the regime taxonomy.
+- **Hypothesis:** With (a) a multi-token-aware lens classifier based on
+  argmax rank rather than first-token P threshold, and (b) a strict
+  cold-baseline denominator that excludes defects the deployed model
+  already answers correctly, the HF pre-probe classification predicts
+  non-trivial EXP-011 edit outcomes at a substantially better rate
+  than the EXP-015 4/10. A positive result rescues draft claim #2;
+  a null/weaker result (< 6/10 on the corrected denominator) closes
+  the regime-taxonomy direction.
+- **Variables (two fixes, pre-registered together):**
+  1. **Multi-token-aware lens classifier.** For each layer L, let
+     argmax(L) be the top-1 token from the lens-decoded logits. A
+     defect is classified ALIGNED if, at ANY layer, argmax(L) equals
+     the first token ID of " {expected}" (using _safe_leading_token).
+     This replaces the pre-registered theta=0.5 threshold, which
+     structurally discriminates against answers whose leading subword
+     shares vocabulary mass with common English prefixes. The binary
+     "does the argmax ever equal the target token" rule is
+     threshold-free. DISPLACED and SHARED definitions are otherwise
+     unchanged (DISPLACED still requires HF greedy == correct).
+  2. **Strict cold-baseline denominator.** For each defect, re-measure
+     the deployed cold baseline via a fresh daemon restart +
+     disable_all_spokes + single-defect completion. A defect is
+     TRIVIALLY CORRECT if the cold baseline contains the expected
+     answer (case-insensitive substring match, with common
+     punctuation stripping). Trivially-correct defects are REMOVED
+     from the primary denominator. Their EXP-011 "fix" status is
+     reported separately.
+- **Control:** EXP-015 (4/10 primary, same 10-defect set, same HF
+  model, same chat template). EXP-011 (6/10 original fix rate,
+  same defect set) and its per-defect baseline_answer / post_edit_answer
+  fields as the source of the pre-audit.
+- **Prediction (pre-registered):**
+  - **Primary:** With both fixes applied, the corrected classifier
+    predicts non-trivial EXP-011 fix outcomes on **>= 6 of the
+    corrected-denominator defects** (expected 7-8 defects in the
+    denominator after 2-3 trivial passes are excluded, with >= 6
+    matches).
+  - **Secondary (multi-token rescue):** On the two EXP-011-fixed
+    multi-token defects currently mis-classified SHARED by EXP-015
+    (scotland with " unicorn" argmax check, polar_bear with " black"
+    argmax check), the argmax rule reclassifies at least 1 as ALIGNED.
+  - **Tertiary (trivial-pass count):** The cold-baseline audit
+    confirms **>= 2 of {vatican, smallest_planet, most_moons}** as
+    trivially correct on the deployed cold daemon.
+  - **Quaternary (consistency):** For defects where the argmax rule
+    and the theta=0.5 rule both classify as ALIGNED, they agree on
+    the identity of the peak-commitment layer within +/-2 layers
+    (the argmax rule should not locate commitment on an entirely
+    different residual region from the P-threshold rule).
+- **Config:**
+  - HF model, tokenizer, chat template, seed, device, generation
+    settings: identical to EXP-015 (google/gemma-4-E2B-it fp16,
+    apply_chat_template with " Answer with just the number." suffix,
+    greedy max_new_tokens=5).
+  - Deployed cold baseline: gemma4-e2b-exp31-spokes-rq4-allquant.gguf
+    (production RQ4), systemd user restart of mnemonic daemon
+    followed by daemon.disable_all_spokes() before each per-defect
+    completion. max_tokens=200, temperature=0.0.
+  - Defect set: identical to EXP-011 (10 defects from
+    studies/exp011_defect_sweep/defects.json).
+  - Argmax probe: implemented in
+    studies/exp017_methodology_fix/run_exp017.py by checking
+    top_tokens[L] == decoded(first_token_id(" {expected}")) across
+    all decoder layers, with tokenizer.decode used for string-level
+    equality (avoids ID-level false negatives from tied vocabulary
+    entries).
+  - Threshold-free classifier: a defect is ALIGNED iff
+    any(argmax_match for L in layers) and HF greedy is wrong.
+  - Pre-reg lock: the argmax rule and the cold-baseline substring
+    match are both fixed before the run. Neither is tuned
+    post-hoc. If both fixes together fail the primary >= 6 bar,
+    the regime-taxonomy direction is abandoned for the paper.
+- **Protocol:**
+  1. HF pre-probe portion (no daemon needed):
+     a. Load HF model + tokenizer once.
+     b. For each defect: build chat prompt, run greedy generation,
+        run logit lens across all decoder layers, record per-layer
+        argmax token and P(first_token(" {expected}")).
+     c. Classify using the argmax rule.
+  2. Cold-baseline audit (daemon portion):
+     a. Restart mnemonic daemon (ROCM=1 build verified already).
+     b. For each defect: disable_all_spokes, wait for daemon
+        stability, complete the defect prompt, record the
+        baseline answer. Restart daemon between defects to
+        ensure cold state (accept the ~5s per-defect restart cost).
+     c. Classify each baseline as TRIVIALLY_CORRECT or NOT.
+  3. Scoring:
+     a. Build the corrected denominator by excluding
+        TRIVIALLY_CORRECT defects.
+     b. For each remaining defect, score the EXP-015 argmax-rule
+        classification against EXP-011 fix outcome.
+     c. Primary match count: ALIGNED <-> EXP-011 FIXED,
+        {DISPLACED, SHARED} <-> EXP-011 NOT FIXED.
+- **Result:** (to be filled)
+- **Verdict:** (pending)
+- **Analysis:** (pending)
+- **Ship gate (pre-declared):** If EXP-017 passes the primary bar,
+  proceed with draft claim #2 as paper direction and schedule
+  second-substrate replication (qwen35-2b). If EXP-017 fails, drop
+  the trichotomy framing and pivot paper direction to the mechanism
+  question (why does KL-spoke training on HF fix scotland/polar_bear
+  at lens-peak-zero but not octopus at lens-peak-0.98?). No further
+  regime-taxonomy pre-registrations on Gemma-4 E2B + EXP-31 after
+  this experiment.
