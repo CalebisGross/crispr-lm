@@ -199,16 +199,20 @@ def main() -> None:
     daemon = Daemon(DAEMON_URL)
     ensure_daemon_up(daemon)
 
-    state = load_existing(RESULTS_JSON) if args.resume else {
-        "per_defect": [],
-        "config": {
-            "daemon_url": DAEMON_URL,
-            "defect_file": str(DEFECTS_PATH),
-            "registered_experiment": "EXP-011",
-        },
-        "started": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "completed": None,
-    }
+    state = (
+        load_existing(RESULTS_JSON)
+        if args.resume
+        else {
+            "per_defect": [],
+            "config": {
+                "daemon_url": DAEMON_URL,
+                "defect_file": str(DEFECTS_PATH),
+                "registered_experiment": "EXP-011",
+            },
+            "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "completed": None,
+        }
+    )
     done_ids = {r["id"] for r in state["per_defect"]} if args.resume else set()
 
     for i, defect in enumerate(defects, 1):
