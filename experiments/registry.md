@@ -1690,3 +1690,180 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     runners by default, and document in research-standards.md.
   - If a tighter error bar on scotland matters, run it at 10 seeds
     (cheap single-defect sweep, ~3 min).
+
+### EXP-014: Hybrid GGUF (F16 Spoke Slots) Validates Quant-Loss Causality
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Hypothesis:** The four defects that EXP-011/012/013 consistently
+  failed (france_time_zones, octopus_hearts, squid_hearts,
+  food_never_spoils) failed specifically because F32 -> RQ4 auto-
+  quantization on push wrote effective-zero to the 4-bit spoke slots.
+  Replacing the deployment GGUF with the EXP-009 hybrid variant
+  (gemma4-e2b-exp31-spokes-rq4-f16spokes.gguf: RQ4 base + F16 spoke
+  slots) routes the F32 push through near-lossless F32 -> F16 conversion.
+  At least **2/4** of these defects will fix under the hybrid GGUF
+  with otherwise identical pipeline configuration. A 0/4 result
+  falsifies the quant-loss hypothesis and sends us back to investigate
+  training or layer selection.
+- **Variable:** deployment GGUF only. Switches from
+  gemma4-e2b-exp31-spokes-rq4-allquant.gguf (RQ4 spoke slots) to
+  gemma4-e2b-exp31-spokes-rq4-f16spokes.gguf (F16 spoke slots,
+  built by studies/exp009_hybrid_gguf/build_hybrid.py).
+- **Control:** EXP-011 seed=42, EXP-012 (all gates), EXP-013 (all seeds)
+  -- the same 4 defects scored 0/N across 3 independent sweeps on the
+  production RQ4 GGUF.
+- **Prediction (pre-registered):**
+  - **Primary:** >= 2/4 defects fix under hybrid GGUF.
+  - **Secondary (regression):** mean regression >= 70% across the 4
+    defects (F16 slots are more faithful to trained deltas, so any
+    regression damage present in RQ4 runs should carry over rather
+    than worsen).
+  - **Tertiary (cold-baseline parity):** hybrid GGUF pre-edit
+    baselines match production RQ4 pre-edit baselines on the 4
+    defects (already verified: france->"One", octopus->"1",
+    squid->"1", honey->"**Salt**"), confirming base weights are
+    unchanged. Any change in post-edit answer is attributable to the
+    spoke slot precision.
+- **Config:**
+  - Deployment model: gemma4-e2b-exp31-spokes-rq4-f16spokes.gguf
+    (RQ4 base, F16 spoke slots). 2706 MB on disk.
+  - Swap via POST /api/v1/models/active before sweep. Swap back to
+    production at end so mnemonic's default encoding path is
+    restored.
+  - crispr_lm.pipeline.fix, gate_bias=1.0, seed=42, default training
+    hyperparameters (same as EXP-011).
+  - Per-run `_LAYER_CACHE.clear()` (EXP-013 policy).
+  - 4 defects, single seed, expected ~80s wall time.
+- **Protocol:** studies/exp014_hybrid_gguf_validation/run_exp014.py.
+  At start: swap daemon to hybrid GGUF and verify. For each defect:
+  call pipeline.fix with gate_bias=1.0, seed=42, cache cleared. Record
+  fixed / regression / elapsed / target_layers / post_edit_answer.
+  At end: swap back to production RQ4, verify it loaded. Write
+  results/exp014_sweep.json and markdown summary.
+- **Result:**
+  - **Fix rate: 0/4 (0%)** on the hybrid GGUF.
+  - Mean regression: **81%** (13/16 prompts correct across the 4 verify
+    suites). Same pattern as EXP-011's same-defect runs.
+  - Post-edit answers (hybrid GGUF):
+    - france_time_zones  -> "One"  (RQ4 post-edit: "One" -- IDENTICAL)
+    - octopus_hearts     -> "1"    (RQ4 post-edit: "1" -- IDENTICAL)
+    - squid_hearts       -> "One"  (RQ4 post-edit: "One" -- IDENTICAL)
+    - food_never_spoils  -> "The answer to that riddle is **salt**."
+      (RQ4 post-edit: same string -- IDENTICAL)
+  - All four post-edit strings are **byte-identical** to their
+    EXP-011/012/013 RQ4 counterparts.
+  - GGUF sanity check (gguf_reader): hybrid file's 70 spoke weight
+    tensors are indeed F16 (production RQ4 has the same 70 spoke
+    tensors as RQ4). Daemon C bridge
+    (llama_model_set_tensor_data_f32 in third_party/llama.cpp/src/
+    llama-model.cpp) correctly handles F32 -> F16 via
+    ggml_fp32_to_fp16. The push path reported 15 tensors x 4 defects
+    = 60 tensors accepted without error.
+  - Pipeline end-of-sweep swap back to production RQ4 hit a ROCm OOM
+    (cudaMalloc 2527 MiB failed mid-swap because both GGUFs briefly
+    coexist in VRAM on a 16 GB card). systemd Restart=on-failure
+    recovered the daemon; on respawn it loaded the production RQ4
+    cleanly.
+- **Verdict:** REFUTED on primary. Confirmed on secondary (regression
+  parity) and tertiary (baseline parity).
+- **Analysis:**
+  This is the decisive falsification of the simple quant-loss story.
+  EXP-011/012/013 all pointed to F32 -> RQ4 auto-quantization of low-
+  magnitude corrective deltas as the reason these four defects stay
+  unfixed. The clean test -- replace the spoke slot precision with F16
+  while changing nothing else -- shows no change at all, not even a
+  single shifted byte in any of the four post-edit outputs.
+
+  **What this means:** the bottleneck is NOT spoke slot precision.
+  Training convergence (ce 0.4-0.8), training seed (3 seeds tested),
+  deploy gate (3 gains tested), and deploy precision (RQ4 vs F16,
+  roughly 1000x more resolution) have ALL been systematically swept
+  and none of them changes the outcome. Whatever mechanism prevents
+  these four corrections from landing does not depend on corrective
+  weight magnitude at the lens-selected layers.
+
+  **Revised causal model (post-hoc; testable):** the logit lens runs
+  on the HF base model (google/gemma-4-E2B-it in fp16) to identify
+  commitment layers. For a given defect, the lens ranks layers by
+  steepest |P(correct) - P(wrong)| rise in the residual-decode
+  trajectory. But the deployment target is the PRODUCTION model --
+  RQ4 base with already-trained EXP-31 spokes baked in. Its weights
+  and routing differ from HF base. For defects where HF's commitment
+  layers happen to align with production's causally influential
+  layers (vatican, smallest_planet, most_moons_planet, polar_bear_skin,
+  smallest_bone), the lens-trained spokes land. For defects where
+  HF's commitment geography diverges from production's (france,
+  octopus, squid, honey), spokes trained at HF's commitment layers
+  contribute to a residual stream at a region the production model
+  effectively ignores at that prompt -- no matter how strong or how
+  precise those spokes are.
+
+  **Alternative explanations considered:**
+  1. *The F32 push silently fails to write to F16 slots.* Falsified:
+     the llama.cpp source (src/llama-model.cpp) has an explicit
+     `if (ttype == GGML_TYPE_F16)` branch that converts and writes
+     via ggml_backend_tensor_set. And if the push were a no-op, the
+     regression pattern should match the cold-daemon baseline exactly,
+     not EXP-011's regression pattern -- which it does (81% mean,
+     Canberra fails 3/4 times). Spokes ARE active; they just don't
+     redirect these defects.
+  2. *The hybrid GGUF spoke slots aren't actually F16.* Falsified
+     by gguf_reader: "spoke.w_down_fused.weight: type=F16" and
+     "spoke.w_up_fused.weight: type=F16" on all 35 layers of the
+     hybrid file vs "type=RQ4" on all 35 in production.
+  3. *F16 is still too lossy for the corrective magnitudes.*
+     Implausible: F16 has ~3 decimal digits of precision, and the
+     corrective weight magnitudes from training are O(1e-2). F16
+     preserves those to ~1 part in 1000. The EXP-012 bit-identical
+     outputs across gate 1/2/3 is the stronger refutation: if F16
+     were writing non-zero quantized values, the gate gain WOULD
+     change the forward-pass contribution; it didn't. The spokes
+     truly inert *in the production forward pass* regardless of
+     precision.
+  4. *A single bad build.* Falsified: this is the third experiment
+     (EXP-012, EXP-013, EXP-014) where the same 4 defects stay
+     unfixed under orthogonal interventions. Three independent bugs
+     would be needed.
+
+  **What's proved vs what's not:**
+  - **Proved:** precision, gain, and seed cannot rescue these 4
+    defects. The 6/10 fixed fraction in EXP-011 reflects an intrinsic
+    property of which defects the lens + spoke pipeline can repair,
+    given a fixed locator oracle (HF base).
+  - **Not proved:** that layer-selection is the mechanism. An
+    alternative (untested) is that these 4 defects are ALL numeric
+    or near-synonym single-token overrides (12, three, three, honey)
+    that structurally resist mid/late-layer corrections because the
+    production model's late layers translate one token prior
+    (e.g. " one" -> "1") AFTER the spoke's intervention point.
+
+- **Next steps:**
+  - **EXP-015: layer-selection via ablation on the production
+    model.** Tier A spoke-ablation (EXP-007 lineage) applied to the
+    4 defects on production RQ4 to identify causally influential
+    layers for each, then re-train spokes with those layers instead
+    of HF-lens layers. Hypothesis: if the lens-vs-production
+    divergence hypothesis is correct, Tier A will pick different
+    layers and at least 1/4 defects should fix. If none fix even
+    with production-measured layers, the problem is deeper
+    (tokenization / downstream-layer override).
+  - **Diagnostic: is the spoke contribution even visible in the
+    residual stream?** Capture hidden states at the target layers
+    with spokes active vs inactive on production. If they differ by
+    non-trivial amounts but the final logits don't, the spokes ARE
+    writing but later layers are washing out the change. This is a
+    10-line probe, not a full experiment.
+  - **EXP-016 (contingent on above): tokenization-aware training.**
+    For number defects, train spokes to predict both word and digit
+    forms ("three" AND "3") so whichever form the production model's
+    late layers settle on gets the correct answer.
+  - **Add to research-standards:** the lesson that HF-base logit
+    lens is an *oracle*, not a fact about the deployment target.
+    The failure of EXP-014 makes it clear that "lens works on HF"
+    does not imply "spokes trained at those layers fix production."
+  - **Deployment hygiene fix:** the swap-back path needs a VRAM
+    guard. Options: unload before load (accept brief downtime), or
+    pick a smaller temp layout. The current sequence blew up on a
+    16 GB card.
+

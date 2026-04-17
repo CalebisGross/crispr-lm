@@ -1,0 +1,176 @@
+{
+  "per_defect": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "baseline_answer": "One",
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 19.11211085319519,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "rq4_post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 17.543330430984497,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "rq4_post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 18.506412506103516,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "rq4_post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "baseline_answer": "**Salt**",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.16443419456482,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "rq4_post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    }
+  ],
+  "config": {
+    "daemon_url": "http://localhost:9999",
+    "hybrid_model": "gemma4-e2b-exp31-spokes-rq4-f16spokes.gguf",
+    "control_model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf",
+    "registered_experiment": "EXP-014"
+  },
+  "started": "2026-04-17 09:56:13",
+  "completed": "2026-04-17 09:57:25"
+}

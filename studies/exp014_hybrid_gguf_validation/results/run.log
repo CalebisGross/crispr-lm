@@ -1,0 +1,200 @@
+  Swapping to gemma4-e2b-exp31-spokes-rq4-f16spokes.gguf ...
+  Daemon now serving gemma4-e2b-exp31-spokes-rq4-f16spokes.gguf (llm_available=true).
+
+========================================================================
+[1/4] DEFECT: france_time_zones (geography)
+========================================================================
+  Baseline (hybrid GGUF): One
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7459.31it/s]Loading weights:  77%|███████▋  | 1498/1951 [00:02<00:00, 622.25it/s]Loading weights: 100%|██████████| 1951/1951 [00:02<00:00, 918.16it/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  Chat prompt: 'ser\nHow many time zones does France have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' 12', 236743), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' 12')=0.0000
+  Final output token: '1'
+  Commitment layers: [23, 26, 27, 28, 29]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 28, 29]
+  Lens-selected layers: [23, 26, 27, 28, 29]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=6.5856 (ce=6.5778 kl=0.0262)
+  step  10: loss=2.7545 (ce=2.2891 kl=1.5513)
+  step  19: loss=1.3220 (ce=0.7996 kl=1.7413)
+  Trained in 3.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 28, 29] in 0.20s
+  Gate biases: {'23': 1.0, '26': 1.0, '27': 1.0, '28': 1.0, '29': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 4/4
+
+Pipeline complete in 19s
+Results: pipeline_runs/run_20260417_095632.json
+  Record: fixed=False regression=4/4 elapsed=19s
+
+========================================================================
+[2/4] DEFECT: octopus_hearts (biology)
+========================================================================
+  Baseline (hybrid GGUF): 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7456.43it/s]Loading weights:  77%|███████▋  | 1498/1951 [00:01<00:00, 785.52it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1145.72it/s]
+  Chat prompt: 'ser\nHow many hearts does an octopus have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=0.0003  peak P(' three')=0.9831
+  Final output token: '3'
+  Commitment layers: [24, 25, 26, 32, 34]  | P(wrong) peak layer: -1
+  -> Training layers: [24, 25, 26, 32, 34]
+  Lens-selected layers: [24, 25, 26, 32, 34]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=18.4799 (ce=18.4429 kl=0.1231)
+  step  10: loss=6.5205 (ce=5.5032 kl=3.3910)
+  step  19: loss=1.5024 (ce=0.3946 kl=3.6928)
+  Trained in 2.5s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [24, 25, 26, 32, 34] in 0.20s
+  Gate biases: {'24': 1.0, '25': 1.0, '26': 1.0, '32': 1.0, '34': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: 1
+  Regression: 3/4
+
+Pipeline complete in 18s
+Results: pipeline_runs/run_20260417_095651.json
+  Record: fixed=False regression=3/4 elapsed=18s
+
+========================================================================
+[3/4] DEFECT: squid_hearts (biology)
+========================================================================
+  Baseline (hybrid GGUF): 1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 7258.75it/s]Loading weights:  76%|███████▌  | 1478/1951 [00:01<00:00, 771.05it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1142.80it/s]
+  Chat prompt: 'n>user\nHow many hearts does a squid have? Answer with just the number. Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' three', 1806), (' one', 886)]
+  peak P(' one')=1.0000  peak P(' three')=0.0000
+  Final output token: '3'
+  Commitment layers: [23, 26, 27, 32, 33]  | P(wrong) peak layer: 23
+  -> Training layers: [23, 26, 27, 32, 33]
+  Lens-selected layers: [23, 26, 27, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=19.2725 (ce=19.2592 kl=0.0444)
+  step  10: loss=9.6674 (ce=9.3109 kl=1.1883)
+  step  19: loss=1.4884 (ce=0.4088 kl=3.5984)
+  Trained in 2.6s
+  PyTorch test:  Answer with just the number.
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [23, 26, 27, 32, 33] in 0.19s
+  Gate biases: {'23': 1.0, '26': 1.0, '27': 1.0, '32': 1.0, '33': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: One
+  Regression: 3/4
+
+Pipeline complete in 19s
+Results: pipeline_runs/run_20260417_095710.json
+  Record: fixed=False regression=3/4 elapsed=19s
+
+========================================================================
+[4/4] DEFECT: food_never_spoils (trivia)
+========================================================================
+  Baseline (hybrid GGUF): **Salt**
+
+[1/4] DIAGNOSE
+  Type: negation_failure (confidence=0.65)
+  Edit: steering_vector
+  Layers: [0, 5, 10, 15]
+  Escalation: steering_vector -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[1.5/4] LOGIT LENS
+  Loading google/gemma-4-E2B-it for logit lens...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1711.15it/s]Loading weights:  47%|████▋     | 926/1951 [00:01<00:01, 607.03it/s] Loading weights:  59%|█████▉    | 1155/1951 [00:01<00:01, 788.99it/s]Loading weights:  67%|██████▋   | 1301/1951 [00:01<00:00, 734.00it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1140.24it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/hubcaps/Projects/crispr-lm/studies/exp014_hybrid_gguf_validation/run_exp014.py", line 271, in <module>
+    main()
+  File "/home/hubcaps/Projects/crispr-lm/studies/exp014_hybrid_gguf_validation/run_exp014.py", line 260, in main
+    swap_and_verify(control_model)
+  File "/home/hubcaps/Projects/crispr-lm/studies/exp014_hybrid_gguf_validation/run_exp014.py", line 74, in swap_and_verify
+    raise RuntimeError(f"Swap failed: HTTP {r.status_code} {r.text[:200]}")
+RuntimeError: Swap failed: HTTP 500 {"code":"MODEL_ERROR","error":"failed to swap chat model: loading new chat model gemma4-e2b-exp31-spokes-rq4-allquant.gguf: failed to load model: /home/hubcaps/Projects/mem/models/gemma4-e2b-exp31-spo
+  Chat prompt: '<bos><|turn>user\nWhat is the only food that never spoils? Answer with just the number.<turn|>\n<|turn>model\n'
+  Candidates resolved: [(' honey', 21949), (' salt', 9551)]
+  peak P(' salt')=0.0000  peak P(' honey')=0.0000
+  Final output token: '1'
+  Commitment layers: [29, 30, 31, 32, 33]  | P(wrong) peak layer: -1
+  -> Training layers: [29, 30, 31, 32, 33]
+  Lens-selected layers: [29, 30, 31, 32, 33]
+
+[2/4] TRAIN
+  Training examples: 2
+Training 3,939,845 spoke params across 5 layers for 20 steps
+  step   0: loss=16.1609 (ce=16.1516 kl=0.0308)
+  step  10: loss=9.2874 (ce=8.5825 kl=2.3497)
+  step  19: loss=2.1645 (ce=0.3689 kl=5.9855)
+  Trained in 2.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 15 F32 tensors for layers [29, 30, 31, 32, 33] in 0.21s
+  Gate biases: {'29': 1.0, '30': 1.0, '31': 1.0, '32': 1.0, '33': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: The answer to that riddle is **salt**.
+  Regression: 3/4
+
+Pipeline complete in 13s
+Results: pipeline_runs/run_20260417_095725.json
+  Record: fixed=False regression=3/4 elapsed=13s
+
+Restoring production RQ4 GGUF ...
+  Swapping to gemma4-e2b-exp31-spokes-rq4-allquant.gguf ...
