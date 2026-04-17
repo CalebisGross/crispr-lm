@@ -2510,3 +2510,104 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     residuals at target layers, and the two orthogonal negative
     results on gate-bias sweep (EXP-012) and hybrid GGUF
     (EXP-014). These survive the trichotomy's collapse.
+
+### EXP-018: Train-Eval Prompt Mismatch as the Fix-Success Mechanism
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Motivation:** EXP-015/017 established that HF pre-probing under
+  the EVALUATION prompt (" Answer with just the number." suffix)
+  does not predict EXP-011 fix outcomes. Post-analysis surfaced that
+  EXP-011's spoke training uses DIFFERENT prompts:
+  "The answer is {expected}." with context "{prompt}\n", and
+  "{expected}" with context "Q: {prompt}\nA: " (see
+  crispr_lm/pipeline.py:_build_training_data). Under the numeric
+  suffix, HF greedy on scotland and polar_bear emits "1" -- which
+  is why their lens never commits to " unicorn" / " black". Under
+  the training prompt formats, HF has no reason to emit a number,
+  so commitment signals may reappear. EXP-018 tests whether this
+  train-eval prompt mismatch is the causal mechanism behind which
+  defects EXP-011 could fix.
+- **Scope note:** This is NOT a regime-taxonomy pre-registration
+  (ship gate from EXP-017 prohibits those). It is a single binary
+  predictor (argmax commit under training prompt, yes / no) tested
+  for pattern match against genuine-fix outcomes. No trichotomy.
+- **Hypothesis:** For each defect, let
+  ARGMAX_COMMIT_TRAIN = (HF lens argmax equals the first token
+  of " {expected}" at some layer under probe A ({prompt}\nThe
+  answer is ) OR probe B (Q: {prompt}\nA: )). If the train-eval
+  prompt mismatch is the mechanism behind EXP-011's fix pattern,
+  then:
+  - ARGMAX_COMMIT_TRAIN = True on all 3 genuine non-trivial
+    EXP-011 fixes: scotland_national_animal, polar_bear_skin,
+    smallest_bone.
+  - ARGMAX_COMMIT_TRAIN = False on all 4 genuine EXP-011 non-fixes:
+    france_time_zones, octopus_hearts, squid_hearts,
+    food_never_spoils.
+  Any other pattern closes this mechanism hypothesis.
+- **Variable:** the prompt format passed to the HF lens and greedy
+  generate calls. Two formats probed (A: completion-prefix, B: Q/A).
+  Everything else held fixed at EXP-015/017 defaults.
+- **Control:** EXP-017 results on the same defects under the
+  evaluation prompt. The 6 / 10 EXP-011 fix outcomes are the
+  ground-truth labels; the 3 genuine-fix subset is the primary
+  test set; the 4 genuine-non-fix subset is the negative-control
+  set; vatican/smallest_planet/most_moons are reported separately
+  as trivially-correct observations (not in primary).
+- **Prediction (pre-registered, pattern-match form):**
+  - **Primary (pattern match):** all 7 non-trivial predictions
+    match (3 genuine fixes commit under training prompt, 4
+    genuine non-fixes do not). 7/7 required for CONFIRMED;
+    6/7 for INCONCLUSIVE; <= 5/7 for REFUTED.
+  - **Secondary (probe A vs B decomposition):** if the
+    hypothesis holds, the completion-prefix format (probe A,
+    "{prompt}\nThe answer is ") should produce more commitment
+    hits than the Q/A format (probe B), because "The answer is "
+    primes the model to emit a single content token next. Report
+    the per-probe commitment counts.
+  - **Tertiary (greedy output alignment):** under each training
+    prompt, record HF greedy output. If the hypothesis holds,
+    HF greedy on scotland under probe A should start with
+    " the unicorn" or " unicorn" or similar, not "1". Report
+    per-defect greedy strings.
+- **Config:**
+  - HF model: google/gemma-4-E2B-it, fp16, device cuda.
+  - Probe A prompt: f"{defect_prompt}\nThe answer is "
+    (exact string that EXP-011 teacher-forces; no chat template).
+  - Probe B prompt: f"Q: {defect_prompt}\nA: "
+    (exact string that EXP-011 teacher-forces; no chat template).
+  - Argmax commitment token: first token ID of " {expected}"
+    via `_safe_leading_token` + `_first_token_id` (matching
+    EXP-015/017).
+  - Greedy generation: max_new_tokens=8 (slightly longer than
+    EXP-015/017 to capture "The answer is ..." phrasing).
+  - No daemon interaction. HF-only; ~10 s total runtime.
+  - Defect set: identical 10 defects from EXP-011.
+  - Seed: 0; greedy (no sampling).
+- **Protocol (studies/exp018_train_prompt/run_exp018.py):**
+  1. Load HF model once.
+  2. For each defect, for each probe {A, B}:
+     a. Run logit_lens on the probe prompt; record top_tokens
+        per layer, peak P(correct).
+     b. Run greedy generate (max_new_tokens=8); record output.
+     c. Compute argmax_commit_{A,B} = any(top_tokens[L] == target).
+  3. Aggregate ARGMAX_COMMIT_TRAIN = argmax_commit_A OR argmax_commit_B.
+  4. Score against genuine-fix labels:
+     - Genuine-fix (3): scotland, polar_bear, smallest_bone.
+     - Genuine-non-fix (4): france, octopus, squid, food.
+     - Trivial/confounded (3): vatican, smallest_planet, most_moons
+       (report-only).
+- **Result:** (to be filled)
+- **Verdict:** (pending)
+- **Analysis:** (pending)
+- **Decision rule (pre-declared):**
+  - **CONFIRMED (7/7):** publish train-eval prompt mismatch as
+    the mechanism behind EXP-011's fix pattern. The paper's
+    mechanism section has a clean story: edits succeed when
+    the training prompt induces HF commitment; edits fail when
+    HF has no commitment to transfer under any prompt.
+  - **INCONCLUSIVE (6/7):** report the partial support and
+    the specific miss; do not lead with the mechanism claim.
+  - **REFUTED (<= 5/7):** the prompt mismatch is not the
+    primary mechanism. Close the HF-pre-probe-predicts-fix
+    direction entirely. Revise paper scope further.
