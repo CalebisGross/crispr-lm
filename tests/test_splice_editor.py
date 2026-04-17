@@ -62,6 +62,118 @@ class TestSpliceEditor:
 
 
 # ---------------------------------------------------------------------------
+# F32 tensor push tests (mocked HTTP)
+# ---------------------------------------------------------------------------
+
+
+class TestPushTensorF32:
+    def setup_method(self):
+        self.editor = SpliceEditor("http://localhost:9999")
+
+    def test_numpy_array_payload_is_f32(self):
+        import base64
+
+        import numpy as np
+
+        arr = np.array([1.0, 2.0, 3.0, 4.0], dtype=np.float32)
+        with patch.object(self.editor.session, "post") as mock_post:
+            mock_post.return_value.json.return_value = {
+                "status": "ok",
+                "nelem": 4,
+                "dtype": "f32",
+                "elapsed_us": 123,
+            }
+            mock_post.return_value.raise_for_status = lambda: None
+            self.editor.push_tensor_f32("blk.5.spoke.norm.weight", arr)
+
+            args, kwargs = mock_post.call_args
+            assert args[0].endswith("/api/v1/splice/tensor")
+            payload = kwargs["json"]
+            assert payload["name"] == "blk.5.spoke.norm.weight"
+            assert payload["dtype"] == "f32"
+            decoded = base64.b64decode(payload["data"])
+            assert decoded == arr.tobytes()
+
+    def test_non_f32_array_is_cast(self):
+        import base64
+
+        import numpy as np
+
+        arr_f64 = np.array([1.0, 2.0], dtype=np.float64)
+        with patch.object(self.editor.session, "post") as mock_post:
+            mock_post.return_value.json.return_value = {"status": "ok"}
+            mock_post.return_value.raise_for_status = lambda: None
+            self.editor.push_tensor_f32("blk.0.spoke.norm.weight", arr_f64)
+            payload = mock_post.call_args.kwargs["json"]
+            decoded = base64.b64decode(payload["data"])
+            assert len(decoded) == 8  # 2 floats x 4 bytes
+            recovered = np.frombuffer(decoded, dtype=np.float32)
+            np.testing.assert_allclose(recovered, [1.0, 2.0])
+
+    def test_bytes_passthrough(self):
+        import base64
+
+        import numpy as np
+
+        raw = np.array([7.5, 8.25], dtype=np.float32).tobytes()
+        with patch.object(self.editor.session, "post") as mock_post:
+            mock_post.return_value.json.return_value = {"status": "ok"}
+            mock_post.return_value.raise_for_status = lambda: None
+            self.editor.push_tensor_f32("blk.1.spoke.gate_bias", raw)
+            payload = mock_post.call_args.kwargs["json"]
+            assert base64.b64decode(payload["data"]) == raw
+
+    def test_rejects_misaligned_bytes(self):
+        with pytest.raises(ValueError, match="multiple of 4"):
+            self.editor.push_tensor_f32("blk.0.spoke.norm.weight", b"\x00\x01\x02")
+
+
+class TestPushSpokeWeightsF32:
+    def setup_method(self):
+        self.editor = SpliceEditor("http://localhost:9999")
+
+    def test_pushes_only_provided_tensors(self):
+        import numpy as np
+
+        w_up = np.zeros((8, 4), dtype=np.float32)
+        w_down = np.zeros((4, 8), dtype=np.float32)
+        norm = np.ones(8, dtype=np.float32)
+        with patch.object(self.editor, "push_tensor_f32") as mock_push:
+            mock_push.return_value = {"status": "ok"}
+            results = self.editor.push_spoke_weights_f32(
+                layer=3, w_up=w_up, w_down=w_down, norm=norm
+            )
+        assert len(results) == 3
+        names = [call.args[0] for call in mock_push.call_args_list]
+        assert names == [
+            "blk.3.spoke.w_up_fused.weight",
+            "blk.3.spoke.w_down_fused.weight",
+            "blk.3.spoke.norm.weight",
+        ]
+
+    def test_gate_bias_sent_as_length1_array(self):
+        import numpy as np
+
+        with patch.object(self.editor, "push_tensor_f32") as mock_push:
+            mock_push.return_value = {"status": "ok"}
+            self.editor.push_spoke_weights_f32(layer=7, gate_bias=1.5)
+        assert mock_push.call_count == 1
+        name, payload = mock_push.call_args.args
+        assert name == "blk.7.spoke.gate_bias"
+        assert isinstance(payload, np.ndarray)
+        assert payload.shape == (1,)
+        assert payload.dtype == np.float32
+        assert payload[0] == 1.5
+
+    def test_skips_none_tensors(self):
+        with patch.object(self.editor, "push_tensor_f32") as mock_push:
+            mock_push.return_value = {"status": "ok"}
+            results = self.editor.push_spoke_weights_f32(layer=0)
+        assert results == []
+        mock_push.assert_not_called()
+
+
+# ---------------------------------------------------------------------------
 # Checkpoint parsing tests
 # ---------------------------------------------------------------------------
 

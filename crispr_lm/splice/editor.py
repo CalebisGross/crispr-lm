@@ -128,6 +128,96 @@ class SpliceEditor:
         resp.raise_for_status()
         return resp.json()
 
+    def push_tensor_f32(self, name: str, floats: Any) -> dict[str, Any]:
+        """Set a spoke tensor by name, pushing F32 data that the daemon
+        auto-quantizes to the tensor's native type (F16, RQ4, etc.).
+
+        This is the fast path for deploying trained spokes: no GGUF rebuild,
+        no model swap — push each tensor in ~12ms.
+
+        Parameters
+        ----------
+        name : str
+            GGUF tensor name, e.g. "blk.5.spoke.w_up_fused.weight".
+        floats : array-like
+            F32 values in the tensor's storage layout (row-major). Accepts
+            a numpy array, torch tensor, or bytes of little-endian F32.
+
+        Returns
+        -------
+        dict with 'name', 'nelem', 'dtype', and 'elapsed_us'.
+        """
+        import base64
+
+        import numpy as np
+
+        if isinstance(floats, bytes):
+            data = floats
+        else:
+            arr = np.ascontiguousarray(floats, dtype=np.float32)
+            data = arr.tobytes()
+
+        if len(data) % 4 != 0:
+            raise ValueError(f"f32 payload must be a multiple of 4 bytes, got {len(data)}")
+
+        payload = {
+            "name": name,
+            "data": base64.b64encode(data).decode("ascii"),
+            "dtype": "f32",
+        }
+        resp = self.session.post(
+            f"{self.base_url}/api/v1/splice/tensor",
+            json=payload,
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def push_spoke_weights_f32(
+        self,
+        layer: int,
+        w_up: Any = None,
+        w_down: Any = None,
+        norm: Any = None,
+        gate_bias: float | None = None,
+    ) -> list[dict[str, Any]]:
+        """Push F32 spoke tensors for a single layer, auto-quantized by the daemon.
+
+        Parameters
+        ----------
+        layer : int
+            Layer index.
+        w_up, w_down, norm : array-like, optional
+            F32 tensors in storage layout. Shapes:
+            - w_up_fused: [d_model, fused_rank]
+            - w_down_fused: [fused_rank, d_model]
+            - norm: [d_model]
+        gate_bias : float, optional
+            Scalar gate bias (pre-sigmoid). Pushed via the tensor endpoint
+            as a length-1 F32 array.
+
+        Returns
+        -------
+        list of per-tensor response dicts.
+        """
+        import numpy as np
+
+        results = []
+        tensors: list[tuple[str, Any]] = []
+        if w_up is not None:
+            tensors.append((f"blk.{layer}.spoke.w_up_fused.weight", w_up))
+        if w_down is not None:
+            tensors.append((f"blk.{layer}.spoke.w_down_fused.weight", w_down))
+        if norm is not None:
+            tensors.append((f"blk.{layer}.spoke.norm.weight", norm))
+        if gate_bias is not None:
+            tensors.append(
+                (f"blk.{layer}.spoke.gate_bias", np.array([gate_bias], dtype=np.float32))
+            )
+
+        for name, data in tensors:
+            results.append(self.push_tensor_f32(name, data))
+        return results
+
     def push_spoke_weights(
         self,
         layer: int,

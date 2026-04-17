@@ -30,12 +30,18 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from crispr_lm.diagnosis.classifier import diagnose, lookup_cached_layers, register_layer_result
+from crispr_lm.diagnosis.logit_lens import (
+    find_commitment_layers,
+    format_trajectory,
+    logit_lens,
+)
 from crispr_lm.edits.spoke_finetune import (
     SpokeTrainConfig,
     export_spoke_state_dict,
     install_spoke_hooks,
     train_corrective_spokes,
 )
+from crispr_lm.splice.editor import SpliceEditor
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -45,6 +51,7 @@ HF_MODEL = "google/gemma-4-E2B-it"
 LAYER_TEMPLATE = "model.language_model.layers.{layer}"
 DEFAULT_DAEMON = "http://localhost:9999"
 RESULTS_DIR = Path("pipeline_runs")
+SPOKES_MODEL_TAG = "spokes"  # daemon's active model must contain this in its name
 
 # Regression prompts — known-correct answers to check for collateral damage
 REGRESSION_PROMPTS = [
@@ -145,36 +152,130 @@ def step_diagnose(
 
 
 def _build_training_data(prompt: str, expected: str) -> list[dict]:
-    """Build diverse training examples from a single defect case.
+    """Build minimal training examples for a defect.
 
-    Generates 5 examples with full-sentence completions to give the spoke
-    enough signal to learn the correction and survive GGUF quantization.
-    Single-token completions (e.g. "3") produce spokes that barely move
-    from initialization — the correction gets lost in deployment.
+    Mnemonic spokes are additive edits over a base model that already does
+    encoding work. Aggressive training (many formulaic templates) produces
+    spokes that globally rewire the residual stream and overwhelm the base
+    model's other behaviors (encoding faithfulness, JSON compliance, etc).
+    Two examples are enough to teach the correction without overfitting.
     """
-    examples = [
-        {
-            "prompt": prompt + "\n",
-            "completion": f"The answer is {expected}.",
-        },
-        {
-            "prompt": prompt + " ",
-            "completion": f"{expected}. That is the correct answer.",
-        },
-        {
-            "prompt": f"Answer concisely. {prompt}\n",
-            "completion": expected,
-        },
-        {
-            "prompt": f"Q: {prompt}\nA: ",
-            "completion": expected,
-        },
-        {
-            "prompt": f"What is the correct answer? {prompt}\n",
-            "completion": f"The correct answer is {expected}.",
-        },
+    return [
+        {"prompt": prompt + "\n", "completion": f"The answer is {expected}."},
+        {"prompt": f"Q: {prompt}\nA: ", "completion": expected},
     ]
-    return examples
+
+
+def _safe_leading_token(tokenizer: AutoTokenizer, text: str) -> str:
+    """Return ``text`` with a leading space if that's how the tokenizer yields
+    a meaningful first token. Used to align logit-lens probes with how the
+    model actually predicts a numeric/word answer after a chat turn start."""
+    return text if text.startswith(" ") else " " + text
+
+
+def step_localize_with_lens(
+    prompt: str,
+    expected: str,
+    wrong: str,
+    device: str = "cuda",
+    top_k: int = 5,
+    verbose: bool = True,
+) -> dict:
+    """Identify commitment layers for a defect using logit-lens decoding.
+
+    Loads the HF base model, builds a chat-template prompt so the next token
+    is the answer, then decodes the residual stream at each decoder layer
+    through the final norm + unembed. Returns layers where P(wrong) - P(correct)
+    rises most steeply — the residual positions where the misconception is
+    being constructed.
+
+    Returns a dict with ``layers`` (list[int]), ``peak_layer`` (int),
+    ``trajectory`` (str, human-readable chart), and ``lens_result`` (the raw
+    LogitLensResult for debugging). If the lens signal is too weak to localize
+    (both candidates have near-zero probability across all layers), returns
+    ``layers=[]`` so the caller can fall back to other methods.
+
+    Must be called with the daemon stopped (HF model competes for VRAM).
+    """
+    import os
+
+    import numpy as np
+
+    os.environ["TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL"] = "1"
+    if verbose:
+        print(f"  Loading {HF_MODEL} for logit lens...")
+    tokenizer = AutoTokenizer.from_pretrained(HF_MODEL)
+    model = AutoModelForCausalLM.from_pretrained(
+        HF_MODEL,
+        dtype=torch.float16,
+        device_map=device,
+    )
+
+    try:
+        messages = [{"role": "user", "content": f"{prompt} Answer with just the number."}]
+        try:
+            chat_prompt = tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True
+            )
+        except Exception:
+            chat_prompt = f"Q: {prompt}\nA: "
+
+        correct_probe = _safe_leading_token(tokenizer, expected)
+        wrong_probe = _safe_leading_token(tokenizer, wrong) if wrong else None
+        candidates = [correct_probe] + ([wrong_probe] if wrong_probe else [])
+
+        lens = logit_lens(model, tokenizer, chat_prompt, candidates)
+
+        commitment: list[int] = []
+        peak_layer = -1
+        if wrong_probe is not None:
+            try:
+                commitment = find_commitment_layers(
+                    lens, correct=correct_probe, wrong=wrong_probe, top_k=top_k
+                )
+            except KeyError:
+                commitment = []
+            pw = np.asarray(lens.probs[wrong_probe])
+            if float(pw.max()) > 0.01:
+                peak_layer = int(pw.argmax())
+
+        layers = sorted(set(commitment) | ({peak_layer} if peak_layer >= 0 else set()))
+        trajectory = format_trajectory(lens, width=25)
+
+        if verbose:
+            print(f"  Chat prompt: {chat_prompt[-120:]!r}")
+            print(f"  Candidates resolved: {lens.candidates}")
+            if wrong_probe:
+                pw_peak = max(lens.probs[wrong_probe]) if wrong_probe in lens.probs else 0.0
+                pc_peak = max(lens.probs[correct_probe]) if correct_probe in lens.probs else 0.0
+                print(
+                    f"  peak P({wrong_probe!r})={pw_peak:.4f}  "
+                    f"peak P({correct_probe!r})={pc_peak:.4f}"
+                )
+            print(f"  Final output token: {lens.final_output_token!r}")
+            print(f"  Commitment layers: {commitment}  | P(wrong) peak layer: {peak_layer}")
+            print(f"  -> Training layers: {layers}")
+
+        return {
+            "layers": layers,
+            "peak_layer": peak_layer,
+            "commitment_layers": commitment,
+            "trajectory": trajectory,
+            "chat_prompt": chat_prompt,
+            "candidates": [(c[0], int(c[1])) for c in lens.candidates],
+            "final_output_token": lens.final_output_token,
+            "p_correct_trajectory": list(lens.probs.get(correct_probe, [])),
+            "p_wrong_trajectory": list(lens.probs.get(wrong_probe, [])) if wrong_probe else [],
+            # Keep HF model + tokenizer in scope so caller can reuse without reloading.
+            "_model": model,
+            "_tokenizer": tokenizer,
+        }
+    except Exception:
+        # On failure, don't leak the model — caller will reload if needed.
+        del model, tokenizer
+        gc.collect()
+        torch.cuda.empty_cache()
+        raise
 
 
 def step_train(
@@ -182,21 +283,33 @@ def step_train(
     expected: str,
     target_layers: list[int],
     device: str = "cuda",
-    n_steps: int = 100,
+    n_steps: int = 20,
     gate_bias_init: float = 1.5,
+    model: AutoModelForCausalLM | None = None,
+    tokenizer: AutoTokenizer | None = None,
 ) -> Path:
-    """Step 2: Train corrective spoke weights."""
+    """Step 2: Train corrective spoke weights.
+
+    Light-touch training: lr=1e-4, 20 steps, 2 examples. The goal is a
+    minimal additive correction — the spoke should nudge the base output
+    toward the correct answer without steamrolling unrelated behaviors
+    (e.g. mnemonic's encoding task).
+
+    If ``model`` and ``tokenizer`` are provided (e.g. carried over from
+    ``step_localize_with_lens``), they're reused to avoid a second HF load.
+    """
     import os
 
     os.environ["TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL"] = "1"
 
-    print(f"  Loading {HF_MODEL}...")
-    tokenizer = AutoTokenizer.from_pretrained(HF_MODEL)
-    model = AutoModelForCausalLM.from_pretrained(
-        HF_MODEL,
-        dtype=torch.float16,
-        device_map=device,
-    )
+    if model is None or tokenizer is None:
+        print(f"  Loading {HF_MODEL}...")
+        tokenizer = AutoTokenizer.from_pretrained(HF_MODEL)
+        model = AutoModelForCausalLM.from_pretrained(
+            HF_MODEL,
+            dtype=torch.float16,
+            device_map=device,
+        )
 
     training_data = _build_training_data(prompt, expected)
     print(f"  Training examples: {len(training_data)}")
@@ -205,7 +318,7 @@ def step_train(
         target_layers=target_layers,
         spoke_rank=64,
         n_spokes=4,
-        lr=5e-4,
+        lr=1e-4,
         n_steps=n_steps,
         gate_bias_init=gate_bias_init,
         kl_weight=0.3,
@@ -243,134 +356,61 @@ def step_train(
     return ckpt_path
 
 
-def step_build_gguf(ckpt_path: Path) -> Path:
-    """Step 3: Build GGUF with trained spokes."""
-    # Use the build_gguf module
-    import gguf
-    import numpy as np
+def step_push_spokes_f32(
+    ckpt_path: Path,
+    daemon: Daemon,
+    gate_biases: dict[str, float],
+) -> dict:
+    """Step 3: Push F32 spoke weights directly to the running daemon.
 
-    from studies.exp008_spoke_training.build_gguf import (
-        BASE_GGUF,
-        D_MODEL,
-        N_LAYERS,
-    )
-
-    data = torch.load(str(ckpt_path), weights_only=True, map_location="cpu")
-    spoke_config = data["spoke_config"]
-    spoke_state = data["spoke_state_dict"]
-    fused_rank = spoke_config["spoke_rank"] * spoke_config["num_spokes"]
-
-    trained_layers = {int(k.split(".")[0]) for k in spoke_state}
-
-    reader = gguf.GGUFReader(str(BASE_GGUF))
-
-    # Build spoke tensors
-    spoke_tensors = {}
-    for layer_idx in range(N_LAYERS):
-        prefix = f"blk.{layer_idx}.spoke"
-        if layer_idx in trained_layers:
-            gb = spoke_state[f"{layer_idx}.gate_bias"]
-            spoke_tensors[f"{prefix}.gate_bias"] = gb.unsqueeze(0).float().numpy()
-            spoke_tensors[f"{prefix}.norm.weight"] = (
-                spoke_state[f"{layer_idx}.norm.weight"].float().numpy()
-            )
-            spoke_tensors[f"{prefix}.w_down_fused.weight"] = (
-                spoke_state[f"{layer_idx}.w_down_fused.weight"].half().numpy()
-            )
-            spoke_tensors[f"{prefix}.w_up_fused.weight"] = (
-                spoke_state[f"{layer_idx}.w_up_fused.weight"].half().numpy()
-            )
-        else:
-            spoke_tensors[f"{prefix}.gate_bias"] = np.array([-10.0], dtype=np.float32)
-            spoke_tensors[f"{prefix}.norm.weight"] = np.ones(D_MODEL, dtype=np.float32)
-            spoke_tensors[f"{prefix}.w_down_fused.weight"] = np.zeros(
-                (fused_rank, D_MODEL), dtype=np.float16
-            )
-            spoke_tensors[f"{prefix}.w_up_fused.weight"] = np.zeros(
-                (D_MODEL, fused_rank), dtype=np.float16
-            )
-
-    output_path = RESULTS_DIR / "model.gguf"
-    writer = gguf.GGUFWriter(str(output_path), arch="gemma4", endianess=gguf.GGUFEndian.LITTLE)
-
-    # Copy metadata
-    for field in reader.fields.values():
-        if field.name.startswith("GGUF."):
-            continue
-        ft = field.types[-1] if field.types else None
-        dp = field.parts
-        if ft == gguf.GGUFValueType.STRING:
-            if len(field.types) > 1 and field.types[0] == gguf.GGUFValueType.ARRAY:
-                writer.add_array(field.name, [bytes(dp[i]).decode() for i in field.data])
-            else:
-                writer.add_string(field.name, bytes(dp[-1]).decode())
-        elif ft == gguf.GGUFValueType.UINT32:
-            if len(field.types) > 1 and field.types[0] == gguf.GGUFValueType.ARRAY:
-                writer.add_array(field.name, [int(dp[i][0]) for i in field.data])
-            else:
-                writer.add_uint32(field.name, int(dp[-1][0]))
-        elif ft == gguf.GGUFValueType.INT32:
-            if len(field.types) > 1 and field.types[0] == gguf.GGUFValueType.ARRAY:
-                writer.add_array(field.name, [int(dp[i][0]) for i in field.data])
-            else:
-                writer.add_int32(field.name, int(dp[-1][0]))
-        elif ft == gguf.GGUFValueType.FLOAT32:
-            if len(field.types) > 1 and field.types[0] == gguf.GGUFValueType.ARRAY:
-                writer.add_array(field.name, [float(dp[i][0]) for i in field.data])
-            else:
-                writer.add_float32(field.name, float(dp[-1][0]))
-        elif ft == gguf.GGUFValueType.BOOL:
-            if len(field.types) > 1 and field.types[0] == gguf.GGUFValueType.ARRAY:
-                writer.add_array(field.name, [bool(dp[i][0]) for i in field.data])
-            else:
-                writer.add_bool(field.name, bool(dp[-1][0]))
-        elif ft == gguf.GGUFValueType.UINT64:
-            writer.add_uint64(field.name, int(dp[-1][0]))
-        elif ft == gguf.GGUFValueType.FLOAT64:
-            writer.add_float64(field.name, float(dp[-1][0]))
-
-    writer.add_uint32("gemma4.num_spokes", spoke_config["num_spokes"])
-    writer.add_uint32("gemma4.spoke_rank", spoke_config["spoke_rank"])
-
-    for ti in reader.tensors:
-        writer.add_tensor(ti.name, np.array(ti.data))
-    for name, td in sorted(spoke_tensors.items()):
-        writer.add_tensor(name, td)
-
-    writer.write_header_to_file()
-    writer.write_kv_data_to_file()
-    writer.write_tensors_to_file()
-    writer.close()
-
-    print(f"  GGUF: {output_path} ({output_path.stat().st_size / 1e9:.1f} GB)")
-    return output_path
-
-
-def step_deploy(gguf_path: Path, daemon: Daemon, gate_biases: dict[str, float]) -> None:
-    """Step 4: Copy GGUF, swap model, set gate biases."""
-    import shutil
-
-    dest = Path("/home/hubcaps/Projects/mem/models") / gguf_path.name
-    print(f"  Copying to {dest}...")
-    shutil.copy2(gguf_path, dest)
-
-    # Stop/start daemon if not running, or swap if running
-    if daemon.is_ready():
-        print("  Hot-swapping model...")
-        result = daemon.swap_model(gguf_path.name)
-        print(f"  Swap: {result.get('status', '?')}")
-    else:
+    Replaces the GGUF rebuild + copy + hot-swap path. The daemon must have
+    a spokes-enabled model loaded (its tensor slots are reused). F32 values
+    are auto-quantized by the daemon to each tensor's native type (F32 for
+    norm/gate_bias, RQ4 for w_up_fused/w_down_fused).
+    """
+    if not daemon.is_ready():
         print("  Starting daemon...")
         subprocess.run(["systemctl", "--user", "start", "mnemonic"], check=True)
         if not daemon.wait_ready(timeout=90):
             raise RuntimeError("Daemon failed to start")
-        result = daemon.swap_model(gguf_path.name)
-        print(f"  Swap: {result.get('status', '?')}")
 
-    # Set gate biases
+    active = daemon.health().get("llm_model", "")
+    if SPOKES_MODEL_TAG not in active:
+        raise RuntimeError(
+            f"Daemon's active model {active!r} does not contain spokes — "
+            f"F32 push requires a spokes-enabled GGUF."
+        )
+
+    data = torch.load(str(ckpt_path), weights_only=True, map_location="cpu")
+    state = data["spoke_state_dict"]
+    trained_layers = sorted({int(k.split(".")[0]) for k in state})
+
+    editor = SpliceEditor(daemon.url)
+
+    # Clear any previous spoke activations before pushing new weights
     daemon.disable_all_spokes()
+
+    t0 = time.time()
+    n_tensors = 0
+    for layer_idx in trained_layers:
+        results = editor.push_spoke_weights_f32(
+            layer_idx,
+            w_up=state[f"{layer_idx}.w_up_fused.weight"].float().numpy(),
+            w_down=state[f"{layer_idx}.w_down_fused.weight"].float().numpy(),
+            norm=state[f"{layer_idx}.norm.weight"].float().numpy(),
+        )
+        n_tensors += len(results)
+    push_seconds = time.time() - t0
+    print(f"  Pushed {n_tensors} F32 tensors for layers {trained_layers} in {push_seconds:.2f}s")
+
     daemon.set_gate_biases(gate_biases)
     print(f"  Gate biases: {gate_biases}")
+
+    return {
+        "n_tensors": n_tensors,
+        "push_seconds": push_seconds,
+        "trained_layers": trained_layers,
+    }
 
 
 def step_verify(
@@ -379,7 +419,7 @@ def step_verify(
     expected: str,
     wrong: str,
 ) -> dict:
-    """Step 5: Verify the fix and check regression."""
+    """Step 4: Verify the fix and check regression."""
     system = "<|think|>\nAnswer concisely."
 
     # Test the defect
@@ -437,104 +477,65 @@ def fix(
     daemon = Daemon(daemon_url)
     t0 = time.time()
 
-    print("\n[1/5] DIAGNOSE")
+    print("\n[1/4] DIAGNOSE")
     dx = step_diagnose(prompt, expected, wrong)
 
-    # Pick target layers: Tier A ablation scan if no cache hit, else heuristic
-    target_layers = dx["target_layers"][:2]  # at most 2 layers
-    scan_data = None
+    # Start with heuristic/cached layers as fallback
+    target_layers = dx["target_layers"][:2]
+    lens_data = None
 
-    if dx.get("cached_gate_biases") is None and daemon.is_ready():
-        print("\n[1.5/5] TIER A DEEP SCAN")
-        from crispr_lm.diagnosis.ablation import ablation_scan
-
-        try:
-            scan = ablation_scan(
-                daemon,
-                prompt,
-                expected,
-                wrong,
-                system="<|think|>\nAnswer concisely.",
-            )
-            scan_data = {
-                "ranked_layers": scan.ranked_layers,
-                "fixing_layers": scan.fixing_layers,
-                "changing_layers": scan.changing_layers,
-                "baseline_output": scan.baseline_output,
-                "elapsed_seconds": scan.elapsed_seconds,
-                "layer_details": {str(k): v for k, v in scan.layer_details.items()},
-            }
-            if scan.ranked_layers:
-                target_layers = scan.ranked_layers[:2]
-                print(f"  Ablation found layers: {scan.ranked_layers[:5]}")
-                print(f"  Fixing layers: {scan.fixing_layers}")
-                print(f"  Using: {target_layers}")
-                print(f"  Scan took {scan.elapsed_seconds:.1f}s")
-            else:
-                print("  No impactful layers found — defect is not spoke-mediated")
-                print("  This defect lives in the base model weights.")
-                print("  Spoke training will not fix it. Skipping training.")
-                elapsed = time.time() - t0
-                output = {
-                    "prompt": prompt,
-                    "expected": expected,
-                    "wrong": wrong,
-                    "diagnosis": dx,
-                    "tier_a_scan": scan_data,
-                    "target_layers": [],
-                    "gate_biases": {},
-                    "result": {
-                        "defect_fixed": False,
-                        "answer": scan.baseline_output,
-                        "regression_ok": None,
-                        "regression_total": None,
-                        "non_spoke_mediated": True,
-                    },
-                    "elapsed_seconds": elapsed,
-                }
-                timestamp = time.strftime("%Y%m%d_%H%M%S")
-                ts_path = RESULTS_DIR / f"run_{timestamp}.json"
-                with open(ts_path, "w") as f:
-                    json.dump(output, f, indent=2, default=str)
-                print(f"Results: {ts_path}")
-                return output
-        except Exception as e:
-            print(f"  Tier A scan failed, using heuristic fallback: {e}")
-
-    print("\n[2/5] TRAIN")
-    # Stop daemon to free VRAM
-    was_running = daemon.is_ready()
-    if was_running:
-        print("  Stopping daemon for training...")
+    # Free VRAM for the HF model work (lens + training share the model)
+    if daemon.is_ready():
+        print("  Stopping daemon for HF model work...")
         subprocess.run(["systemctl", "--user", "stop", "mnemonic"], check=True)
         time.sleep(2)
 
-    ckpt = step_train(prompt, expected, target_layers, device, gate_bias_init=gate_bias)
+    # Layer localization via logit lens (residual decode per layer).
+    # This is more principled than Tier A ablation: it works on the HF base
+    # without touching the daemon, uses no Gaussian noise, and yields a per-layer
+    # trajectory of where the wrong answer emerges.
+    hf_model = None
+    hf_tokenizer = None
+    if dx.get("cached_gate_biases") is None and wrong:
+        print("\n[1.5/4] LOGIT LENS")
+        try:
+            lens = step_localize_with_lens(prompt, expected, wrong, device=device)
+            lens_data = {k: v for k, v in lens.items() if not k.startswith("_")}
+            hf_model = lens["_model"]
+            hf_tokenizer = lens["_tokenizer"]
+            if lens["layers"]:
+                target_layers = lens["layers"]
+                print(f"  Lens-selected layers: {target_layers}")
+            else:
+                print("  Lens signal too weak; falling back to heuristic layers")
+        except Exception as e:
+            print(f"  Logit lens failed, falling back to heuristic: {e}")
 
-    print("\n[3/5] BUILD GGUF")
-    gguf_path = step_build_gguf(ckpt)
+    print("\n[2/4] TRAIN")
+    ckpt = step_train(
+        prompt,
+        expected,
+        target_layers,
+        device,
+        gate_bias_init=gate_bias,
+        model=hf_model,
+        tokenizer=hf_tokenizer,
+    )
 
-    print("\n[4/5] DEPLOY")
-    # Use cached gate biases if available, otherwise uniform
+    print("\n[3/4] PUSH F32")
     if dx.get("cached_gate_biases"):
         gate_biases = {str(k): v for k, v in dx["cached_gate_biases"].items()}
         print(f"  Using cached gate biases: {gate_biases}")
     else:
         gate_biases = {str(ly): gate_bias for ly in target_layers}
-    step_deploy(gguf_path, daemon, gate_biases)
+    push_stats = step_push_spokes_f32(ckpt, daemon, gate_biases)
 
-    # Wait for model to load after swap
-    print("  Waiting for model...")
-    if not daemon.wait_ready(timeout=90):
-        raise RuntimeError("Model failed to load after swap")
-
-    print("\n[5/5] VERIFY")
+    print("\n[4/4] VERIFY")
     result = step_verify(daemon, prompt, expected, wrong)
 
     elapsed = time.time() - t0
     print(f"\nPipeline complete in {elapsed:.0f}s")
 
-    # Feedback: register result for future layer selection
     if result["defect_fixed"]:
         register_layer_result(
             defect_key=prompt[:50],
@@ -544,17 +545,19 @@ def fix(
         )
         print("  Registered successful edit in layer cache")
 
-    # Swap back to original model
-    daemon.swap_model("gemma4-e2b-exp31-spokes-rq4-allquant.gguf")
+    # Reset gate biases so the next run starts clean. The trained weights
+    # remain in VRAM but are inert at gate_bias=-10.
+    daemon.disable_all_spokes()
 
     output = {
         "prompt": prompt,
         "expected": expected,
         "wrong": wrong,
         "diagnosis": dx,
-        "tier_a_scan": scan_data,
+        "logit_lens": lens_data,
         "target_layers": target_layers,
         "gate_biases": {str(k): v for k, v in gate_biases.items()},
+        "push_stats": push_stats,
         "result": result,
         "elapsed_seconds": elapsed,
     }

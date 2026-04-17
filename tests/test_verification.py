@@ -2,10 +2,9 @@
 
 import torch
 
+from crispr_lm.verification.composition import detect_layer_conflicts
 from crispr_lm.verification.record import EditMetrics, EditRecord, SafetyCheck
 from crispr_lm.verification.safety import classify_risk, compute_safety_metrics, run_safety_check
-from crispr_lm.verification.composition import detect_layer_conflicts
-
 
 # ---------------------------------------------------------------------------
 # EditRecord tests
