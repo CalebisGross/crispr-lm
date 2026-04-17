@@ -3017,3 +3017,107 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     edit on this setup, and that reverses the probing story".
   - Immediate follow-up: EXP-019b methodology controls before
     committing the reframing to the paper draft.
+
+### EXP-019b: Methodology Controls for the Substrate Inversion
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Motivation:** EXP-019 surfaced a substrate inversion (HF-with-
+  spokes fixes 2/10, EXP-011 deployed-with-spokes fixes 3-4/10
+  non-trivially) but the comparison is confounded by three EXP-019
+  protocol choices that diverge from the EXP-011 deployment path:
+  (1) no thinking-mode system prompt, (2) " Answer with just the
+  number." suffix applied to all defects, (3) two-example training
+  via `_build_training_data`. EXP-019b controls all three
+  simultaneously. If the inversion persists, it becomes a
+  defensible empirical backbone for paper framing (c). If it
+  collapses, the inversion was a protocol artifact.
+- **Hypothesis:** Under controls that match EXP-011's deployment
+  evaluation conventions as closely as possible on HF, HF-with-
+  spokes still fixes strictly fewer defects non-trivially than
+  EXP-011 deployed-with-spokes. Specifically, the disjoint-set
+  pattern (scotland/polar_bear fix on deployed but not on HF;
+  octopus fixes on HF but not deployed) survives.
+- **Variables (three simultaneous fixes vs EXP-019):**
+  1. **System prompt:** add "<|think|>\nAnswer concisely." as a
+     chat-template system message (matches EXP-011 SYSTEM_THINK).
+  2. **Eval prompt:** use the raw defect prompt from defects.json
+     (no " Answer with just the number." suffix appended, for
+     non-numeric defects; numeric defects keep the suffix that is
+     already baked in). Matches EXP-011 daemon.complete input.
+  3. **Training examples:** single example per defect, matching
+     probe_octopus.py: `[{"prompt": defect_prompt, "completion":
+     expected}]`. Departs from `_build_training_data`'s two-example
+     recipe to test whether single-example training reaches the
+     probe_octopus.py anchor loss (0.39 on octopus).
+- **Control:** EXP-019 itself (2/10 HF-spoked fix rate, 1/4 on
+  unfixed partition, 1/3 on genuine-fix partition). EXP-011
+  deployed fix pattern as the transplant reference.
+- **Prediction (pre-registered):**
+  - **Primary (inversion persists):** HF-with-spokes fixes <= 3/10
+    non-trivial defects AND the fix set does NOT equal the
+    EXP-011-deployed-fixed set. Specifically: at least one of
+    scotland, polar_bear, smallest_bone FAILS on HF-with-spokes
+    (predicted all three fail as in EXP-019, but tolerance of 1
+    for noise). If all three succeed on HF, the inversion was a
+    protocol artifact -> REFUTED.
+  - **Secondary (training convergence):** at least 5/10 defects
+    reach final training loss <= 1.0 under the single-example
+    recipe. EXP-019 had 0/10 <= 1.0 under two-example. A rescue
+    here isolates the training recipe as the dominant cause of
+    the EXP-019 convergence ceiling.
+  - **Tertiary (octopus anchor):** octopus reaches training loss
+    <= 0.5, matching probe_octopus.py (0.39). Confirms that the
+    single-example protocol restores the original residual-probe
+    conditions.
+  - **Quaternary (thinking rescue):** under thinking mode on HF,
+    at least 1 of {scotland, polar_bear} that was "1" / "White"
+    in EXP-019 now generates the correct answer in its thinking
+    trace OR final output. A rescue here attributes part of
+    EXP-019's HF failure to thinking-absence rather than to
+    training efficacy.
+- **Config:**
+  - HF model, device, seed, spoke rank/n_spokes/lr/n_steps/
+    kl_weight/gate_bias_init: identical to EXP-019.
+  - Chat template with system prompt "<|think|>\nAnswer
+    concisely.", user prompt = raw defect prompt from
+    defects.json, add_generation_prompt=True.
+  - Generation: max_new_tokens=400 (matches EXP-011 daemon
+    default; thinking + final answer should fit).
+  - Training: `[{"prompt": defect_prompt, "completion": expected}]`,
+    single example. Prompt passed to tokenizer WITHOUT chat
+    template (raw Q format), matching probe_octopus.py's
+    training_data construction.
+  - Correctness classification: case-insensitive substring match
+    of expected answer in the decoded full response (including
+    any thinking channel content). This matches EXP-011's
+    effective fix criterion and EXP-017's trivial-baseline check.
+  - HF-only; no daemon. ~3-5 minute runtime estimated due to
+    larger max_new_tokens per defect.
+- **Protocol (studies/exp019b_controls/run_exp019b.py):**
+  1. Load HF model once.
+  2. For each defect:
+     a. Build chat prompt with system thinking + user raw prompt.
+     b. Base greedy (no spokes), max_new_tokens=400; record.
+     c. Lens-pick target layers using same lens config as
+        EXP-019 (defect chat prompt without thinking system, to
+        match EXP-011 step_localize_with_lens).
+     d. Train spokes with single-example recipe.
+     e. Install spokes; greedy generate with thinking; record.
+     f. Score via substring match on full decoded response.
+  3. Aggregate.
+- **Result:** (to be filled)
+- **Verdict:** (pending)
+- **Analysis:** (pending)
+- **Decision rule (pre-declared):**
+  - **INVERSION PERSISTS (primary PASS):** the substrate
+    inversion is the paper's empirical backbone. Next experiment:
+    directly probe whether HF + EXP-31 fine-tune weights as a
+    PyTorch loadable (not RQ4 deployment) reproduces the
+    deployed fix pattern. If yes, the fine-tuning itself is the
+    mechanism, independent of quantization.
+  - **INVERSION COLLAPSES (primary FAIL):** the EXP-019
+    inversion was a protocol artifact. Paper framing (c)
+    loses its empirical hook; retreat to framing (a) or (b)
+    (methodology or descriptive) for publication.
+
