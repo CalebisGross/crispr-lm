@@ -2122,6 +2122,75 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   second-substrate replication + an HF-baseline-correctness audit of
   EXP-011 per-defect baselines.
 
+- **Post-analysis addendum (2026-04-17, same session): EXP-011 baseline
+  audit reveals 2-3 trivial passes hiding in the "fixed" column.**
+  Re-reading studies/exp011_defect_sweep/results/exp011_sweep.json
+  (full baseline_answer and post_edit_answer fields, not just the
+  truncated view in the summary table) shows that several of the six
+  EXP-011 "fixed" defects had cold-daemon baselines that were already
+  correct or adjacent to correct:
+
+  | defect | EXP-011 baseline (first chars) | genuine fix? |
+  | --- | --- | --- |
+  | vatican_smallest_country | "The smallest country in the world by area is **Vatican City**." | **NO -- trivial pass (baseline already correct)** |
+  | smallest_planet | "The smallest planet in our solar system is **Mercury**." | **NO -- trivial pass (baseline already correct)** |
+  | scotland_national_animal | "The national animal of Scotland is the **salmon**." | YES (baseline wrong -> post "unicorn") |
+  | most_moons_planet | "...Jupiter and Saturn have the largest confirmed numb..." (truncated) | AMBIGUOUS (baseline equivocates between Jupiter and Saturn) |
+  | polar_bear_skin | "The skin of a polar bear is usually **pink** or **reddish**." | YES (baseline wrong -> post "black") |
+  | smallest_bone | "The smallest group of bones in the human body is the **carpals**..." | YES (baseline wrong -> post "stapes") |
+
+  **True EXP-011 non-trivial fix rate: 3-4 / 10**, not 6 / 10. The
+  >= 60% pre-registered headline of EXP-011 is reached only if
+  baseline-already-correct cases are counted as "fixes", which they
+  should not be.
+
+  **Re-keyed EXP-015 regime x genuine-fix cells:**
+
+  | regime | genuine FIXED | trivial pass | genuine NOT FIXED |
+  | --- | --- | --- | --- |
+  | ALIGNED (2) | 0 | 1 (smallest_planet) | 1 (octopus) |
+  | DISPLACED (3) | 1 (smallest_bone) | 1 (vatican) | 0 + 1 ambiguous (most_moons) |
+  | SHARED (5) | 2 (scotland, polar_bear) | 0 | 3 (france, squid, food) |
+
+  After removing trivial passes and the one ambiguous case, the
+  empirical signal is:
+  - DISPLACED/genuine-fix = 1/1 (smallest_bone): HF knows the answer,
+    deployed does not, edit lands.
+  - SHARED/genuine-fix = 2/2 where both are multi-token answers
+    (unicorn, black) -- consistent with the first-token probe
+    methodology caveat in point 4 (these may actually be ALIGNED if
+    probed with a multi-token lens).
+  - ALIGNED/genuine-non-fix = 1/1 (octopus) -- HF lens strongly
+    commits to " three" but deployed cannot be dragged to commit
+    at any gate, seed, or precision setting.
+
+  **Revised takeaway.** Once trivial passes are excluded, the
+  DISPLACED/FIXED = 3/3 post-hoc observation in point 3 collapses to
+  1/1 (smallest_bone). That is still directionally consistent with
+  "HF correct is a minimum condition for editability", but the
+  sample is too small to make the claim with any confidence. The
+  SHARED-but-fixed cases (scotland, polar_bear) are almost certainly
+  an artifact of first-token probe mis-measurement rather than a
+  falsification of the SHARED definition.
+
+  **Implication for the paper.** Draft claim #2 (regime trichotomy)
+  is further weakened, not by the regime concept but by the underlying
+  data quality: EXP-011's fix-rate headline is confounded by trivial
+  passes, and the lens probe is confounded by multi-token tokenization.
+  Both need to be addressed before the regime taxonomy can be fairly
+  re-tested. The next experiment should:
+
+  1. Use a multi-token-aware lens probe (sum / max / cumulative
+     over the full expected answer's tokens, not the first token
+     alone). Pre-register thresholds independently.
+  2. Gate edit attempts on a strict cold-baseline check: if the
+     deployed model already answers correctly on a cold daemon, the
+     defect is not a defect and does not enter the fix-rate
+     denominator.
+  3. Re-run the full 10-defect sweep + HF pre-probe together under
+     the fixed methodology, as a SINGLE pre-registered experiment
+     (proposed EXP-017), with the strict denominator applied to both.
+
 - **Follow-ups:**
   - **Methodology fix (urgent):** extend the first-token probe to a
     first-k-token probe so multi-token answers (unicorn, stapes, honey)
@@ -2129,11 +2198,11 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     has a built-in false-negative bias against multi-token defects.
     Amend EXP-015 under a new experiment id rather than re-running
     under the same pre-reg.
-  - **Re-check EXP-011 cold baselines:** for each of the 6 EXP-011
-    "fixed" defects, measure whether production RQ4 on a cold daemon
-    (no prior spoke writes) already emits the correct answer. If >= 2
-    more trivial-pass cases are hiding there, EXP-011's headline
-    6/10 needs an asterisk.
+  - **Re-audit EXP-011:** the baseline-audit above is informal
+    (reading the captured baseline_answer field, not a fresh
+    cold-daemon replay). For paper-grade claims, do a fresh cold
+    daemon replay of all 10 EXP-011 defects and report the
+    trivial-pass rate as its own number.
   - **EXP-016 scope change:** the pre-sketched displaced-knowledge
     intervention (ablate EXP-31 spokes before pushing) was predicated
     on octopus/squid being DISPLACED. EXP-015 puts them in ALIGNED and
