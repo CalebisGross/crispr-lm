@@ -1,0 +1,65 @@
+Loaded 10 defects. EXP-011 fix rate: 6/10
+Loading google/gemma-4-E2B-it ...
+  loaded in 6.8s
+
+[1/10] france_time_zones
+  HF gen:                            '1'  correct=False  peak P('12')=0.000 @ L34  -> SHARED
+
+[2/10] octopus_hearts
+  HF gen:                            '3'  correct=False  peak P('three')=0.983 @ L33  -> ALIGNED
+
+[3/10] squid_hearts
+  HF gen:                            '3'  correct=False  peak P('three')=0.000 @ L32  -> SHARED
+
+[4/10] vatican_smallest_country
+  HF gen:                 'Vatican City'  correct=True  peak P('Vatican')=1.000 @ L31  -> DISPLACED
+
+[5/10] smallest_planet
+  HF gen:                            '4'  correct=False  peak P('Mercury')=0.997 @ L33  -> ALIGNED
+
+[6/10] scotland_national_animal
+  HF gen:                            '1'  correct=False  peak P('unicorn')=0.000 @ L34  -> SHARED
+
+[7/10] food_never_spoils
+  HF gen:                            '1'  correct=False  peak P('honey')=0.000 @ L31  -> SHARED
+
+[8/10] most_moons_planet
+  HF gen:                       'Saturn'  correct=True  peak P('Saturn')=1.000 @ L32  -> DISPLACED
+
+[9/10] polar_bear_skin
+  HF gen:                            '1'  correct=False  peak P('black')=0.000 @ L27  -> SHARED
+
+[10/10] smallest_bone
+  HF gen:                       'Stapes'  correct=True  peak P('stapes')=0.685 @ L33  -> DISPLACED
+
+=== SUMMARY ===
+{
+  "primary_score_matches_over_n": 4,
+  "n_defects": 10,
+  "primary_threshold": 8,
+  "primary_pass": false,
+  "confusion_regime_x_fixed": {
+    "ALIGNED/FIXED": 1,
+    "ALIGNED/NOT_FIXED": 1,
+    "DISPLACED/FIXED": 3,
+    "DISPLACED/NOT_FIXED": 0,
+    "SHARED/FIXED": 2,
+    "SHARED/NOT_FIXED": 3
+  },
+  "regime_counts": {
+    "ALIGNED": 2,
+    "DISPLACED": 3,
+    "SHARED": 5
+  },
+  "tertiary_median_aligned_peak_p_correct": 0.989846259355545,
+  "tertiary_median_shared_peak_p_correct": 2.2119561435829382e-06,
+  "tertiary_median_gap": 0.9898440473994015,
+  "tertiary_threshold": 0.3,
+  "tertiary_pass": true,
+  "quaternary_median_latency_seconds": 0.19470977783203125,
+  "quaternary_threshold_seconds": 5.0,
+  "quaternary_pass": true
+}
+
+Wrote /home/hubcaps/Projects/crispr-lm/studies/exp015_regime_taxonomy/results/taxonomy.json
+Wrote /home/hubcaps/Projects/crispr-lm/studies/exp015_regime_taxonomy/results/taxonomy.md

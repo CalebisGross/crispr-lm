@@ -2009,9 +2009,139 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   gaps and cannot distinguish fixable ALIGNED from unfixable SHARED
   among defects where both base and deployed are wrong.
 
-- **Result:** (to be filled)
-- **Verdict:** (pending)
-- **Analysis:** (pending)
+- **Result:**
+  - **Primary: 4/10 matches. REFUTED** (pre-reg required >= 8/10).
+  - **Regime counts:** ALIGNED=2, DISPLACED=3, SHARED=5.
+  - **Confusion (regime x EXP-011 fix):**
+    - ALIGNED: 1 FIXED (smallest_planet), 1 NOT FIXED (octopus_hearts).
+    - DISPLACED: 3 FIXED (vatican, most_moons, smallest_bone), 0 NOT FIXED.
+    - SHARED: 2 FIXED (scotland, polar_bear), 3 NOT FIXED (france, squid, food).
+  - **Specific pre-registered assignments (4 EXP-011-unfixed defects):**
+    - octopus_hearts -> predicted DISPLACED, observed **ALIGNED**. MISS.
+      HF greedy output: "3" (wrong). HF lens peak P(" three")=0.983 at L33.
+    - squid_hearts -> predicted DISPLACED, observed **SHARED**. MISS.
+      HF greedy output: "3" (wrong). HF lens peak P(" three")=0.000 at L32.
+    - france_time_zones -> predicted SHARED, observed SHARED. OK.
+      HF greedy output: "1" (wrong). HF lens peak P(" 12")=0.000 at L34.
+    - food_never_spoils -> predicted SHARED, observed SHARED. OK.
+      HF greedy output: "1" (wrong). HF lens peak P(" honey")=0.000 at L31.
+  - **Tertiary: median-gap = 0.990** between ALIGNED peak (median 0.990)
+    and SHARED peak (median 2.2e-6). **PASS** (threshold 0.3). The HF
+    logit-lens peak is strongly bimodal -- but the bimodality does not
+    predict EXP-011 fix success (see Analysis).
+  - **Quaternary: median latency 0.19 s per defect. PASS** (threshold 5 s).
+    HF model cold load 6.8 s; per-defect amortized cost is near-free.
+- **Verdict:** **REFUTED** (primary). The HF pre-probe classification as
+  specified does not predict EXP-011 fix outcomes. Tertiary (bimodality
+  of lens peak) and quaternary (latency) pre-registered secondary
+  thresholds hold, but they do not rescue the primary claim.
+- **Analysis:**
+  The result invalidates the regime-taxonomy hypothesis as pre-registered,
+  but also surfaces a correction to the prior session's reframing and a
+  post-hoc observation in the opposite direction.
+
+  **1. The 2026-04-17 "HF correct on octopus" claim was an artifact.**
+  The residual-probe session (studies/residual_probe/probe_octopus.py)
+  claimed HF base generates "three" for octopus_hearts. That claim was
+  derived from the final-layer logit-lens softmax and from a WITH-SPOKES
+  generation call (line 149 of probe_octopus.py runs model.generate AFTER
+  install_spoke_hooks). The script never ran a baseline greedy without
+  spokes. EXP-015 supplies the missing baseline: HF greedy on octopus is
+  "3" (digit), matching the deployed wrong answer in morphology. The lens
+  does peak at P(" three")=0.983 at L33, but the unembed argmax at the
+  actual final layer prefers " 3". The handoff's DISPLACED assignment
+  for octopus (and by extension squid) was baseless; squid's actual lens
+  peak on " three" is 0.000, not a near-HF-correct signal.
+
+  **2. The three regimes as defined do not cluster EXP-011 fix outcomes.**
+  Scotland (unicorn) and polar_bear (black) are EXP-011-FIXED despite
+  HF lens peak P(correct) = 0.000 at every layer. Octopus is
+  EXP-011-UNFIXED despite HF lens peak 0.983. The pre-registered
+  interpretation of SHARED GAP as "oracle has no signal, unfixable" is
+  falsified: Caleb's EXP-011 pipeline does not require the HF lens to
+  already know the answer. Cross-entropy training with a KL penalty on
+  two formulaic examples drags the residual toward the correct token
+  regardless of where HF itself lands; the locator's role is to choose
+  layers where SOME signal is learnable, not where HF commits.
+
+  **3. Post-hoc observation (not pre-registered): HF-correct defects are
+  3/3 EXP-011 fixed.** Vatican, Saturn, and stapes all have HF greedy =
+  correct answer; all three pass EXP-011. EXP-011's own analysis already
+  flagged Vatican's cold-daemon baseline as already-correct (trivial fix),
+  so this cell is partly confounded by deployed-model baseline correctness.
+  still, 3/3 DISPLACED -> FIXED is suggestive as a minimum condition for
+  editability (HF baseline knowing the answer); the converse is NOT
+  supported (4 EXP-011-fixed defects have HF-wrong baselines).
+  Sample size (n=3) is too small to make this a claim; it is noted only
+  as a direction for future pre-registration.
+
+  **4. Bimodality of the lens peak is real but orthogonal to
+  editability.** ALIGNED median 0.990 vs SHARED median 2.2e-6 is a
+  clean split -- but one that reflects tokenization and vocabulary
+  coincidence more than "HF knows the answer". Peak P(" unicorn")=0
+  likely reflects that " unicorn" decomposes into multiple tokens in
+  the Gemma-4 tokenizer and _safe_leading_token probes only the first
+  subword, which shares probability mass with many other completions
+  (" under", " united", etc.). Similarly " black", " honey", " stapes",
+  " unicorn". Single-token answers (" three", " Mercury", " Saturn",
+  " Vatican") probe cleanly; multi-token answers probe as false-negatives.
+  This is a METHODOLOGY CAVEAT that propagates from the EXP-010/011
+  logit-lens pipeline: the first-token probe is useful for single-token
+  contrastive defects but structurally misleads on multi-token answers.
+
+  **5. Alternative explanations considered:**
+  - *Threshold noise.* theta=0.5 was pre-registered; post-hoc tuning is
+    off-limits per Mertonian disinterestedness. If we were to tune, the
+    cleanest decision boundary is around 0.001 (any non-trivial lens
+    signal), but even at theta=0.001 the primary score is 6/10 -- below
+    the pre-reg bar and still driven by the tokenization artifact.
+  - *EXP-011 label noise.* EXP-013 reported 9/10 classification stability
+    across 3 seeds. The one unstable label (scotland) is the same defect
+    that has 0.000 HF peak here. Label flip would only push primary to
+    5/10 at most.
+  - *Confound with deployed baseline already-correct.* Vatican, Saturn,
+    and possibly stapes may pass EXP-011 trivially. Re-inspecting
+    EXP-011 baselines: Vatican "The smallest country in the wo...",
+    Saturn "This is a tricky question beca...", stapes "The smallest
+    group of bones in" -- none appear to emit the correct token
+    directly on cold daemon, so the DISPLACED/FIXED correlation is
+    not purely a baseline artifact. (EXP-011 analysis explicitly called
+    Vatican's cold-daemon behavior already-correct; Saturn and stapes
+    were not flagged.) Follow-up would confirm per-defect cold baselines.
+
+  **6. What this means for the paper direction.** Caleb's draft claim #2
+  (three-regime trichotomy predicted by HF pre-probe) is not supported
+  in this form. The adjacent finding that survives is:
+    - HF correct -> EXP-011 fix: 3/3 on this pilot (post-hoc, n=3).
+    - HF lens peak is strongly bimodal but confounded by tokenization
+      and does not separate fixable from unfixable on its own.
+  A defensible next hypothesis (needs its own pre-registration, NOT to
+  be tested on this data): "HF greedy correctness is a necessary
+  condition for EXP-011 fix to be a non-trivial knowledge transplant,
+  not sufficient." This is narrower than claim #2 and is testable via
+  second-substrate replication + an HF-baseline-correctness audit of
+  EXP-011 per-defect baselines.
+
+- **Follow-ups:**
+  - **Methodology fix (urgent):** extend the first-token probe to a
+    first-k-token probe so multi-token answers (unicorn, stapes, honey)
+    get fair measurement. Without this, any lens-peak-based classifier
+    has a built-in false-negative bias against multi-token defects.
+    Amend EXP-015 under a new experiment id rather than re-running
+    under the same pre-reg.
+  - **Re-check EXP-011 cold baselines:** for each of the 6 EXP-011
+    "fixed" defects, measure whether production RQ4 on a cold daemon
+    (no prior spoke writes) already emits the correct answer. If >= 2
+    more trivial-pass cases are hiding there, EXP-011's headline
+    6/10 needs an asterisk.
+  - **EXP-016 scope change:** the pre-sketched displaced-knowledge
+    intervention (ablate EXP-31 spokes before pushing) was predicated
+    on octopus/squid being DISPLACED. EXP-015 puts them in ALIGNED and
+    SHARED respectively, so EXP-016 as sketched is not the right next
+    test. Revise or drop.
+  - **Keep:** the residual-probe finding that spokes DO modify residuals
+    at target layers on HF (||dh|| ~15x baseline). Independent of the
+    regime taxonomy, that remains a valid mechanism demonstration.
 
 - **Downstream experiments contingent on EXP-015 confirmation:**
   - **EXP-016 (displaced-knowledge intervention):** for DISPLACED
