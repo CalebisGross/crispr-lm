@@ -226,10 +226,12 @@ def main() -> dict:
                     "skipped": "no_lens_signal",
                 })
                 continue
+            per_defect_ckpt = RESULTS_DIR / f"ckpt_defect_{i:02d}.pt"
             ckpt_path = step_train(
                 d["prompt"], d["expected"], target_layers,
                 device="cuda", gate_bias_init=GATE_BIAS,
                 model=hf_model, tokenizer=hf_tokenizer, seed=SEED,
+                ckpt_path=per_defect_ckpt,
             )
             edit_infos.append({
                 "target_layers": target_layers,

@@ -166,6 +166,35 @@ def _build_training_data(prompt: str, expected: str) -> list[dict]:
     ]
 
 
+def _build_training_data_thinking(prompt: str, expected: str) -> list[dict]:
+    """Thinking-mode-scaffolded training examples.
+
+    Teaches the spoke to fire at the post-``<channel|>`` residual regime
+    that the daemon produces under thinking-mode inference. EXP-023
+    confirmed the flat-prompt recipe ``_build_training_data`` lands edits
+    under direct-mode verify but not under thinking-mode verify because
+    the residual stream at the answer position is a different regime.
+
+    The trace text is deliberately answer-neutral so spokes must learn
+    the expected token from the scaffolded context alone, not from a
+    leaked hint in the thinking trace. Two examples: the scaffolded
+    primary, plus the flat-prompt fallback for gradient robustness.
+    """
+    generic_trace = (
+        "I need to identify the correct answer to this question. "
+        "Let me think through the possibilities and select the most accurate one."
+    )
+    scaffolded_prompt = (
+        f"<|turn>system\n<|think|>\nAnswer concisely.<turn|>\n"
+        f"<|turn>user\n{prompt}<turn|>\n"
+        f"<|turn>model\n<|channel>thought\n{generic_trace}<channel|>"
+    )
+    return [
+        {"prompt": scaffolded_prompt, "completion": expected},
+        {"prompt": prompt + "\n", "completion": f"The answer is {expected}."},
+    ]
+
+
 def _safe_leading_token(tokenizer: AutoTokenizer, text: str) -> str:
     """Return ``text`` with a leading space if that's how the tokenizer yields
     a meaningful first token. Used to align logit-lens probes with how the
@@ -303,6 +332,8 @@ def step_train(
     model: AutoModelForCausalLM | None = None,
     tokenizer: AutoTokenizer | None = None,
     seed: int = 42,
+    training_data: list[dict] | None = None,
+    ckpt_path: Path | None = None,
 ) -> Path:
     """Step 2: Train corrective spoke weights.
 
@@ -313,6 +344,10 @@ def step_train(
 
     If ``model`` and ``tokenizer`` are provided (e.g. carried over from
     ``step_localize_with_lens``), they're reused to avoid a second HF load.
+
+    ``training_data`` can be passed to override the default flat-prompt
+    recipe — e.g. ``_build_training_data_thinking(prompt, expected)`` for
+    thinking-mode scaffolded examples.
     """
     import os
 
@@ -327,7 +362,8 @@ def step_train(
             device_map=device,
         )
 
-    training_data = _build_training_data(prompt, expected)
+    if training_data is None:
+        training_data = _build_training_data(prompt, expected)
     print(f"  Training examples: {len(training_data)}")
 
     config = SpokeTrainConfig(
@@ -358,10 +394,15 @@ def step_train(
         h.remove()
     print(f"  PyTorch test: {text[:100]}")
 
-    # Export checkpoint
+    # Export checkpoint. Default path is a single file in RESULTS_DIR,
+    # which is destructive when a sweep script calls step_train more than
+    # once without saving each checkpoint elsewhere. Callers running a
+    # multi-defect sweep MUST pass a unique ``ckpt_path`` per call.
     state = export_spoke_state_dict(adapters)
     ckpt = {"spoke_config": {"num_spokes": 4, "spoke_rank": 64}, "spoke_state_dict": state}
-    ckpt_path = RESULTS_DIR / "checkpoint.pt"
+    if ckpt_path is None:
+        ckpt_path = RESULTS_DIR / "checkpoint.pt"
+    ckpt_path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(ckpt, ckpt_path)
 
     # Free GPU
