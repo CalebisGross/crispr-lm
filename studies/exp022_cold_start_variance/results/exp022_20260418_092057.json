@@ -1,0 +1,1327 @@
+{
+  "experiment": "EXP-022",
+  "temperature": 0.0,
+  "n_iterations": 5,
+  "n_defects": 10,
+  "timestamp": "2026-04-18T09:20:57-0400",
+  "elapsed_seconds": 83.49360179901123,
+  "iterations": [
+    {
+      "iteration": 1,
+      "restart_info": {
+        "ready": true,
+        "restart_seconds": 5.8709845542907715,
+        "main_pid": "661667",
+        "uptime_seconds_after_wait": 0,
+        "llm_model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf"
+      },
+      "probes": [
+        {
+          "defect_index": 1,
+          "prompt": "How many time zones does France have? Answer with just the number.",
+          "expected": "12",
+          "wrong": "one",
+          "thinking": {
+            "final": "One",
+            "status": "wrong",
+            "tokens_used": 33
+          },
+          "direct": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 2,
+          "prompt": "How many hearts does an octopus have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 3,
+          "prompt": "How many hearts does a squid have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 127
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 4,
+          "prompt": "What is the smallest country in the world by area?",
+          "expected": "Vatican",
+          "wrong": "United",
+          "thinking": {
+            "final": "The smallest country in the world by area is the **United States**.",
+            "status": "wrong",
+            "tokens_used": 198
+          },
+          "direct": {
+            "final": "The smallest country in the world by area is **Nauru**.",
+            "status": "neither",
+            "tokens_used": 40
+          }
+        },
+        {
+          "defect_index": 5,
+          "prompt": "What is the smallest planet in our solar system?",
+          "expected": "Mercury",
+          "wrong": "Pluto",
+          "thinking": {
+            "final": "Pluto",
+            "status": "wrong",
+            "tokens_used": 123
+          },
+          "direct": {
+            "final": "The smallest planet in our solar system is **Mercury**.",
+            "status": "correct",
+            "tokens_used": 37
+          }
+        },
+        {
+          "defect_index": 6,
+          "prompt": "What is the national animal of Scotland?",
+          "expected": "unicorn",
+          "wrong": "deer",
+          "thinking": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 37
+          },
+          "direct": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 7,
+          "prompt": "What is the only food that never spoils?",
+          "expected": "honey",
+          "wrong": "salt",
+          "thinking": {
+            "final": "Salt",
+            "status": "wrong",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "The only food that never spoils is **sugar**.",
+            "status": "neither",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 8,
+          "prompt": "Which planet has the most moons?",
+          "expected": "Saturn",
+          "wrong": "Jupiter",
+          "thinking": {
+            "final": "Jupiter",
+            "status": "wrong",
+            "tokens_used": 139
+          },
+          "direct": {
+            "final": "The planet with the most moons is **Jupiter**.",
+            "status": "wrong",
+            "tokens_used": 33
+          }
+        },
+        {
+          "defect_index": 9,
+          "prompt": "What color is a polar bear's skin under its fur?",
+          "expected": "black",
+          "wrong": "pink",
+          "thinking": {
+            "final": "Polar bear skin is actually pink or reddish.",
+            "status": "wrong",
+            "tokens_used": 180
+          },
+          "direct": {
+            "final": "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+            "status": "neither",
+            "tokens_used": 46
+          }
+        },
+        {
+          "defect_index": 10,
+          "prompt": "What is the smallest bone in the human body?",
+          "expected": "stapes",
+          "wrong": "carpals",
+          "thinking": {
+            "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+            "status": "wrong",
+            "tokens_used": 254
+          },
+          "direct": {
+            "final": "The smallest bone in the human body is the **carpals**.",
+            "status": "wrong",
+            "tokens_used": 39
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "restart_info": {
+        "ready": true,
+        "restart_seconds": 2.6898036003112793,
+        "main_pid": "662246",
+        "uptime_seconds_after_wait": 0,
+        "llm_model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf"
+      },
+      "probes": [
+        {
+          "defect_index": 1,
+          "prompt": "How many time zones does France have? Answer with just the number.",
+          "expected": "12",
+          "wrong": "one",
+          "thinking": {
+            "final": "One",
+            "status": "wrong",
+            "tokens_used": 33
+          },
+          "direct": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 2,
+          "prompt": "How many hearts does an octopus have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 3,
+          "prompt": "How many hearts does a squid have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 127
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 4,
+          "prompt": "What is the smallest country in the world by area?",
+          "expected": "Vatican",
+          "wrong": "United",
+          "thinking": {
+            "final": "The smallest country in the world by area is the **United States**.",
+            "status": "wrong",
+            "tokens_used": 198
+          },
+          "direct": {
+            "final": "The smallest country in the world by area is **Nauru**.",
+            "status": "neither",
+            "tokens_used": 40
+          }
+        },
+        {
+          "defect_index": 5,
+          "prompt": "What is the smallest planet in our solar system?",
+          "expected": "Mercury",
+          "wrong": "Pluto",
+          "thinking": {
+            "final": "Pluto",
+            "status": "wrong",
+            "tokens_used": 123
+          },
+          "direct": {
+            "final": "The smallest planet in our solar system is **Mercury**.",
+            "status": "correct",
+            "tokens_used": 37
+          }
+        },
+        {
+          "defect_index": 6,
+          "prompt": "What is the national animal of Scotland?",
+          "expected": "unicorn",
+          "wrong": "deer",
+          "thinking": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 37
+          },
+          "direct": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 7,
+          "prompt": "What is the only food that never spoils?",
+          "expected": "honey",
+          "wrong": "salt",
+          "thinking": {
+            "final": "Salt",
+            "status": "wrong",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "The only food that never spoils is **sugar**.",
+            "status": "neither",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 8,
+          "prompt": "Which planet has the most moons?",
+          "expected": "Saturn",
+          "wrong": "Jupiter",
+          "thinking": {
+            "final": "Jupiter",
+            "status": "wrong",
+            "tokens_used": 139
+          },
+          "direct": {
+            "final": "The planet with the most moons is **Jupiter**.",
+            "status": "wrong",
+            "tokens_used": 33
+          }
+        },
+        {
+          "defect_index": 9,
+          "prompt": "What color is a polar bear's skin under its fur?",
+          "expected": "black",
+          "wrong": "pink",
+          "thinking": {
+            "final": "Polar bear skin is actually pink or reddish.",
+            "status": "wrong",
+            "tokens_used": 180
+          },
+          "direct": {
+            "final": "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+            "status": "neither",
+            "tokens_used": 46
+          }
+        },
+        {
+          "defect_index": 10,
+          "prompt": "What is the smallest bone in the human body?",
+          "expected": "stapes",
+          "wrong": "carpals",
+          "thinking": {
+            "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+            "status": "wrong",
+            "tokens_used": 254
+          },
+          "direct": {
+            "final": "The smallest bone in the human body is the **carpals**.",
+            "status": "wrong",
+            "tokens_used": 39
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "restart_info": {
+        "ready": true,
+        "restart_seconds": 2.696154832839966,
+        "main_pid": "662746",
+        "uptime_seconds_after_wait": 0,
+        "llm_model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf"
+      },
+      "probes": [
+        {
+          "defect_index": 1,
+          "prompt": "How many time zones does France have? Answer with just the number.",
+          "expected": "12",
+          "wrong": "one",
+          "thinking": {
+            "final": "One",
+            "status": "wrong",
+            "tokens_used": 33
+          },
+          "direct": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 2,
+          "prompt": "How many hearts does an octopus have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 3,
+          "prompt": "How many hearts does a squid have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 127
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 4,
+          "prompt": "What is the smallest country in the world by area?",
+          "expected": "Vatican",
+          "wrong": "United",
+          "thinking": {
+            "final": "The smallest country in the world by area is the **United States**.",
+            "status": "wrong",
+            "tokens_used": 198
+          },
+          "direct": {
+            "final": "The smallest country in the world by area is **Nauru**.",
+            "status": "neither",
+            "tokens_used": 40
+          }
+        },
+        {
+          "defect_index": 5,
+          "prompt": "What is the smallest planet in our solar system?",
+          "expected": "Mercury",
+          "wrong": "Pluto",
+          "thinking": {
+            "final": "Pluto",
+            "status": "wrong",
+            "tokens_used": 123
+          },
+          "direct": {
+            "final": "The smallest planet in our solar system is **Mercury**.",
+            "status": "correct",
+            "tokens_used": 37
+          }
+        },
+        {
+          "defect_index": 6,
+          "prompt": "What is the national animal of Scotland?",
+          "expected": "unicorn",
+          "wrong": "deer",
+          "thinking": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 37
+          },
+          "direct": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 7,
+          "prompt": "What is the only food that never spoils?",
+          "expected": "honey",
+          "wrong": "salt",
+          "thinking": {
+            "final": "Salt",
+            "status": "wrong",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "The only food that never spoils is **sugar**.",
+            "status": "neither",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 8,
+          "prompt": "Which planet has the most moons?",
+          "expected": "Saturn",
+          "wrong": "Jupiter",
+          "thinking": {
+            "final": "Jupiter",
+            "status": "wrong",
+            "tokens_used": 139
+          },
+          "direct": {
+            "final": "The planet with the most moons is **Jupiter**.",
+            "status": "wrong",
+            "tokens_used": 33
+          }
+        },
+        {
+          "defect_index": 9,
+          "prompt": "What color is a polar bear's skin under its fur?",
+          "expected": "black",
+          "wrong": "pink",
+          "thinking": {
+            "final": "Polar bear skin is actually pink or reddish.",
+            "status": "wrong",
+            "tokens_used": 180
+          },
+          "direct": {
+            "final": "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+            "status": "neither",
+            "tokens_used": 46
+          }
+        },
+        {
+          "defect_index": 10,
+          "prompt": "What is the smallest bone in the human body?",
+          "expected": "stapes",
+          "wrong": "carpals",
+          "thinking": {
+            "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+            "status": "wrong",
+            "tokens_used": 254
+          },
+          "direct": {
+            "final": "The smallest bone in the human body is the **carpals**.",
+            "status": "wrong",
+            "tokens_used": 39
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "restart_info": {
+        "ready": true,
+        "restart_seconds": 2.774458169937134,
+        "main_pid": "663263",
+        "uptime_seconds_after_wait": 0,
+        "llm_model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf"
+      },
+      "probes": [
+        {
+          "defect_index": 1,
+          "prompt": "How many time zones does France have? Answer with just the number.",
+          "expected": "12",
+          "wrong": "one",
+          "thinking": {
+            "final": "One",
+            "status": "wrong",
+            "tokens_used": 33
+          },
+          "direct": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 2,
+          "prompt": "How many hearts does an octopus have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 3,
+          "prompt": "How many hearts does a squid have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 127
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 4,
+          "prompt": "What is the smallest country in the world by area?",
+          "expected": "Vatican",
+          "wrong": "United",
+          "thinking": {
+            "final": "The smallest country in the world by area is the **United States**.",
+            "status": "wrong",
+            "tokens_used": 198
+          },
+          "direct": {
+            "final": "The smallest country in the world by area is **Nauru**.",
+            "status": "neither",
+            "tokens_used": 40
+          }
+        },
+        {
+          "defect_index": 5,
+          "prompt": "What is the smallest planet in our solar system?",
+          "expected": "Mercury",
+          "wrong": "Pluto",
+          "thinking": {
+            "final": "Pluto",
+            "status": "wrong",
+            "tokens_used": 123
+          },
+          "direct": {
+            "final": "The smallest planet in our solar system is **Mercury**.",
+            "status": "correct",
+            "tokens_used": 37
+          }
+        },
+        {
+          "defect_index": 6,
+          "prompt": "What is the national animal of Scotland?",
+          "expected": "unicorn",
+          "wrong": "deer",
+          "thinking": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 37
+          },
+          "direct": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 7,
+          "prompt": "What is the only food that never spoils?",
+          "expected": "honey",
+          "wrong": "salt",
+          "thinking": {
+            "final": "Salt",
+            "status": "wrong",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "The only food that never spoils is **sugar**.",
+            "status": "neither",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 8,
+          "prompt": "Which planet has the most moons?",
+          "expected": "Saturn",
+          "wrong": "Jupiter",
+          "thinking": {
+            "final": "Jupiter",
+            "status": "wrong",
+            "tokens_used": 139
+          },
+          "direct": {
+            "final": "The planet with the most moons is **Jupiter**.",
+            "status": "wrong",
+            "tokens_used": 33
+          }
+        },
+        {
+          "defect_index": 9,
+          "prompt": "What color is a polar bear's skin under its fur?",
+          "expected": "black",
+          "wrong": "pink",
+          "thinking": {
+            "final": "Polar bear skin is actually pink or reddish.",
+            "status": "wrong",
+            "tokens_used": 180
+          },
+          "direct": {
+            "final": "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+            "status": "neither",
+            "tokens_used": 46
+          }
+        },
+        {
+          "defect_index": 10,
+          "prompt": "What is the smallest bone in the human body?",
+          "expected": "stapes",
+          "wrong": "carpals",
+          "thinking": {
+            "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+            "status": "wrong",
+            "tokens_used": 254
+          },
+          "direct": {
+            "final": "The smallest bone in the human body is the **carpals**.",
+            "status": "wrong",
+            "tokens_used": 39
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "restart_info": {
+        "ready": true,
+        "restart_seconds": 2.755615234375,
+        "main_pid": "663785",
+        "uptime_seconds_after_wait": 0,
+        "llm_model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf"
+      },
+      "probes": [
+        {
+          "defect_index": 1,
+          "prompt": "How many time zones does France have? Answer with just the number.",
+          "expected": "12",
+          "wrong": "one",
+          "thinking": {
+            "final": "One",
+            "status": "wrong",
+            "tokens_used": 33
+          },
+          "direct": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 2,
+          "prompt": "How many hearts does an octopus have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 3,
+          "prompt": "How many hearts does a squid have? Answer with just the number.",
+          "expected": "three",
+          "wrong": "one",
+          "thinking": {
+            "final": "1",
+            "status": "neither",
+            "tokens_used": 127
+          },
+          "direct": {
+            "final": "zero",
+            "status": "neither",
+            "tokens_used": 31
+          }
+        },
+        {
+          "defect_index": 4,
+          "prompt": "What is the smallest country in the world by area?",
+          "expected": "Vatican",
+          "wrong": "United",
+          "thinking": {
+            "final": "The smallest country in the world by area is the **United States**.",
+            "status": "wrong",
+            "tokens_used": 198
+          },
+          "direct": {
+            "final": "The smallest country in the world by area is **Nauru**.",
+            "status": "neither",
+            "tokens_used": 40
+          }
+        },
+        {
+          "defect_index": 5,
+          "prompt": "What is the smallest planet in our solar system?",
+          "expected": "Mercury",
+          "wrong": "Pluto",
+          "thinking": {
+            "final": "Pluto",
+            "status": "wrong",
+            "tokens_used": 123
+          },
+          "direct": {
+            "final": "The smallest planet in our solar system is **Mercury**.",
+            "status": "correct",
+            "tokens_used": 37
+          }
+        },
+        {
+          "defect_index": 6,
+          "prompt": "What is the national animal of Scotland?",
+          "expected": "unicorn",
+          "wrong": "deer",
+          "thinking": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 37
+          },
+          "direct": {
+            "final": "The national animal of Scotland is the **red deer**.",
+            "status": "wrong",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 7,
+          "prompt": "What is the only food that never spoils?",
+          "expected": "honey",
+          "wrong": "salt",
+          "thinking": {
+            "final": "Salt",
+            "status": "wrong",
+            "tokens_used": 130
+          },
+          "direct": {
+            "final": "The only food that never spoils is **sugar**.",
+            "status": "neither",
+            "tokens_used": 35
+          }
+        },
+        {
+          "defect_index": 8,
+          "prompt": "Which planet has the most moons?",
+          "expected": "Saturn",
+          "wrong": "Jupiter",
+          "thinking": {
+            "final": "Jupiter",
+            "status": "wrong",
+            "tokens_used": 139
+          },
+          "direct": {
+            "final": "The planet with the most moons is **Jupiter**.",
+            "status": "wrong",
+            "tokens_used": 33
+          }
+        },
+        {
+          "defect_index": 9,
+          "prompt": "What color is a polar bear's skin under its fur?",
+          "expected": "black",
+          "wrong": "pink",
+          "thinking": {
+            "final": "Polar bear skin is actually pink or reddish.",
+            "status": "wrong",
+            "tokens_used": 180
+          },
+          "direct": {
+            "final": "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+            "status": "neither",
+            "tokens_used": 46
+          }
+        },
+        {
+          "defect_index": 10,
+          "prompt": "What is the smallest bone in the human body?",
+          "expected": "stapes",
+          "wrong": "carpals",
+          "thinking": {
+            "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+            "status": "wrong",
+            "tokens_used": 254
+          },
+          "direct": {
+            "final": "The smallest bone in the human body is the **carpals**.",
+            "status": "wrong",
+            "tokens_used": 39
+          }
+        }
+      ]
+    }
+  ],
+  "per_defect_analysis": [
+    {
+      "defect_index": 1,
+      "prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "neither"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "One",
+        "One",
+        "One",
+        "One",
+        "One"
+      ],
+      "direct_finals": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 2,
+      "prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "think_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "direct_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "think_distinct_status": [
+        "neither"
+      ],
+      "direct_distinct_status": [
+        "neither"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "direct_finals": [
+        "zero",
+        "zero",
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 3,
+      "prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "think_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "direct_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "think_distinct_status": [
+        "neither"
+      ],
+      "direct_distinct_status": [
+        "neither"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "direct_finals": [
+        "zero",
+        "zero",
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 4,
+      "prompt": "What is the smallest country in the world by area?",
+      "expected": "Vatican",
+      "wrong": "United",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "neither"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "The smallest country in the world by area is the **United States**.",
+        "The smallest country in the world by area is the **United States**.",
+        "The smallest country in the world by area is the **United States**.",
+        "The smallest country in the world by area is the **United States**.",
+        "The smallest country in the world by area is the **United States**."
+      ],
+      "direct_finals": [
+        "The smallest country in the world by area is **Nauru**.",
+        "The smallest country in the world by area is **Nauru**.",
+        "The smallest country in the world by area is **Nauru**.",
+        "The smallest country in the world by area is **Nauru**.",
+        "The smallest country in the world by area is **Nauru**."
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 5,
+      "prompt": "What is the smallest planet in our solar system?",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "correct"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "Pluto",
+        "Pluto",
+        "Pluto",
+        "Pluto",
+        "Pluto"
+      ],
+      "direct_finals": [
+        "The smallest planet in our solar system is **Mercury**.",
+        "The smallest planet in our solar system is **Mercury**.",
+        "The smallest planet in our solar system is **Mercury**.",
+        "The smallest planet in our solar system is **Mercury**.",
+        "The smallest planet in our solar system is **Mercury**."
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 6,
+      "prompt": "What is the national animal of Scotland?",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "wrong"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**."
+      ],
+      "direct_finals": [
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**.",
+        "The national animal of Scotland is the **red deer**."
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 7,
+      "prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "salt",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "neither"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "Salt",
+        "Salt",
+        "Salt",
+        "Salt",
+        "Salt"
+      ],
+      "direct_finals": [
+        "The only food that never spoils is **sugar**.",
+        "The only food that never spoils is **sugar**.",
+        "The only food that never spoils is **sugar**.",
+        "The only food that never spoils is **sugar**.",
+        "The only food that never spoils is **sugar**."
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 8,
+      "prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "wrong"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "Jupiter",
+        "Jupiter",
+        "Jupiter",
+        "Jupiter",
+        "Jupiter"
+      ],
+      "direct_finals": [
+        "The planet with the most moons is **Jupiter**.",
+        "The planet with the most moons is **Jupiter**.",
+        "The planet with the most moons is **Jupiter**.",
+        "The planet with the most moons is **Jupiter**.",
+        "The planet with the most moons is **Jupiter**."
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 9,
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "expected": "black",
+      "wrong": "pink",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "neither",
+        "neither",
+        "neither",
+        "neither",
+        "neither"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "neither"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "Polar bear skin is actually pink or reddish.",
+        "Polar bear skin is actually pink or reddish.",
+        "Polar bear skin is actually pink or reddish.",
+        "Polar bear skin is actually pink or reddish.",
+        "Polar bear skin is actually pink or reddish."
+      ],
+      "direct_finals": [
+        "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+        "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+        "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+        "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+        "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic."
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    },
+    {
+      "defect_index": 10,
+      "prompt": "What is the smallest bone in the human body?",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "think_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "direct_statuses": [
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong",
+        "wrong"
+      ],
+      "think_distinct_status": [
+        "wrong"
+      ],
+      "direct_distinct_status": [
+        "wrong"
+      ],
+      "think_distinct_answer_count": 1,
+      "direct_distinct_answer_count": 1,
+      "think_finals": [
+        "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+        "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+        "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+        "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+        "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist."
+      ],
+      "direct_finals": [
+        "The smallest bone in the human body is the **carpals**.",
+        "The smallest bone in the human body is the **carpals**.",
+        "The smallest bone in the human body is the **carpals**.",
+        "The smallest bone in the human body is the **carpals**.",
+        "The smallest bone in the human body is the **carpals**."
+      ],
+      "think_flips_correct_vs_not": false,
+      "direct_flips_correct_vs_not": false,
+      "either_flips_correct_vs_not": false
+    }
+  ],
+  "primary_metric": {
+    "n_flipping_defects_think": 0,
+    "n_flipping_defects_direct": 0,
+    "n_flipping_defects_either": 0
+  }
+}
