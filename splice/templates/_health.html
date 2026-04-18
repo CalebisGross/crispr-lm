@@ -1,0 +1,17 @@
+{% if health.ok %}
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-700 text-emerald-300 text-xs mono">
+  <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+  daemon up
+  <span class="text-emerald-500/70">·</span>
+  <span class="text-emerald-400/80">{{ health.data.llm_model }}</span>
+  <span class="text-emerald-500/70">·</span>
+  <span>{{ health.data.memory_count }} memories</span>
+</div>
+{% else %}
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-rose-900/40 border border-rose-700 text-rose-300 text-xs mono">
+  <span class="inline-block w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+  daemon down
+  <span class="text-rose-500/70">·</span>
+  <span class="text-rose-400/80">{{ health.error }}</span>
+</div>
+{% endif %}

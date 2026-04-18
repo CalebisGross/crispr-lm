@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SPLICE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+  <header class="border-b border-zinc-800 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="text-2xl tracking-tight font-semibold">SPLICE</div>
+      <div class="text-xs text-zinc-500 mono">v0.1</div>
+    </div>
+    <div
+      id="health-pill"
+      hx-get="/partial/health"
+      hx-trigger="load, every 5s"
+      hx-swap="innerHTML"
+    >
+      {% include "_health.html" %}
+    </div>
+  </header>
+
+  <main class="p-6 max-w-6xl mx-auto space-y-8">
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-lg font-medium">1 — Observe a failure</h2>
+        <div class="text-xs text-zinc-500 mono">step 1 of 4</div>
+      </div>
+      <form
+        class="space-y-3 rounded-lg bg-zinc-900/60 border border-zinc-800 p-4"
+        hx-post="/baseline"
+        hx-target="#baseline-result"
+        hx-swap="innerHTML"
+        hx-indicator="#baseline-loading"
+      >
+        <div>
+          <label class="text-[11px] mono text-zinc-500 block mb-1">PROMPT</label>
+          <textarea
+            name="prompt"
+            rows="2"
+            required
+            placeholder="How many hearts does an octopus have?"
+            class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-indigo-500 focus:outline-none px-3 py-2 text-sm"
+          ></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] mono text-zinc-500 block mb-1">EXPECTED</label>
+            <input
+              type="text"
+              name="expected"
+              placeholder="three"
+              class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-emerald-600 focus:outline-none px-3 py-2 text-sm mono"
+            />
+          </div>
+          <div>
+            <label class="text-[11px] mono text-zinc-500 block mb-1">WRONG (observed)</label>
+            <input
+              type="text"
+              name="wrong"
+              placeholder="one"
+              class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-rose-600 focus:outline-none px-3 py-2 text-sm mono"
+            />
+          </div>
+        </div>
+        <div class="flex items-center gap-3 pt-1">
+          <button
+            type="submit"
+            class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-sm font-medium"
+          >
+            Run baseline
+          </button>
+          <span id="baseline-loading" class="htmx-indicator text-[11px] mono text-indigo-300">
+            probing daemon…
+          </span>
+        </div>
+      </form>
+      <div id="baseline-result" class="mt-4"></div>
+    </section>
+
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-lg font-medium">Gate biases</h2>
+        <div class="text-xs text-zinc-500 mono">{{ daemon_url }}</div>
+      </div>
+      <div
+        id="gate-grid"
+        hx-get="/partial/gates"
+        hx-trigger="load, every 5s"
+        hx-swap="innerHTML"
+      >
+        {% include "_gates.html" %}
+      </div>
+    </section>
+
+    <section class="text-xs text-zinc-500 border-t border-zinc-900 pt-4">
+      <p>
+        SPLICE is the surgical editing interface for the mnemonic model.
+        v0.2: observe a failure via the daemon's
+        <code class="mono text-zinc-400">/complete</code>
+        endpoint, classified against user-provided expected/wrong
+        substrings. Diagnose (logit lens), edit (spokes + gate biases),
+        and verify flows ship in subsequent iterations.
+      </p>
+    </section>
+  </main>
+  <style>
+    .htmx-indicator { opacity: 0; transition: opacity 120ms; }
+    .htmx-request .htmx-indicator { opacity: 1; }
+    .htmx-request.htmx-indicator { opacity: 1; }
+  </style>
+</body>
+</html>

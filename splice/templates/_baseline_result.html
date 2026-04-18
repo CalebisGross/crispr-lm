@@ -1,0 +1,66 @@
+{% if error %}
+<div class="rounded border border-rose-800 bg-rose-950/40 text-rose-200 p-4 text-sm">
+  Baseline probe failed: <span class="mono text-rose-300">{{ error }}</span>
+</div>
+{% elif result %}
+{% set c = result.classification %}
+<div class="space-y-4">
+  <div class="flex items-center gap-3 flex-wrap">
+    {% if c.status == "fixed" %}
+      <span class="px-2 py-0.5 rounded text-xs mono bg-emerald-900/50 border border-emerald-700 text-emerald-300">{{ c.label }}</span>
+    {% elif c.status == "wrong" %}
+      <span class="px-2 py-0.5 rounded text-xs mono bg-rose-900/50 border border-rose-700 text-rose-300">{{ c.label }}</span>
+    {% elif c.status == "mixed" %}
+      <span class="px-2 py-0.5 rounded text-xs mono bg-amber-900/50 border border-amber-700 text-amber-300">{{ c.label }}</span>
+    {% else %}
+      <span class="px-2 py-0.5 rounded text-xs mono bg-zinc-800 border border-zinc-700 text-zinc-300">{{ c.label }}</span>
+    {% endif %}
+    {% if result.elapsed_ms %}
+      <span class="text-[11px] mono text-zinc-500">{{ '%d' % result.elapsed_ms }}ms</span>
+    {% endif %}
+    {% if result.tokens_used %}
+      <span class="text-[11px] mono text-zinc-500">{{ result.tokens_used }} tok</span>
+    {% endif %}
+    {% if result.mean_prob %}
+      <span class="text-[11px] mono text-zinc-500">meanP {{ '%.3f' % result.mean_prob }}</span>
+    {% endif %}
+  </div>
+
+  <div>
+    <div class="text-[11px] text-zinc-500 mono mb-1">FINAL ANSWER</div>
+    <div class="rounded bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm whitespace-pre-wrap">
+      {% if result.final %}{{ result.final }}{% else %}<span class="text-zinc-500 italic">(no final channel emitted — thinking truncated)</span>{% endif %}
+    </div>
+  </div>
+
+  {% if result.thinking %}
+  <details class="rounded bg-zinc-900/60 border border-zinc-800">
+    <summary class="px-3 py-2 cursor-pointer text-[11px] mono text-zinc-400 hover:text-zinc-200">
+      thinking trace ({{ result.thinking|length }} chars)
+    </summary>
+    <div class="px-3 py-2 text-xs text-zinc-400 whitespace-pre-wrap border-t border-zinc-800 max-h-64 overflow-auto">{{ result.thinking }}</div>
+  </details>
+  {% endif %}
+
+  {% if result.expected or result.wrong %}
+  <div class="flex gap-4 text-[11px] mono">
+    {% if result.expected %}
+    <div>
+      <span class="text-zinc-500">expected:</span>
+      <span class="{% if c.has_expected %}text-emerald-300{% else %}text-zinc-400{% endif %}">
+        {{ result.expected }} {% if c.has_expected %}✓{% else %}✗{% endif %}
+      </span>
+    </div>
+    {% endif %}
+    {% if result.wrong %}
+    <div>
+      <span class="text-zinc-500">wrong:</span>
+      <span class="{% if c.has_wrong %}text-rose-300{% else %}text-zinc-400{% endif %}">
+        {{ result.wrong }} {% if c.has_wrong %}✓{% else %}✗{% endif %}
+      </span>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
