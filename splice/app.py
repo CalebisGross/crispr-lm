@@ -237,6 +237,7 @@ async def edit(
     gate_bias: float = Form(1.0),
     seed: int = Form(42),
     thinking_mode: str = Form("on"),
+    training_recipe: str = Form("thinking_scaffold"),
 ):
     """Train corrective spokes at the user-selected layers, push them
     to the daemon, and run verify. Returns a before/after partial with
@@ -266,10 +267,20 @@ async def edit(
         import torch
         from crispr_lm.pipeline import (
             Daemon,
+            _build_training_data,
+            _build_training_data_thinking,
             step_push_spokes_f32,
             step_train,
             step_verify,
         )
+
+        # EXP-025 confirmed thinking-scaffolded training strictly dominates
+        # flat training on the EXP-011 set (8/10 thinking + 8/10 direct vs
+        # 0/10 thinking + 6/10 direct). Default to scaffolded.
+        if training_recipe == "flat":
+            td = _build_training_data(prompt, expected)
+        else:
+            td = _build_training_data_thinking(prompt, expected)
 
         ckpt_path = step_train(
             prompt,
@@ -278,6 +289,7 @@ async def edit(
             device="cuda",
             gate_bias_init=gate_bias,
             seed=seed,
+            training_data=td,
         )
         gc.collect()
         torch.cuda.empty_cache()

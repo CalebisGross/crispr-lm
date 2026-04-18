@@ -1,0 +1,105 @@
+{
+  "source": "latest.json",
+  "original": {
+    "think": 7,
+    "direct": 8,
+    "either": 9
+  },
+  "rescored": {
+    "think": 8,
+    "direct": 8,
+    "either": 9
+  },
+  "changes": [
+    {
+      "defect_index": 1,
+      "prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "think": {
+        "pre": {
+          "old": "wrong",
+          "new": "wrong",
+          "final": "One"
+        },
+        "post": {
+          "old": "wrong",
+          "new": "wrong",
+          "final": "One"
+        }
+      },
+      "direct": {
+        "pre": {
+          "old": "neither",
+          "new": "wrong",
+          "final": "1"
+        },
+        "post": {
+          "old": "neither",
+          "new": "wrong",
+          "final": "1"
+        }
+      }
+    },
+    {
+      "defect_index": 2,
+      "prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "think": {
+        "pre": {
+          "old": "neither",
+          "new": "wrong",
+          "final": "1"
+        },
+        "post": {
+          "old": "neither",
+          "new": "wrong",
+          "final": "1"
+        }
+      },
+      "direct": {
+        "pre": {
+          "old": "neither",
+          "new": "neither",
+          "final": "zero"
+        },
+        "post": {
+          "old": "correct",
+          "new": "correct",
+          "final": "three"
+        }
+      }
+    },
+    {
+      "defect_index": 3,
+      "prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "think": {
+        "pre": {
+          "old": "neither",
+          "new": "wrong",
+          "final": "1"
+        },
+        "post": {
+          "old": "neither",
+          "new": "correct",
+          "final": "3"
+        }
+      },
+      "direct": {
+        "pre": {
+          "old": "neither",
+          "new": "neither",
+          "final": "zero"
+        },
+        "post": {
+          "old": "correct",
+          "new": "correct",
+          "final": "three"
+        }
+      }
+    }
+  ]
+}
