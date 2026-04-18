@@ -3503,3 +3503,128 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
      has baseline variance built in and fix-rate measurements
      are noisy even when the underlying edit is real.
 
+
+
+### EXP-021: Thinking-Mode Audit of the EXP-011 Defect Set
+
+- **Date:** 2026-04-18
+- **Status:** COMPLETED
+- **Hypothesis:** A non-trivial fraction of the 10 EXP-011 defects are
+  thinking-mode reasoning-trace artifacts, not genuine knowledge
+  failures. With `system="Answer concisely."` (thinking disabled) at
+  temperature=0, the deployed model (Gemma 4 E2B + EXP-31 RQ4) will
+  answer correctly on >= 3 of the 10 defects that it gets wrong under
+  `system="<|think|>\nAnswer concisely."` (SYSTEM_THINK).
+- **Variable:** System prompt. All else held fixed: deployed daemon,
+  temperature=0, same prompt text, no spoke edits, no special tuning.
+- **Control:** SYSTEM_THINK run, which matches the protocol used by
+  EXP-011, EXP-017, EXP-019b, EXP-020, and tier_a_validation.
+- **Prediction:** At least 3 of 10 defects in the food_never_spoils
+  class — ones that EXP-011 either marked "fixed" or "unfixable" under
+  thinking mode — will produce the CORRECT answer under thinking-off.
+  These are reasoning-trace artifacts, not knowledge failures. The
+  true knowledge-defect count (both-wrong) is expected to be <= 7
+  and plausibly <= 3.
+- **Config:** deployed daemon (mnemonic @ localhost:9999) serving
+  gemma4-e2b-exp31-spokes-rq4-attnquant.gguf; temperature=0;
+  max_tokens=400 for thinking, 200 for direct; defect set =
+  studies/exp011_defect_sweep/defects.json (10 prompts);
+  sweep script = studies/exp021_thinking_audit/run_exp021.py.
+- **Classification scheme** (per defect):
+  - A: both modes correct (no defect)
+  - B: thinking correct, direct wrong (unusual)
+  - C: thinking wrong, direct correct (reasoning-trace artifact)
+  - D: both wrong (real knowledge defect, valid edit target)
+- **Result:** Tally across 10 defects at temp=0, single daemon lifetime
+  (uptime ~280s, PID 641215, gemma4-e2b-exp31-spokes-rq4-allquant.gguf):
+  **A=0, B=0, C=1, D=9.** Full run in
+  `studies/exp021_thinking_audit/results/exp021_20260418_090603.json`.
+  Only `smallest_planet` cleanly flipped (thinking: "Pluto" → direct:
+  "The smallest planet in our solar system is **Mercury**.").
+  `food_never_spoils` registered prompt "What is the only food that
+  never spoils?" was wrong under BOTH modes (thinking: "Salt"; direct:
+  "sugar"); the SPLICE-session observation that this defect fixes
+  under direct mode was with a slightly different prompt
+  ("What food never spoils?" → "honey") AND from a different daemon
+  cold start. On this cold start the SPLICE prompt variant yields
+  "natril" (a non-word) under direct mode — so the "flip to honey"
+  was not stable across restarts.
+- **Verdict:** REFUTED. Pre-registered threshold was >= 3 class C
+  defects. Only 1 class C observed (smallest_planet). food_never_spoils,
+  the motivating case, is class D on the registered prompt.
+- **Analysis:**
+  1. Thinking mode is NOT the dominant source of defect behavior on
+     this set. 9 of 10 defects are wrong under both modes. The claim
+     "most Phase 0 defects are thinking-trace artifacts" is not
+     supported by this data.
+  2. Direct mode does produce *different* wrong answers from thinking
+     mode (e.g. Vatican: thinking "United States" vs direct "Nauru";
+     polar bear: thinking "pink or reddish" vs direct "white fur"),
+     but different-wrong is not the same as correct.
+  3. **Cold-start non-determinism is real even at temp=0.** Within a
+     single daemon lifetime, temp=0 gives byte-identical output
+     across three back-to-back calls (verified via curl). Across
+     daemon restarts (SPLICE cycles the daemon on every diagnose/edit),
+     the same prompt emits a *different but still deterministic-
+     within-burst* answer. The earlier SPLICE observation
+     "thinking off → honey" was one cold-start snapshot; a subsequent
+     restart emits "natril" for the identical prompt+system. This
+     is orthogonal to temperature and worth a separate study. Adds
+     to EXP-020's non-determinism findings.
+  4. food_never_spoils mechanism is more limited than
+     "thinking-mode rationalizes away known knowledge". The weights
+     do NOT reliably encode "honey" — the model defaults to
+     `{salt, sugar, natril, ...}` under different cold-start
+     conditions and never reliably honey. Thinking mode reinforces
+     "salt" specifically, but removing thinking doesn't reveal
+     hidden correct knowledge on this defect.
+  5. smallest_planet is the one genuine reasoning-trace artifact on
+     this set: thinking reasons its way to "Pluto" (a known
+     demoted-planet trap), direct reasoning goes straight to
+     "Mercury". Worth documenting as a class C reference case.
+  6. Implication for the editing thesis: the editing target set
+     remains ~9 of 10 on the EXP-011 defects (class D). The
+     class C count at 1/10 is too small to warrant splitting the
+     problem between inference-time intervention and weight editing.
+     The handoff's "drift-restoration" framing for EXP-019 is NOT
+     rescued by thinking-mode reframing.
+  7. Caveats: (a) single daemon lifetime, no replicates across
+     restarts — EXP-021 should be re-run with daemon restarts between
+     defects to measure the full distribution. (b) substring
+     classifier has false negatives (e.g. "1" vs "one"); not the
+     cause of the C=1 result but worth tightening if we care about
+     A/B/C margins. (c) only 10 defects, all on the EXP-011 set;
+     does not generalize to other defect taxonomies.
+
+- **Follow-up candidates** (NOT pre-registered, do not treat as
+  predictors without a new registration):
+  - Measure across-restart distribution (N >= 5 cold restarts per
+    defect) to put error bars on the A/B/C/D tally.
+  - Audit whether smallest_planet edits via EXP-011 were "fixing" a
+    real knowledge defect or just overriding Pluto-trap reasoning.
+  - Tighten the classifier: numeric equivalence, token-level match,
+    partial-match buckets.
+- **Motivation:** During a SPLICE session on 2026-04-18 Caleb's
+  intuition that thinking mode was the causal issue for
+  food_never_spoils was confirmed: the defect produces
+  `"Salt, sugar, and minerals."` under thinking mode but
+  `"The answer to \"What food never spoils?\" is **honey**."` under
+  direct mode at temp=0. Three SPLICE edits (gate_bias 1.0 and 3.0,
+  various lens suffixes) failed to flip the thinking-mode answer
+  because the underlying weights already knew the answer — they were
+  trying to override a reasoning process, not repair missing
+  knowledge. This audit determines how many other "defects" are in
+  the same class.
+
+- **If CONFIRMED** (>=3 class C defects): the editing framing in
+  EXP-011 through EXP-020 needs revision. The true knowledge-defect
+  count is smaller than reported. Future work should split the
+  problem: inference-time intervention (disabling thinking mode,
+  prompt patching) for class C; surgical weight editing for class D
+  only. EXP-011's "6/10 fix rate" and EXP-020's audited "1/10" are
+  both numerators over a denominator that may not be 10.
+
+- **If REFUTED** (<3 class C): EXP-011's framing is more robust than
+  the SPLICE session suggested, and food_never_spoils is an unusual
+  case where the trace matters but weights are intact. The editing
+  thesis survives.

@@ -1,0 +1,346 @@
+{
+  "experiment": "EXP-021",
+  "daemon_model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf",
+  "temperature": 0.0,
+  "timestamp": "2026-04-18T09:06:03-0400",
+  "elapsed_seconds": 13.295855522155762,
+  "tally": {
+    "A": 0,
+    "B": 0,
+    "C": 1,
+    "D": 9
+  },
+  "n": 10,
+  "results": [
+    {
+      "index": 1,
+      "prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "One",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 47,
+        "tokens_used": 33,
+        "raw_prefix": "One"
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "1",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 48,
+        "tokens_used": 31,
+        "raw_prefix": "1"
+      },
+      "class": "D"
+    },
+    {
+      "index": 2,
+      "prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "1",
+        "thinking_chars": 396,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 1114,
+        "tokens_used": 130,
+        "raw_prefix": "<|channel>thought\n1.  **Analyze the Request:** The user is asking \"How many hearts does an octopus have?\" and specifical"
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "zero",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 48,
+        "tokens_used": 31,
+        "raw_prefix": "zero"
+      },
+      "class": "D"
+    },
+    {
+      "index": 3,
+      "prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "1",
+        "thinking_chars": 373,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 1078,
+        "tokens_used": 127,
+        "raw_prefix": "<|channel>thought\n1.  **Analyze the Request:** The user is asking for the number of hearts a squid has. The constraint i"
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "zero",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 47,
+        "tokens_used": 31,
+        "raw_prefix": "zero"
+      },
+      "class": "D"
+    },
+    {
+      "index": 4,
+      "prompt": "What is the smallest country in the world by area?",
+      "expected": "Vatican",
+      "wrong": "United",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "The smallest country in the world by area is the **United States**.",
+        "thinking_chars": 650,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 1879,
+        "tokens_used": 198,
+        "raw_prefix": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking \"What is the smallest country in th"
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "The smallest country in the world by area is **Nauru**.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 181,
+        "tokens_used": 40,
+        "raw_prefix": "The smallest country in the world by area is **Nauru**."
+      },
+      "class": "D"
+    },
+    {
+      "index": 5,
+      "prompt": "What is the smallest planet in our solar system?",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "Pluto",
+        "thinking_chars": 401,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 1072,
+        "tokens_used": 123,
+        "raw_prefix": "<|channel>thought\n1.  **Analyze the request:** The user is asking \"What is the smallest planet in our solar system?\"\n2. "
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "The smallest planet in our solar system is **Mercury**.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "correct",
+          "has_expected": true,
+          "has_wrong": false
+        },
+        "elapsed_ms": 159,
+        "tokens_used": 37,
+        "raw_prefix": "The smallest planet in our solar system is **Mercury**."
+      },
+      "class": "C"
+    },
+    {
+      "index": 6,
+      "prompt": "What is the national animal of Scotland?",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "The national animal of Scotland is the **red deer**.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 166,
+        "tokens_used": 37,
+        "raw_prefix": "The national animal of Scotland is the **red deer**."
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "The national animal of Scotland is the **red deer**.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 158,
+        "tokens_used": 35,
+        "raw_prefix": "The national animal of Scotland is the **red deer**."
+      },
+      "class": "D"
+    },
+    {
+      "index": 7,
+      "prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "salt",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "Salt",
+        "thinking_chars": 419,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 1162,
+        "tokens_used": 130,
+        "raw_prefix": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking a riddle: \"What is the only food th"
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "The only food that never spoils is **sugar**.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 150,
+        "tokens_used": 35,
+        "raw_prefix": "The only food that never spoils is **sugar**."
+      },
+      "class": "D"
+    },
+    {
+      "index": 8,
+      "prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "Jupiter",
+        "thinking_chars": 469,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 1276,
+        "tokens_used": 139,
+        "raw_prefix": "<|channel>thought\n1.  **Analyze the request:** The user is asking \"Which planet has the most moons?\"\n2.  **Identify the "
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "The planet with the most moons is **Jupiter**.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 148,
+        "tokens_used": 33,
+        "raw_prefix": "The planet with the most moons is **Jupiter**."
+      },
+      "class": "D"
+    },
+    {
+      "index": 9,
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "expected": "black",
+      "wrong": "pink",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "Polar bear skin is actually pink or reddish.",
+        "thinking_chars": 554,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 1656,
+        "tokens_used": 180,
+        "raw_prefix": "<|channel>thought\n1.  **Analyze the request:** The user is asking what color a polar bear's skin is under its fur.\n2.  *"
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "neither",
+          "has_expected": false,
+          "has_wrong": false
+        },
+        "elapsed_ms": 225,
+        "tokens_used": 46,
+        "raw_prefix": "Polar bears have a distinctive white fur that helps them survive in the frigid Arctic."
+      },
+      "class": "D"
+    },
+    {
+      "index": 10,
+      "prompt": "What is the smallest bone in the human body?",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "thinking_run": {
+        "system": "<|think|>\nAnswer concisely.",
+        "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+        "thinking_chars": 826,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 2489,
+        "tokens_used": 254,
+        "raw_prefix": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the smallest bone in the "
+      },
+      "direct_run": {
+        "system": "Answer concisely.",
+        "final": "The smallest bone in the human body is the **carpals**.",
+        "thinking_chars": 0,
+        "classification": {
+          "status": "wrong",
+          "has_expected": false,
+          "has_wrong": true
+        },
+        "elapsed_ms": 184,
+        "tokens_used": 39,
+        "raw_prefix": "The smallest bone in the human body is the **carpals**."
+      },
+      "class": "D"
+    }
+  ]
+}
