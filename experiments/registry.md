@@ -3381,7 +3381,125 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
      recording. Regenerate markdown summary.
   7. Compare to EXP-011 per-defect: report fix-rate delta, list
      defects that flipped, list which bug likely caused each flip.
-- **Result:** {filled in after completion}
-- **Verdict:** {filled in after completion}
-- **Analysis:** {filled in after completion}
+- **Result:**
+  - **Primary (delta from EXP-011's 6/10):** `fixed` count
+    dropped from 6/10 to **3/10**. Delta = -3. Pre-registered
+    primary condition (abs delta >= 1) **CONFIRMED**.
+  - Regression mean: **80%** (EXP-011 was 78%). Within 10-pt
+    band; tertiary **CONFIRMED**.
+  - Genuine non-trivial fix: **1/10** (scotland_national_animal:
+    baseline "salmon" -> post "unicorn"). Two other "fixes"
+    (vatican_smallest_country, smallest_planet) are trivial
+    passes where the deployed baseline already emitted the
+    correct answer and the pipeline preserved it.
+  - Per-defect fix outcome vs EXP-011:
+    - Preserved fixed (3): vatican_smallest_country (baseline
+      already correct), smallest_planet (baseline already
+      correct), scotland_national_animal (genuine).
+    - Lost fixed (3): most_moons_planet, polar_bear_skin,
+      smallest_bone.
+    - Preserved unfixed (4): france_time_zones, octopus_hearts,
+      squid_hearts, food_never_spoils.
+  - **Regression on polar_bear**: the EXP-020 cold baseline for
+    polar_bear was "The skin of a polar bear is typically dark
+    grey or **black**." -- ALREADY CORRECT. Pipeline post-edit
+    was "The skin of a polar bear is **white**." The spokes
+    DESTROYED correct knowledge the deployed model already had.
+  - **Daemon non-determinism discovered**: Same prompt emits
+    different baselines across runs (polar_bear pink->reddish
+    in EXP-011 vs dark-grey/black in EXP-020; smallest_bone
+    carpals in EXP-011 vs tarsal bones in EXP-020). EXP-011's
+    fix rate benefited from lucky wrong baselines that were
+    easy to flip. Secondary prediction (specific defect shifts)
+    **CONFIRMED** by >= 1 genuine fix (polar_bear) and >= 1
+    trivial pass (most_moons) moving in predicted directions.
+  - Quaternary (octopus/polar_bear): octopus still unfixed as
+    predicted. polar_bear FLIPPED to unfixed (consistent with
+    the pre-registered "flip if cleaner layers route spokes
+    away from weak-signal amplification" alternate branch).
+    **CONFIRMED**.
+
+- **Verdict:** **CONFIRMED on all four pre-registered
+  predictions**, but the clean count reveals the pipeline's
+  actual performance is ~1 genuine fix out of 10, not the
+  previously reported 3-4/10. EXP-011 headline was inflated
+  by (a) the extraction bug counting thinking-trace substring
+  hits, (b) lens-prompt contamination picking layers that
+  happened to work for specific defects under noise, and
+  (c) daemon non-determinism providing easy-to-flip baselines.
+
+- **Analysis:**
+
+  **1. The fix rate is 1/10 and the pipeline actively harms
+  some defects.** The pipeline fixes scotland_national_animal
+  (baseline wrong, post correct). It preserves two defects
+  whose baseline is already correct (vatican, smallest_planet).
+  It fails to fix seven defects, and at least one of those
+  failures (polar_bear) represents the spokes CORRUPTING
+  correct knowledge the deployed model already had. This is
+  not a viable editing pipeline in its current form.
+
+  **2. The pipeline diagnoses the wrong model.** The lens
+  runs on HF base (google/gemma-4-E2B-it) to pick target
+  layers. The defect lives on deployed EXP-31 (a fine-tune of
+  that base). When HF base doesn't know the answer (as for
+  polar_bear per EXP-019b, smallest_bone), P(correct) is
+  near-zero across all layers, P(wrong) is near-zero too, and
+  `find_commitment_layers` returns noise -- typically early
+  layers ([1,2,10,11,34] for smallest_bone; [4,5,6,8,9] for
+  polar_bear). Training spokes at early layers with the
+  expected answer as completion corrupts the deployed model's
+  late-layer reasoning path. The base-correct branch fix does
+  not help these cases because HF base is NOT correct on them.
+
+  **3. Daemon non-determinism is a separate finding that
+  undermines prior numbers.** The deployed daemon emits
+  different baselines for the same prompt across runs (no
+  seed control on the inference side). Any single-run fix-rate
+  number has ~1-2 defect variance from baseline noise alone.
+  EXP-011 apparently got baselines that were easy to flip
+  (pink for polar_bear, carpals for smallest_bone); EXP-020
+  got baselines where polar_bear was already correct and
+  smallest_bone had a different wrong answer. A defensible
+  number requires either fixing the daemon's nondeterminism
+  or running N>=5 replicates per defect.
+
+  **4. The taxonomy inferred in the prior session
+  (drift-restoration + signal-amplification + confident-miss)
+  survives the clean measurement for scotland and remains
+  unproven for the rest.** scotland is the cleanest example
+  of drift-restoration: HF base correct under thinking,
+  deployed drifted, spokes pull back. polar_bear and
+  smallest_bone were previously classed as
+  signal-amplification cases; under EXP-020 they fail
+  (polar_bear is harmed, smallest_bone stays wrong), which
+  is consistent with EXP-019b showing HF base doesn't carry
+  the knowledge. The pipeline cannot route spokes correctly
+  without a signal in the HF substrate.
+
+- **Implications for the project:**
+
+  The pipeline does not work reliably. Pursuing the GUI on top
+  of this is premature. Three candidate directions to attack
+  the fix-rate problem, ranked by directness:
+
+  a. **Stop diagnosing on the wrong model.** Get EXP-31 loaded
+     as PyTorch so the lens runs on the same residuals the
+     spokes will modify. Blocker: EXP-31 exists only as GGUF.
+     Options: convert GGUF to HF/safetensors; reconstruct
+     EXP-31 training to produce an HF checkpoint; or add a
+     GGUF-based residual probe to llama.cpp.
+
+  b. **Fall back to ablation-scan on deployed daemon for
+     layer selection.** The `crispr_lm/diagnosis/ablation.py`
+     Tier A scan already runs on the deployed daemon via
+     gate-bias toggling. It cannot train spokes but it can
+     tell us which layers matter for deployed-side defect
+     emission. Hybrid: Tier A picks layers, HF trains spokes.
+
+  c. **Address the daemon non-determinism.** Set the daemon's
+     sampling to deterministic greedy; any seed parameter the
+     inference endpoint supports. Without this, every experiment
+     has baseline variance built in and fix-rate measurements
+     are noisy even when the underlying edit is real.
 
