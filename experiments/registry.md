@@ -3883,3 +3883,168 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - A candidate EXP-027 would test approach (b) cheaply: merge the 7 F32 checkpoints into a single additive tensor per shared layer, push once, verify all 7 defects.
 
 - **Non-pre-registered observation:** push times were non-uniform — steps 1, 4, 5, 6, 7 took ~0.2s each, but step 2 took 75s and step 3 took 34s. This is the `SetSpokeTensorF32` endpoint doing something different on its first large-layer push in a lifetime (possibly CUDA memory allocator warm-up or llama.cpp quantization initialization). Not a blocker for the experiment; worth noting for SPLICE UX (the 15-25s per-click problem from the handoff may have a repeatable-warm-up component).
+
+### EXP-027: Spoke-Weight Merging for Composition
+
+- **Date:** 2026-04-18
+- **Status:** COMPLETED
+- **Hypothesis:** Merging the EXP-025 F32 spoke weights across defects at shared layers (element-wise sum or mean of `w_up_fused`, `w_down_fused`, `norm`) will recover strictly more fixes than the last-in-wins cumulative push from EXP-026 (3/7 PARTIAL). We predict sum-merge beats mean-merge because sum preserves per-defect signal magnitude (mean divides it down by k, potentially below the gate threshold), but both merges risk destructive interference because the spoke forward is nonlinear (`up @ SiLU(down @ norm(h))`) so summing raw weights does NOT equal summing outputs — cross terms `w_up_i @ SiLU(w_down_j @ h)` for `i != j` will appear. The experiment measures whether the empirical fix-rate under merged weights exceeds cumulative overwriting.
+- **Variable:** Merge strategy: `sum` vs `mean` vs (control) `no_push` — a restart-only ramp-only baseline identical to EXP-026 step 0.
+- **Control:** EXP-026 final state (cumulative overwrite): 3/7 fixed, regression 2/4.
+- **Defects:** Same 7 EXP-025 thinking-mode fixes as EXP-026 — registered indices 4, 5, 6, 7, 8, 9, 10. Checkpoints reused from `studies/exp025_thinking_scaffold/results/ckpt_defect_NN.pt`.
+- **Merge mechanics:**
+  - Union of trained layers across the 7 checkpoints: L = {26, 27, 28, 29, 30, 31, 32, 33, 34} (9 layers).
+  - For each layer `L_i`, collect the set `S_i` of checkpoints that trained it.
+  - `sum` merge: pushed tensor = `sum_{c in S_i} c.tensor` for each of (w_up_fused, w_down_fused, norm).
+  - `mean` merge: pushed tensor = `sum / |S_i|` for each tensor.
+  - If `|S_i| == 1`, both strategies reduce to identity (the single checkpoint's tensor).
+  - Gate bias 1.0 on every layer in union; all other layers keep EXP-31 ramp profile (`clear_existing=False`).
+- **Prediction bands (for sum-merge; mean-merge reported separately):**
+  - **GRACEFUL_STRONG:** >= 6 of 7 defects fixed AND min regression >= 3/4.
+  - **GRACEFUL:** >= 5 of 7 fixed AND min regression >= 3/4.
+  - **PARTIAL_IMPROVEMENT:** 4 of 7 fixed (strictly better than EXP-026's 3/7) regardless of regression.
+  - **MATCH:** exactly 3 of 7 fixed — merging does no better than overwriting.
+  - **REFUTED:** <= 2 of 7 fixed OR regression drops to < 2/4 — merging is worse than overwriting.
+- **Config:** Deployed daemon (gemma4-e2b-exp31-spokes-rq4-allquant.gguf), temp=0, thinking-mode verify (SYSTEM_THINK), numeric-equivalent classifier. Daemon restart once per arm (so sum and mean are each measured from a clean state). Same 4-prompt regression set as EXP-026.
+- **Metrics:**
+  - Per arm: fix-vector (7 bits, one per defect), regression_ok (0-4), trained_layers_union, per-layer `|S_i|`, push_seconds, pre-push baseline fix-vector (should be 0/7).
+  - Cross-arm comparison table vs EXP-026 final step.
+- **Motivation:** EXP-026 showed cumulative pushes collapse to 3/7 due to last-in-wins at shared layers. The handoff flagged approach (b) — weight merging — as the cheapest next experiment. Result dictates whether the next hard problem is routing (EXP-029 candidate) or whether simple arithmetic composition gets us to a product-grade multi-defect editor.
+- **If GRACEFUL or better:** simple arithmetic merge unlocks composition for free; SPLICE gains a "merge checkpoints and push once" deploy mode. Multi-defect story is viable on the current spoke architecture.
+- **If PARTIAL_IMPROVEMENT or MATCH:** weight merging helps marginally but the nonlinear-forward cross-terms dominate. Next hop is concat-by-spoke-slot (block-diagonal composition exploiting `n_spokes=4`) as EXP-028, or input-conditional routing as EXP-029.
+- **If REFUTED:** element-wise weight arithmetic is fundamentally incompatible with the spoke MLP forward. Composition requires either disjoint-slot packing or learned routing.
+
+- **Result:** Full run in `studies/exp027_spoke_merge/results/exp027_20260418_131740.json`. Per-arm final state (post-push thinking-mode verify, numeric-equivalent classifier):
+
+  ```text
+         d04 d05 d06 d07 d08 d09 d10   fixed   reg
+  no_push -   -   -   -   -   -   -    0/7    3/4
+  sum     -   -   -   -   -   -   -    0/7    0/4
+  mean    -   C   -   -   -   C   -    2/7    4/4
+  ```
+
+  Per-layer contributor counts (union [26, 27, 28, 29, 30, 31, 32, 33, 34]): L26=1, L27=2, L28=4, L29=4, L30=5, L31=4, L32=6, L33=5, L34=5. Layer 32 accumulates contributions from 6 of 7 defects; only L26 is defect-unique. Push latency was ~0.36s for both sum and mean (27 F32 tensors).
+
+  **Sum arm is catastrophic.** All 7 defect prompts AND all 4 regression prompts emit degenerate "answer answer answer..." repetitions. Summed weights (up to 6-way) saturate the residual stream and destroy every generation.
+
+  **Mean arm is merely bad.** 2/7 fixed (Mercury, polar_bear) — strictly worse than EXP-026's 3/7 cumulative overwrite. Regression holds at 4/4 because the 1/k scaling keeps magnitudes near single-adapter range, but 5 of 7 defects fail: Vatican → "Monaco", Scotland → "salmon", food → "Time", most_moons → "Jupiter" (baseline wrong unchanged), stapes → "carp". The Mercury and polar_bear survivors are the same two that flipped early-and-cleanly in EXP-025; their signal is strong enough to ride through the averaging.
+
+  **no_push control** (ramp-only, no defect spokes) confirms the pre-push expectations: 0/7 on defects, 3/4 on regression. Regression dropping to 3/4 from cold-start is the same behavior as EXP-026 step 0 (Australia → Sydney bias emerges in a freshly loaded daemon before any edits).
+
+- **Verdict:** REFUTED (sum arm: 0/7 fixed with 0/4 regression hits both REFUTED conditions). Mean arm also fails to improve on EXP-026 (2/7 vs 3/7).
+
+- **Analysis:**
+  1. **The nonlinear cross-terms dominate.** For k adapters sharing a layer, summing `w_up` and `w_down` raw weights produces a forward pass `sum(w_up_i) @ SiLU(sum(w_down_j @ h))` where the i≠j cross pairs are pure noise relative to the trained signals. With k=6 at L32 there are 30 cross-terms and 6 self-terms; the self-signal is drowned. This explains the sum-arm collapse to degenerate "answer answer" — the residual is pushed into a pathological attractor.
+  2. **Mean doesn't save the day.** Dividing by k keeps magnitudes safe but the cross-term problem is structural, not scale-dependent. Mean still corrupts the forward — the two survivors are rescue cases where a single defect's direction is strong enough to win the summed projection even after averaging.
+  3. **Element-wise arithmetic is the wrong abstraction.** Spoke adapters are not LoRA-style additive residuals whose `w_up @ w_down` product is a low-rank delta to a base matrix. They're a self-contained two-layer MLP block whose output is added to the residual; the MLP itself cannot be composed by weight arithmetic.
+  4. **The architecture provides a natural composition slot: `n_spokes=4`.** The fused adapter is a block-concat of 4 rank-64 spokes that the forward explicitly averages via `spoke_mean = up / n_spokes`. If adapter A occupies spokes 0-1 (rows/cols 0-127) and adapter B occupies spokes 2-3 (128-255), the forward exactly computes `(out_A + out_B) / 4` with no cross-terms because the block-diagonal structure zeros the off-diagonal paths. This is the next experiment.
+
+- **Implications:**
+  - EXP-027 rules out the cheapest composition strategy (element-wise merge). Kills approach (b) from the EXP-026 analysis.
+  - Next hop is EXP-028: **concat-by-spoke-slot (block-diagonal) composition** exploiting `n_spokes=4`. Natural cap at 4 defects per shared layer. Beyond that we need rank-truncation (SVD each adapter to rank `256/k` per spoke slot) or input-conditional routing (EXP-029).
+  - The handoff's three candidate strategies reduce to two viable ones: block-diagonal packing (EXP-028) and MoE-style gating (EXP-029). SPLICE's composition problem is harder than simple arithmetic.
+  - SPLICE's honest product pitch (from EXP-026 handoff) stands: single-defect editing with daemon restart between edits. Multi-defect composition remains the next research problem, but now with one candidate killed.
+
+### EXP-028: Block-Diagonal Spoke Composition via Spoke-Slot Packing
+
+- **Date:** 2026-04-18
+- **Status:** COMPLETED
+- **Hypothesis:** Packing multiple EXP-025 spoke checkpoints into disjoint index ranges of the fused spoke adapter (block-diagonal in the `fused_rank=256` dimension) composes adapters with exactly zero cross-term interference, because the spoke forward `up @ SiLU(down @ norm(h))` factors into independent per-block contributions when `w_down`'s rows and `w_up`'s columns are block-partitioned with zeros off-diagonal. Since the architecture already averages across `n_spokes=4` via `spoke_mean = up / 4`, the natural capacity is 4 adapters at full rank-64 per shared layer; above that, per-adapter rank is truncated (via `||w_up[:, j]|| * ||w_down[j, :]||` importance ranking over the 256 fused slots). We expect pairwise packing (k=2, rank-128 per adapter) to compose cleanly, and full 7-way packing (variable k per layer; max k=6 at L32; rank ~42 per adapter at the worst-overlap layer) to be strictly better than EXP-026/027 but possibly degraded by truncation.
+- **Variable:** Packing strategy:
+  - `pairwise`: pack only 2 defects (indices 5 = Mercury and 10 = stapes — both touch L30-L34, the worst-overlap layers in EXP-026). Rank-128 per adapter on all shared layers.
+  - `full_7way`: pack all 7 EXP-025 fixed defects. At each layer `L`, rank-per-adapter = `256 // k_L` where `k_L` is the contributor count. Leftover slots are zero-padded.
+  - (control) `no_push`: restart-only baseline.
+- **Control:** EXP-026 final step (3/7 cumulative overwrite, 2/4 regression) and EXP-027 arms (sum=0/7 catastrophic, mean=2/7 at 4/4 regression).
+- **Merge mechanics:**
+  1. For each contributor adapter `i` at layer `L`, compute per-slot importance `imp_i[j] = ||w_up_i[:, j]|| * ||w_down_i[j, :]||` for `j` in 0..255.
+  2. Select top-`r` slot indices by importance, where `r = target_rank // k_L`.
+  3. Extract `w_down_i_trunc = w_down_i[top_idx, :]` (shape `[r, d_model]`) and `w_up_i_trunc = w_up_i[:, top_idx]` (shape `[d_model, r]`).
+  4. Fold each adapter's `norm_weight_i` into its truncated `w_down`: `w_down_i_trunc *= norm_weight_i[None, :]`. This removes the norm-weight ambiguity (each adapter trained with its own norm_weight, but the deployed slot holds one `norm_weight`).
+  5. Block-pack: set `merged_w_down[i*r : (i+1)*r, :] = w_down_i_trunc` and `merged_w_up[:, i*r : (i+1)*r] = w_up_i_trunc`. Zero elsewhere.
+  6. Set `merged_norm = ones(d_model)` because norms have been folded.
+  7. Push merged tensors at every layer in the union; gate bias = 1.0; `clear_existing=False` to preserve EXP-31 ramp.
+- **Prediction bands (evaluated per arm; primary verdict from `pairwise`):**
+  - **GRACEFUL_STRONG:** pairwise 2/2 fixed (Mercury + stapes), regression >= 3/4 — clean demonstration of the block-diagonal principle.
+  - **GRACEFUL:** pairwise 2/2 fixed at any regression, OR full_7way >= 5/7 fixed at regression >= 3/4.
+  - **PARTIAL_IMPROVEMENT:** pairwise 1/2, OR full_7way 4/7, OR full_7way >= 4/7 with regression degradation.
+  - **MATCH:** pairwise 0/2, OR full_7way 3/7 — block-diagonal does no better than overwriting.
+  - **REFUTED:** pairwise 0/2 with regression < 2/4, OR full_7way <= 2/7 — block-diagonal also fails the way arithmetic merging did.
+- **Config:** Same as EXP-026/027 — deployed daemon (`gemma4-e2b-exp31-spokes-rq4-allquant.gguf`), temp=0, thinking-mode verify (`SYSTEM_THINK`), numeric-equivalent classifier. Checkpoints from `studies/exp025_thinking_scaffold/results/ckpt_defect_NN.pt`. Daemon restart once per arm.
+- **Metrics:**
+  - Per arm: fix-vector (bits for each packed defect), regression_ok, trained_layers_union, per-layer `k_L` and `r_L = 256 // k_L`, push_seconds, pre-push baselines.
+  - Slot utilization: total slots allocated vs 256 available per layer (quantifies truncation loss).
+  - Comparison table vs EXP-026 final step and EXP-027 arms.
+- **Motivation:** EXP-027 refuted element-wise weight merging due to nonlinear cross-terms. The spoke forward's `n_spokes=4` structure provides a natural composition abstraction: treat each rank-64 slot as an independent replicate and allocate distinct slots to distinct defects. This experiment tests whether that architectural affordance delivers clean composition.
+- **If GRACEFUL or better on pairwise:** SPLICE can compose up to 4 defects per shared layer at full rank, with rank-truncated packing extending further. Ship a "compose N defects" deploy mode. Multi-defect editing is a product feature, not a research problem.
+- **If pairwise GRACEFUL but 7-way PARTIAL:** composition works but truncation to rank ~42 at worst-overlap layers costs enough capacity to miss fixes. Next step is either (a) retrain adapters natively at rank-`256/max_k` from scratch, or (b) accept the 4-adapter cap and use MoE-style routing (EXP-029) for larger libraries.
+- **If pairwise REFUTED or MATCH:** the block-diagonal principle itself is broken — possibly because the fused-slot importance ranking loses essential structure, or because zeroed off-block slots still disturb the forward through the shared norm/rsqrt. Composition requires learned routing (EXP-029).
+
+- **Result:** Full run in `studies/exp028_block_diagonal/results/exp028_20260418_132749.json`. Three arms, same daemon, thinking-mode verify, temp=0, numeric-equivalent classifier:
+
+  ```text
+                   probed   fixed   regression
+  no_push          7        0/7     3/4
+  pairwise (5,10)  2        2/2     4/4    <-- GRACEFUL_STRONG
+  full_7way        7        4/7     4/4    <-- PARTIAL_IMPROVEMENT vs EXP-026 3/7
+  ```
+
+  Per-arm per-defect outcome:
+
+  ```text
+         d04   d05   d06   d07   d08   d09   d10
+  pair   .     C     .     .     .     .     C
+  7way   -     C     C     -     -     C     C
+  ```
+
+  Per-layer k / r_per allocations for full_7way (d_model=1536, fused=256):
+
+  ```text
+  L26  k=1  r=256  slots 256/256       (defect 4 only)
+  L27  k=2  r=128  slots 256/256       (defects 4, 9)
+  L28  k=4  r=64   slots 256/256       (4, 6, 8, 9)
+  L29  k=4  r=64   slots 256/256       (4, 5, 6, 8)
+  L30  k=5  r=51   slots 255/256  pad 1  (5, 6, 7, 8, 10)
+  L31  k=4  r=64   slots 256/256       (5, 6, 7, 10)
+  L32  k=6  r=42   slots 252/256  pad 4  (5, 6, 7, 8, 9, 10)
+  L33  k=5  r=51   slots 255/256  pad 1  (4, 5, 7, 9, 10)
+  L34  k=5  r=51   slots 255/256  pad 1  (5, 7, 8, 9, 10)
+  ```
+
+  Push latency ~0.27s (pairwise) / 0.40s (7-way) — negligible vs first-time warm-up costs seen in EXP-026.
+
+  **Cross-experiment comparison** on the same 7-defect set, same daemon, same prompts:
+
+  ```text
+  EXP-026 cumulative overwrite:     3/7    reg 2/4
+  EXP-027 sum  (element-wise):      0/7    reg 0/4   catastrophic
+  EXP-027 mean (element-wise):      2/7    reg 4/4
+  EXP-028 full_7way block-diagonal: 4/7    reg 4/4   <-- strictly best on both axes
+  EXP-028 pairwise block-diagonal:  2/2    reg 4/4   <-- clean at natural capacity
+  ```
+
+- **Verdict:** GRACEFUL_STRONG (pairwise 2/2 at regression 4/4 satisfies the strong-band condition). Block-diagonal composition works as predicted at the `n_spokes=4` natural capacity, and degrades gracefully above it.
+
+- **Analysis:**
+  1. **Pairwise composition is clean.** Mercury and stapes both fix at their full trained strength with no interference, despite sharing L30-L34. The block-diagonal factorization mathematically isolates each adapter's pathway (zero cross-terms by construction), and the fused-slot importance ranking preserves each adapter's essential capacity (rank-128 of the original rank-256 is apparently enough for both defects).
+  2. **Full 7-way achieves 4/7 — strictly better than every prior strategy.** Survivors: d5 Mercury, d6 Scotland/unicorn, d9 polar_bear, d10 stapes. Losers: d4 Vatican (answered "Monaco" — nearest neighbor; truncation removed the Vatican-specific direction), d7 food/honey (answered "Sugar" — partial direction preserved but not the correct attractor), d8 most_moons (still says "Jupiter" — no correction at all). Regression stays at 4/4 across the board, which already beats EXP-026 (2/4) and EXP-027-sum (0/4).
+  3. **Worst-overlap layer cost is real.** d4 (Vatican) trains layers [26, 27, 28, 29, 33]; it's a single contributor at L26 (full rank-256) but shares up to 4-way and 5-way overlap at L27-29/33. Its truncation budget is 64/128/51 slots at those layers — enough to miss the specific Vatican direction and emit the prior-trained nearest neighbor (Monaco). Similar for d7 and d8, which touch the max-overlap layers L32 (rank-42).
+  4. **Survivors share a pattern.** The 4 fixed defects in 7-way are precisely those whose answer-token prior was already in the model's top-k candidates (Mercury for "smallest planet", unicorn for "Scotland's national animal", black for "polar bear skin", stapes for "smallest bone"). The spoke needs only to re-rank between close candidates. Losers (Vatican, honey, Saturn) require suppressing a strong wrong attractor and promoting a lower-probability correct token — this needs more adapter capacity than truncation provides.
+  5. **The architecture's `n_spokes=4` is a meaningful upper bound.** Composition at k=2 (rank-128 per adapter) is essentially lossless; at k=4 (rank-64, native spoke rank) should also be lossless; at k>4 the truncation starts to bite. This suggests a natural product design: SPLICE supports up to 4 concurrent edits per shared layer at full quality, and beyond that either retrain the spokes at lower native rank or fall back to routing.
+  6. **Regression survived all arms.** Even full 7-way with 6-way L32 overlap kept Canberra, 212, Jupiter, 1945. The block-diagonal structure genuinely prevents the "starge" gibberish mode seen in EXP-026.
+
+- **Implications for SPLICE:**
+  - **Multi-defect editing on a single deployed model is viable.** The product-honest pitch changes from "one defect at a time with restart" to "compose up to ~4 edits per layer cleanly, more with graceful degradation."
+  - Ship a new SPLICE deploy mode: load N checkpoints, build block-diagonal fused adapters per layer, push once. No restart needed between additions — just rebuild the merged fused slot each time a defect is added.
+  - When a new defect would push a layer's k above 4, SPLICE has several options: (a) accept rank-truncated capacity (this experiment's approach), (b) auto-retrain the N+1 defects at native rank `256/(N+1)`, (c) shunt the new defect to a fresh spoke set on disjoint layers (requires EXP-028 analogue for layer-selection).
+  - Rank-aware training would likely close the gap between pairwise's 2/2 and full-7way's 4/7. EXP-029 candidate: retrain the 7 defects with `spoke_rank=42` natively (one slot per defect at worst layer) and measure if block-pack hits 7/7.
+
+- **Follow-up candidates:**
+  - **EXP-029a:** native rank-42 training for the 3 full-7way losers (d4 Vatican, d7 food, d8 most_moons), then re-pack. Tests whether truncation-of-rank-64-training is the bottleneck or whether there's a structural limit.
+  - **EXP-029b:** input-conditional gating (MoE routing) as a k-independent alternative.
+  - **EXP-030 candidate:** SPLICE UI surface for block-diagonal composition — a "packed edits" view listing current defects, their layer footprints, per-layer k, and slot utilization.
+
+- **Non-pre-registered observations:**
+  - Push latency is ~0.4s for 9-layer packs vs EXP-026's unpredictable 75s/34s first-push spikes. Single fused push per layer is more efficient than successive individual pushes — presumably the CUDA warm-up amortizes cleanly.
+  - The "Monaco" fallback on Vatican is interesting telemetry: the model's world-knowledge prior for "smallest country by area" has Monaco as a strong secondary. When the Vatican-trained direction is rank-truncated, Monaco emerges naturally. The failure mode is plausible drift, not gibberish.
+  - d8 (most_moons) failed under both arms (pairwise not tested, 7-way failed). This matches EXP-025 where d8 was 1/10 of the thinking-mode fixes that required maximal trained-layer coverage; truncation especially hurts defects whose training signal was already near the gate threshold.
+

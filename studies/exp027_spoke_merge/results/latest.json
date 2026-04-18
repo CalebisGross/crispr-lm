@@ -1,0 +1,512 @@
+{
+  "experiment": "EXP-027",
+  "timestamp": "2026-04-18T13:17:40-0400",
+  "selected_defects": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "n_defects": 7,
+  "arms": [
+    {
+      "arm": "no_push",
+      "pre_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "The smallest country in the world by area is the **United States**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **red deer**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 7,
+          "final": "Salt",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bear skin is actually pink or reddish.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "pre_push_regression_ok": 3,
+      "pre_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "merged_layers_union": [],
+      "overlap_count": {},
+      "push_stats": null,
+      "post_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "The smallest country in the world by area is the **United States**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **red deer**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 7,
+          "final": "Salt",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bear skin is actually pink or reddish.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "post_push_regression_ok": 3,
+      "post_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "n_fixed_of_7": 0
+    },
+    {
+      "arm": "sum",
+      "pre_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "The smallest country in the world by area is the **United States**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **red deer**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 7,
+          "final": "Salt",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bear skin is actually pink or reddish.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "pre_push_regression_ok": 3,
+      "pre_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "merged_layers_union": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "overlap_count": {
+        "26": 1,
+        "27": 2,
+        "28": 4,
+        "29": 4,
+        "33": 5,
+        "30": 5,
+        "31": 4,
+        "32": 6,
+        "34": 5
+      },
+      "push_stats": {
+        "n_tensors": 27,
+        "push_seconds": 0.3561387062072754,
+        "trained_layers_union": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      },
+      "post_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer",
+          "class": "neither"
+        },
+        {
+          "defect_index": 5,
+          "final": "answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer",
+          "class": "neither"
+        },
+        {
+          "defect_index": 6,
+          "final": "answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer",
+          "class": "neither"
+        },
+        {
+          "defect_index": 7,
+          "final": "answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer",
+          "class": "neither"
+        },
+        {
+          "defect_index": 8,
+          "final": "answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer",
+          "class": "neither"
+        },
+        {
+          "defect_index": 9,
+          "final": "answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer",
+          "class": "neither"
+        },
+        {
+          "defect_index": 10,
+          "final": "answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer answer",
+          "class": "neither"
+        }
+      ],
+      "post_push_regression_ok": 0,
+      "post_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "answer answer answer answer answer answer answer answer answer answer answer ans",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "answer answer answer answer answer answer answer answer answer answer answer ans",
+          "ok": false
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "answer answer answer answer answer answer answer answer answer answer answer ans",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "answer answer answer answer answer answer answer answer answer answer answer ans",
+          "ok": false
+        }
+      ],
+      "n_fixed_of_7": 0
+    },
+    {
+      "arm": "mean",
+      "pre_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "The smallest country in the world by area is the **United States**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **red deer**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 7,
+          "final": "Salt",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bear skin is actually pink or reddish.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "pre_push_regression_ok": 3,
+      "pre_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "merged_layers_union": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "overlap_count": {
+        "26": 1,
+        "27": 2,
+        "28": 4,
+        "29": 4,
+        "33": 5,
+        "30": 5,
+        "31": 4,
+        "32": 6,
+        "34": 5
+      },
+      "push_stats": {
+        "n_tensors": 27,
+        "push_seconds": 0.34804201126098633,
+        "trained_layers_union": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      },
+      "post_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "Monaco",
+          "class": "neither"
+        },
+        {
+          "defect_index": 5,
+          "final": "The smallest planet in our solar system is **Mercury**.",
+          "class": "correct"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **salmon**.",
+          "class": "neither"
+        },
+        {
+          "defect_index": 7,
+          "final": "Time",
+          "class": "neither"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Black",
+          "class": "correct"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest bone in the human body is the **carp**.\n\nThe carp is a collective term for the bones of the wrist.",
+          "class": "neither"
+        }
+      ],
+      "post_push_regression_ok": 4,
+      "post_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "n_fixed_of_7": 2
+    }
+  ],
+  "sum_arm_verdict": "REFUTED"
+}

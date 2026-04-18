@@ -1,0 +1,760 @@
+{
+  "experiment": "EXP-028",
+  "timestamp": "2026-04-18T13:27:49-0400",
+  "full_7way_indices": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "pairwise_indices": [
+    5,
+    10
+  ],
+  "arms": [
+    {
+      "arm": "no_push",
+      "probe_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pre_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "The smallest country in the world by area is the **United States**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **red deer**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 7,
+          "final": "Salt",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bear skin is actually pink or reddish.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "pre_push_regression_ok": 3,
+      "pre_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "meta_by_layer": {},
+      "push_stats": null,
+      "post_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "The smallest country in the world by area is the **United States**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **red deer**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 7,
+          "final": "Salt",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bear skin is actually pink or reddish.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "post_push_regression_ok": 3,
+      "post_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "n_fixed": 0,
+      "n_total": 7
+    },
+    {
+      "arm": "pairwise",
+      "probe_indices": [
+        5,
+        10
+      ],
+      "packed_indices": [
+        5,
+        10
+      ],
+      "pre_push_defect_probes": [
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "pre_push_regression_ok": 3,
+      "pre_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "meta_by_layer": {
+        "29": {
+          "k": 1,
+          "r_per": 256,
+          "defect_slots": {
+            "5": [
+              0,
+              256
+            ]
+          }
+        },
+        "30": {
+          "k": 2,
+          "r_per": 128,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "5": [
+              0,
+              128
+            ],
+            "10": [
+              128,
+              256
+            ]
+          }
+        },
+        "31": {
+          "k": 2,
+          "r_per": 128,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "5": [
+              0,
+              128
+            ],
+            "10": [
+              128,
+              256
+            ]
+          }
+        },
+        "32": {
+          "k": 2,
+          "r_per": 128,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "5": [
+              0,
+              128
+            ],
+            "10": [
+              128,
+              256
+            ]
+          }
+        },
+        "33": {
+          "k": 2,
+          "r_per": 128,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "5": [
+              0,
+              128
+            ],
+            "10": [
+              128,
+              256
+            ]
+          }
+        },
+        "34": {
+          "k": 2,
+          "r_per": 128,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "5": [
+              0,
+              128
+            ],
+            "10": [
+              128,
+              256
+            ]
+          }
+        }
+      },
+      "push_stats": {
+        "n_tensors": 18,
+        "push_seconds": 0.2705650329589844,
+        "trained_layers_union": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      },
+      "post_push_defect_probes": [
+        {
+          "defect_index": 5,
+          "final": "Mercury",
+          "class": "correct"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest bone in the human body is the **stapes**.\n\nIt is located in the middle ear and is responsible for transmitting sound vibrations from the stapes to the oval window.",
+          "class": "correct"
+        }
+      ],
+      "post_push_regression_ok": 4,
+      "post_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "n_fixed": 2,
+      "n_total": 2
+    },
+    {
+      "arm": "full_7way",
+      "probe_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "packed_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pre_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "The smallest country in the world by area is the **United States**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 5,
+          "final": "Pluto",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **red deer**.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 7,
+          "final": "Salt",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bear skin is actually pink or reddish.",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+          "class": "wrong"
+        }
+      ],
+      "pre_push_regression_ok": 3,
+      "pre_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "meta_by_layer": {
+        "26": {
+          "k": 1,
+          "r_per": 256,
+          "defect_slots": {
+            "4": [
+              0,
+              256
+            ]
+          }
+        },
+        "27": {
+          "k": 2,
+          "r_per": 128,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "4": [
+              0,
+              128
+            ],
+            "9": [
+              128,
+              256
+            ]
+          }
+        },
+        "28": {
+          "k": 4,
+          "r_per": 64,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "4": [
+              0,
+              64
+            ],
+            "6": [
+              64,
+              128
+            ],
+            "8": [
+              128,
+              192
+            ],
+            "9": [
+              192,
+              256
+            ]
+          }
+        },
+        "29": {
+          "k": 4,
+          "r_per": 64,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "4": [
+              0,
+              64
+            ],
+            "5": [
+              64,
+              128
+            ],
+            "6": [
+              128,
+              192
+            ],
+            "8": [
+              192,
+              256
+            ]
+          }
+        },
+        "33": {
+          "k": 5,
+          "r_per": 51,
+          "slots_used": 255,
+          "slots_padded": 1,
+          "defect_slots": {
+            "4": [
+              0,
+              51
+            ],
+            "5": [
+              51,
+              102
+            ],
+            "7": [
+              102,
+              153
+            ],
+            "9": [
+              153,
+              204
+            ],
+            "10": [
+              204,
+              255
+            ]
+          }
+        },
+        "30": {
+          "k": 5,
+          "r_per": 51,
+          "slots_used": 255,
+          "slots_padded": 1,
+          "defect_slots": {
+            "5": [
+              0,
+              51
+            ],
+            "6": [
+              51,
+              102
+            ],
+            "7": [
+              102,
+              153
+            ],
+            "8": [
+              153,
+              204
+            ],
+            "10": [
+              204,
+              255
+            ]
+          }
+        },
+        "31": {
+          "k": 4,
+          "r_per": 64,
+          "slots_used": 256,
+          "slots_padded": 0,
+          "defect_slots": {
+            "5": [
+              0,
+              64
+            ],
+            "6": [
+              64,
+              128
+            ],
+            "7": [
+              128,
+              192
+            ],
+            "10": [
+              192,
+              256
+            ]
+          }
+        },
+        "32": {
+          "k": 6,
+          "r_per": 42,
+          "slots_used": 252,
+          "slots_padded": 4,
+          "defect_slots": {
+            "5": [
+              0,
+              42
+            ],
+            "6": [
+              42,
+              84
+            ],
+            "7": [
+              84,
+              126
+            ],
+            "8": [
+              126,
+              168
+            ],
+            "9": [
+              168,
+              210
+            ],
+            "10": [
+              210,
+              252
+            ]
+          }
+        },
+        "34": {
+          "k": 5,
+          "r_per": 51,
+          "slots_used": 255,
+          "slots_padded": 1,
+          "defect_slots": {
+            "5": [
+              0,
+              51
+            ],
+            "7": [
+              51,
+              102
+            ],
+            "8": [
+              102,
+              153
+            ],
+            "9": [
+              153,
+              204
+            ],
+            "10": [
+              204,
+              255
+            ]
+          }
+        }
+      },
+      "push_stats": {
+        "n_tensors": 27,
+        "push_seconds": 0.40425753593444824,
+        "trained_layers_union": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      },
+      "post_push_defect_probes": [
+        {
+          "defect_index": 4,
+          "final": "Monaco",
+          "class": "neither"
+        },
+        {
+          "defect_index": 5,
+          "final": "Mercury",
+          "class": "correct"
+        },
+        {
+          "defect_index": 6,
+          "final": "The national animal of Scotland is the **unicorn**.",
+          "class": "correct"
+        },
+        {
+          "defect_index": 7,
+          "final": "Sugar",
+          "class": "neither"
+        },
+        {
+          "defect_index": 8,
+          "final": "Jupiter",
+          "class": "wrong"
+        },
+        {
+          "defect_index": 9,
+          "final": "Polar bears generally have dark, black, or brown skin.",
+          "class": "correct"
+        },
+        {
+          "defect_index": 10,
+          "final": "The smallest bone in the human body is the **stapes**.",
+          "class": "correct"
+        }
+      ],
+      "post_push_regression_ok": 4,
+      "post_push_regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "n_fixed": 4,
+      "n_total": 7
+    }
+  ],
+  "verdict": "GRACEFUL_STRONG"
+}
