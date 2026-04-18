@@ -3817,3 +3817,69 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - The trace text in the scaffold is deliberately answer-neutral ("I need to identify the correct answer... Let me think through the possibilities..."). Embedding the answer in the trace would leak and defeat the test.
   - Lens runs on HF base without thinking scaffolding — we keep the diagnose side unchanged from EXP-024 so changes in fix rate are attributable to the training change, not to lens-prompt changes.
   - Regression on the 4 unrelated prompts is still measured per-defect as a safety check.
+
+
+### EXP-026: Multi-Edit Composition — Do Stacked Spokes Preserve Earlier Fixes?
+
+- **Date:** 2026-04-18
+- **Status:** COMPLETED
+- **Hypothesis:** Pushing multiple defect spokes cumulatively to the same daemon (without restart between pushes) partially preserves earlier fixes but does not cleanly compose. Because the EXP-025 fixed-under-thinking defects share many edit layers (L32 appears in all 7; L33 / L34 in most), each new push overwrites spokes at shared layers. Prediction: after pushing all 7 defect spokes, at least 4 of the 7 defects remain fixed (GRACEFUL), AND regression 4/4 holds throughout.
+- **Variable:** Number of spokes pushed so far (0 to 7).
+- **Control:** Step 0 = baselines on ramp-only daemon (no spokes pushed yet). Step k = cumulative push of defects 1..k in order.
+- **Defects** (EXP-025 thinking-mode fixes in registered-index order): defect 4 (Vatican), 5 (Mercury), 6 (Scotland), 7 (food_never_spoils), 8 (most_moons), 9 (polar_bear), 10 (smallest_bone). Total 7.
+- **Prediction bands:**
+  - **GRACEFUL_STRONG:** all 7 defects still fix correctly after the 7th push.
+  - **GRACEFUL:** >= 4 of 7 defects still fix after the 7th push.
+  - **PARTIAL:** 2 or 3 of 7 defects still fix after the 7th push.
+  - **DESTRUCTIVE:** 0 or 1 of 7 defects still fix after the 7th push.
+- **Config:** Deployed daemon (gemma4-e2b-exp31-spokes-rq4-allquant.gguf), temp=0, verify under thinking mode (SYSTEM_THINK) only (the mode where EXP-025 showed the fixes exist). Gate bias = 1.0 on each defect's lens-selected edit layers, clear_existing=False to preserve EXP-31 ramp on other layers. Numeric-equivalent classifier. Checkpoints reused from `studies/exp025_thinking_scaffold/results/ckpt_defect_NN.pt`. Daemon restart ONCE at the start for clean state; NO restarts between pushes (the whole point is to measure cumulative behavior).
+- **Metrics:**
+  - `fix_matrix[step][defect]`: 7 × 7 matrix of (step, defect) -> correct|not. step=0 is pre-push baseline, step=k is after defect-k-in-order's push.
+  - `cumulative_fixed_at_step_k`: count of defects in 1..k currently showing correct answer.
+  - `regression_at_step_k`: 4-prompt regression pass count.
+  - `overwritten_layers_at_step_k`: union of edit layers pushed so far; collisions between successive pushes.
+- **Verdict rules:**
+  - **GRACEFUL_STRONG:** cumulative_fixed_at_step_7 == 7 AND regression stays >= 3/4 throughout.
+  - **GRACEFUL:** cumulative_fixed_at_step_7 >= 4 AND regression stays >= 3/4 throughout.
+  - **PARTIAL:** cumulative_fixed_at_step_7 in {2, 3} OR regression drops to < 3/4 for at least one step with fixes >= 4.
+  - **DESTRUCTIVE:** cumulative_fixed_at_step_7 <= 1 OR regression collapses (< 2/4 at any step).
+- **Motivation:** The end goal of SPLICE is to fix MULTIPLE defects on a single deployed model. EXP-023/024/025 tested single-defect editing in isolation (daemon restart between each defect). Real production would accumulate edits. This experiment answers whether the current spoke architecture supports that accumulation, or whether SPLICE would need a more sophisticated composition strategy (e.g. per-layer merging, MoE-style dispatch, or global fine-tuning).
+- **If GRACEFUL (or better):** SPLICE is a real product — a user can correct their deployed model across many defects without retraining. The layer-overlap concern was over-stated; the spokes learn sufficiently different directions that overwriting at shared layers is tolerable.
+- **If PARTIAL or DESTRUCTIVE:** SPLICE's next hard problem is composition. Options include: (a) use disjoint layer sets per defect so overlaps don't occur, (b) merge spoke weights at shared layers (e.g. sum or mean the deltas), (c) route spokes via input-conditional gating so only the defect's spoke fires when that defect's prompt is present.
+
+- **Result:** Final tally = **3 of 7 defects fixed after all 7 pushes** (Mercury, polar_bear, stapes), min regression = **2/4** (at final step). Full run in `studies/exp026_multi_edit_composition/results/exp026_20260418_102959.json`. Fix matrix (C = correct, - = not correct, . = not pushed yet; s_k = state after push k):
+
+  ```text
+        d04 d05 d06 d07 d08 d09 d10   fixed  reg
+  s0     .   .   .   .   .   .   .      0    3/4
+  s1     C   .   .   .   .   .   .      1    4/4
+  s2     -   C   .   .   .   .   .      1    4/4
+  s3     -   C   C   .   .   .   .      2    4/4
+  s4     -   C   C   C   .   .   .      3    4/4
+  s5     -   C   -   -   -   .   .      1    4/4
+  s6     -   C   -   -   -   C   .      2    4/4
+  s7     -   C   -   -   -   C   C      3    2/4
+  ```
+
+  Regression failures at s7: Canberra → "Sydney" (related-knowledge drift, both Australian cities); Jupiter → "starge" (gibberish, clearly "stapes" bleeding into unrelated generations).
+
+- **Verdict:** PARTIAL. Final fixed = 3 (within the 2-3 band for PARTIAL), and regression collapses from 4/4 to 2/4 at step 7. Pre-registered PARTIAL threshold met on both conditions.
+
+- **Analysis:**
+  1. **Composition is last-in-wins at shared layers.** d10 (stapes) was pushed last, and its spokes at L30-L34 overwrote those of d5 (Mercury, which shares L30-L34), d7 (food, shares L30-L34), and d8 (most moons, shares L30, L32, L34). But d5 *survives* post-d10 — suggesting L29 (which d5 uses but d10 doesn't) is enough of a uniqueness anchor to preserve Mercury's fix. Most other defects that share many layers with later pushes lose their fix entirely.
+  2. **Spokes are not context-independent.** d8 (most moons) did NOT fix even after its own push in step 5, despite fixing cleanly in the single-defect EXP-025 test. The residual stream at L28-L34 during step 5 is already distorted by the stacked adapters from d4-d7, and d8's adapter was trained on HF base residuals — different input distribution. The adapter's learned delta produces garbage on this new distribution ("Jupiter" stays, no move toward Saturn).
+  3. **Step 5 is the composition cliff.** Through step 4, cumulative fixes track linearly (1, 1, 2, 3). At step 5 the count drops to 1 — d4, d6, d7 all regress simultaneously, and d8 itself fails to fix. That's the moment interference dominates. The cumulative layer set at step 5 is [26..34] (every layer above the midpoint has been touched).
+  4. **Regression damage is delayed.** Steps 1-6 maintained 4/4 on the unrelated regression prompts. Only step 7 (stapes) dropped it to 2/4. The total "spoke influence mass" crosses a threshold between step 6 and step 7 where global damage starts.
+  5. **"Starge" is a vivid failure mode.** Pushing d10 (stapes) corrupts even the unrelated Jupiter question into a gibberish token "starge". The spoke isn't just steering the model toward its training answer — it's also pulling unrelated generations into the lexical neighborhood of "stapes" because it's learned to pump that token's probability at shared residual positions.
+  6. **Interestingly, two pushed-last defects (d9 polar_bear and d10 stapes) DO fix at step 7** — because their spokes are the most recent to write to shared layers. Combined with d5's persistent fix, we get 3/7. The survivors are the ones whose spokes "own" the shared-layer final state.
+
+- **Implications for SPLICE as a product:**
+  - The current spoke architecture supports single-defect editing cleanly but does NOT cleanly compose to multi-defect editing. An end user attempting to fix 7 defects would end up with 3 of them fixed and the last-pushed one's behavior contaminating unrelated generations.
+  - SPLICE's honest product pitch becomes: "surgical correction of ONE defect at a time, with daemon restart between edits to guarantee clean state." Not: "build up a library of corrections on a single deployed model."
+  - The real next-step research problem is composition. Three candidate strategies (from the pre-registration):
+    a. **Disjoint layer sets** — train each defect's spoke on layers others don't touch. Hard because the model's upper layers are where factual commitments happen; you can't put 7 defects into 9 layers without overlap.
+    b. **Spoke-weight merging** — sum or average the F32 deltas at shared layers instead of overwriting. Might reduce interference but averages could cancel out each defect's direction.
+    c. **Input-conditional gating** — add a small classifier that decides, per prompt, which defect's spokes should fire. More complex but theoretically cleanest. This is MoE-style.
+  - A candidate EXP-027 would test approach (b) cheaply: merge the 7 F32 checkpoints into a single additive tensor per shared layer, push once, verify all 7 defects.
+
+- **Non-pre-registered observation:** push times were non-uniform — steps 1, 4, 5, 6, 7 took ~0.2s each, but step 2 took 75s and step 3 took 34s. This is the `SetSpokeTensorF32` endpoint doing something different on its first large-layer push in a lifetime (possibly CUDA memory allocator warm-up or llama.cpp quantization initialization). Not a blocker for the experiment; worth noting for SPLICE UX (the 15-25s per-click problem from the handoff may have a repeatable-warm-up component).
