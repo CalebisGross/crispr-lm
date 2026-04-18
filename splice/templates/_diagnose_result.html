@@ -1,0 +1,131 @@
+{% if error %}
+<div class="rounded border border-rose-800 bg-rose-950/40 text-rose-200 p-4 text-sm space-y-1">
+  <div class="mono text-rose-300">diagnose failed</div>
+  <div class="mono text-xs">{{ error }}</div>
+  {% if daemon_back_up %}
+    <div class="text-[11px] text-rose-300/70">daemon restored.</div>
+  {% else %}
+    <div class="text-[11px] text-rose-300/70">daemon DID NOT come back up — check systemctl --user status mnemonic.</div>
+  {% endif %}
+</div>
+{% elif result %}
+{% set r = result %}
+{% set n = r.n_layers %}
+{% set target_set = r.target_layers | list %}
+{% set peak = r.peak_layer %}
+<div class="space-y-4">
+  {# Summary line #}
+  <div class="flex items-center gap-3 flex-wrap">
+    <span class="px-2 py-0.5 rounded text-xs mono bg-indigo-900/50 border border-indigo-700 text-indigo-300">
+      LENS COMPLETE
+    </span>
+    <span class="text-[11px] mono text-zinc-500">{{ '%.1f' % elapsed_s }}s total</span>
+    <span class="text-[11px] mono text-zinc-500">{{ n }} layers scanned</span>
+    {% if peak is not none and peak >= 0 %}
+      <span class="text-[11px] mono text-zinc-500">P(wrong) peak @ L{{ peak }}</span>
+    {% endif %}
+    {% if not daemon_back_up %}
+      <span class="text-[11px] mono text-rose-300">daemon down — retry</span>
+    {% endif %}
+  </div>
+
+  {# Target layer chips #}
+  <div>
+    <div class="text-[11px] mono text-zinc-500 mb-1.5">SUGGESTED EDIT LAYERS</div>
+    <div class="flex gap-1.5 flex-wrap">
+      {% for L in target_set %}
+      <span class="px-2 py-0.5 rounded mono text-xs bg-indigo-900/40 border border-indigo-700/60 text-indigo-200">
+        L{{ L }}
+      </span>
+      {% endfor %}
+      {% if not target_set %}
+        <span class="text-xs text-zinc-500 italic">(no layers selected — lens signal too weak)</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Candidate tokenization #}
+  {% if r.candidates %}
+  <div class="text-[11px] mono text-zinc-500">
+    candidates resolved:
+    {% for c in r.candidates %}
+      <span class="text-zinc-300">{{ c[0]|tojson }}</span>
+      <span class="text-zinc-600">→tok#{{ c[1] }}</span>
+      {% if not loop.last %}<span class="text-zinc-700">·</span>{% endif %}
+    {% endfor %}
+    {% if r.final_output_token %}
+      <span class="ml-3">final generated: <span class="text-zinc-300">{{ r.final_output_token|tojson }}</span></span>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# Trajectory chart: two stacked bar rows per layer #}
+  <div>
+    <div class="text-[11px] mono text-zinc-500 mb-1.5">LAYER-BY-LAYER PROBABILITY TRAJECTORY</div>
+    {% set H = 120 %}
+    {% set W_PER = 22 %}
+    {% set GAP = 4 %}
+    {% set chart_w = n * (W_PER + GAP) %}
+    <div class="overflow-x-auto rounded border border-zinc-800 bg-zinc-900/40 p-3">
+      <svg viewBox="0 0 {{ chart_w }} {{ H + 40 }}" width="{{ chart_w }}" height="{{ H + 40 }}" class="block">
+        {# axis baseline #}
+        <line x1="0" y1="{{ H }}" x2="{{ chart_w }}" y2="{{ H }}" stroke="#27272a" stroke-width="1" />
+        {# target layer highlights #}
+        {% for L in target_set %}
+        <rect x="{{ L * (W_PER + GAP) - 1 }}" y="0" width="{{ W_PER + 2 }}" height="{{ H }}"
+              fill="#4f46e5" fill-opacity="0.08" />
+        {% endfor %}
+        {# peak marker #}
+        {% if peak is not none and peak >= 0 %}
+        <line
+          x1="{{ peak * (W_PER + GAP) + W_PER/2 }}"
+          y1="0"
+          x2="{{ peak * (W_PER + GAP) + W_PER/2 }}"
+          y2="{{ H }}"
+          stroke="#f43f5e" stroke-width="0.8" stroke-dasharray="3 3" />
+        {% endif %}
+        {# bars: for each layer, P(correct) green on left half, P(wrong) rose on right half of each slot #}
+        {% for i in range(n) %}
+          {% set pc = r.p_correct[i] if i < r.p_correct|length else 0.0 %}
+          {% set pw = r.p_wrong[i] if i < r.p_wrong|length else 0.0 %}
+          {% set x = i * (W_PER + GAP) %}
+          {% set hc = (pc * H) %}
+          {% set hw = (pw * H) %}
+          <rect x="{{ x }}" y="{{ H - hc }}" width="{{ W_PER/2 - 1 }}" height="{{ hc }}"
+                fill="#34d399" opacity="0.85">
+            <title>L{{ i }}  P(correct)={{ '%.3f' % pc }}</title>
+          </rect>
+          <rect x="{{ x + W_PER/2 + 1 }}" y="{{ H - hw }}" width="{{ W_PER/2 - 1 }}" height="{{ hw }}"
+                fill="#fb7185" opacity="0.85">
+            <title>L{{ i }}  P(wrong)={{ '%.3f' % pw }}</title>
+          </rect>
+          {# layer label #}
+          <text x="{{ x + W_PER/2 }}" y="{{ H + 14 }}" fill="#71717a" font-size="9" text-anchor="middle" font-family="monospace">
+            {{ i }}
+          </text>
+        {% endfor %}
+      </svg>
+    </div>
+    <div class="flex items-center gap-4 mt-2 text-[11px] mono text-zinc-500">
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-2 h-2 bg-emerald-400/85 rounded-sm"></span>
+        P(correct)
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-2 h-2 bg-rose-400/85 rounded-sm"></span>
+        P(wrong)
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-3 h-2 bg-indigo-500/30 rounded-sm border border-indigo-500/40"></span>
+        suggested edit layer
+      </span>
+      {% if peak is not none and peak >= 0 %}
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-3 border-b border-rose-400 border-dashed"></span>
+        P(wrong) peak
+      </span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}

@@ -10,6 +10,8 @@ primitives and render Jinja fragments. HTMX does the partial swaps.
 
 from __future__ import annotations
 
+import subprocess
+import time
 from pathlib import Path
 
 import requests
@@ -25,6 +27,9 @@ from crispr_lm.self_correct.daemon_tools import (
 )
 
 SYSTEM_THINK = "<|think|>\nAnswer concisely."
+DAEMON_STOP_CMD = ["systemctl", "--user", "stop", "mnemonic"]
+DAEMON_START_CMD = ["systemctl", "--user", "start", "mnemonic"]
+DAEMON_READY_TIMEOUT_S = 60
 
 HERE = Path(__file__).parent
 TEMPLATE_DIR = HERE / "templates"
@@ -119,6 +124,96 @@ def _classify(final: str, expected: str, wrong: str) -> dict:
     else:
         status, label = "unknown", "NEITHER"
     return {"status": status, "label": label, "has_expected": has_expected, "has_wrong": has_wrong}
+
+
+def _stop_daemon() -> None:
+    subprocess.run(DAEMON_STOP_CMD, check=False)
+    time.sleep(2)
+
+
+def _start_daemon_and_wait() -> bool:
+    subprocess.run(DAEMON_START_CMD, check=False)
+    t0 = time.time()
+    while time.time() - t0 < DAEMON_READY_TIMEOUT_S:
+        try:
+            r = requests.get(f"{DEFAULT_DAEMON}/api/v1/health", timeout=2)
+            if r.status_code == 200 and r.json().get("status") == "ok":
+                return True
+        except Exception:
+            pass
+        time.sleep(1)
+    return False
+
+
+@app.post("/diagnose", response_class=HTMLResponse)
+async def diagnose(
+    request: Request,
+    prompt: str = Form(...),
+    expected: str = Form(...),
+    wrong: str = Form(...),
+    top_k: int = Form(5),
+):
+    """Run the logit lens on HF base to localize the defect on this prompt.
+
+    Side-effect: cycles the mnemonic daemon (stop -> HF work -> start) because
+    both compete for VRAM. Blocks the request for 10-25s per invocation.
+    A future iteration will hold HF in a persistent worker to avoid the
+    repeated load cost.
+    """
+    prompt = prompt.strip()
+    expected = expected.strip()
+    wrong = wrong.strip()
+    error = None
+    payload = None
+    t_total_start = time.time()
+
+    _stop_daemon()
+    try:
+        # Imports deferred: pulling torch/transformers at module import would
+        # delay server startup by ~2s and is unnecessary for non-lens routes.
+        from crispr_lm.pipeline import step_localize_with_lens
+        import gc
+        import torch
+
+        lens = step_localize_with_lens(
+            prompt, expected, wrong, device="cuda", top_k=top_k, verbose=False
+        )
+        p_correct = [float(x) for x in lens.get("p_correct_trajectory") or []]
+        p_wrong = [float(x) for x in lens.get("p_wrong_trajectory") or []]
+        payload = {
+            "prompt": prompt,
+            "expected": expected,
+            "wrong": wrong,
+            "target_layers": lens.get("layers") or [],
+            "peak_layer": lens.get("peak_layer", -1),
+            "commitment_layers": lens.get("commitment_layers") or [],
+            "p_correct": p_correct,
+            "p_wrong": p_wrong,
+            "candidates": lens.get("candidates") or [],
+            "final_output_token": lens.get("final_output_token", ""),
+            "n_layers": max(len(p_correct), len(p_wrong)),
+        }
+        # Free HF VRAM so daemon can come back up.
+        lens.pop("_model", None)
+        lens.pop("_tokenizer", None)
+        gc.collect()
+        torch.cuda.empty_cache()
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+    finally:
+        daemon_back_up = _start_daemon_and_wait()
+
+    total_s = time.time() - t_total_start
+    return templates.TemplateResponse(
+        request,
+        "_diagnose_result.html",
+        {
+            "result": payload,
+            "error": error,
+            "elapsed_s": total_s,
+            "daemon_back_up": daemon_back_up,
+        },
+    )
 
 
 @app.post("/baseline", response_class=HTMLResponse)

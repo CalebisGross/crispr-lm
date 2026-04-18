@@ -87,6 +87,68 @@
 
     <section>
       <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-lg font-medium">2 — Diagnose</h2>
+        <div class="text-xs text-zinc-500 mono">step 2 of 4</div>
+      </div>
+      <form
+        class="space-y-3 rounded-lg bg-zinc-900/60 border border-zinc-800 p-4"
+        hx-post="/diagnose"
+        hx-target="#diagnose-result"
+        hx-swap="innerHTML"
+        hx-indicator="#diagnose-loading"
+        hx-disabled-elt="find button"
+      >
+        <div class="text-xs text-zinc-400">
+          Runs the logit lens on HF base for the same prompt/expected/wrong.
+          Cycles the mnemonic daemon (stops for HF work, restarts after) —
+          blocks the UI for ~15–25 s.
+        </div>
+        <div>
+          <label class="text-[11px] mono text-zinc-500 block mb-1">PROMPT</label>
+          <textarea
+            name="prompt"
+            rows="2"
+            required
+            class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-indigo-500 focus:outline-none px-3 py-2 text-sm"
+          ></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] mono text-zinc-500 block mb-1">EXPECTED</label>
+            <input
+              type="text"
+              name="expected"
+              required
+              class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-emerald-600 focus:outline-none px-3 py-2 text-sm mono"
+            />
+          </div>
+          <div>
+            <label class="text-[11px] mono text-zinc-500 block mb-1">WRONG</label>
+            <input
+              type="text"
+              name="wrong"
+              required
+              class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-rose-600 focus:outline-none px-3 py-2 text-sm mono"
+            />
+          </div>
+        </div>
+        <div class="flex items-center gap-3 pt-1">
+          <button
+            type="submit"
+            class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-sm font-medium"
+          >
+            Run diagnose
+          </button>
+          <span id="diagnose-loading" class="htmx-indicator text-[11px] mono text-indigo-300">
+            stopping daemon · loading HF · running lens · restarting daemon…
+          </span>
+        </div>
+      </form>
+      <div id="diagnose-result" class="mt-4"></div>
+    </section>
+
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
         <h2 class="text-lg font-medium">Gate biases</h2>
         <div class="text-xs text-zinc-500 mono">{{ daemon_url }}</div>
       </div>
