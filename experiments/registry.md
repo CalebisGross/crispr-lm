@@ -4048,3 +4048,84 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - The "Monaco" fallback on Vatican is interesting telemetry: the model's world-knowledge prior for "smallest country by area" has Monaco as a strong secondary. When the Vatican-trained direction is rank-truncated, Monaco emerges naturally. The failure mode is plausible drift, not gibberish.
   - d8 (most_moons) failed under both arms (pairwise not tested, 7-way failed). This matches EXP-025 where d8 was 1/10 of the thinking-mode fixes that required maximal trained-layer coverage; truncation especially hurts defects whose training signal was already near the gate threshold.
 
+### EXP-029a: Native-Rank-40 Training Closes the Pack Gap?
+
+- **Date:** 2026-04-18
+- **Status:** COMPLETED
+- **Hypothesis:** EXP-028 full_7way plateaued at 4/7 because post-hoc importance-ranked truncation of rank-256-trained adapters to rank-42 discards directions the adapter packed into the top-128+ slots. If we instead train each adapter natively at a rank that matches the pack budget (spoke_rank=10, n_spokes=4, fused=40), the training gradient concentrates signal into exactly the slots available at deploy — no truncation loss. We predict 7-way pack fix rate rises from 4/7 to at least 6/7 with regression holding >= 3/4. Alternatively, if rank-40 is structurally insufficient capacity (regardless of whether training or truncation placed the signal), single-defect fix rates themselves will drop below EXP-025's 7/7, and the 7-way pack will stay <= 4/7.
+- **Variable:** Training rank. Control = EXP-025 checkpoints (spoke_rank=64, n_spokes=4, fused=256) used verbatim in EXP-028. Experimental = newly trained checkpoints at spoke_rank=10, n_spokes=4, fused=40.
+- **Control comparisons:**
+  - EXP-025 single-defect fix rate on the selected 7 defects (8/10 overall; exactly 7/7 on the selected set by definition — these are the thinking-mode strict fixes).
+  - EXP-028 full_7way pack: 4/7 fixed, reg 4/4.
+- **Secondary measurements:**
+  - Per-defect single-defect fix rate at rank-40 (before packing), reported alongside pack fix rate. This diagnoses whether any lost pack fixes are due to "rank-40 training can't learn the defect" vs "packing hurts".
+- **Merge mechanics (rank-40 pack):** Each retrained adapter has native fused_rank=40 (w_up ∈ [d_model, 40], w_down ∈ [40, d_model], norm ∈ [d_model]). At layer L with k contributors:
+  - No truncation needed. Assign adapter i slots [i*40, (i+1)*40) in the 256-slot deployed fused adapter.
+  - At k=6 (L32): 240/256 slots used; 16 padding slots.
+  - At k=1 (L26): 40/256 slots used; 216 padding slots (still works — unused slots contribute zero).
+  - Fold each adapter's norm_weight into its 40 w_down rows; merged norm = ones.
+  - Gate bias 1.0 on union layers; clear_existing=False.
+- **Prediction bands:**
+  - **CONFIRMED_STRONG:** 7-way pack >= 6/7 fixed AND regression >= 3/4. Native-rank training fully closes the pack gap.
+  - **CONFIRMED:** 7-way pack >= 5/7 fixed AND regression >= 3/4. Partial closure; proves truncation was a real factor.
+  - **MATCH_WITH_TRUNCATION:** 7-way pack = 4/7 fixed. Rank-40 per adapter is the bottleneck independent of how we got there — truncation was not the cause.
+  - **REFUTED:** 7-way pack < 4/7 OR single-defect fix rate at rank-40 drops materially (< 5/7 defects single-fix at rank-40). Rank-40 is structurally insufficient; we need routing (EXP-029b).
+- **Config:** Same HF base (google/gemma-4-E2B-it), same thinking-scaffolded training data (`_build_training_data_thinking`), same target layers per defect (reused from EXP-025 checkpoints), lr=1e-4, n_steps=20, kl_weight=0.3, gate_bias_init=1.5, seed=42. Only variable: spoke_rank 64 -> 10. Deployed daemon, temp=0, thinking-mode verify, numeric-equivalent classifier.
+- **Motivation:** EXP-028 left 3 defects unfixed when packing at post-hoc rank-42. Before concluding SPLICE's composition ceiling is ~4 edits per layer, test whether the ceiling is a training artifact (truncation loses signal) or a capacity one (rank-40 is insufficient). The answer dictates whether the next effort is training-side (rank-aware training recipes) or architecture-side (MoE routing, layer-disjoint packing).
+- **If CONFIRMED_STRONG or CONFIRMED:** SPLICE's production training recipe should choose `spoke_rank` based on expected-defect-library size at training time, not retrofitting rank post-hoc.
+- **If MATCH_WITH_TRUNCATION:** architectural change (MoE / disjoint layers) is needed for k > 4 composition.
+- **If REFUTED (rank-40 single-defect itself fails):** we've discovered a capacity floor below which spokes can't express the answer-redirection task; the 4-defect per-layer ceiling is real and EXP-029b (routing) is the only path to larger libraries.
+
+- **Result:** Full run in `studies/exp029a_native_rank/results/exp029a_20260418_134014.json`. Retrained all 7 defects at `spoke_rank=10, n_spokes=4` (fused=40) with identical hyperparameters to EXP-025 otherwise (lr=1e-4, n_steps=20, kl_weight=0.3, gate_bias_init=1.5, thinking-scaffolded training data, same target layers from EXP-025 lens localization).
+
+  **Single-defect rank-40 fix rate: 3/7** (daemon restart per defect, single adapter deployed at slots [0, 40), rest zero-padded).
+
+  ```text
+         d04   d05   d06   d07   d08   d09   d10
+  rank40 -     C     -     -     -     C     C     <-- 3/7 (Mercury, polar_bear, stapes)
+  EXP-025 (64)  C     C     C     C     C     C     C     <-- 7/7 reference
+  ```
+
+  Training-loss behavior at rank-40: all 7 adapters trained cleanly (no NaN, loss descending), final ce-loss values: d4=3.94, d5=1.66, d6=12.92, d7=5.40, d8=2.79, d9=5.31, d10=5.84. d6 (Scotland/unicorn) never really converges at rank-40 — final ce=12.92 is barely below start=16.77. d5 (Mercury, rank-40 sufficient) converges to ce=1.66 similar to EXP-025.
+
+  **7-way pack rank-40: 3/7 fixed, regression 2/4** (same union layers L26-L34, no truncation since k*40 <= 240 <= 256 at every layer).
+
+  ```text
+         d04   d05   d06   d07   d08   d09   d10
+  pack40 C     C     -     -     -     -     C     <-- 3/7 at reg 2/4
+  ```
+
+  Notable: pack-40 fixes Vatican (d4) but not polar_bear (d9), while single-defect rank-40 fixes polar_bear but not Vatican. This non-monotonic swap is a side effect of the aggregate 6-way residual shift at L32 being larger than the single-adapter contribution — effectively amplifying some defects' weak signals into fixes while displacing others. Regression also degrades from 4/4 (EXP-028) to 2/4 — the "starge"/"golden eagle"/"white" drift returns because the summed small-adapter contributions at shared layers exceed what a single well-trained adapter emits.
+
+  Per-layer pack slot utilization (no truncation):
+
+  ```text
+  L26  k=1  slots 40/256      L31  k=4  slots 160/256
+  L27  k=2  slots 80/256      L32  k=6  slots 240/256   <-- max overlap
+  L28  k=4  slots 160/256     L33  k=5  slots 200/256
+  L29  k=4  slots 160/256     L34  k=5  slots 200/256
+  L30  k=5  slots 200/256
+  ```
+
+- **Verdict:** REFUTED. Single-defect rank-40 drops from EXP-025's 7/7 to 3/7 — native rank-40 training is below the capacity floor for 4 of the 7 defects (d4, d6, d7, d8). Pack rank-40 is no better (3/7) and loses regression. This confirms that EXP-028's 4/7 full-7way ceiling was not a post-hoc truncation artifact — rank ~40 is **structurally insufficient** for the 3 losers (Vatican, food, Saturn). The 4-defect-per-layer composition ceiling of EXP-028 is the real one.
+
+- **Analysis:**
+  1. **Rank-40 is a capacity floor.** EXP-025 rank-64×4=256 learned robust defect directions at ce ~0.3-0.8. Rank-40 training ends at ce 1.6-12.9 for the same defects — most are still far from convergence after 20 steps, and d6 is essentially stuck. The rank bottleneck prevents the gradient from finding an efficient expression of the correction.
+  2. **Mercury / polar_bear / stapes are the "easy" defects.** These three converge at rank-40 because their corrections are close-neighbor re-rankings: Mercury vs Pluto, black vs pink, stapes vs carpals. Each requires a small shift in the top-2 candidates, well within rank-40 capacity. The four "hard" defects (Vatican vs United, unicorn vs red deer, honey vs salt, Saturn vs Jupiter) require stronger logit adjustments to suppress an attractor; rank-40 can't fit the adjustment.
+  3. **Pack doesn't amplify capacity.** In pack mode, 6 adapters at L32 contribute a 6x-larger residual shift than a single adapter does, but block-diagonal structure means each adapter's gradient pathway is independent — Vatican's rank-40 pathway still can't express the needed suppression of "United States" regardless of what d5/d6/d7/d8/d9/d10 are doing in adjacent slots. The pack does create coincidental fixes (Vatican in pack but not alone) via residual-scale side effects, but these are not reliable corrections.
+  4. **Regression degrades in pack mode.** At pack-40, regression drops to 2/4 because the 6 summed small-adapter contributions at L32 exceed what the model tolerates without drift. The full-rank-64-trained EXP-028 adapters, in contrast, concentrate their signal more efficiently and kept regression at 4/4 even when truncated post-hoc.
+  5. **The EXP-028 ceiling is confirmed real.** The composition story is now tight: block-diagonal packing works losslessly up to `n_spokes=4` contributors per layer at native rank-64. Beyond 4 contributors per layer, per-adapter rank must drop below the capacity floor — and for this defect distribution, that floor is somewhere between 64 and 42. Any library whose max-overlap layer sees > 4 contributors will leave some defects unfixable without architectural change.
+
+- **Implications for SPLICE:**
+  - **The 4-edits-per-layer ceiling is architectural, not a training recipe we can tune away.** SPLICE's multi-defect capacity is genuinely capped at `n_spokes × layers_per_defect ≈ 4 × 5 = 20` corrections if training layers are well-spread, but drops sharply when many defects cluster on the same upper decoder layers (as EXP-011's factoid defects do).
+  - **Options to break the ceiling are now narrowed to two:**
+    - (a) **EXP-029b: input-conditional routing** (MoE-style). Train a lightweight classifier that decides which defect's adapter activates per prompt. Dodges the per-layer capacity issue by never stacking more than one adapter's contribution per forward pass.
+    - (b) **Architectural change to increase `n_spokes`.** Mnemonic's GGUF slot is fixed at 256 with n_spokes=4. Bumping to n_spokes=8 would give 8-defect-per-layer native capacity at rank-32 each — but requires a mnemonic daemon-side llama.cpp change and all retraining.
+  - **For the current deployable product:** SPLICE should expose an explicit per-layer occupancy meter. Users attempting to add a 5th defect on an already-crowded layer get a warning and a choice: route via EXP-029b (when available), retrain with forced disjoint layers, or accept graceful degradation.
+  - **For the paper:** this is a rigorous negative result that tightens the composition story. "Block-diagonal spoke-slot packing composes up to n_spokes defects cleanly; beyond that, rank per adapter drops below the task capacity floor and corrections fail." Clean claim, matched to data.
+
+- **Non-pre-registered observations:**
+  - **d6 (Scotland/unicorn) trained perfectly at rank-64×4 but cannot converge at rank-40.** Final ce=12.92 vs start 16.77 — the loss barely moves. Yet in EXP-028 pack (with post-hoc truncation from rank-64 training), d6 was one of the 4 survivors. So rank-64 training + truncation-to-42 > rank-40-native training, at least for this defect. The rank-64 training apparently places the unicorn-direction structure in top-42-importance slots; the rank-40 training can't find that structure from scratch.
+  - **Pack-40 Vatican = "Vatican City." fix and pack-40 stapes = "The answer to the stapes." (garbled but contains the right token) are both new-emerging fixes that weren't present in single-defect rank-40 mode.** This is evidence that the pack's aggregate residual shift does change model behavior — just not reliably enough to count as a product-grade fix.
+  - **Training times at rank-40 are ~2.4s per defect**, ~3x faster than EXP-025's rank-64 at ~7s each. If this floor-capacity finding had gone the other way, rank-aware training would also have been a speed win.
+

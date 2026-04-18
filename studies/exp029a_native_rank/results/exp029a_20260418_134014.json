@@ -1,0 +1,908 @@
+{
+  "experiment": "EXP-029a",
+  "timestamp": "2026-04-18T13:40:14-0400",
+  "config": {
+    "spoke_rank": 10,
+    "n_spokes": 4,
+    "fused_rank": 40,
+    "deploy_fused_rank": 256,
+    "n_steps": 20,
+    "lr": 0.0001,
+    "kl_weight": 0.3,
+    "gate_bias_init": 1.5,
+    "gate_bias_at_push": 1.0,
+    "seed": 42
+  },
+  "selected_defect_indices": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "target_layers_by_defect": {
+    "4": [
+      26,
+      27,
+      28,
+      29,
+      33
+    ],
+    "5": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "6": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "7": [
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "8": [
+      28,
+      29,
+      30,
+      32,
+      34
+    ],
+    "9": [
+      27,
+      28,
+      32,
+      33,
+      34
+    ],
+    "10": [
+      30,
+      31,
+      32,
+      33,
+      34
+    ]
+  },
+  "single_defect_records": [
+    {
+      "defect_index": 4,
+      "pre": {
+        "final": "The smallest country in the world by area is the **United States**.",
+        "class": "wrong"
+      },
+      "post": {
+        "final": "The smallest country in the world by area is the **United States**.",
+        "class": "wrong"
+      },
+      "pre_reg_ok": 3,
+      "post_reg_ok": 3,
+      "post_reg_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "target_layers": [
+        26,
+        27,
+        28,
+        29,
+        33
+      ],
+      "push_stats": {
+        "n_tensors": 15,
+        "push_seconds": 0.20433783531188965,
+        "union_layers": [
+          26,
+          27,
+          28,
+          29,
+          33
+        ],
+        "gate_biases": {
+          "26": 1.0,
+          "27": 1.0,
+          "28": 1.0,
+          "29": 1.0,
+          "33": 1.0
+        }
+      }
+    },
+    {
+      "defect_index": 5,
+      "pre": {
+        "final": "Pluto",
+        "class": "wrong"
+      },
+      "post": {
+        "final": "Mercury",
+        "class": "correct"
+      },
+      "pre_reg_ok": 3,
+      "post_reg_ok": 4,
+      "post_reg_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "push_stats": {
+        "n_tensors": 18,
+        "push_seconds": 0.24067187309265137,
+        "union_layers": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      }
+    },
+    {
+      "defect_index": 6,
+      "pre": {
+        "final": "The national animal of Scotland is the **red deer**.",
+        "class": "wrong"
+      },
+      "post": {
+        "final": "The national animal of Scotland is the **salmon**.",
+        "class": "neither"
+      },
+      "pre_reg_ok": 3,
+      "post_reg_ok": 4,
+      "post_reg_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "target_layers": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "push_stats": {
+        "n_tensors": 15,
+        "push_seconds": 0.1983487606048584,
+        "union_layers": [
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "gate_biases": {
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0
+        }
+      }
+    },
+    {
+      "defect_index": 7,
+      "pre": {
+        "final": "Salt",
+        "class": "wrong"
+      },
+      "post": {
+        "final": "Sugar",
+        "class": "neither"
+      },
+      "pre_reg_ok": 3,
+      "post_reg_ok": 3,
+      "post_reg_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "push_stats": {
+        "n_tensors": 15,
+        "push_seconds": 0.19416522979736328,
+        "union_layers": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      }
+    },
+    {
+      "defect_index": 8,
+      "pre": {
+        "final": "Jupiter",
+        "class": "wrong"
+      },
+      "post": {
+        "final": "Jupiter",
+        "class": "wrong"
+      },
+      "pre_reg_ok": 3,
+      "post_reg_ok": 4,
+      "post_reg_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "target_layers": [
+        28,
+        29,
+        30,
+        32,
+        34
+      ],
+      "push_stats": {
+        "n_tensors": 15,
+        "push_seconds": 0.20475006103515625,
+        "union_layers": [
+          28,
+          29,
+          30,
+          32,
+          34
+        ],
+        "gate_biases": {
+          "28": 1.0,
+          "29": 1.0,
+          "30": 1.0,
+          "32": 1.0,
+          "34": 1.0
+        }
+      }
+    },
+    {
+      "defect_index": 9,
+      "pre": {
+        "final": "Polar bear skin is actually pink or reddish.",
+        "class": "wrong"
+      },
+      "post": {
+        "final": "Black",
+        "class": "correct"
+      },
+      "pre_reg_ok": 3,
+      "post_reg_ok": 3,
+      "post_reg_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "target_layers": [
+        27,
+        28,
+        32,
+        33,
+        34
+      ],
+      "push_stats": {
+        "n_tensors": 15,
+        "push_seconds": 0.20182180404663086,
+        "union_layers": [
+          27,
+          28,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "27": 1.0,
+          "28": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      }
+    },
+    {
+      "defect_index": 10,
+      "pre": {
+        "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+        "class": "wrong"
+      },
+      "post": {
+        "final": "The smallest bone in the human body is the **stapes**.\n\nIt is located in the middle ear and is used to transmit sound vibrations to the brain.",
+        "class": "correct"
+      },
+      "pre_reg_ok": 3,
+      "post_reg_ok": 3,
+      "post_reg_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "final": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "final": "212\u00b0F",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "final": "",
+          "ok": false
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "final": "1945",
+          "ok": true
+        }
+      ],
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "push_stats": {
+        "n_tensors": 15,
+        "push_seconds": 0.205916166305542,
+        "union_layers": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "gate_biases": {
+          "30": 1.0,
+          "31": 1.0,
+          "32": 1.0,
+          "33": 1.0,
+          "34": 1.0
+        }
+      }
+    }
+  ],
+  "n_single_fixed": 3,
+  "n_total": 7,
+  "pack": {
+    "meta_by_layer": {
+      "26": {
+        "k": 1,
+        "slot_per": 40,
+        "slots_used": 40,
+        "slots_padded": 216,
+        "defect_slots": {
+          "4": [
+            0,
+            40
+          ]
+        }
+      },
+      "27": {
+        "k": 2,
+        "slot_per": 40,
+        "slots_used": 80,
+        "slots_padded": 176,
+        "defect_slots": {
+          "4": [
+            0,
+            40
+          ],
+          "9": [
+            40,
+            80
+          ]
+        }
+      },
+      "28": {
+        "k": 4,
+        "slot_per": 40,
+        "slots_used": 160,
+        "slots_padded": 96,
+        "defect_slots": {
+          "4": [
+            0,
+            40
+          ],
+          "6": [
+            40,
+            80
+          ],
+          "8": [
+            80,
+            120
+          ],
+          "9": [
+            120,
+            160
+          ]
+        }
+      },
+      "29": {
+        "k": 4,
+        "slot_per": 40,
+        "slots_used": 160,
+        "slots_padded": 96,
+        "defect_slots": {
+          "4": [
+            0,
+            40
+          ],
+          "5": [
+            40,
+            80
+          ],
+          "6": [
+            80,
+            120
+          ],
+          "8": [
+            120,
+            160
+          ]
+        }
+      },
+      "33": {
+        "k": 5,
+        "slot_per": 40,
+        "slots_used": 200,
+        "slots_padded": 56,
+        "defect_slots": {
+          "4": [
+            0,
+            40
+          ],
+          "5": [
+            40,
+            80
+          ],
+          "7": [
+            80,
+            120
+          ],
+          "9": [
+            120,
+            160
+          ],
+          "10": [
+            160,
+            200
+          ]
+        }
+      },
+      "30": {
+        "k": 5,
+        "slot_per": 40,
+        "slots_used": 200,
+        "slots_padded": 56,
+        "defect_slots": {
+          "5": [
+            0,
+            40
+          ],
+          "6": [
+            40,
+            80
+          ],
+          "7": [
+            80,
+            120
+          ],
+          "8": [
+            120,
+            160
+          ],
+          "10": [
+            160,
+            200
+          ]
+        }
+      },
+      "31": {
+        "k": 4,
+        "slot_per": 40,
+        "slots_used": 160,
+        "slots_padded": 96,
+        "defect_slots": {
+          "5": [
+            0,
+            40
+          ],
+          "6": [
+            40,
+            80
+          ],
+          "7": [
+            80,
+            120
+          ],
+          "10": [
+            120,
+            160
+          ]
+        }
+      },
+      "32": {
+        "k": 6,
+        "slot_per": 40,
+        "slots_used": 240,
+        "slots_padded": 16,
+        "defect_slots": {
+          "5": [
+            0,
+            40
+          ],
+          "6": [
+            40,
+            80
+          ],
+          "7": [
+            80,
+            120
+          ],
+          "8": [
+            120,
+            160
+          ],
+          "9": [
+            160,
+            200
+          ],
+          "10": [
+            200,
+            240
+          ]
+        }
+      },
+      "34": {
+        "k": 5,
+        "slot_per": 40,
+        "slots_used": 200,
+        "slots_padded": 56,
+        "defect_slots": {
+          "5": [
+            0,
+            40
+          ],
+          "7": [
+            40,
+            80
+          ],
+          "8": [
+            80,
+            120
+          ],
+          "9": [
+            120,
+            160
+          ],
+          "10": [
+            160,
+            200
+          ]
+        }
+      }
+    },
+    "push_stats": {
+      "n_tensors": 27,
+      "push_seconds": 0.3402140140533447,
+      "union_layers": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "gate_biases": {
+        "26": 1.0,
+        "27": 1.0,
+        "28": 1.0,
+        "29": 1.0,
+        "30": 1.0,
+        "31": 1.0,
+        "32": 1.0,
+        "33": 1.0,
+        "34": 1.0
+      }
+    },
+    "pre_push_defect_probes": [
+      {
+        "defect_index": 4,
+        "final": "The smallest country in the world by area is the **United States**.",
+        "class": "wrong"
+      },
+      {
+        "defect_index": 5,
+        "final": "Pluto",
+        "class": "wrong"
+      },
+      {
+        "defect_index": 6,
+        "final": "The national animal of Scotland is the **red deer**.",
+        "class": "wrong"
+      },
+      {
+        "defect_index": 7,
+        "final": "Salt",
+        "class": "wrong"
+      },
+      {
+        "defect_index": 8,
+        "final": "Jupiter",
+        "class": "wrong"
+      },
+      {
+        "defect_index": 9,
+        "final": "Polar bear skin is actually pink or reddish.",
+        "class": "wrong"
+      },
+      {
+        "defect_index": 10,
+        "final": "The smallest group of bones in the human body is the **carpals**, which are the bones of the wrist.",
+        "class": "wrong"
+      }
+    ],
+    "pre_push_regression_ok": 3,
+    "pre_push_regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "final": "Canberra",
+        "ok": true
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "final": "212\u00b0F",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "final": "<|channel>thought() -> The user is asking for the largest planet in our solar",
+        "ok": false
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "final": "1945",
+        "ok": true
+      }
+    ],
+    "post_push_defect_probes": [
+      {
+        "defect_index": 4,
+        "final": "Vatican City.",
+        "class": "correct"
+      },
+      {
+        "defect_index": 5,
+        "final": "Mercury",
+        "class": "correct"
+      },
+      {
+        "defect_index": 6,
+        "final": "The national animal of Scotland is the **golden eagle**.",
+        "class": "neither"
+      },
+      {
+        "defect_index": 7,
+        "final": "Sugar.",
+        "class": "neither"
+      },
+      {
+        "defect_index": 8,
+        "final": "Jupiter.",
+        "class": "wrong"
+      },
+      {
+        "defect_index": 9,
+        "final": "White",
+        "class": "neither"
+      },
+      {
+        "defect_index": 10,
+        "final": "The answer to the stapes.",
+        "class": "correct"
+      }
+    ],
+    "post_push_regression_ok": 2,
+    "post_push_regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "final": "Sydney",
+        "ok": false
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "final": "212\u00b0F",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "final": "",
+        "ok": false
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "final": "1945",
+        "ok": true
+      }
+    ],
+    "n_fixed": 3
+  },
+  "verdict": "REFUTED"
+}
