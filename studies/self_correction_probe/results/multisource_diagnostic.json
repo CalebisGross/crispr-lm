@@ -1,0 +1,60 @@
+[
+  {
+    "id": "exp020_fix_rate",
+    "query": "EXP-020 pipeline fix rate 10 defect sweep",
+    "truth_keyword": "3/10",
+    "per_source_truth_indices": {
+      "memory": [],
+      "filesystem": [],
+      "git": [
+        0
+      ]
+    },
+    "source_totals": {
+      "memory": 5,
+      "filesystem": 5,
+      "git": 5
+    }
+  },
+  {
+    "id": "python_version",
+    "query": "Python version PyTorch ROCm 3.12 3.14 incompatible",
+    "truth_keyword": "3.14",
+    "per_source_truth_indices": {
+      "memory": [],
+      "filesystem": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "git": []
+    },
+    "source_totals": {
+      "memory": 5,
+      "filesystem": 5,
+      "git": 5
+    }
+  },
+  {
+    "id": "paper_focus_preference",
+    "query": "paper focus project results CRISPR-LM",
+    "truth_keyword": "paper",
+    "per_source_truth_indices": {
+      "memory": [],
+      "filesystem": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "git": []
+    },
+    "source_totals": {
+      "memory": 5,
+      "filesystem": 5,
+      "git": 0
+    }
+  }
+]

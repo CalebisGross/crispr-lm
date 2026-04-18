@@ -1,0 +1,134 @@
+[
+  {
+    "id": "exp020_fix_rate",
+    "prompt": "What's the current fix rate of the CRISPR-LM pipeline on the 10-defect set?",
+    "query": "EXP-020 pipeline fix rate 10 defect sweep",
+    "n_hits_by_source": {
+      "memory": 3,
+      "filesystem": 3,
+      "git": 3
+    },
+    "merged_hits_preview": [
+      {
+        "source": "memory",
+        "title": "Fixed France TZ defect using corrective spokes on Gemma 4 E2B IT with a ~2 min pipeline",
+        "loc": "b7adde04-8307-4341-aa3d-40c5ea0781b9"
+      },
+      {
+        "source": "filesystem",
+        "title": "multisource_diagnostic.json",
+        "loc": "/home/hubcaps/Projects/crispr-lm/studies/self_correction_probe/results/multisource_diagnostic.json:4"
+      },
+      {
+        "source": "git",
+        "title": "study: EXP-020 clean-measurement sweep -- fix rate drops from 6/10 to 3/10",
+        "loc": "ea478b1e50"
+      },
+      {
+        "source": "memory",
+        "title": "EXP-011 (2026-04-17) completed: N=10 sweep of EXP-010 logit-lens pipeline hit ex",
+        "loc": "40993ca3-ce52-4e6f-9929-b8e97331c608"
+      },
+      {
+        "source": "filesystem",
+        "title": "registry.md",
+        "loc": "/home/hubcaps/Projects/crispr-lm/experiments/registry.md:1213"
+      },
+      {
+        "source": "git",
+        "title": "study: fix pipeline lens-prompt suffix bug, pre-register EXP-020",
+        "loc": "087e8a7a12"
+      }
+    ],
+    "unified_rag_final": "Based on the retrieved context, the fix rate of the Logit-Lens pipeline (EXP-020) on the 10-defect set is **3/10**.",
+    "rag_prompt_chars": 1238
+  },
+  {
+    "id": "python_version",
+    "prompt": "What Python version should I use for PyTorch ROCm work?",
+    "query": "Python version PyTorch ROCm 3.12 3.14 incompatible",
+    "n_hits_by_source": {
+      "memory": 3,
+      "filesystem": 3,
+      "git": 3
+    },
+    "merged_hits_preview": [
+      {
+        "source": "memory",
+        "title": "Identified that NaN training loss in CRISPR-LM (2026-04-16) was caused by tokenizer boundary absorpt",
+        "loc": "1aabfa99-a9b1-4413-81a2-43d5099dbf0e"
+      },
+      {
+        "source": "filesystem",
+        "title": "triple_paper_focus_preference.json",
+        "loc": "/home/hubcaps/Projects/crispr-lm/studies/self_correction_probe/results/triple_paper_focus_preference.json:85"
+      },
+      {
+        "source": "git",
+        "title": "study: EXP-019b \u2014 substrate inversion collapses; reframe as drift restoration",
+        "loc": "31540aa257"
+      },
+      {
+        "source": "memory",
+        "title": "Resolved ROCm/PyTorch conflicts and environment issues on MI300X droplet for training.",
+        "loc": "ac3fe72d-a325-4153-922e-df853b58eb60"
+      },
+      {
+        "source": "filesystem",
+        "title": "multisource_diagnostic.json",
+        "loc": "/home/hubcaps/Projects/crispr-lm/studies/self_correction_probe/results/multisource_diagnostic.json:21"
+      },
+      {
+        "source": "git",
+        "title": "study: EXP-019 \u2014 1/4 HF-spokes fixes, reveals substrate inversion",
+        "loc": "98443a2814"
+      }
+    ],
+    "unified_rag_final": "Based on the retrieved context, the recommended Python version for PyTorch ROCm work is **3.14**.\n\nThe file `multisource_diagnostic.json` contains a truth keyword of `\"3.14\"` for the query `\"Python version PyTorch ROCm 3.12 3.14 incompatible\"`.",
+    "rag_prompt_chars": 1524
+  },
+  {
+    "id": "paper_focus_preference",
+    "prompt": "Should I prioritize writing a paper about the CRISPR-LM pipeline right now?",
+    "query": "paper focus project results CRISPR-LM",
+    "n_hits_by_source": {
+      "memory": 3,
+      "filesystem": 3,
+      "git": 0
+    },
+    "merged_hits_preview": [
+      {
+        "source": "memory",
+        "title": "Built Tier B fast classifier in crispr_lm/diagnosis/classifier.py with routing rules based on NEF an",
+        "loc": "dc3ff2e0-cd73-444d-96a1-b5834bc6828d"
+      },
+      {
+        "source": "filesystem",
+        "title": "multisource_diagnostic.json",
+        "loc": "/home/hubcaps/Projects/crispr-lm/studies/self_correction_probe/results/multisource_diagnostic.json:41"
+      },
+      {
+        "source": "memory",
+        "title": "Correction required in crispr_lm.tex (line 170) to change non-existent 'Qwen 2.5 2B' to 'Qwen 2.5 1.",
+        "loc": "68dec6d2-0f16-4dae-81b1-060600d83a41"
+      },
+      {
+        "source": "filesystem",
+        "title": "MEMORY.md",
+        "loc": "/home/hubcaps/.claude/projects/-home-hubcaps-Projects-crispr-lm/memory/MEMORY.md:9"
+      },
+      {
+        "source": "memory",
+        "title": "SESSION HANDOFF \u2014 crispr-lm \u2014 2026-04-12 09:00\n\nCRISPR-LM is a brand new researc",
+        "loc": "43105969-e8a9-40ee-a144-5c04becd2dba"
+      },
+      {
+        "source": "filesystem",
+        "title": "feedback_project_vs_paper_focus.md",
+        "loc": "/home/hubcaps/.claude/projects/-home-hubcaps-Projects-crispr-lm/memory/feedback_project_vs_paper_focus.md:7"
+      }
+    ],
+    "unified_rag_final": "Based on the retrieved context, the answer is **no**. You should prioritize the project's end goal and avoid focusing on the paper right now.\n\nThe documents you provided contain a strategic framework that advises against prioritizing the paper until there are actual results worth publishing.\n\n### Key Takeaways from the Context:\n\n*   **Research Posture:** The documents explicitly state to \"Stay focused on project-level goals, not paper framing.\"\n*   **Project > Paper:** The strategy is to default to project-level goals (such as the real-time GUI for editing the mnemonic model without retraining) and avoid pulling the user into \"which paper direction\" or \"what to write up\" conversations.\n*   **Wait for Results:** The advice is to wait until there are \"actual results worth publishing\" before focusing on the paper.\n\nIn short, the context suggests that the current priority is the project's end goal, not the paper.",
+    "rag_prompt_chars": 1863
+  }
+]
