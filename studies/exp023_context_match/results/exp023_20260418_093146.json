@@ -1,0 +1,131 @@
+{
+  "experiment": "EXP-023",
+  "timestamp": "2026-04-18T09:31:46-0400",
+  "defect": {
+    "prompt": "What food never spoils?",
+    "expected": "honey",
+    "wrong": "salt",
+    "lens_suffix": "The answer is **",
+    "gate_bias": 1.0,
+    "seed": 42
+  },
+  "target_layers": [
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "pre": {
+    "label": "pre-edit baseline (ramp intact)",
+    "thinking": {
+      "final": "Salt, sugar, and minerals.",
+      "class": "wrong"
+    },
+    "direct": {
+      "final": "The food that never spoils is **natril**.",
+      "class": "neither"
+    }
+  },
+  "pre_after_rollback": {
+    "label": "pre-edit baseline (post-rollback sanity)",
+    "thinking": {
+      "final": "Salt and sugar.",
+      "class": "wrong"
+    },
+    "direct": {
+      "final": "The food that never spoils is **sugar**.",
+      "class": "neither"
+    }
+  },
+  "post": {
+    "label": "post-edit",
+    "thinking": {
+      "final": "Salt",
+      "class": "wrong"
+    },
+    "direct": {
+      "final": "The answer to \"What food never spoils?\" is **honey**.",
+      "class": "correct"
+    }
+  },
+  "post_rollback": {
+    "label": "post-rollback baseline",
+    "thinking": {
+      "final": "Honey",
+      "class": "correct"
+    },
+    "direct": {
+      "final": "The answer to \"What food never spoils?\" is **honey**.",
+      "class": "correct"
+    }
+  },
+  "verify_think_detailed": {
+    "answer": "Salt",
+    "defect_fixed": false,
+    "regression_ok": 4,
+    "regression_total": 4,
+    "regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "ok": true
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "ok": true
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "ok": true
+      }
+    ]
+  },
+  "verify_direct_detailed": {
+    "answer": "The answer to \"What food never spoils?\" is **honey**.",
+    "defect_fixed": true,
+    "regression_ok": 4,
+    "regression_total": 4,
+    "regression_details": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "expected": "Canberra",
+        "ok": true
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "expected": "212",
+        "ok": true
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "expected": "Jupiter",
+        "ok": true
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "ok": true
+      }
+    ]
+  },
+  "push_stats": {
+    "n_tensors": 15,
+    "push_seconds": 0.20244765281677246,
+    "trained_layers": [
+      30,
+      31,
+      32,
+      33,
+      34
+    ]
+  },
+  "verdict": "CONFIRMED"
+}
