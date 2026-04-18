@@ -27,6 +27,7 @@ from crispr_lm.self_correct.daemon_tools import (
 )
 
 SYSTEM_THINK = "<|think|>\nAnswer concisely."
+SYSTEM_DIRECT = "Answer concisely."
 DAEMON_STOP_CMD = ["systemctl", "--user", "stop", "mnemonic"]
 DAEMON_START_CMD = ["systemctl", "--user", "start", "mnemonic"]
 DAEMON_READY_TIMEOUT_S = 60
@@ -152,6 +153,8 @@ async def diagnose(
     expected: str = Form(...),
     wrong: str = Form(...),
     top_k: int = Form(5),
+    lens_suffix: str = Form(""),
+    thinking_mode: str = Form("on"),
 ):
     """Run the logit lens on HF base to localize the defect on this prompt.
 
@@ -176,7 +179,13 @@ async def diagnose(
         import torch
 
         lens = step_localize_with_lens(
-            prompt, expected, wrong, device="cuda", top_k=top_k, verbose=False
+            prompt,
+            expected,
+            wrong,
+            device="cuda",
+            top_k=top_k,
+            verbose=False,
+            lens_suffix=lens_suffix,
         )
         p_correct = [float(x) for x in lens.get("p_correct_trajectory") or []]
         p_wrong = [float(x) for x in lens.get("p_wrong_trajectory") or []]
@@ -184,6 +193,8 @@ async def diagnose(
             "prompt": prompt,
             "expected": expected,
             "wrong": wrong,
+            "lens_suffix": lens_suffix,
+            "thinking_mode": thinking_mode,
             "target_layers": lens.get("layers") or [],
             "peak_layer": lens.get("peak_layer", -1),
             "commitment_layers": lens.get("commitment_layers") or [],
@@ -225,6 +236,7 @@ async def edit(
     layers: list[int] = Form(...),
     gate_bias: float = Form(1.0),
     seed: int = Form(42),
+    thinking_mode: str = Form("on"),
 ):
     """Train corrective spokes at the user-selected layers, push them
     to the daemon, and run verify. Returns a before/after partial with
@@ -241,9 +253,10 @@ async def edit(
     result = None
     t0 = time.time()
 
+    system = SYSTEM_THINK if thinking_mode == "on" else SYSTEM_DIRECT
     try:
         # Capture BEFORE answer against the current daemon state.
-        pre_resp = complete(prompt, system=SYSTEM_THINK, max_tokens=600)
+        pre_resp = complete(prompt, system=system, max_tokens=600)
         _, pre_final = _split_thinking(pre_resp.get("content", ""))
         pre_classification = _classify(pre_final, expected, wrong)
 
@@ -275,9 +288,11 @@ async def edit(
             _start_daemon_and_wait()
 
         gate_biases_map = {str(L): float(gate_bias) for L in layers}
-        push_stats = step_push_spokes_f32(ckpt_path, daemon, gate_biases_map)
+        push_stats = step_push_spokes_f32(
+            ckpt_path, daemon, gate_biases_map, clear_existing=False
+        )
 
-        verify_out = step_verify(daemon, prompt, expected, wrong)
+        verify_out = step_verify(daemon, prompt, expected, wrong, system=system)
         post_final = verify_out.get("answer", "")
         post_classification = _classify(post_final, expected, wrong)
 
@@ -341,20 +356,34 @@ async def baseline_probe(
     prompt: str = Form(...),
     expected: str = Form(""),
     wrong: str = Form(""),
+    thinking_mode: str = Form("on"),
 ):
-    """Probe the deployed daemon for a baseline answer to the given defect."""
+    """Probe the deployed daemon for a baseline answer to the given defect.
+
+    ``thinking_mode`` controls the system prompt. When "on" (default), uses
+    ``SYSTEM_THINK`` to match EXP-011/EXP-020 configs. When "off", uses a
+    plain "Answer concisely." and the daemon emits a direct answer without
+    the thinking-trace detour. Many Phase 0 "defects" disappear when
+    thinking is off — a sign the failure was a reasoning-trace artifact,
+    not broken knowledge.
+    """
     prompt = prompt.strip()
     expected = expected.strip()
     wrong = wrong.strip()
     error = None
     result = None
+    system = SYSTEM_THINK if thinking_mode == "on" else SYSTEM_DIRECT
     try:
-        resp = complete(prompt, system=SYSTEM_THINK, max_tokens=800)
+        resp = complete(prompt, system=system, max_tokens=800)
         thinking, final = _split_thinking(resp.get("content", ""))
+        # When thinking mode is off the daemon returns a plain response with
+        # no <|channel> wrapping; _split_thinking already returns the whole
+        # content as ``final`` in that case.
         result = {
             "prompt": prompt,
             "expected": expected,
             "wrong": wrong,
+            "thinking_mode": thinking_mode,
             "thinking": thinking,
             "final": final,
             "elapsed_ms": resp.get("elapsed_ms"),

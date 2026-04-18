@@ -180,6 +180,7 @@ def step_localize_with_lens(
     device: str = "cuda",
     top_k: int = 5,
     verbose: bool = True,
+    lens_suffix: str = "",
 ) -> dict:
     """Identify commitment layers for a defect using logit-lens decoding.
 
@@ -219,6 +220,16 @@ def step_localize_with_lens(
             )
         except Exception:
             chat_prompt = f"Q: {prompt}\nA: "
+
+        # Optional suffix after the generation prompt so the probe position
+        # is where the answer token actually lives in the model's natural
+        # continuation. Without this, many questions yield "The" / "An" /
+        # "It" as the first generated token, leaving P(answer) ~ 0 across
+        # all layers. Training uses completion "The answer is {expected}.",
+        # so a default "The answer is" in the caller keeps lens and train
+        # aligned.
+        if lens_suffix:
+            chat_prompt = chat_prompt + lens_suffix
 
         correct_probe = _safe_leading_token(tokenizer, expected)
         wrong_probe = _safe_leading_token(tokenizer, wrong) if wrong else None
@@ -262,6 +273,7 @@ def step_localize_with_lens(
             "commitment_layers": commitment,
             "trajectory": trajectory,
             "chat_prompt": chat_prompt,
+            "lens_suffix": lens_suffix,
             "candidates": [(c[0], int(c[1])) for c in lens.candidates],
             "final_output_token": lens.final_output_token,
             "p_correct_trajectory": list(lens.probs.get(correct_probe, [])),
@@ -361,6 +373,8 @@ def step_push_spokes_f32(
     ckpt_path: Path,
     daemon: Daemon,
     gate_biases: dict[str, float],
+    *,
+    clear_existing: bool = True,
 ) -> dict:
     """Step 3: Push F32 spoke weights directly to the running daemon.
 
@@ -368,6 +382,12 @@ def step_push_spokes_f32(
     a spokes-enabled model loaded (its tensor slots are reused). F32 values
     are auto-quantized by the daemon to each tensor's native type (F32 for
     norm/gate_bias, RQ4 for w_up_fused/w_down_fused).
+
+    When ``clear_existing`` is True (default), zeros every gate bias to -10
+    before pushing — appropriate for sweep scripts that want each run to
+    start from a known quiescent state. SPLICE passes False so the
+    deployed model's pre-trained ramp survives an edit on a subset of
+    layers.
     """
     if not daemon.is_ready():
         print("  Starting daemon...")
@@ -388,8 +408,11 @@ def step_push_spokes_f32(
 
     editor = SpliceEditor(daemon.url)
 
-    # Clear any previous spoke activations before pushing new weights
-    daemon.disable_all_spokes()
+    # Clear any previous spoke activations before pushing new weights.
+    # SPLICE disables this so the deployed EXP-31 gate ramp survives the
+    # edit — otherwise every apply carpet-bombs all 35 layers' spokes.
+    if clear_existing:
+        daemon.disable_all_spokes()
 
     t0 = time.time()
     n_tensors = 0
@@ -419,10 +442,16 @@ def step_verify(
     prompt: str,
     expected: str,
     wrong: str,
+    system: str = "<|think|>\nAnswer concisely.",
 ) -> dict:
-    """Step 4: Verify the fix and check regression."""
-    system = "<|think|>\nAnswer concisely."
+    """Step 4: Verify the fix and check regression.
 
+    ``system`` controls the daemon system prompt for both the defect
+    probe and all regression probes. Defaults to the thinking-mode
+    prompt that matches EXP-011/EXP-020. Pass ``"Answer concisely."`` or
+    ``""`` to bypass thinking mode — useful when the observed defect is a
+    reasoning-trace artifact rather than a knowledge failure.
+    """
     # Test the defect
     answer = daemon.complete(prompt, system=system)
     # Strip thinking blocks for checking
@@ -439,7 +468,9 @@ def step_verify(
     print(f"  Defect: {'FIXED' if defect_fixed else 'NOT FIXED'}")
     print(f"    A: {answer[:120]}")
 
-    # Regression
+    # Regression — always use the same system prompt as the defect probe
+    # so regression pass/fail is measured in the same regime the user
+    # chose for the primary check.
     n_ok = 0
     reg_results = []
     for reg_prompt, reg_expected in REGRESSION_PROMPTS:

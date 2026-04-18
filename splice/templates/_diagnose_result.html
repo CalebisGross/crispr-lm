@@ -41,6 +41,7 @@
     <input type="hidden" name="prompt" value="{{ r.prompt }}" />
     <input type="hidden" name="expected" value="{{ r.expected }}" />
     <input type="hidden" name="wrong" value="{{ r.wrong }}" />
+    <input type="hidden" name="thinking_mode" value="{{ r.thinking_mode or 'on' }}" />
 
     <div>
       <div class="text-[11px] mono text-zinc-500 mb-1.5">SELECT EDIT LAYERS</div>
@@ -83,19 +84,45 @@
     {% endif %}
   </form>
 
-  {# Candidate tokenization #}
+  {# Candidate tokenization + lens-suffix diagnostics #}
   {% if r.candidates %}
-  <div class="text-[11px] mono text-zinc-500">
-    candidates resolved:
-    {% for c in r.candidates %}
-      <span class="text-zinc-300">{{ c[0]|tojson }}</span>
-      <span class="text-zinc-600">→tok#{{ c[1] }}</span>
-      {% if not loop.last %}<span class="text-zinc-700">·</span>{% endif %}
-    {% endfor %}
-    {% if r.final_output_token %}
-      <span class="ml-3">final generated: <span class="text-zinc-300">{{ r.final_output_token|tojson }}</span></span>
+  <div class="text-[11px] mono text-zinc-500 space-y-0.5">
+    <div>
+      candidates resolved:
+      {% for c in r.candidates %}
+        <span class="text-zinc-300">{{ c[0]|tojson }}</span>
+        <span class="text-zinc-600">→tok#{{ c[1] }}</span>
+        {% if not loop.last %}<span class="text-zinc-700">·</span>{% endif %}
+      {% endfor %}
+      {% if r.final_output_token %}
+        <span class="ml-3">final generated: <span class="text-zinc-300">{{ r.final_output_token|tojson }}</span></span>
+      {% endif %}
+    </div>
+    {% if r.lens_suffix %}
+    <div>
+      lens_suffix: <span class="text-zinc-300">{{ r.lens_suffix|tojson }}</span>
+      <span class="text-zinc-600">(appended after chat template)</span>
+    </div>
+    {% else %}
+    <div class="text-zinc-600">
+      lens_suffix: (empty) — probing first generated token
+    </div>
     {% endif %}
   </div>
+
+  {% set pc_peak = (r.p_correct|max) if r.p_correct else 0 %}
+  {% set pw_peak = (r.p_wrong|max) if r.p_wrong else 0 %}
+  {% if pc_peak < 0.01 and pw_peak < 0.01 %}
+  <div class="rounded border border-amber-800/60 bg-amber-950/40 text-amber-200 px-3 py-2 text-[11px] mono">
+    NO LENS SIGNAL — both candidate probabilities peak under 1% across all 35 layers.
+    The probe position is likely not where the answer token lives in the model's
+    natural continuation. Try a different lens_suffix (e.g.
+    <code class="text-amber-100">"The answer is"</code>,
+    <code class="text-amber-100">"\n"</code>,
+    or empty to probe the first generated token).
+    Edits trained on this state will push noise.
+  </div>
+  {% endif %}
   {% endif %}
 
   {# Trajectory chart: two stacked bar rows per layer #}

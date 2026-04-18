@@ -70,13 +70,21 @@
             />
           </div>
         </div>
-        <div class="flex items-center gap-3 pt-1">
+        <div class="flex items-center gap-3 pt-1 flex-wrap">
           <button
             type="submit"
             class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-sm font-medium"
           >
             Run baseline
           </button>
+          <label class="flex items-center gap-2 text-[11px] mono text-zinc-400">
+            thinking
+            <select name="thinking_mode"
+                    class="rounded bg-zinc-950 border border-zinc-700 px-2 py-0.5 text-[11px] mono">
+              <option value="on" selected>on (&lt;|think|&gt;)</option>
+              <option value="off">off (direct)</option>
+            </select>
+          </label>
           <span id="baseline-loading" class="htmx-indicator text-[11px] mono text-indigo-300">
             probing daemon…
           </span>
@@ -132,13 +140,41 @@
             />
           </div>
         </div>
-        <div class="flex items-center gap-3 pt-1">
+        <div>
+          <label class="text-[11px] mono text-zinc-500 block mb-1">
+            LENS SUFFIX
+            <span class="text-zinc-600 normal-case">
+              — appended after the chat template, right before the probe position
+            </span>
+          </label>
+          <input
+            type="text"
+            name="lens_suffix"
+            value="The answer is"
+            placeholder="(empty) — probe the first generated token"
+            class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-indigo-500 focus:outline-none px-3 py-2 text-sm mono"
+          />
+          <p class="text-[10px] mono text-zinc-600 mt-1">
+            Default &quot;The answer is&quot; matches the training template's completion
+            so lens and train probe the same token position. Clear to probe
+            the first generated token (often a wrapper like &quot;The&quot;).
+          </p>
+        </div>
+        <div class="flex items-center gap-3 pt-1 flex-wrap">
           <button
             type="submit"
             class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-sm font-medium"
           >
             Run diagnose
           </button>
+          <label class="flex items-center gap-2 text-[11px] mono text-zinc-400">
+            thinking
+            <select name="thinking_mode"
+                    class="rounded bg-zinc-950 border border-zinc-700 px-2 py-0.5 text-[11px] mono">
+              <option value="on" selected>on (pre-baseline + verify)</option>
+              <option value="off">off (direct)</option>
+            </select>
+          </label>
           <span id="diagnose-loading" class="htmx-indicator text-[11px] mono text-indigo-300">
             stopping daemon · loading HF · running lens · restarting daemon…
           </span>
@@ -161,7 +197,19 @@
     <section>
       <div class="flex items-baseline justify-between mb-3">
         <h2 class="text-lg font-medium">Gate biases</h2>
-        <div class="text-xs text-zinc-500 mono">{{ daemon_url }}</div>
+        <div class="flex items-center gap-3">
+          <div id="page-rollback-slot" class="text-xs mono"></div>
+          <button
+            class="px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-xs mono text-zinc-200"
+            hx-post="/rollback"
+            hx-target="#page-rollback-slot"
+            hx-swap="innerHTML"
+            title="Reset all gate biases to the EXP-31 linear ramp (-2 to +2). Pushed spoke tensors stay in VRAM but become inert on low-gated layers."
+          >
+            Rollback to EXP-31 ramp
+          </button>
+          <div class="text-xs text-zinc-500 mono">{{ daemon_url }}</div>
+        </div>
       </div>
       <div
         id="gate-grid"
