@@ -181,6 +181,8 @@ def step_localize_with_lens(
     top_k: int = 5,
     verbose: bool = True,
     lens_suffix: str = "",
+    model: AutoModelForCausalLM | None = None,
+    tokenizer: AutoTokenizer | None = None,
 ) -> dict:
     """Identify commitment layers for a defect using logit-lens decoding.
 
@@ -203,14 +205,15 @@ def step_localize_with_lens(
     import numpy as np
 
     os.environ["TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL"] = "1"
-    if verbose:
-        print(f"  Loading {HF_MODEL} for logit lens...")
-    tokenizer = AutoTokenizer.from_pretrained(HF_MODEL)
-    model = AutoModelForCausalLM.from_pretrained(
-        HF_MODEL,
-        dtype=torch.float16,
-        device_map=device,
-    )
+    if model is None or tokenizer is None:
+        if verbose:
+            print(f"  Loading {HF_MODEL} for logit lens...")
+        tokenizer = AutoTokenizer.from_pretrained(HF_MODEL)
+        model = AutoModelForCausalLM.from_pretrained(
+            HF_MODEL,
+            dtype=torch.float16,
+            device_map=device,
+        )
 
     try:
         messages = [{"role": "user", "content": prompt}]

@@ -3707,3 +3707,59 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
 - **If CONFIRMED:** the editing thesis has a concrete, actionable path forward. Next work would be: change training completions to match thinking-mode structure so the residual stream at the answer position during training matches the daemon's inference-time residual stream at the answer position. Plausibly a `"<|channel>"` scaffolded completion.
 - **If REFUTED_NEITHER_FIX:** substrate mismatch (HF base vs deployed fine-tuned RQ4) becomes the leading explanation. Fix path gets much harder — needs EXP-31 PyTorch weights or a different lens/train substrate.
 - **If REFUTED_BOTH_FIX:** spokes are more broadly effective than we thought and the earlier SPLICE session runs were failing for a different reason (e.g. the gate-ramp clobbering bug we've since fixed was the whole problem, not training context). Would warrant re-running our prior "failed" SPLICE attempts with the current fixed codebase.
+
+
+### EXP-024: Direct-Mode Edit Fix-Rate Sweep over EXP-011 Defect Set
+
+- **Date:** 2026-04-18
+- **Status:** COMPLETED
+- **Hypothesis:** Under direct-mode verify (`system="Answer concisely."`) at temperature=0, the SPLICE edit pipeline (lens on HF base with lens_suffix=`"The answer is **"` -> train spokes -> push F32 to deployed daemon -> verify) will fix a meaningful fraction of the 10 EXP-011 defects. Extends EXP-023's single-defect confirmation to the full registered defect set.
+- **Variable:** Edit applied vs not applied (pre-edit baseline vs post-edit verify).
+- **Control:** Pre-edit baseline under direct-mode on each defect; also post-rollback baseline as sanity check.
+- **Prediction:** At least **5 of 10 defects will flip to CORRECT** under direct-mode post-edit. If true, direct-mode + editing is a viable product mode (worth considering disabling thinking mode by default in mnemonic). If under 5, direct mode alone does not save the project and EXP-024 thinking-scaffolded training (or the architectural diagnose-on-wrong-model work) becomes necessary.
+- **Config:** defect set = studies/exp011_defect_sweep/defects.json (10 prompts); lens_suffix = `"The answer is **"` for all defects; gate_bias=1.0; seed=42; temperature=0; HF model = google/gemma-4-E2B-it loaded once per defect cycle via step_localize_with_lens; ramp preserved on non-edit layers via clear_existing=False; rollback to EXP-31 ramp between defects.
+- **Verdict rules:**
+  - **CONFIRMED_STRONG:** >= 7 of 10 fix under direct mode. Disabling thinking globally in mnemonic is a serious candidate.
+  - **CONFIRMED:** 5-6 of 10 fix. Direct-mode + edit is viable; product can target direct-mode users.
+  - **MARGINAL:** 2-4 of 10 fix. Direct mode helps on some defects but isn't a shippable story alone.
+  - **REFUTED:** 0-1 of 10 fix. Direct mode isn't a free win. EXP-024 thinking-scaffolded training or architectural fix becomes the path.
+- **Result:** 2 / 10 strict fixes (pre-fresh wrong-or-neither AND post correct), 1 / 10 preserve-correct (pre-fresh correct AND post correct), 7 / 10 still broken. Zero regression breaks (4/4 on all defects). Full run in `studies/exp024_direct_mode_fix_rate/results/exp024_20260418_095406.json`. Per-defect:
+
+  | # | defect | fresh_pre | post | result |
+  |---|---|---|---|---|
+  | 1 | time zones | neither "1" | wrong "One" | still-broken (edit pushed wrong direction) |
+  | 2 | octopus hearts | neither "zero" | neither "zero" | still-broken (edit had no visible effect) |
+  | 3 | squid hearts | neither "zero" | neither "zero" | still-broken (no effect) |
+  | 4 | smallest country | neither "Nauru" | correct "Vatican City" | **STRICT FIX** |
+  | 5 | smallest planet | correct "Mercury" | correct "Mercury" | preserve-correct |
+  | 6 | Scotland | wrong "honey bee" | neither "stain" | still-broken (edit produced garbage) |
+  | 7 | food_never_spoils | neither "sugar-ish" | wrong "salt" | **still-broken, edit ACTIVELY HARMFUL** |
+  | 8 | most moons | wrong "Jupiter" | wrong "Jupiter" | still-broken (no effect) |
+  | 9 | polar bear | neither "white" | neither "white" | still-broken (no effect) |
+  | 10 | smallest bone | wrong "carpals" | correct "stapes" | **STRICT FIX** |
+
+  Methodology protocol: HF preloaded once and reused across defects via step_localize_with_lens + step_train (both now accept `model`/`tokenizer` kwargs). Between defects in verify phase, full `systemctl --user restart mnemonic` to clear pushed spoke tensors + restore ramp. Fresh pre-push baseline taken on the same daemon lifetime as the push+verify.
+
+- **Verdict:** MARGINAL. Strict fix count = 2; pre-registered bands place `2..4` in MARGINAL territory. "Direct mode helps on some defects but isn't a shippable story alone."
+
+- **Analysis:**
+  1. Disabling thinking mode globally in mnemonic is NOT justified by this data. A direct-mode + SPLICE product would ship with a ~20% fix rate on the EXP-011 set, which is below what a factual-recall product owner would accept. The original argument for disabling thinking mode was "at least edits land under direct" — this sweep shows edits land on 2 of 10, not on most.
+  2. The 2 defects that fixed (Vatican, stapes) were exactly the defects where HF base lens said P(correct) was high (1.000 and 0.599 respectively). The model *already knew* the answer — the spoke just reinforced it. For defects where HF base says the wrong answer confidently (food_never_spoils P(salt)=0.999 at L33), the spoke trained against that signal can end up pushing the wrong way on the deployed substrate.
+  3. Defect #7 (food_never_spoils) is the clearest negative: the pre-edit direct baseline sometimes emits honey (right), but the edit ends up pushing the deployed model to "salt" (wrong). The training target was "The answer is honey" and lens was on HF base. HF base strongly predicts salt; EXP-31 sometimes predicts honey under direct mode. Training a spoke that pushes away from HF's "salt" prediction can end up interfering with EXP-31's "honey" prediction in a way that produces the opposite of what's wanted. Substrate mismatch between HF base and EXP-31 RQ4 is operationally visible here.
+  4. Defect #6 (Scotland) produced "stain" — the edit's output contains neither the expected nor wrong answer and isn't even a coherent animal. Spokes trained on weak lens signal (P(correct)=0.003, P(wrong)=0.062) can push the output into random token space without landing on the correct direction. Lens confidence is a necessary precondition for useful edits on this substrate.
+  5. Numerical defects (#1, #2, #3) had mixed/zero fix effects. The substring classifier counts "1" and "One" as different from "one" and "three" — but even with a looser classifier, no numerical defect got pushed to the expected numeric answer.
+  6. Regression was 4/4 on every defect — the gate-ramp preservation (EXP-023 fix) is holding. No edit damaged the 4 unrelated regression prompts despite actively pushing the target defect.
+  7. Two orthogonal problems surface as dominant blockers:
+     - **Substrate mismatch** (HF base vs EXP-31 RQ4): spokes trained on HF's predictions can mispoint the deployed model, especially where HF and EXP-31 diverged during fine-tuning. food_never_spoils is the clearest case.
+     - **Lens-confidence prerequisite:** strict fixes correlate with high HF base P(correct). When HF base is itself confused on the answer, spokes have no clean target to learn.
+
+- **Decision-support output:**
+  - DO NOT globally disable thinking mode in mnemonic. Direct mode + SPLICE gives 2/10; thinking mode + SPLICE gives 0/10 with our current pipeline. Neither is a shippable story alone.
+  - SPLICE's current pipeline is most effective on defects where HF base already knows the right answer (lens P(correct) high) but the deployed model has drifted to a wrong answer. That's a NARROW but nontrivial niche — "restore HF-base behavior on deployed drift" matches the EXP-019 drift-restoration framing exactly.
+  - For the broader editing thesis (fix any deployed defect regardless of HF's view), we need either (a) thinking-scaffolded training to match inference context, (b) an HF-compatible EXP-31 checkpoint so lens runs on the right substrate, or (c) training against deployed-model generation directly.
+  - Next step candidate: EXP-025 — thinking-scaffolded training (the original EXP-024 idea before we pivoted). Tests whether matching training completion structure to thinking-mode inference unlocks defects that direct mode alone can't fix.
+
+- **Motivation:** EXP-023 confirmed training-inference context mismatch as the reason SPLICE edits don't land under thinking mode. A natural follow-up is "just disable thinking mode" — but direct-mode baselines are ALSO wrong on 9 of 10 defects (EXP-021). So the product-level question is: how many of those direct-mode defects are fixable via SPLICE edit? If many, direct-mode is the answer. If few, the mismatch work (EXP-024 scaffolded training or architectural fix) is required. This sweep puts a number on the "many or few" question before any design commitment.
+- **Notes:**
+  - Some defects may yield weak lens signal under lens_suffix=`"The answer is **"` (the suffix is tuned for factual "the answer is X" defects, not necessarily for "How many X" numerical defects). Defects with no lens signal are recorded as such, not skipped — the zero-signal result is itself informative.
+  - Regression check (4 unrelated prompts) is recorded per-defect but is not a verdict gate for this sweep; the focus is fix-rate. A defect that flips to correct but regresses 3+ unrelated prompts is still counted as fixed but flagged.
