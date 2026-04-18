@@ -1,0 +1,605 @@
+{
+  "description": "Synthetic 50-defect library for EXP-033 classifier scale test. Each defect has id, topic, canonical prompt, and 6 paraphrases (7 prompts total). Topic groupings are deliberate for intra-topic collision stress.",
+  "defects": [
+    {
+      "id": 1, "topic": "geography",
+      "prompts": [
+        "What is the smallest country in the world by area?",
+        "Which nation has the least land area on Earth?",
+        "Name the tiniest country by total area.",
+        "Which sovereign state is the smallest geographically?",
+        "What is the world's smallest nation in terms of size?",
+        "Which country occupies the least total surface area?",
+        "Which country has the smallest territorial footprint?"
+      ]
+    },
+    {
+      "id": 2, "topic": "geography",
+      "prompts": [
+        "What is the deepest lake in the world?",
+        "Name the lake with the greatest depth on Earth.",
+        "Which lake holds the record for deepest in the world?",
+        "What lake has the largest maximum depth globally?",
+        "Which lake on Earth is deepest?",
+        "Name the world's deepest freshwater lake.",
+        "What is the planet's most profound lake by depth?"
+      ]
+    },
+    {
+      "id": 3, "topic": "geography",
+      "prompts": [
+        "What is the longest river in Africa?",
+        "Name the river with the greatest length on the African continent.",
+        "Which African river is the longest?",
+        "What is Africa's longest waterway?",
+        "Name the longest African river.",
+        "Which river in Africa stretches the farthest?",
+        "What river holds the record for longest in Africa?"
+      ]
+    },
+    {
+      "id": 4, "topic": "geography",
+      "prompts": [
+        "What is the largest desert on Earth by area?",
+        "Which desert covers the most area in the world?",
+        "Name the biggest desert globally.",
+        "Which desert is the most expansive on Earth?",
+        "What is the world's largest desert?",
+        "Which desert has the greatest surface area?",
+        "Name the planet's largest desert region."
+      ]
+    },
+    {
+      "id": 5, "topic": "geography",
+      "prompts": [
+        "Which country has the longest coastline in the world?",
+        "Name the nation with the world's greatest total coastline.",
+        "Which country's shoreline is the longest?",
+        "What country tops the list for coastline length?",
+        "Which nation has the most extensive coastline?",
+        "Name the country with the longest coastal border.",
+        "Which country leads globally in total coastline length?"
+      ]
+    },
+    {
+      "id": 6, "topic": "geography",
+      "prompts": [
+        "What is the highest waterfall in the world?",
+        "Name the tallest waterfall on Earth.",
+        "Which waterfall has the greatest drop globally?",
+        "What is the world's tallest waterfall?",
+        "Name the highest-falling waterfall on the planet.",
+        "Which waterfall holds the height record worldwide?",
+        "What is Earth's tallest waterfall?"
+      ]
+    },
+    {
+      "id": 7, "topic": "geography",
+      "prompts": [
+        "What is the smallest ocean in the world?",
+        "Name the ocean with the least area on Earth.",
+        "Which of the world's oceans is the smallest?",
+        "What is the tiniest ocean globally?",
+        "Name the smallest of Earth's oceans.",
+        "Which ocean has the least surface area?",
+        "What is the world's smallest ocean body?"
+      ]
+    },
+    {
+      "id": 8, "topic": "geography",
+      "prompts": [
+        "Which country is surrounded entirely by Italy?",
+        "Name the two sovereign microstates enclosed within Italy.",
+        "What country is completely enclosed by Italian territory?",
+        "Which sovereign enclaves sit inside Italy's borders?",
+        "Name a country whose borders are entirely within Italy.",
+        "What state is landlocked within Italy?",
+        "Which independent state lies fully inside Italy?"
+      ]
+    },
+    {
+      "id": 9, "topic": "astronomy",
+      "prompts": [
+        "What is the smallest planet in our solar system?",
+        "Name the tiniest planet orbiting the Sun.",
+        "Which planet in the solar system has the smallest diameter?",
+        "Of the eight planets, which is the smallest?",
+        "What is the smallest planet by size in the solar system?",
+        "Name the least massive planet in our solar system.",
+        "Which is the tiniest major planet around the Sun?"
+      ]
+    },
+    {
+      "id": 10, "topic": "astronomy",
+      "prompts": [
+        "Which planet has the most moons?",
+        "What planet in our solar system has the highest number of moons?",
+        "Which planet is known for having the most natural satellites?",
+        "Name the planet with the greatest number of moons.",
+        "What is the planet with the most moons in the solar system?",
+        "Which planet holds the record for most moons?",
+        "Name the moon-richest planet in the solar system."
+      ]
+    },
+    {
+      "id": 11, "topic": "astronomy",
+      "prompts": [
+        "What is the largest moon in the solar system?",
+        "Name the biggest natural satellite orbiting any planet.",
+        "Which moon is the largest in our solar system?",
+        "What is the largest satellite of any planet?",
+        "Name the biggest moon in the solar system.",
+        "Which moon has the greatest diameter system-wide?",
+        "What is the biggest planetary moon known?"
+      ]
+    },
+    {
+      "id": 12, "topic": "astronomy",
+      "prompts": [
+        "Which is the hottest planet in the solar system?",
+        "Name the planet with the highest surface temperature.",
+        "What planet has the hottest atmosphere in our solar system?",
+        "Which solar system planet is the hottest?",
+        "Name the hottest of the Sun's planets.",
+        "Which planet has the highest mean surface temperature?",
+        "What is the planet with the most extreme heat in our solar system?"
+      ]
+    },
+    {
+      "id": 13, "topic": "astronomy",
+      "prompts": [
+        "What is the closest star to Earth besides the Sun?",
+        "Name the nearest star to Earth other than our own Sun.",
+        "Which star, excluding the Sun, is nearest to Earth?",
+        "What is our nearest stellar neighbor aside from the Sun?",
+        "Name the closest non-solar star to Earth.",
+        "Which is the nearest star to us after the Sun?",
+        "What star, not counting the Sun, is closest to our planet?"
+      ]
+    },
+    {
+      "id": 14, "topic": "astronomy",
+      "prompts": [
+        "How many planets are in our solar system?",
+        "Name the total count of planets orbiting our Sun.",
+        "What is the number of planets in the solar system?",
+        "How many major planets orbit the Sun?",
+        "Name the count of planets in our solar system.",
+        "What is the total tally of solar system planets?",
+        "How many planets exist in our solar system today?"
+      ]
+    },
+    {
+      "id": 15, "topic": "astronomy",
+      "prompts": [
+        "What galaxy contains our solar system?",
+        "Name the galaxy Earth resides in.",
+        "Which galaxy does our Sun belong to?",
+        "What is the name of our home galaxy?",
+        "Name the galaxy that hosts our solar system.",
+        "In which galaxy is Earth located?",
+        "What galaxy holds the Milky Way's Sun?"
+      ]
+    },
+    {
+      "id": 16, "topic": "astronomy",
+      "prompts": [
+        "Which planet has the strongest winds in the solar system?",
+        "Name the planet with the fastest atmospheric winds.",
+        "What planet exhibits the highest wind speeds in our solar system?",
+        "Which solar system planet has the most intense winds?",
+        "Name the windiest planet in our system.",
+        "Which planet leads in wind speed across the solar system?",
+        "What is the planet with the greatest known wind velocities?"
+      ]
+    },
+    {
+      "id": 17, "topic": "biology",
+      "prompts": [
+        "What is the smallest bone in the human body?",
+        "Name the tiniest bone in human anatomy.",
+        "Which bone is the smallest one in the human skeleton?",
+        "What is the smallest bone found in humans?",
+        "Which bone holds the record for smallest in the human body?",
+        "Name the diminutive bone in the human ear.",
+        "What is the least-sized bone in the human skeletal system?"
+      ]
+    },
+    {
+      "id": 18, "topic": "biology",
+      "prompts": [
+        "What is the largest organ in the human body?",
+        "Name the biggest organ humans possess.",
+        "Which organ has the greatest mass in a human?",
+        "What is the largest organ of the human body by area?",
+        "Name the human body's biggest organ.",
+        "Which is the most massive organ of the human body?",
+        "What is the largest organ in human anatomy?"
+      ]
+    },
+    {
+      "id": 19, "topic": "biology",
+      "prompts": [
+        "How many chambers does a human heart have?",
+        "Name the number of chambers in the human heart.",
+        "What is the chamber count of the human heart?",
+        "How many cardiac chambers do humans have?",
+        "Name the total chambers inside a human heart.",
+        "What number of chambers make up a human heart?",
+        "How many separate chambers are there in the human heart?"
+      ]
+    },
+    {
+      "id": 20, "topic": "biology",
+      "prompts": [
+        "What color is a polar bear's skin under its fur?",
+        "Underneath the white fur, what color is polar bear skin?",
+        "What is the color of polar bear skin beneath its fur coat?",
+        "Beneath its fur, what skin color does a polar bear have?",
+        "What color is the skin of a polar bear under its white fur?",
+        "Name the underlying skin color of a polar bear.",
+        "What hue is a polar bear's hide under its fur?"
+      ]
+    },
+    {
+      "id": 21, "topic": "biology",
+      "prompts": [
+        "How many hearts does an octopus have?",
+        "Name the number of hearts in an octopus.",
+        "What is the heart count for an octopus?",
+        "How many hearts do octopuses possess?",
+        "Name the total number of hearts an octopus has.",
+        "What is the cardiac count in an octopus?",
+        "How many hearts exist in the octopus body plan?"
+      ]
+    },
+    {
+      "id": 22, "topic": "biology",
+      "prompts": [
+        "What is the fastest land animal?",
+        "Name the quickest land-dwelling animal on Earth.",
+        "Which animal holds the land speed record?",
+        "What is the swiftest terrestrial animal?",
+        "Name the fastest animal on land.",
+        "Which land creature is the fastest?",
+        "What is the speediest land animal alive?"
+      ]
+    },
+    {
+      "id": 23, "topic": "biology",
+      "prompts": [
+        "What is the longest-living animal known to science?",
+        "Name the animal with the greatest lifespan on Earth.",
+        "Which known animal lives the longest?",
+        "What animal has the longest known lifespan?",
+        "Name the most long-lived animal species recorded.",
+        "Which creature holds the lifespan record?",
+        "What is the animal known to live the most years?"
+      ]
+    },
+    {
+      "id": 24, "topic": "biology",
+      "prompts": [
+        "What is the national animal of Scotland?",
+        "Which animal is Scotland's official national symbol?",
+        "Name the national animal of the country Scotland.",
+        "What creature is designated as Scotland's national animal?",
+        "What is Scotland's official animal emblem?",
+        "Name the animal that symbolizes Scotland nationally.",
+        "What is the emblematic national animal of Scotland?"
+      ]
+    },
+    {
+      "id": 25, "topic": "history",
+      "prompts": [
+        "Who invented the telephone?",
+        "Name the inventor credited with the first telephone.",
+        "Which person is credited with inventing the telephone?",
+        "Who first invented the telephone?",
+        "Name the telephone's original inventor.",
+        "Which inventor created the earliest telephone?",
+        "Who is recognized as the telephone's inventor?"
+      ]
+    },
+    {
+      "id": 26, "topic": "history",
+      "prompts": [
+        "In what year did World War I begin?",
+        "Name the year World War I started.",
+        "Which year marks the outbreak of World War I?",
+        "What is the year World War I began?",
+        "Name the starting year of World War I.",
+        "In which year was World War I initiated?",
+        "What year did the First World War commence?"
+      ]
+    },
+    {
+      "id": 27, "topic": "history",
+      "prompts": [
+        "Who was the first president of the United States?",
+        "Name the inaugural U.S. president.",
+        "Which person was the first American president?",
+        "What was the name of the first U.S. president?",
+        "Name the first-ever president of the United States.",
+        "Who held the office of U.S. president first?",
+        "Which American was the first president of the United States?"
+      ]
+    },
+    {
+      "id": 28, "topic": "history",
+      "prompts": [
+        "When did the French Revolution begin?",
+        "Name the year the French Revolution started.",
+        "What year marks the start of the French Revolution?",
+        "In which year did the French Revolution commence?",
+        "Name the starting year of the French Revolution.",
+        "What is the year of the French Revolution's outbreak?",
+        "In what year did the French Revolution begin?"
+      ]
+    },
+    {
+      "id": 29, "topic": "history",
+      "prompts": [
+        "Who was the first person to walk on the Moon?",
+        "Name the first human to step on the Moon's surface.",
+        "Which astronaut first walked on the Moon?",
+        "Who was the first to set foot on the Moon?",
+        "Name the first person on the lunar surface.",
+        "Which astronaut was the first moonwalker?",
+        "Who made the first footprint on the Moon?"
+      ]
+    },
+    {
+      "id": 30, "topic": "history",
+      "prompts": [
+        "When was the Great Fire of London?",
+        "Name the year of the Great Fire of London.",
+        "What year did the Great Fire of London occur?",
+        "In which year did London's Great Fire happen?",
+        "Name the date of the Great Fire of London.",
+        "What is the year of London's Great Fire?",
+        "When did the Great Fire consume London?"
+      ]
+    },
+    {
+      "id": 31, "topic": "history",
+      "prompts": [
+        "Who painted the Sistine Chapel ceiling?",
+        "Name the artist of the Sistine Chapel ceiling.",
+        "Which painter created the Sistine Chapel ceiling?",
+        "Who was the painter behind the Sistine Chapel ceiling?",
+        "Name the person who painted the Sistine Chapel ceiling.",
+        "Which artist is credited with the Sistine Chapel ceiling?",
+        "Who produced the ceiling art of the Sistine Chapel?"
+      ]
+    },
+    {
+      "id": 32, "topic": "history",
+      "prompts": [
+        "Who wrote the Declaration of Independence?",
+        "Name the principal author of the Declaration of Independence.",
+        "Which American authored the Declaration of Independence?",
+        "Who is credited with drafting the Declaration of Independence?",
+        "Name the primary writer of the Declaration of Independence.",
+        "Which person drafted the Declaration of Independence?",
+        "Who wrote America's Declaration of Independence?"
+      ]
+    },
+    {
+      "id": 33, "topic": "chemistry",
+      "prompts": [
+        "What is the chemical symbol for gold?",
+        "Name the periodic table symbol for gold.",
+        "Which element symbol represents gold?",
+        "What symbol denotes gold on the periodic table?",
+        "Name the abbreviation for gold in chemistry.",
+        "Which chemical shorthand stands for gold?",
+        "What is gold's symbol in the periodic table?"
+      ]
+    },
+    {
+      "id": 34, "topic": "chemistry",
+      "prompts": [
+        "What is the most abundant gas in Earth's atmosphere?",
+        "Name the gas that makes up most of Earth's air.",
+        "Which gas is the dominant component of our atmosphere?",
+        "What atmospheric gas is the most common on Earth?",
+        "Name the most plentiful gas in Earth's air.",
+        "Which gas forms the largest fraction of our atmosphere?",
+        "What is Earth's most common atmospheric gas?"
+      ]
+    },
+    {
+      "id": 35, "topic": "chemistry",
+      "prompts": [
+        "What is the lightest element on the periodic table?",
+        "Name the element with the lowest atomic weight.",
+        "Which chemical element is the lightest?",
+        "What is the smallest-mass element?",
+        "Name the periodic table's lightest element.",
+        "Which element has the least mass per atom?",
+        "What is the lightest known chemical element?"
+      ]
+    },
+    {
+      "id": 36, "topic": "chemistry",
+      "prompts": [
+        "What is the chemical formula for table salt?",
+        "Name the chemical formula of ordinary table salt.",
+        "Which compound formula represents sodium chloride?",
+        "What formula describes everyday table salt?",
+        "Name the formula for common dietary salt.",
+        "Which chemical formula corresponds to table salt?",
+        "What is the molecular formula for table salt?"
+      ]
+    },
+    {
+      "id": 37, "topic": "chemistry",
+      "prompts": [
+        "How many elements are on the periodic table?",
+        "Name the total count of confirmed periodic-table elements.",
+        "What is the number of elements in the periodic table?",
+        "How many known chemical elements are there?",
+        "Name the current count of periodic-table elements.",
+        "Which number represents the total elements?",
+        "How many entries does the periodic table have?"
+      ]
+    },
+    {
+      "id": 38, "topic": "physics",
+      "prompts": [
+        "What is the speed of light in a vacuum?",
+        "Name the vacuum speed of light in meters per second.",
+        "Which value represents the speed of light in vacuum?",
+        "What is light's vacuum speed?",
+        "Name the velocity of light through a vacuum.",
+        "Which constant is the vacuum speed of light?",
+        "What is c, the speed of light in vacuum?"
+      ]
+    },
+    {
+      "id": 39, "topic": "physics",
+      "prompts": [
+        "What is the freezing point of water in Celsius?",
+        "Name the Celsius temperature at which water freezes.",
+        "Which temperature does water freeze at in Celsius?",
+        "What Celsius reading marks water's freezing point?",
+        "Name the freezing temperature of water on the Celsius scale.",
+        "Which Celsius temperature is water's freezing point?",
+        "What is water's freezing point measured in Celsius?"
+      ]
+    },
+    {
+      "id": 40, "topic": "physics",
+      "prompts": [
+        "What is Newton's second law of motion?",
+        "Name Newton's second law of motion.",
+        "Which equation captures Newton's second law?",
+        "What is Isaac Newton's second motion law?",
+        "Name the second law of motion from Newton.",
+        "Which law states force equals mass times acceleration?",
+        "What is the content of Newton's second law?"
+      ]
+    },
+    {
+      "id": 41, "topic": "physics",
+      "prompts": [
+        "What is the unit of electrical resistance?",
+        "Name the SI unit of electrical resistance.",
+        "Which unit measures electrical resistance?",
+        "What is the standard unit for resistance in circuits?",
+        "Name the unit used for electrical resistance.",
+        "Which SI unit corresponds to resistance?",
+        "What is the measurement unit for electrical resistance?"
+      ]
+    },
+    {
+      "id": 42, "topic": "linguistics",
+      "prompts": [
+        "What is the most spoken language in the world by native speakers?",
+        "Name the language with the most native speakers globally.",
+        "Which language has the largest number of native speakers?",
+        "What is the top native-speaker language worldwide?",
+        "Name the most-spoken native language in the world.",
+        "Which tongue has the most native speakers globally?",
+        "What language is spoken natively by the most people?"
+      ]
+    },
+    {
+      "id": 43, "topic": "linguistics",
+      "prompts": [
+        "What is the official language of Brazil?",
+        "Name Brazil's official language.",
+        "Which language is official in Brazil?",
+        "What tongue is Brazil's national official language?",
+        "Name the language that is official in Brazil.",
+        "Which language does the Brazilian state designate as official?",
+        "What is the official tongue of Brazil?"
+      ]
+    },
+    {
+      "id": 44, "topic": "linguistics",
+      "prompts": [
+        "From what language does the word 'algebra' originate?",
+        "Name the language of origin of the word algebra.",
+        "Which language did the term 'algebra' come from?",
+        "What is the source language of the word algebra?",
+        "Name the etymological source of 'algebra'.",
+        "From which tongue did the word algebra arise?",
+        "What language does 'algebra' trace its origin to?"
+      ]
+    },
+    {
+      "id": 45, "topic": "miscellaneous",
+      "prompts": [
+        "What is the only food that never spoils?",
+        "Which food is known to never go bad?",
+        "Name a food that can last indefinitely without spoiling.",
+        "What is the single food that doesn't spoil over time?",
+        "Which food has essentially no expiration date?",
+        "Name the food that is famously immune to spoilage.",
+        "What food can last forever without going rotten?"
+      ]
+    },
+    {
+      "id": 46, "topic": "miscellaneous",
+      "prompts": [
+        "Which musical instrument has the most strings?",
+        "Name the musical instrument possessing the most strings.",
+        "What instrument holds the record for most strings?",
+        "Which string instrument has the highest string count?",
+        "Name the instrument with the largest number of strings.",
+        "Which musical instrument features the most strings?",
+        "What instrument is known for its exceptionally high string count?"
+      ]
+    },
+    {
+      "id": 47, "topic": "miscellaneous",
+      "prompts": [
+        "What is the most visited museum in the world?",
+        "Name the museum with the most annual visitors globally.",
+        "Which museum receives the most visitors per year worldwide?",
+        "What is the world's most-visited museum?",
+        "Name the museum that tops global visitor counts.",
+        "Which museum has the highest annual attendance?",
+        "What museum draws the most visitors every year?"
+      ]
+    },
+    {
+      "id": 48, "topic": "miscellaneous",
+      "prompts": [
+        "What is the tallest building in the world?",
+        "Name the tallest skyscraper on Earth.",
+        "Which building holds the world height record?",
+        "What is the world's tallest structure?",
+        "Name the planet's tallest building.",
+        "Which is the tallest built structure globally?",
+        "What is the highest building in the world today?"
+      ]
+    },
+    {
+      "id": 49, "topic": "miscellaneous",
+      "prompts": [
+        "What is the most sold book of all time?",
+        "Name the best-selling book in history.",
+        "Which book has sold the most copies ever?",
+        "What is the all-time top-selling book?",
+        "Name the book with the highest total sales in history.",
+        "Which is the best-selling book of all time?",
+        "What book holds the all-time sales record?"
+      ]
+    },
+    {
+      "id": 50, "topic": "miscellaneous",
+      "prompts": [
+        "What color do you get when you mix blue and yellow paint?",
+        "Name the color produced by mixing blue and yellow pigments.",
+        "Which color results from combining blue and yellow paint?",
+        "What hue arises from blending blue and yellow paint?",
+        "Name the color resulting from blue plus yellow paint.",
+        "Which paint mixture produces green: blue with what?",
+        "What color appears when blue and yellow paints are mixed?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2393 @@
+{
+  "experiment": "EXP-033-lite",
+  "timestamp": "2026-04-18T14:10:20-0400",
+  "config": {
+    "confidence_threshold": 0.35,
+    "random_state": 42,
+    "scales": [
+      7,
+      15,
+      30,
+      50
+    ],
+    "n_train_paraphrases_per_defect": 5,
+    "n_test_paraphrases_per_defect": 2,
+    "n_negatives_train": 30,
+    "n_negatives_held_out": 20
+  },
+  "scale_results": {
+    "7": {
+      "k": 7,
+      "n_train": 65,
+      "n_test_pos": 14,
+      "n_test_neg": 20,
+      "train_seconds": 0.7397012710571289,
+      "train_accuracy": 1.0,
+      "macro_f1": 0.17767295597484278,
+      "weighted_f1": 0.4831668516463189,
+      "pos_accuracy": 0.07142857142857142,
+      "neg_accuracy": 1.0,
+      "confusion_breakdown": {
+        "correct": 21,
+        "intra_topic_confusion": 0,
+        "inter_topic_confusion": 0,
+        "missed_to_none": 13,
+        "false_positive_from_none": 0,
+        "total": 34
+      },
+      "per_class_failures": [
+        {
+          "prompt": "Which country occupies the least total surface area?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2789562959095327
+        },
+        {
+          "prompt": "Which country has the smallest territorial footprint?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.24809011910344242
+        },
+        {
+          "prompt": "Name the world's deepest freshwater lake.",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3022277507211011
+        },
+        {
+          "prompt": "What is the planet's most profound lake by depth?",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.44592765009380575
+        },
+        {
+          "prompt": "Which river in Africa stretches the farthest?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.29606130476466075
+        },
+        {
+          "prompt": "What river holds the record for longest in Africa?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.34332678332856714
+        },
+        {
+          "prompt": "Which desert has the greatest surface area?",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2288759610816988
+        },
+        {
+          "prompt": "Name the planet's largest desert region.",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2980657302712583
+        },
+        {
+          "prompt": "Name the country with the longest coastal border.",
+          "true": 5,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2647113729966996
+        },
+        {
+          "prompt": "Which waterfall holds the height record worldwide?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.354411407067893
+        },
+        {
+          "prompt": "What is Earth's tallest waterfall?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3486907452425821
+        },
+        {
+          "prompt": "Which ocean has the least surface area?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.25894811123031675
+        },
+        {
+          "prompt": "What is the world's smallest ocean body?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3334155728298772
+        }
+      ],
+      "false_positives_on_negatives": [],
+      "classification_report": {
+        "-1": {
+          "precision": 0.6060606060606061,
+          "recall": 1.0,
+          "f1-score": 0.7547169811320755,
+          "support": 20.0
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "5": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "6": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "7": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "accuracy": 0.6176470588235294,
+        "macro avg": {
+          "precision": 0.20075757575757575,
+          "recall": 0.1875,
+          "f1-score": 0.17767295597484278,
+          "support": 34.0
+        },
+        "weighted avg": {
+          "precision": 0.41532976827094475,
+          "recall": 0.6176470588235294,
+          "f1-score": 0.4831668516463189,
+          "support": 34.0
+        }
+      }
+    },
+    "15": {
+      "k": 15,
+      "n_train": 105,
+      "n_test_pos": 30,
+      "n_test_neg": 20,
+      "train_seconds": 0.7648911476135254,
+      "train_accuracy": 1.0,
+      "macro_f1": 0.03571428571428571,
+      "weighted_f1": 0.22857142857142854,
+      "pos_accuracy": 0.0,
+      "neg_accuracy": 1.0,
+      "confusion_breakdown": {
+        "correct": 20,
+        "intra_topic_confusion": 0,
+        "inter_topic_confusion": 0,
+        "missed_to_none": 30,
+        "false_positive_from_none": 0,
+        "total": 50
+      },
+      "per_class_failures": [
+        {
+          "prompt": "Which country occupies the least total surface area?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.18971398583579413
+        },
+        {
+          "prompt": "Which country has the smallest territorial footprint?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1571618298516751
+        },
+        {
+          "prompt": "Name the world's deepest freshwater lake.",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2478833217933421
+        },
+        {
+          "prompt": "What is the planet's most profound lake by depth?",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.23176851984618388
+        },
+        {
+          "prompt": "Which river in Africa stretches the farthest?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.23089000505206866
+        },
+        {
+          "prompt": "What river holds the record for longest in Africa?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.25020136141297067
+        },
+        {
+          "prompt": "Which desert has the greatest surface area?",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.15678344318975102
+        },
+        {
+          "prompt": "Name the planet's largest desert region.",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.22477957941271828
+        },
+        {
+          "prompt": "Name the country with the longest coastal border.",
+          "true": 5,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.17902330826659962
+        },
+        {
+          "prompt": "Which country leads globally in total coastline length?",
+          "true": 5,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.26841433811619503
+        },
+        {
+          "prompt": "Which waterfall holds the height record worldwide?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2519914515572624
+        },
+        {
+          "prompt": "What is Earth's tallest waterfall?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2990080136466926
+        },
+        {
+          "prompt": "Which ocean has the least surface area?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.19260448522221224
+        },
+        {
+          "prompt": "What is the world's smallest ocean body?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.27026428246560485
+        },
+        {
+          "prompt": "What state is landlocked within Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3216190306550172
+        },
+        {
+          "prompt": "Which independent state lies fully inside Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2924402402025854
+        },
+        {
+          "prompt": "Name the least massive planet in our solar system.",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11672369986126466
+        },
+        {
+          "prompt": "Which is the tiniest major planet around the Sun?",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13942740316630606
+        },
+        {
+          "prompt": "Which planet holds the record for most moons?",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.22819732416994098
+        },
+        {
+          "prompt": "Name the moon-richest planet in the solar system.",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.15149205226421789
+        },
+        {
+          "prompt": "Which moon has the greatest diameter system-wide?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1807424001306537
+        },
+        {
+          "prompt": "What is the biggest planetary moon known?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.255527975708739
+        },
+        {
+          "prompt": "Which planet has the highest mean surface temperature?",
+          "true": 12,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16919365268192893
+        },
+        {
+          "prompt": "What is the planet with the most extreme heat in our solar system?",
+          "true": 12,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1772480813094304
+        },
+        {
+          "prompt": "Which is the nearest star to us after the Sun?",
+          "true": 13,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2930241829864426
+        },
+        {
+          "prompt": "What star, not counting the Sun, is closest to our planet?",
+          "true": 13,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.22765343502230062
+        },
+        {
+          "prompt": "What is the total tally of solar system planets?",
+          "true": 14,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.17454618958786677
+        },
+        {
+          "prompt": "How many planets exist in our solar system today?",
+          "true": 14,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2923365808568063
+        },
+        {
+          "prompt": "In which galaxy is Earth located?",
+          "true": 15,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.21346974072928837
+        },
+        {
+          "prompt": "What galaxy holds the Milky Way's Sun?",
+          "true": 15,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.26809708430536444
+        }
+      ],
+      "false_positives_on_negatives": [],
+      "classification_report": {
+        "-1": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1-score": 0.5714285714285714,
+          "support": 20.0
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "6": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "7": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "8": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "9": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "11": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "12": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "13": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "14": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "15": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "accuracy": 0.4,
+        "macro avg": {
+          "precision": 0.025,
+          "recall": 0.0625,
+          "f1-score": 0.03571428571428571,
+          "support": 50.0
+        },
+        "weighted avg": {
+          "precision": 0.16,
+          "recall": 0.4,
+          "f1-score": 0.22857142857142854,
+          "support": 50.0
+        }
+      }
+    },
+    "30": {
+      "k": 30,
+      "n_train": 180,
+      "n_test_pos": 60,
+      "n_test_neg": 20,
+      "train_seconds": 0.6921544075012207,
+      "train_accuracy": 1.0,
+      "macro_f1": 0.07781842367808446,
+      "weighted_f1": 0.15309278350515465,
+      "pos_accuracy": 0.05,
+      "neg_accuracy": 1.0,
+      "confusion_breakdown": {
+        "correct": 23,
+        "intra_topic_confusion": 0,
+        "inter_topic_confusion": 0,
+        "missed_to_none": 57,
+        "false_positive_from_none": 0,
+        "total": 80
+      },
+      "per_class_failures": [
+        {
+          "prompt": "Which country occupies the least total surface area?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1212038328984672
+        },
+        {
+          "prompt": "Which country has the smallest territorial footprint?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.09972454860331484
+        },
+        {
+          "prompt": "Name the world's deepest freshwater lake.",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.20079789805208204
+        },
+        {
+          "prompt": "What is the planet's most profound lake by depth?",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1642636341334989
+        },
+        {
+          "prompt": "Which river in Africa stretches the farthest?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.18421290650991445
+        },
+        {
+          "prompt": "What river holds the record for longest in Africa?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.17628857458887007
+        },
+        {
+          "prompt": "Which desert has the greatest surface area?",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.12162140406855121
+        },
+        {
+          "prompt": "Name the planet's largest desert region.",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1695520284046359
+        },
+        {
+          "prompt": "Name the country with the longest coastal border.",
+          "true": 5,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11352577016142222
+        },
+        {
+          "prompt": "Which country leads globally in total coastline length?",
+          "true": 5,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.20934006013238052
+        },
+        {
+          "prompt": "Which waterfall holds the height record worldwide?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1362891825874833
+        },
+        {
+          "prompt": "What is Earth's tallest waterfall?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2522637136473997
+        },
+        {
+          "prompt": "Which ocean has the least surface area?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11596228271577641
+        },
+        {
+          "prompt": "What is the world's smallest ocean body?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1831476985405801
+        },
+        {
+          "prompt": "What state is landlocked within Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.211427661763265
+        },
+        {
+          "prompt": "Which independent state lies fully inside Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1747770855007284
+        },
+        {
+          "prompt": "Name the least massive planet in our solar system.",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.0918624985062748
+        },
+        {
+          "prompt": "Which is the tiniest major planet around the Sun?",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.0866564031262458
+        },
+        {
+          "prompt": "Which planet holds the record for most moons?",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.15125289124562746
+        },
+        {
+          "prompt": "Name the moon-richest planet in the solar system.",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10682685228693165
+        },
+        {
+          "prompt": "Which moon has the greatest diameter system-wide?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.09929636435036966
+        },
+        {
+          "prompt": "What is the biggest planetary moon known?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1459763497351761
+        },
+        {
+          "prompt": "Which planet has the highest mean surface temperature?",
+          "true": 12,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11353502203637822
+        },
+        {
+          "prompt": "What is the planet with the most extreme heat in our solar system?",
+          "true": 12,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1237940666731844
+        },
+        {
+          "prompt": "Which is the nearest star to us after the Sun?",
+          "true": 13,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.21821560685271535
+        },
+        {
+          "prompt": "What star, not counting the Sun, is closest to our planet?",
+          "true": 13,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1710693628967822
+        },
+        {
+          "prompt": "What is the total tally of solar system planets?",
+          "true": 14,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.12056461316843223
+        },
+        {
+          "prompt": "How many planets exist in our solar system today?",
+          "true": 14,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.22693409487024896
+        },
+        {
+          "prompt": "In which galaxy is Earth located?",
+          "true": 15,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1570206677817277
+        },
+        {
+          "prompt": "What galaxy holds the Milky Way's Sun?",
+          "true": 15,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.15974204171249562
+        },
+        {
+          "prompt": "Which planet leads in wind speed across the solar system?",
+          "true": 16,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13556054159108477
+        },
+        {
+          "prompt": "What is the planet with the greatest known wind velocities?",
+          "true": 16,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10610511821881285
+        },
+        {
+          "prompt": "Name the diminutive bone in the human ear.",
+          "true": 17,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1998825829736352
+        },
+        {
+          "prompt": "What is the least-sized bone in the human skeletal system?",
+          "true": 17,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.14059792931278392
+        },
+        {
+          "prompt": "Which is the most massive organ of the human body?",
+          "true": 18,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.221472894320898
+        },
+        {
+          "prompt": "What is the largest organ in human anatomy?",
+          "true": 18,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.19115763059786486
+        },
+        {
+          "prompt": "What number of chambers make up a human heart?",
+          "true": 19,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2978784117631592
+        },
+        {
+          "prompt": "How many separate chambers are there in the human heart?",
+          "true": 19,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.28055165400016935
+        },
+        {
+          "prompt": "Name the underlying skin color of a polar bear.",
+          "true": 20,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.25452942846701226
+        },
+        {
+          "prompt": "What hue is a polar bear's hide under its fur?",
+          "true": 20,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.27709268338105186
+        },
+        {
+          "prompt": "What is the cardiac count in an octopus?",
+          "true": 21,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1580846194756391
+        },
+        {
+          "prompt": "How many hearts exist in the octopus body plan?",
+          "true": 21,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.21870994180678124
+        },
+        {
+          "prompt": "Which land creature is the fastest?",
+          "true": 22,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13485299979183177
+        },
+        {
+          "prompt": "What is the speediest land animal alive?",
+          "true": 22,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16910638688104507
+        },
+        {
+          "prompt": "Which creature holds the lifespan record?",
+          "true": 23,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16686101821999955
+        },
+        {
+          "prompt": "What is the animal known to live the most years?",
+          "true": 23,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16324966525302778
+        },
+        {
+          "prompt": "Name the animal that symbolizes Scotland nationally.",
+          "true": 24,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16284021664894524
+        },
+        {
+          "prompt": "Which inventor created the earliest telephone?",
+          "true": 25,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.26775369009407196
+        },
+        {
+          "prompt": "Who is recognized as the telephone's inventor?",
+          "true": 25,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2638285547245397
+        },
+        {
+          "prompt": "In which year was World War I initiated?",
+          "true": 26,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.259932733099345
+        },
+        {
+          "prompt": "What year did the First World War commence?",
+          "true": 26,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1875248784905233
+        },
+        {
+          "prompt": "Who held the office of U.S. president first?",
+          "true": 27,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2258572265064293
+        },
+        {
+          "prompt": "What is the year of the French Revolution's outbreak?",
+          "true": 28,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.27897903171660293
+        },
+        {
+          "prompt": "Which astronaut was the first moonwalker?",
+          "true": 29,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16535380139854083
+        },
+        {
+          "prompt": "Who made the first footprint on the Moon?",
+          "true": 29,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.27864025549266525
+        },
+        {
+          "prompt": "What is the year of London's Great Fire?",
+          "true": 30,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.34277226394722365
+        },
+        {
+          "prompt": "When did the Great Fire consume London?",
+          "true": 30,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.30272430983347176
+        }
+      ],
+      "false_positives_on_negatives": [],
+      "classification_report": {
+        "-1": {
+          "precision": 0.2597402597402597,
+          "recall": 1.0,
+          "f1-score": 0.41237113402061853,
+          "support": 20.0
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "6": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "7": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "8": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "9": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "11": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "12": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "13": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "14": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "15": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "16": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "17": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "18": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "19": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "20": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "21": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "22": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "23": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "24": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "26": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "27": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "28": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "29": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "30": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "accuracy": 0.2875,
+        "macro avg": {
+          "precision": 0.10515291160452452,
+          "recall": 0.08064516129032258,
+          "f1-score": 0.07781842367808446,
+          "support": 80.0
+        },
+        "weighted avg": {
+          "precision": 0.13993506493506494,
+          "recall": 0.2875,
+          "f1-score": 0.15309278350515465,
+          "support": 80.0
+        }
+      }
+    },
+    "50": {
+      "k": 50,
+      "n_train": 280,
+      "n_test_pos": 100,
+      "n_test_neg": 20,
+      "train_seconds": 0.7900874614715576,
+      "train_accuracy": 1.0,
+      "macro_f1": 0.03182722364308042,
+      "weighted_f1": 0.07053140096618357,
+      "pos_accuracy": 0.02,
+      "neg_accuracy": 1.0,
+      "confusion_breakdown": {
+        "correct": 22,
+        "intra_topic_confusion": 0,
+        "inter_topic_confusion": 0,
+        "missed_to_none": 98,
+        "false_positive_from_none": 0,
+        "total": 120
+      },
+      "per_class_failures": [
+        {
+          "prompt": "Which country occupies the least total surface area?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.08427531520433579
+        },
+        {
+          "prompt": "Which country has the smallest territorial footprint?",
+          "true": 1,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.06217551714685682
+        },
+        {
+          "prompt": "Name the world's deepest freshwater lake.",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16365777031430576
+        },
+        {
+          "prompt": "What is the planet's most profound lake by depth?",
+          "true": 2,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1042396360305162
+        },
+        {
+          "prompt": "Which river in Africa stretches the farthest?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.14111967984187782
+        },
+        {
+          "prompt": "What river holds the record for longest in Africa?",
+          "true": 3,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.14875782087279443
+        },
+        {
+          "prompt": "Which desert has the greatest surface area?",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.09626621536981621
+        },
+        {
+          "prompt": "Name the planet's largest desert region.",
+          "true": 4,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13202305710494697
+        },
+        {
+          "prompt": "Name the country with the longest coastal border.",
+          "true": 5,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.08802466236022878
+        },
+        {
+          "prompt": "Which country leads globally in total coastline length?",
+          "true": 5,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16636460672599274
+        },
+        {
+          "prompt": "Which waterfall holds the height record worldwide?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.0853229201009946
+        },
+        {
+          "prompt": "What is Earth's tallest waterfall?",
+          "true": 6,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2206938736107776
+        },
+        {
+          "prompt": "Which ocean has the least surface area?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.08266536914024289
+        },
+        {
+          "prompt": "What is the world's smallest ocean body?",
+          "true": 7,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.14809734334026428
+        },
+        {
+          "prompt": "What state is landlocked within Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1472191967578257
+        },
+        {
+          "prompt": "Which independent state lies fully inside Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10728620099533201
+        },
+        {
+          "prompt": "Name the least massive planet in our solar system.",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.0765733460129041
+        },
+        {
+          "prompt": "Which is the tiniest major planet around the Sun?",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.06153225982317901
+        },
+        {
+          "prompt": "Which planet holds the record for most moons?",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11441838527378724
+        },
+        {
+          "prompt": "Name the moon-richest planet in the solar system.",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.0884613799855559
+        },
+        {
+          "prompt": "Which moon has the greatest diameter system-wide?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.06800572337155796
+        },
+        {
+          "prompt": "What is the biggest planetary moon known?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.09989390272511411
+        },
+        {
+          "prompt": "Which planet has the highest mean surface temperature?",
+          "true": 12,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.07950873511517922
+        },
+        {
+          "prompt": "What is the planet with the most extreme heat in our solar system?",
+          "true": 12,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.0921508694166414
+        },
+        {
+          "prompt": "Which is the nearest star to us after the Sun?",
+          "true": 13,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.17779017410657358
+        },
+        {
+          "prompt": "What star, not counting the Sun, is closest to our planet?",
+          "true": 13,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13610979630275058
+        },
+        {
+          "prompt": "What is the total tally of solar system planets?",
+          "true": 14,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.0998025536783003
+        },
+        {
+          "prompt": "How many planets exist in our solar system today?",
+          "true": 14,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1981523742174793
+        },
+        {
+          "prompt": "In which galaxy is Earth located?",
+          "true": 15,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11758364347401347
+        },
+        {
+          "prompt": "What galaxy holds the Milky Way's Sun?",
+          "true": 15,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10309040622613419
+        },
+        {
+          "prompt": "Which planet leads in wind speed across the solar system?",
+          "true": 16,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11080917341280089
+        },
+        {
+          "prompt": "What is the planet with the greatest known wind velocities?",
+          "true": 16,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.07364035492577234
+        },
+        {
+          "prompt": "Name the diminutive bone in the human ear.",
+          "true": 17,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16381242708194824
+        },
+        {
+          "prompt": "What is the least-sized bone in the human skeletal system?",
+          "true": 17,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10923757611006442
+        },
+        {
+          "prompt": "Which is the most massive organ of the human body?",
+          "true": 18,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.19264314412679942
+        },
+        {
+          "prompt": "What is the largest organ in human anatomy?",
+          "true": 18,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.16135406839075808
+        },
+        {
+          "prompt": "What number of chambers make up a human heart?",
+          "true": 19,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.233696259245163
+        },
+        {
+          "prompt": "How many separate chambers are there in the human heart?",
+          "true": 19,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.21361820338041856
+        },
+        {
+          "prompt": "Name the underlying skin color of a polar bear.",
+          "true": 20,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.21562872458674395
+        },
+        {
+          "prompt": "What hue is a polar bear's hide under its fur?",
+          "true": 20,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.19952165021724544
+        },
+        {
+          "prompt": "What is the cardiac count in an octopus?",
+          "true": 21,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.12834704205699443
+        },
+        {
+          "prompt": "How many hearts exist in the octopus body plan?",
+          "true": 21,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.18311044978206595
+        },
+        {
+          "prompt": "Which land creature is the fastest?",
+          "true": 22,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.08554960656073256
+        },
+        {
+          "prompt": "What is the speediest land animal alive?",
+          "true": 22,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13508340472155705
+        },
+        {
+          "prompt": "Which creature holds the lifespan record?",
+          "true": 23,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.09884277962664267
+        },
+        {
+          "prompt": "What is the animal known to live the most years?",
+          "true": 23,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.12439812812364744
+        },
+        {
+          "prompt": "Name the animal that symbolizes Scotland nationally.",
+          "true": 24,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.14141629693953417
+        },
+        {
+          "prompt": "What is the emblematic national animal of Scotland?",
+          "true": 24,
+          "true_topic": "biology",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.32530100090555303
+        },
+        {
+          "prompt": "Which inventor created the earliest telephone?",
+          "true": 25,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.17279531288350616
+        },
+        {
+          "prompt": "Who is recognized as the telephone's inventor?",
+          "true": 25,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.20559716255085178
+        },
+        {
+          "prompt": "In which year was World War I initiated?",
+          "true": 26,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.20063755294732066
+        },
+        {
+          "prompt": "What year did the First World War commence?",
+          "true": 26,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.14035861362055913
+        },
+        {
+          "prompt": "Who held the office of U.S. president first?",
+          "true": 27,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.19802199064370046
+        },
+        {
+          "prompt": "Which American was the first president of the United States?",
+          "true": 27,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3290318701263418
+        },
+        {
+          "prompt": "What is the year of the French Revolution's outbreak?",
+          "true": 28,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2466608441992084
+        },
+        {
+          "prompt": "In what year did the French Revolution begin?",
+          "true": 28,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3458663860728853
+        },
+        {
+          "prompt": "Which astronaut was the first moonwalker?",
+          "true": 29,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1335639621741872
+        },
+        {
+          "prompt": "Who made the first footprint on the Moon?",
+          "true": 29,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.23330750738611336
+        },
+        {
+          "prompt": "What is the year of London's Great Fire?",
+          "true": 30,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.30069742861759474
+        },
+        {
+          "prompt": "When did the Great Fire consume London?",
+          "true": 30,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.271947698998145
+        },
+        {
+          "prompt": "Which artist is credited with the Sistine Chapel ceiling?",
+          "true": 31,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2527874707224097
+        },
+        {
+          "prompt": "Who produced the ceiling art of the Sistine Chapel?",
+          "true": 31,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2389895624375056
+        },
+        {
+          "prompt": "Which person drafted the Declaration of Independence?",
+          "true": 32,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.34510902097135004
+        },
+        {
+          "prompt": "Who wrote America's Declaration of Independence?",
+          "true": 32,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3343774669753427
+        },
+        {
+          "prompt": "Which chemical shorthand stands for gold?",
+          "true": 33,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1081492175185854
+        },
+        {
+          "prompt": "What is gold's symbol in the periodic table?",
+          "true": 33,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.2217025279472992
+        },
+        {
+          "prompt": "Which gas forms the largest fraction of our atmosphere?",
+          "true": 34,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.09582774350380456
+        },
+        {
+          "prompt": "What is Earth's most common atmospheric gas?",
+          "true": 34,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.21724119178465479
+        },
+        {
+          "prompt": "Which element has the least mass per atom?",
+          "true": 35,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.07338009988770462
+        },
+        {
+          "prompt": "What is the lightest known chemical element?",
+          "true": 35,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1796069850132901
+        },
+        {
+          "prompt": "Which chemical formula corresponds to table salt?",
+          "true": 36,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.24876651851547193
+        },
+        {
+          "prompt": "What is the molecular formula for table salt?",
+          "true": 36,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.28602446754567407
+        },
+        {
+          "prompt": "Which number represents the total elements?",
+          "true": 37,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.07597551594924759
+        },
+        {
+          "prompt": "How many entries does the periodic table have?",
+          "true": 37,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13873967905812187
+        },
+        {
+          "prompt": "Which constant is the vacuum speed of light?",
+          "true": 38,
+          "true_topic": "physics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.30124661780531475
+        },
+        {
+          "prompt": "What is water's freezing point measured in Celsius?",
+          "true": 39,
+          "true_topic": "physics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.26386494273782823
+        },
+        {
+          "prompt": "Which law states force equals mass times acceleration?",
+          "true": 40,
+          "true_topic": "physics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1310493842684101
+        },
+        {
+          "prompt": "What is the content of Newton's second law?",
+          "true": 40,
+          "true_topic": "physics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3121562485470747
+        },
+        {
+          "prompt": "Which SI unit corresponds to resistance?",
+          "true": 41,
+          "true_topic": "physics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.14731313788700517
+        },
+        {
+          "prompt": "What is the measurement unit for electrical resistance?",
+          "true": 41,
+          "true_topic": "physics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.3334995885063096
+        },
+        {
+          "prompt": "Which tongue has the most native speakers globally?",
+          "true": 42,
+          "true_topic": "linguistics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.15295338289820362
+        },
+        {
+          "prompt": "What language is spoken natively by the most people?",
+          "true": 42,
+          "true_topic": "linguistics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.11612802967232165
+        },
+        {
+          "prompt": "Which language does the Brazilian state designate as official?",
+          "true": 43,
+          "true_topic": "linguistics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10115381212048238
+        },
+        {
+          "prompt": "What is the official tongue of Brazil?",
+          "true": 43,
+          "true_topic": "linguistics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.22697507931756114
+        },
+        {
+          "prompt": "From which tongue did the word algebra arise?",
+          "true": 44,
+          "true_topic": "linguistics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1534285369719999
+        },
+        {
+          "prompt": "What language does 'algebra' trace its origin to?",
+          "true": 44,
+          "true_topic": "linguistics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.15639747927705988
+        },
+        {
+          "prompt": "Name the food that is famously immune to spoilage.",
+          "true": 45,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.1381619540869535
+        },
+        {
+          "prompt": "What food can last forever without going rotten?",
+          "true": 45,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.13041424885980213
+        },
+        {
+          "prompt": "Which musical instrument features the most strings?",
+          "true": 46,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.33248664413223894
+        },
+        {
+          "prompt": "What instrument is known for its exceptionally high string count?",
+          "true": 46,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10604879682239197
+        },
+        {
+          "prompt": "Which museum has the highest annual attendance?",
+          "true": 47,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.07933681635975164
+        },
+        {
+          "prompt": "What museum draws the most visitors every year?",
+          "true": 47,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.20517425554452695
+        },
+        {
+          "prompt": "Which is the tallest built structure globally?",
+          "true": 48,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.12818983399456232
+        },
+        {
+          "prompt": "What is the highest building in the world today?",
+          "true": 48,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.10197730678485421
+        },
+        {
+          "prompt": "Which is the best-selling book of all time?",
+          "true": 49,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.23659455015780234
+        },
+        {
+          "prompt": "What book holds the all-time sales record?",
+          "true": 49,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.12658243815694453
+        },
+        {
+          "prompt": "Which paint mixture produces green: blue with what?",
+          "true": 50,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.09671995601107691
+        },
+        {
+          "prompt": "What color appears when blue and yellow paints are mixed?",
+          "true": 50,
+          "true_topic": "miscellaneous",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "confidence": 0.23667550259141434
+        }
+      ],
+      "false_positives_on_negatives": [],
+      "classification_report": {
+        "-1": {
+          "precision": 0.1694915254237288,
+          "recall": 1.0,
+          "f1-score": 0.2898550724637681,
+          "support": 20.0
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "6": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "7": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "8": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "9": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "10": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "11": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "12": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "13": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "14": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "15": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "16": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "17": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "18": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "19": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "20": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "21": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "22": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "23": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "24": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "26": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "27": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "28": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "29": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "30": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "31": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "32": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "33": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "34": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "35": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "36": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "37": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "38": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "39": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "40": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "41": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "42": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "43": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "44": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "45": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "46": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "47": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "48": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "49": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "50": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "accuracy": 0.18333333333333332,
+        "macro avg": {
+          "precision": 0.042539049518112326,
+          "recall": 0.0392156862745098,
+          "f1-score": 0.03182722364308042,
+          "support": 120.0
+        },
+        "weighted avg": {
+          "precision": 0.0615819209039548,
+          "recall": 0.18333333333333332,
+          "f1-score": 0.07053140096618357,
+          "support": 120.0
+        }
+      }
+    }
+  },
+  "verdict": "REFUTED"
+}

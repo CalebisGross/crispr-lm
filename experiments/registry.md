@@ -4283,7 +4283,7 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   learned routing accuracy: 19/19   <-- matches oracle
   ```
 
-- **Verdict:** CONFIRMED_STRONG. Test A hits 7/7 defect fix + regression 3/4 (≥3 target), AND combined A+B routing accuracy is 19/19 (≥18 target). The learned classifier matches the hand-crafted oracle on this library and beats the fuzzy baseline, demonstrating that prompt-routed SPLICE works with a realistically-trainable classifier at small library sizes.
+- **Verdict:** CONFIRMED_STRONG ~~at evaluation time~~ — **subsequently amended by EXP-033-lite (2026-04-18, same day).** EXP-033-lite discovered that the Test A defect prompts were identical to `PARAPHRASES[defect][0]`, which were used as training paraphrase 0 during classifier fit. The 7/7 result is therefore training-set performance, not held-out generalization. Under a proper held-out split (2 paraphrases withheld per defect), the same architecture at k=7 achieves pos_accuracy=0.071 at threshold 0.35, or argmax-only 0.429. **The routing MECHANISM (EXP-029b) is unaffected; only EXP-030's specific classifier-generalization claim is downgraded.** See EXP-033-lite for the corrected scale analysis and EXP-034 as the promoted next step for production-quality classification.
 
 - **Analysis:**
   1. **Production-readiness of routed SPLICE is established.** A TF-IDF + logistic regression on 5 paraphrases per defect + 30 diverse negatives achieves oracle-level routing. The model is ~1 MB, trains in seconds, and runs classification in microseconds. No GPU dependency.
@@ -4312,4 +4312,73 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - **Learned-router confidence on positives is lower than expected (0.41-0.60).** This is because the multinomial LR spreads probability across 8 classes; even a confident route has max 1/8 = 0.125 under uniform, and 0.45 is a strong signal against that baseline. The 0.35 threshold is well-calibrated; lower threshold (0.25) would let in some false positives from held-out, 0.5+ would reject ambiguous legitimate routes like Vatican (0.41).
   - **TF-IDF char(2-4) + word(1-2) was chosen to capture both subword features (catching "smallest" vs "largest") and full-word n-grams (catching defect-specific multi-word phrases).** Char-only or word-only variants weren't tested; the combined vocabulary is likely over-featurized for a 65-example training set but logistic regression's L2 regularization (C=1.0) keeps it from overfitting.
   - **Training set coverage note:** the 30 train negatives deliberately include prompts similar in structure to the 4 regression test prompts (e.g. "capital of France" is similar to the test's "capital of Australia"). This is honest generalization — the classifier sees the template structure, not the specific test strings. Overlap-with-test is zero by construction.
+
+### EXP-033-lite: Classifier-Only Scale Test (k = 7, 15, 30, 50)
+
+- **Date:** 2026-04-18
+- **Status:** COMPLETED
+- **Hypothesis:** The EXP-030 classifier architecture (TF-IDF char(2-4) + word(1-2) + multinomial LogReg, 5 paraphrases/defect + 30 negatives) retains production-grade routing precision as the defect library grows to 30-50 entries, including deliberate topical clusters (multiple planet questions, multiple bone questions, etc.) that stress within-topic discrimination. We predict macro-F1 >= 0.90 and held-out negative "none" accuracy >= 0.85 at k=50. If macro-F1 degrades sharply (below 0.75 at k=30), the TF-IDF+LR stack is inadequate for realistic library sizes and we need sentence embeddings (EXP-034 candidate).
+- **Variable:** Library size `k` ∈ {7, 15, 30, 50}. Nested subsets (first k of a fixed 50-defect library) so the k=7 classifier is a strict subset of the k=50 classifier's training set, enabling apples-to-apples comparison.
+- **Control:** EXP-030 at k=7 with the original EXP-011 defects — macro-F1 was effectively 1.0 (7/7 defect routing + 8/8 negative routing + 3/3 correctly-rejected regression + 1/1 routed regression).
+- **Defect library construction:** 50 synthetic defects grouped by topic for controlled collision stress:
+  - geography (8), astronomy (8), biology (8), history (8), chemistry (5), physics (4), linguistics (3), miscellaneous (6). Each defect has a canonical prompt + 6 paraphrases (7 total prompts per defect). Library is hand-curated for this experiment; see `studies/exp033_classifier_scale/defect_library.json`.
+- **Split:** Per defect, 5 paraphrases for training + 2 held-out for test. Negatives: 30 diverse train + 20 held-out test (larger than EXP-030's 8 for better estimator precision).
+- **Metrics per `k`:**
+  - Per-class precision, recall, F1 (on 2k held-out positives + 20 held-out negatives).
+  - Macro-F1 across all active classes (k defects + "none").
+  - Held-out negative "none" routing accuracy (false-positive rate complement).
+  - Confusion matrix row-normalized: reveals which defects within a topic collide.
+  - Inter-topic vs intra-topic confusion rates (topical collision stress).
+- **Prediction bands:**
+  - **CONFIRMED_STRONG:** macro-F1 >= 0.90 at k=50 AND held-out negative accuracy >= 0.85. Classifier scales to realistic library sizes; EXP-030's verdict generalizes.
+  - **CONFIRMED:** macro-F1 >= 0.80 at k=30 AND held-out negative accuracy >= 0.80 at k=50. Meaningful performance though some degradation.
+  - **MARGINAL:** macro-F1 between 0.65 and 0.80 at k=30. Classifier works but needs tuning or more training data per defect before production.
+  - **REFUTED:** macro-F1 < 0.65 at k=30 OR held-out negative accuracy < 0.60 at k=50. TF-IDF+LR stack is inadequate; sentence embeddings are required.
+- **Config:** Pure sklearn; no daemon calls, no GPU, no spokes. Random state 42 for reproducibility. Same classifier hyperparameters as EXP-030 (confidence threshold 0.35, char(2-4) + word(1-2) features, LR C=1.0 multinomial lbfgs max_iter=500).
+- **Motivation:** EXP-030 validated the routing classifier at the pilot library size of 7. Reviewer concern: does the mechanism scale? Running this experiment without touching the live daemon (no spoke retraining, no daemon restarts) means we get paper-worthy scale data in ~1 hour without blocking EXP-031 engineering.
+- **If CONFIRMED_STRONG or CONFIRMED:** the paper's routed-SPLICE claim holds at 50-defect library scale. Ship EXP-031 and SPLICE-side `train-router` CLI with confidence.
+- **If MARGINAL:** ship routed-SPLICE with a cap on library size OR require a minimum-paraphrase floor; pre-register EXP-034 (sentence-embedding variant) as the next lift.
+- **If REFUTED:** TF-IDF ceiling is real; paper's routing claim limits to small libraries and EXP-034 becomes the primary next experiment before any product work.
+
+- **Result:** Full run in `studies/exp033_classifier_scale/results/exp033_20260418_141142.json`. Scale curve across k ∈ {7, 15, 30, 50}, held-out 2 paraphrases per defect + 20 held-out negatives. Script reports BOTH threshold-0.35 rejection metrics (the "production" policy from EXP-030) AND argmax-only diagnostics:
+
+  ```text
+     k   macro_F1   pos@.35  pos_argmax   neg@.35  neg_argmax   intra  inter  missed  fp
+     7      0.178     0.071       0.429     1.000       1.000       0      0      13   0
+    15      0.036     0.000       0.433     1.000       0.950       0      0      30   0
+    30      0.078     0.050       0.700     1.000       0.800       0      0      57   0
+    50      0.032     0.020       0.740     1.000       0.750       0      0      98   0
+  ```
+
+  Zero intra-topic confusions, zero inter-topic confusions at every k — the classifier NEVER picks the wrong defect when it routes at all. Every failure is "missed" (threshold rejected to `none`). Training accuracy is 1.000 at every k — training-set overfitting is possible but per-class training has only 5 examples, so it's the feature sparsity that matches cleanly, not genuine memorization of semantic content.
+
+  **Critical finding:** held-out paraphrases have max-class probabilities of 0.06 - 0.43 across k. The 0.35 threshold (tuned for EXP-030 on canonical prompts) rejects nearly every held-out paraphrase because TF-IDF char/word features don't activate strongly enough across the 5-train-paraphrase variability. Meanwhile, argmax accuracy **rises** with k (0.429 at k=7 to 0.740 at k=50): more defects give the classifier more negative context, sharpening decision boundaries even though absolute probabilities shrink.
+
+- **Verdict:** REFUTED. Macro-F1 drops from 0.18 at k=7 to 0.03 at k=50 under the EXP-030 threshold policy — well below the 0.65 MARGINAL band at k=30. TF-IDF + multinomial LogReg with 5 paraphrases per defect and a fixed 0.35 confidence threshold does not scale.
+
+- **Important amendment to EXP-030:** EXP-030's test prompts on Test A were identical to `PARAPHRASES[defect][0]` (the canonical EXP-011 prompt, used as paraphrase 0 during training). This is a train/test data leak. Under EXP-033-lite's held-out evaluation, the same classifier architecture at k=7 achieves only pos_accuracy=0.071 (1/14) at threshold 0.35 — a collapse from EXP-030's reported 7/7. The routing MECHANISM (EXP-029b) is valid and the block-diagonal / routing composition story stands, but EXP-030's specific claim of "production-grade TF-IDF classifier" must be downgraded to "overfit to memorized canonical prompts, does not generalize to paraphrases."
+
+- **Analysis:**
+  1. **The classifier isn't wrong — the threshold is miscalibrated.** Argmax-only accuracy rises from 0.43 (k=7) to 0.74 (k=50), with zero wrong-defect routing at any scale. The top-ranked class IS the correct defect most of the time; it just doesn't cross the 0.35 probability threshold because probability mass is spread across k+1 classes. The right fix is either (a) a per-k calibrated threshold, (b) a relative-confidence metric (argmax minus second-rank) instead of absolute, or (c) a binary defect-vs-none model layered above a per-defect nearest-neighbor lookup.
+  2. **Held-out negative accuracy *drops* with k** under argmax (1.00 at k=7 → 0.75 at k=50). More defects = more surface-form collisions between topic clusters (e.g., "largest planet" [negative] shares words with multiple planet defects). Threshold rejection hides this in the headline metrics but argmax exposes it: at k=50 the classifier routes 5/20 negatives to an adjacent defect in topic.
+  3. **TF-IDF char/word features don't capture paraphrase similarity.** The 5 training paraphrases of each defect vary in phrasing ("Name the tiniest bone" vs "What bone holds the record for smallest") but share common *semantic* content. TF-IDF aligns on surface form (shared n-grams) — and the held-out paraphrases use different n-grams ("Which bone is the smallest one" is surface-form distinct from "Name the tiniest bone"). Lexical features hit a ceiling here.
+  4. **Sentence embeddings will likely close the gap.** Gemma `embed_tokens` mean-pooled or a sentence-transformer encoder would capture paraphrase-level semantic similarity. This is the EXP-034 candidate. Estimate: +20-40 percentage points of pos accuracy at k=50 based on standard sentence-similarity benchmarks.
+  5. **The paper's routing claim must be rewritten.** The current EXP-030 narrative (TF-IDF is enough) is incorrect. The new claim: "routing MECHANISM provably breaks the composition ceiling (EXP-029b); classifier implementation for realistic library sizes requires semantic features (EXP-034 pending)."
+
+- **Implications for SPLICE as a product:**
+  - **Routed SPLICE at 7-defect pilot scale is still deliverable with an oracle or hand-crafted trigger classifier.** The EXP-029b mechanism stands.
+  - **Learned classifier at pilot size (k ≤ 10) may work with more paraphrases per defect** (say 20-30 instead of 5) — a worthwhile test, but EXP-034 semantic embeddings are the higher-leverage move.
+  - **The `splice train-router` CLI must ship with a warning at current implementation quality.** Either block users from libraries > 7 defects until EXP-034 lands, or default to an oracle-style trigger-phrase input form where users explicitly list canonical markers per defect.
+  - **Calibration is an open UX question.** A product router should display confidence and offer a "fallback to none if low confidence" user-visible policy, rather than a hardcoded 0.35 threshold.
+
+- **Follow-up:**
+  - **EXP-034 (promoted to primary next experiment):** replace TF-IDF with sentence embeddings (Gemma embed_tokens mean-pool, or sentence-transformers if ROCm-compatible). Retest the same 50-defect library at k ∈ {7, 15, 30, 50}. Prediction: macro-F1 >= 0.80 at k=50.
+  - **EXP-033b (optional):** increase paraphrases per defect to 20 and re-run at k=50 with TF-IDF. Checks whether the classifier just needs more training data rather than better features. Cheap to run.
+  - **EXP-031 warm-daemon hotswap** remains queued; routing latency is still the production blocker even when the classifier is correct.
+
+- **Non-pre-registered observations:**
+  - **Training accuracy 1.000 at every k** — the classifier perfectly fits its training examples. Combined with poor held-out accuracy, this is textbook overfitting to the small per-class paraphrase set. LR's C=1.0 regularization is too weak at this scale; lower C (stronger regularization) would help but the fundamental limitation is feature quality.
+  - **Argmax accuracy increases with k.** Unusual and worth noting: at k=7, pos argmax is 0.43; at k=50, it's 0.74. Reason: with more defects, the negative-class boundary becomes sharper because the multiclass softmax partitions more finely. This is an artifact of the training negatives being "generic" — they don't resemble ANY defect — so the classifier learns "not-defect" robustly. The pos/neg gap at k=50 is the real performance floor.
+  - **The confusion breakdown's zero cross-defect errors is a cleanly interpretable signal.** TF-IDF + multiclass LR, given enough negative context, reliably identifies WHICH defect a held-out paraphrase resembles most. It just doesn't trust itself enough to route. Confidence calibration — not feature quality — is the immediate bottleneck under this framing.
+  - **This experiment is pure Python, < 3 seconds end-to-end.** Total experiment cost: zero daemon calls, zero GPU, < 1 MB artifacts. Scale testing is cheap and should have been done much earlier; the lesson for future classifier work is "test with held-out data before claiming generalization."
 
