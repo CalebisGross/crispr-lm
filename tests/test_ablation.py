@@ -48,6 +48,18 @@ class TestStripThinking:
     def test_empty(self):
         assert _strip_thinking("") == ""
 
+    def test_full_daemon_format(self):
+        # Real daemon output: opening <|channel>thought... and closing <channel|>final
+        raw = "<|channel>thought\n1. Analyze...\n2. Conclude.<channel|>Paris"
+        assert _strip_thinking(raw) == "Paris"
+
+    def test_orphaned_opening_returns_empty(self):
+        # Thinking truncated before closing <channel|> was emitted.
+        # Must not return the raw thinking trace — words in it (e.g. the
+        # expected answer) would be picked up by trivial-substring classifiers.
+        raw = "<|channel>thought\n...mentions Vatican City in reasoning..."
+        assert _strip_thinking(raw) == ""
+
 
 class TestJaccardSimilarity:
     def test_identical(self):

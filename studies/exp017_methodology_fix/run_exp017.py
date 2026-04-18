@@ -69,6 +69,8 @@ def _extract_final(text: str) -> str:
     """Match EXP-011's daemon completion extractor."""
     if "<channel|>" in text:
         return text.rsplit("<channel|>", 1)[-1].strip()
+    if "<|channel>" in text:
+        return ""
     return text.strip()
 
 

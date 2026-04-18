@@ -76,6 +76,54 @@ class TestFindCommitmentLayers:
         assert layers == [4]
 
 
+class TestBaseCorrectBranch:
+    """When P(correct) dominates at the final layer, rank by P(correct)
+    magnitude instead of steepest-rise. Prior bug: early-layer transient
+    P(wrong) blips got picked even though late layers carry the correct
+    signal (observed for scotland under HF thinking mode, lens -> [3,4,5,6,34]).
+    """
+
+    def test_selects_late_layers_where_correct_dominates(self):
+        """Correct answer rises and locks in at late layers; those are the targets."""
+        n = 10
+        pc = [0.0] * 5 + [0.9] * 5
+        pw = [0.2] * n
+        res = _synthetic_result(n, pc, pw)
+        layers = find_commitment_layers(res, correct=" 12", wrong=" one", top_k=3)
+        assert all(L >= 5 for L in layers), f"expected late layers only, got {layers}"
+
+    def test_ignores_early_transient_wrong_blip(self):
+        """Early P(wrong) spike must NOT override clear late-layer correctness."""
+        n = 10
+        pc = [0.1] * 5 + [0.8] * 5
+        pw = [0.0, 0.3, 0.0, 0.0, 0.0] + [0.1] * 5  # transient spike at layer 1
+        res = _synthetic_result(n, pc, pw)
+        layers = find_commitment_layers(res, correct=" 12", wrong=" one", top_k=3)
+        assert 1 not in layers, f"early transient layer 1 leaked through: {layers}"
+        assert all(L >= 5 for L in layers), f"expected late layers, got {layers}"
+
+    def test_margin_threshold_keeps_old_behavior_when_tied(self):
+        """If P(correct) barely edges P(wrong) at the final layer, stay in the
+        default steepest-rise regime (the signal isn't strong enough to switch)."""
+        n = 10
+        # Final: pc=0.30, pw=0.25 -> margin 0.05 < _BASE_CORRECT_MARGIN=0.10
+        pc = [0.0] * 5 + [0.30] * 5
+        pw = [0.0, 0.0, 0.0, 0.8, 0.5] + [0.25] * 5  # clear steepest rise at layer 3
+        res = _synthetic_result(n, pc, pw)
+        layers = find_commitment_layers(res, correct=" 12", wrong=" one", top_k=1)
+        assert layers == [3], f"expected steepest-rise layer 3, got {layers}"
+
+    def test_floor_threshold_keeps_old_behavior_when_both_near_zero(self):
+        """If both probs are near zero, don't trigger base-correct branch."""
+        n = 10
+        # Final: pc=0.05, pw=0.0 -> pc below _BASE_CORRECT_FLOOR=0.10
+        pc = [0.0] * 9 + [0.05]
+        pw = [0.0, 0.0, 0.0, 0.8, 0.5] + [0.0] * 5  # clear steepest rise at layer 3
+        res = _synthetic_result(n, pc, pw)
+        layers = find_commitment_layers(res, correct=" 12", wrong=" one", top_k=1)
+        assert layers == [3], f"expected steepest-rise layer 3, got {layers}"
+
+
 class TestFormatTrajectory:
     def test_renders_header_and_rows(self):
         res = _synthetic_result(3, [0.0, 0.5, 1.0], [1.0, 0.5, 0.0])

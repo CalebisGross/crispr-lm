@@ -37,6 +37,8 @@ SYSTEM_THINK = "<|think|>\nAnswer concisely."
 def extract_final(text: str) -> str:
     if "<channel|>" in text:
         return text.rsplit("<channel|>", 1)[-1].strip()
+    if "<|channel>" in text:
+        return ""
     return text.strip()
 
 

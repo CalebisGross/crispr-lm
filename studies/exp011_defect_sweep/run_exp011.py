@@ -35,9 +35,17 @@ SYSTEM_THINK = "<|think|>\nAnswer concisely."
 
 
 def extract_final(text: str) -> str:
-    """Strip thinking channel from the daemon completion."""
+    """Strip thinking channel from the daemon completion.
+
+    Daemon thinking-mode format is ``<|channel>thought\\n...<channel|>final``.
+    If only the opening ``<|channel>`` is present, the thinking trace was
+    truncated before the final answer was emitted — return empty string so
+    trivial-substring matches do not classify thinking content as a fix.
+    """
     if "<channel|>" in text:
         return text.rsplit("<channel|>", 1)[-1].strip()
+    if "<|channel>" in text:
+        return ""
     return text.strip()
 
 

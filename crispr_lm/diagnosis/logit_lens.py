@@ -207,18 +207,39 @@ def logit_lens(
     )
 
 
+# Thresholds for detecting the "base-correct" regime at the final layer.
+# When P(correct) dominates P(wrong) by at least this margin AND exceeds this
+# absolute floor at the final layer, we switch from the steepest-rise ranker
+# (which targets layers where the wrong answer is constructed) to a
+# P(correct)-magnitude ranker (which targets layers where the correct answer
+# is most strongly represented).
+_BASE_CORRECT_MARGIN = 0.1
+_BASE_CORRECT_FLOOR = 0.1
+
+
 def find_commitment_layers(
     result: LogitLensResult,
     correct: str,
     wrong: str,
     top_k: int = 3,
 ) -> list[int]:
-    """Return layer indices where the model commits most strongly to ``wrong`` over ``correct``.
+    """Return layer indices that are the best targets for corrective spoke training.
 
-    For each layer L, computes delta[L] = P(wrong) - P(correct). The layers
-    where delta rises most steeply (largest positive derivative) are where the
-    wrong answer is being constructed. These are the targets for corrective
-    spoke training — a nudge here catches the misconception before it locks in.
+    Two regimes, auto-detected from the final-layer probabilities:
+
+    **base-wrong (default)**: P(wrong) dominates or is comparable at the final
+    layer. For each layer L, compute delta[L] = P(wrong) - P(correct) and rank
+    layers by the magnitude of its derivative |d delta / dL|. Targets the
+    layers where the wrong answer is being constructed — nudge here to catch
+    the misconception before it locks in.
+
+    **base-correct**: P(correct) dominates P(wrong) by ``_BASE_CORRECT_MARGIN``
+    at the final layer and exceeds ``_BASE_CORRECT_FLOOR``. The steepest-rise
+    ranker otherwise falls back on early-layer transient P(wrong) blips
+    because delta is uniformly negative and nearly flat through the late
+    layers that actually carry the correct signal. Rank by P(correct)
+    descending instead — returns the layers where the correct answer is
+    most strongly represented.
 
     Parameters
     ----------
@@ -228,7 +249,7 @@ def find_commitment_layers(
     wrong : str
         Candidate string for the defect answer.
     top_k : int
-        Number of layers to return, ranked by rise magnitude.
+        Number of layers to return.
 
     Returns
     -------
@@ -243,10 +264,17 @@ def find_commitment_layers(
 
     pc = np.asarray(result.probs[correct])
     pw = np.asarray(result.probs[wrong])
-    delta = pw - pc
-    rise = np.diff(delta, prepend=delta[0])
 
-    order = np.argsort(-np.abs(rise))
+    base_correct = (
+        pc[-1] > pw[-1] + _BASE_CORRECT_MARGIN and pc[-1] > _BASE_CORRECT_FLOOR
+    )
+    if base_correct:
+        order = np.argsort(-pc)
+    else:
+        delta = pw - pc
+        rise = np.diff(delta, prepend=delta[0])
+        order = np.argsort(-np.abs(rise))
+
     chosen = sorted(int(i) for i in order[:top_k])
     return chosen
 

@@ -27,10 +27,20 @@ class AblationScanResult:
 
 
 def _strip_thinking(text: str) -> str:
-    """Strip thinking/channel blocks from daemon output."""
+    """Strip thinking/channel blocks from daemon output.
+
+    Daemon thinking-mode format is ``<|channel>thought\\n...<channel|>final``.
+    If the closing ``<channel|>`` is present, return the final answer. If only
+    the opening ``<|channel>`` is present, the thinking trace was truncated
+    before the final answer was emitted — return empty string so downstream
+    trivial-substring matches do not pick up words appearing inside the
+    thinking trace.
+    """
     if "<channel|>" in text:
-        text = text.rsplit("<channel|>", 1)[-1].strip()
-    return text
+        return text.rsplit("<channel|>", 1)[-1].strip()
+    if "<|channel>" in text:
+        return ""
+    return text.strip()
 
 
 def _jaccard_similarity(a: str, b: str) -> float:

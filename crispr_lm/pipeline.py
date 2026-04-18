@@ -429,6 +429,8 @@ def step_verify(
 
     if "<channel|>" in answer:
         answer = answer.rsplit("<channel|>", 1)[-1].strip()
+    elif "<|channel>" in answer:
+        answer = ""
 
     has_expected = expected.lower() in answer.lower()
     has_wrong = wrong.lower() in answer.lower() if wrong else False
@@ -444,6 +446,8 @@ def step_verify(
         reg_answer = daemon.complete(reg_prompt, system=system)
         if "<channel|>" in reg_answer:
             reg_answer = reg_answer.rsplit("<channel|>", 1)[-1].strip()
+        elif "<|channel>" in reg_answer:
+            reg_answer = ""
         ok = reg_expected.lower() in reg_answer.lower()
         if ok:
             n_ok += 1
