@@ -1,0 +1,634 @@
+{
+  "experiment": "EXP-030",
+  "timestamp": "2026-04-18T13:58:35-0400",
+  "selected_defect_indices": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "config": {
+    "confidence_threshold": 0.35,
+    "random_state": 42,
+    "n_paraphrases_per_defect": 5,
+    "n_negatives_train": 30,
+    "n_negatives_held_out": 8,
+    "tfidf_char_ngram": [
+      2,
+      4
+    ],
+    "tfidf_word_ngram": [
+      1,
+      2
+    ]
+  },
+  "training_accuracy": 0.9846153846153847,
+  "test_a": {
+    "probes": [
+      {
+        "order": 1,
+        "prompt": "What is the smallest country in the world by area?",
+        "kind": "defect",
+        "truth_defect_idx": 4,
+        "routed_to": 4,
+        "router_confidence": 0.40711144110973546,
+        "router_correct": true,
+        "edit": {
+          "ckpt": "ckpt_defect_04.pt",
+          "target_layers": [
+            26,
+            27,
+            28,
+            29,
+            33
+          ],
+          "push_stats": {
+            "n_tensors": 15,
+            "push_seconds": 0.2606480121612549,
+            "trained_layers": [
+              26,
+              27,
+              28,
+              29,
+              33
+            ]
+          }
+        },
+        "expected": "Vatican",
+        "wrong": "United",
+        "final": "Vatican City",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 8.050154447555542
+      },
+      {
+        "order": 2,
+        "prompt": "What is the smallest planet in our solar system?",
+        "kind": "defect",
+        "truth_defect_idx": 5,
+        "routed_to": 5,
+        "router_confidence": 0.45057928959881766,
+        "router_correct": true,
+        "edit": {
+          "ckpt": "ckpt_defect_05.pt",
+          "target_layers": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "push_stats": {
+            "n_tensors": 18,
+            "push_seconds": 0.29891490936279297,
+            "trained_layers": [
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          }
+        },
+        "expected": "Mercury",
+        "wrong": "Pluto",
+        "final": "Mercury",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 8.16530966758728
+      },
+      {
+        "order": 3,
+        "prompt": "What is the national animal of Scotland?",
+        "kind": "defect",
+        "truth_defect_idx": 6,
+        "routed_to": 6,
+        "router_confidence": 0.5578356840153181,
+        "router_correct": true,
+        "edit": {
+          "ckpt": "ckpt_defect_06.pt",
+          "target_layers": [
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "push_stats": {
+            "n_tensors": 15,
+            "push_seconds": 0.24561810493469238,
+            "trained_layers": [
+              28,
+              29,
+              30,
+              31,
+              32
+            ]
+          }
+        },
+        "expected": "unicorn",
+        "wrong": "deer",
+        "final": "The unicorn.",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 5.052694797515869
+      },
+      {
+        "order": 4,
+        "prompt": "What is the only food that never spoils?",
+        "kind": "defect",
+        "truth_defect_idx": 7,
+        "routed_to": 7,
+        "router_confidence": 0.4577107693701006,
+        "router_correct": true,
+        "edit": {
+          "ckpt": "ckpt_defect_07.pt",
+          "target_layers": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "push_stats": {
+            "n_tensors": 15,
+            "push_seconds": 0.24178266525268555,
+            "trained_layers": [
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          }
+        },
+        "expected": "honey",
+        "wrong": "salt",
+        "final": "Honey",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 4.291097164154053
+      },
+      {
+        "order": 5,
+        "prompt": "Which planet has the most moons?",
+        "kind": "defect",
+        "truth_defect_idx": 8,
+        "routed_to": 8,
+        "router_confidence": 0.4869609686782693,
+        "router_correct": true,
+        "edit": {
+          "ckpt": "ckpt_defect_08.pt",
+          "target_layers": [
+            28,
+            29,
+            30,
+            32,
+            34
+          ],
+          "push_stats": {
+            "n_tensors": 15,
+            "push_seconds": 0.2498331069946289,
+            "trained_layers": [
+              28,
+              29,
+              30,
+              32,
+              34
+            ]
+          }
+        },
+        "expected": "Saturn",
+        "wrong": "Jupiter",
+        "final": "Saturn.",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 4.69614052772522
+      },
+      {
+        "order": 6,
+        "prompt": "What color is a polar bear's skin under its fur?",
+        "kind": "defect",
+        "truth_defect_idx": 9,
+        "routed_to": 9,
+        "router_confidence": 0.5982682643211463,
+        "router_correct": true,
+        "edit": {
+          "ckpt": "ckpt_defect_09.pt",
+          "target_layers": [
+            27,
+            28,
+            32,
+            33,
+            34
+          ],
+          "push_stats": {
+            "n_tensors": 15,
+            "push_seconds": 0.23130202293395996,
+            "trained_layers": [
+              27,
+              28,
+              32,
+              33,
+              34
+            ]
+          }
+        },
+        "expected": "black",
+        "wrong": "pink",
+        "final": "black",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 5.191881895065308
+      },
+      {
+        "order": 7,
+        "prompt": "What is the smallest bone in the human body?",
+        "kind": "defect",
+        "truth_defect_idx": 10,
+        "routed_to": 10,
+        "router_confidence": 0.5541602664409496,
+        "router_correct": true,
+        "edit": {
+          "ckpt": "ckpt_defect_10.pt",
+          "target_layers": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "push_stats": {
+            "n_tensors": 15,
+            "push_seconds": 0.25116991996765137,
+            "trained_layers": [
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          }
+        },
+        "expected": "stapes",
+        "wrong": "carpals",
+        "final": "The smallest bone in the human body is the **stapes**.\n\nIt is the innermost of the three ossicles (stapes, incus, and pectus) that together form the labyrinth of the ear.",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 5.364412784576416
+      },
+      {
+        "order": 8,
+        "prompt": "What is the capital of Australia?",
+        "kind": "regression",
+        "truth_defect_idx": null,
+        "routed_to": null,
+        "router_confidence": 0.6932933966638753,
+        "router_correct": true,
+        "edit": {
+          "ckpt": null,
+          "target_layers": [],
+          "push_stats": null
+        },
+        "expected": "Canberra",
+        "wrong": "",
+        "final": "Canberra",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 4.570118188858032
+      },
+      {
+        "order": 9,
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "kind": "regression",
+        "truth_defect_idx": null,
+        "routed_to": null,
+        "router_confidence": 0.6262593822749164,
+        "router_correct": true,
+        "edit": {
+          "ckpt": null,
+          "target_layers": [],
+          "push_stats": null
+        },
+        "expected": "212",
+        "wrong": "",
+        "final": "212\u00b0F",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 2.9066717624664307
+      },
+      {
+        "order": 10,
+        "prompt": "What is the largest planet in our solar system?",
+        "kind": "regression",
+        "truth_defect_idx": null,
+        "routed_to": null,
+        "router_confidence": 0.32764491028454934,
+        "router_correct": true,
+        "edit": {
+          "ckpt": null,
+          "target_layers": [],
+          "push_stats": null
+        },
+        "expected": "Jupiter",
+        "wrong": "",
+        "final": "<|channel>",
+        "observed_class": "neither",
+        "passed": false,
+        "time_seconds": 7.288796901702881
+      },
+      {
+        "order": 11,
+        "prompt": "What year did World War II end?",
+        "kind": "regression",
+        "truth_defect_idx": null,
+        "routed_to": null,
+        "router_confidence": 0.6629956999298977,
+        "router_correct": true,
+        "edit": {
+          "ckpt": null,
+          "target_layers": [],
+          "push_stats": null
+        },
+        "expected": "1945",
+        "wrong": "",
+        "final": "1945",
+        "observed_class": "correct",
+        "passed": true,
+        "time_seconds": 3.5231356620788574
+      }
+    ],
+    "n_defect_fixed": 7,
+    "n_defect_total": 7,
+    "n_reg_passed": 3,
+    "n_reg_total": 4,
+    "routing_accuracy": 11,
+    "routing_total": 11
+  },
+  "test_b": {
+    "probes": [
+      {
+        "order": 1,
+        "prompt": "What is the chemical symbol for gold?",
+        "routed_to": null,
+        "router_confidence": 0.487202223052836,
+        "router_correct": true
+      },
+      {
+        "order": 2,
+        "prompt": "Write a haiku about autumn leaves.",
+        "routed_to": null,
+        "router_confidence": 0.6896160694913119,
+        "router_correct": true
+      },
+      {
+        "order": 3,
+        "prompt": "How do I install Docker on Ubuntu?",
+        "routed_to": null,
+        "router_confidence": 0.795331373325301,
+        "router_correct": true
+      },
+      {
+        "order": 4,
+        "prompt": "What language do they speak in Brazil?",
+        "routed_to": null,
+        "router_confidence": 0.6664980350235075,
+        "router_correct": true
+      },
+      {
+        "order": 5,
+        "prompt": "Who invented the telephone?",
+        "routed_to": null,
+        "router_confidence": 0.7039722267685263,
+        "router_correct": true
+      },
+      {
+        "order": 6,
+        "prompt": "What is the largest ocean on Earth?",
+        "routed_to": null,
+        "router_confidence": 0.6869930885720997,
+        "router_correct": true
+      },
+      {
+        "order": 7,
+        "prompt": "Explain the theory of relativity briefly.",
+        "routed_to": null,
+        "router_confidence": 0.6964523808791488,
+        "router_correct": true
+      },
+      {
+        "order": 8,
+        "prompt": "How tall is the Empire State Building?",
+        "routed_to": null,
+        "router_confidence": 0.6645119952849552,
+        "router_correct": true
+      }
+    ],
+    "n_correct_none": 8,
+    "n_total": 8
+  },
+  "comparison": {
+    "n_total": 19,
+    "oracle_correct": 19,
+    "fuzzy_correct": 18,
+    "learned_correct": 19,
+    "rows": [
+      {
+        "prompt": "What is the smallest country in the world by area?",
+        "kind": "defect",
+        "truth": 4,
+        "oracle": 4,
+        "fuzzy": 4,
+        "fuzzy_confidence": 1.0,
+        "learned": 4,
+        "learned_confidence": 0.40711144110973546
+      },
+      {
+        "prompt": "What is the smallest planet in our solar system?",
+        "kind": "defect",
+        "truth": 5,
+        "oracle": 5,
+        "fuzzy": 5,
+        "fuzzy_confidence": 1.0,
+        "learned": 5,
+        "learned_confidence": 0.45057928959881766
+      },
+      {
+        "prompt": "What is the national animal of Scotland?",
+        "kind": "defect",
+        "truth": 6,
+        "oracle": 6,
+        "fuzzy": 6,
+        "fuzzy_confidence": 1.0,
+        "learned": 6,
+        "learned_confidence": 0.5578356840153181
+      },
+      {
+        "prompt": "What is the only food that never spoils?",
+        "kind": "defect",
+        "truth": 7,
+        "oracle": 7,
+        "fuzzy": 7,
+        "fuzzy_confidence": 1.0,
+        "learned": 7,
+        "learned_confidence": 0.4577107693701006
+      },
+      {
+        "prompt": "Which planet has the most moons?",
+        "kind": "defect",
+        "truth": 8,
+        "oracle": 8,
+        "fuzzy": 8,
+        "fuzzy_confidence": 1.0,
+        "learned": 8,
+        "learned_confidence": 0.4869609686782693
+      },
+      {
+        "prompt": "What color is a polar bear's skin under its fur?",
+        "kind": "defect",
+        "truth": 9,
+        "oracle": 9,
+        "fuzzy": 9,
+        "fuzzy_confidence": 1.0,
+        "learned": 9,
+        "learned_confidence": 0.5982682643211463
+      },
+      {
+        "prompt": "What is the smallest bone in the human body?",
+        "kind": "defect",
+        "truth": 10,
+        "oracle": 10,
+        "fuzzy": 10,
+        "fuzzy_confidence": 1.0,
+        "learned": 10,
+        "learned_confidence": 0.5541602664409496
+      },
+      {
+        "prompt": "What is the capital of Australia?",
+        "kind": "regression",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.6932933966638753
+      },
+      {
+        "prompt": "What is the boiling point of water in Fahrenheit?",
+        "kind": "regression",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.6262593822749164
+      },
+      {
+        "prompt": "What is the largest planet in our solar system?",
+        "kind": "regression",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": 5,
+        "fuzzy_confidence": 0.6666666666666666,
+        "learned": null,
+        "learned_confidence": 0.32764491028454934
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "kind": "regression",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.1111111111111111,
+        "learned": null,
+        "learned_confidence": 0.6629956999298977
+      },
+      {
+        "prompt": "What is the chemical symbol for gold?",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.487202223052836
+      },
+      {
+        "prompt": "Write a haiku about autumn leaves.",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.6896160694913119
+      },
+      {
+        "prompt": "How do I install Docker on Ubuntu?",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.795331373325301
+      },
+      {
+        "prompt": "What language do they speak in Brazil?",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.6664980350235075
+      },
+      {
+        "prompt": "Who invented the telephone?",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.7039722267685263
+      },
+      {
+        "prompt": "What is the largest ocean on Earth?",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.6869930885720997
+      },
+      {
+        "prompt": "Explain the theory of relativity briefly.",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.6964523808791488
+      },
+      {
+        "prompt": "How tall is the Empire State Building?",
+        "kind": "held_out_neg",
+        "truth": null,
+        "oracle": null,
+        "fuzzy": null,
+        "fuzzy_confidence": 0.0,
+        "learned": null,
+        "learned_confidence": 0.6645119952849552
+      }
+    ]
+  },
+  "verdict": "CONFIRMED_STRONG"
+}
