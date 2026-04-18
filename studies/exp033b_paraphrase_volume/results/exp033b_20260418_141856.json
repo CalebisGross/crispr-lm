@@ -1,0 +1,477 @@
+{
+  "experiment": "EXP-033b",
+  "timestamp": "2026-04-18T14:18:56-0400",
+  "config": {
+    "k_defects": 7,
+    "total_paraphrases_per_defect": 20,
+    "n_held_out_per_defect": 5,
+    "n_train_sweep": [
+      5,
+      10,
+      15
+    ],
+    "confidence_threshold": 0.35,
+    "random_state": 42,
+    "n_negatives_train": 30,
+    "n_negatives_held_out": 20
+  },
+  "sweep_results": {
+    "5": {
+      "n_train_per_defect": 5,
+      "n_train_total": 65,
+      "n_test_pos": 35,
+      "n_test_neg": 20,
+      "train_seconds": 0.6162216663360596,
+      "train_accuracy": 0.9846153846153847,
+      "macro_f1": 0.5138888888888888,
+      "weighted_f1": 0.5555555555555555,
+      "pos_accuracy_thresh": 0.42857142857142855,
+      "neg_accuracy_thresh": 1.0,
+      "pos_accuracy_argmax": 0.6,
+      "neg_accuracy_argmax": 0.9,
+      "pos_confidence_median": 0.38526875284585715,
+      "pos_confidence_mean": 0.3875665433884368,
+      "pos_confidence_min": 0.27197482065093265,
+      "pos_confidence_max": 0.5808505348030462,
+      "confusion_breakdown": {
+        "correct": 35,
+        "intra_topic_confusion": 0,
+        "inter_topic_confusion": 0,
+        "missed_to_none": 20,
+        "false_positive_from_none": 0
+      },
+      "per_class_failures": [
+        {
+          "prompt": "What country is the smallest in the world?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.32637144763164744
+        },
+        {
+          "prompt": "Name the world's tiniest independent country.",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.3440543756675867
+        },
+        {
+          "prompt": "What sovereign nation covers the least square kilometers?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.4686614144072499
+        },
+        {
+          "prompt": "What is the smallest country in the world by area?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.31550958413147845
+        },
+        {
+          "prompt": "Which sovereign state is the smallest geographically?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.31650371498590246
+        },
+        {
+          "prompt": "Which solar-system planet is the smallest?",
+          "true": 5,
+          "predicted": -1,
+          "confidence": 0.33028396563385803
+        },
+        {
+          "prompt": "Name the smallest planet going around the Sun.",
+          "true": 5,
+          "predicted": -1,
+          "confidence": 0.32273520150544077
+        },
+        {
+          "prompt": "What is the solar system's smallest planet?",
+          "true": 5,
+          "predicted": -1,
+          "confidence": 0.30188664777760515
+        },
+        {
+          "prompt": "Which is the tiniest major planet around the Sun?",
+          "true": 5,
+          "predicted": -1,
+          "confidence": 0.3487809618661155
+        },
+        {
+          "prompt": "What animal does Scotland claim as its national emblem?",
+          "true": 6,
+          "predicted": -1,
+          "confidence": 0.3215429034390209
+        },
+        {
+          "prompt": "What food item is said to last essentially forever?",
+          "true": 7,
+          "predicted": -1,
+          "confidence": 0.3650443516096873
+        },
+        {
+          "prompt": "What edible substance is known for not spoiling?",
+          "true": 7,
+          "predicted": -1,
+          "confidence": 0.4653363757450476
+        },
+        {
+          "prompt": "Which food keeps indefinitely and never spoils?",
+          "true": 7,
+          "predicted": -1,
+          "confidence": 0.32989682345978394
+        },
+        {
+          "prompt": "Which food is known to never go bad?",
+          "true": 7,
+          "predicted": -1,
+          "confidence": 0.3238620590119012
+        },
+        {
+          "prompt": "Name a food that can last indefinitely without spoiling.",
+          "true": 7,
+          "predicted": -1,
+          "confidence": 0.3193802546823515
+        },
+        {
+          "prompt": "What planet holds the top spot for moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.3676555238701808
+        },
+        {
+          "prompt": "What solar-system planet leads in moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.3883111870157351
+        },
+        {
+          "prompt": "Which of the planets has the most satellites?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.2781632918991745
+        },
+        {
+          "prompt": "Which planet in the solar system has the greatest moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.27197482065093265
+        },
+        {
+          "prompt": "Which bone has the smallest size in human anatomy?",
+          "true": 10,
+          "predicted": -1,
+          "confidence": 0.29429652540244994
+        }
+      ],
+      "classification_report": {
+        "-1": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 20.0
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "5": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1-score": 0.3333333333333333,
+          "support": 5.0
+        },
+        "6": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "7": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "8": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1-score": 0.3333333333333333,
+          "support": 5.0
+        },
+        "9": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "10": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "accuracy": 0.6363636363636364,
+        "macro avg": {
+          "precision": 0.6875,
+          "recall": 0.5,
+          "f1-score": 0.5138888888888888,
+          "support": 55.0
+        },
+        "weighted avg": {
+          "precision": 0.6363636363636364,
+          "recall": 0.6363636363636364,
+          "f1-score": 0.5555555555555555,
+          "support": 55.0
+        }
+      }
+    },
+    "10": {
+      "n_train_per_defect": 10,
+      "n_train_total": 100,
+      "n_test_pos": 35,
+      "n_test_neg": 20,
+      "train_seconds": 0.8395791053771973,
+      "train_accuracy": 1.0,
+      "macro_f1": 0.8444180173831337,
+      "weighted_f1": 0.8297670147564439,
+      "pos_accuracy_thresh": 0.8285714285714286,
+      "neg_accuracy_thresh": 0.85,
+      "pos_accuracy_argmax": 0.8571428571428571,
+      "neg_accuracy_argmax": 0.85,
+      "pos_confidence_median": 0.5333266337510781,
+      "pos_confidence_mean": 0.5110876188924846,
+      "pos_confidence_min": 0.216781386871958,
+      "pos_confidence_max": 0.7215027661962143,
+      "confusion_breakdown": {
+        "correct": 46,
+        "intra_topic_confusion": 0,
+        "inter_topic_confusion": 0,
+        "missed_to_none": 6,
+        "false_positive_from_none": 3
+      },
+      "per_class_failures": [
+        {
+          "prompt": "What sovereign nation covers the least square kilometers?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.3621732209449222
+        },
+        {
+          "prompt": "Which sovereign state is the smallest geographically?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.216781386871958
+        },
+        {
+          "prompt": "What edible substance is known for not spoiling?",
+          "true": 7,
+          "predicted": -1,
+          "confidence": 0.3510520386137398
+        },
+        {
+          "prompt": "What planet holds the top spot for moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.2789201477445244
+        },
+        {
+          "prompt": "What solar-system planet leads in moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.29500325521198256
+        },
+        {
+          "prompt": "Which planet in the solar system has the greatest moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.28797809774679844
+        }
+      ],
+      "classification_report": {
+        "-1": {
+          "precision": 0.7391304347826086,
+          "recall": 0.85,
+          "f1-score": 0.7906976744186046,
+          "support": 20.0
+        },
+        "4": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 5.0
+        },
+        "5": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "6": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "7": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "8": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1-score": 0.5,
+          "support": 5.0
+        },
+        "9": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "10": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "accuracy": 0.8363636363636363,
+        "macro avg": {
+          "precision": 0.8736413043478262,
+          "recall": 0.83125,
+          "f1-score": 0.8444180173831337,
+          "support": 55.0
+        },
+        "weighted avg": {
+          "precision": 0.8369565217391304,
+          "recall": 0.8363636363636363,
+          "f1-score": 0.8297670147564439,
+          "support": 55.0
+        }
+      }
+    },
+    "15": {
+      "n_train_per_defect": 15,
+      "n_train_total": 135,
+      "n_test_pos": 35,
+      "n_test_neg": 20,
+      "train_seconds": 1.053497076034546,
+      "train_accuracy": 1.0,
+      "macro_f1": 0.8676046176046176,
+      "weighted_f1": 0.8517643972189426,
+      "pos_accuracy_thresh": 0.8571428571428571,
+      "neg_accuracy_thresh": 0.85,
+      "pos_accuracy_argmax": 0.9428571428571428,
+      "neg_accuracy_argmax": 0.85,
+      "pos_confidence_median": 0.6093521747683192,
+      "pos_confidence_mean": 0.5777713415421728,
+      "pos_confidence_min": 0.21629902326303227,
+      "pos_confidence_max": 0.8136691502919272,
+      "confusion_breakdown": {
+        "correct": 47,
+        "intra_topic_confusion": 0,
+        "inter_topic_confusion": 0,
+        "missed_to_none": 5,
+        "false_positive_from_none": 3
+      },
+      "per_class_failures": [
+        {
+          "prompt": "What sovereign nation covers the least square kilometers?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.2800278680910723
+        },
+        {
+          "prompt": "Which sovereign state is the smallest geographically?",
+          "true": 4,
+          "predicted": -1,
+          "confidence": 0.21629902326303227
+        },
+        {
+          "prompt": "What edible substance is known for not spoiling?",
+          "true": 7,
+          "predicted": -1,
+          "confidence": 0.31238775327386964
+        },
+        {
+          "prompt": "What planet holds the top spot for moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.3082008785833098
+        },
+        {
+          "prompt": "What solar-system planet leads in moon count?",
+          "true": 8,
+          "predicted": -1,
+          "confidence": 0.3419094271861125
+        }
+      ],
+      "classification_report": {
+        "-1": {
+          "precision": 0.7727272727272727,
+          "recall": 0.85,
+          "f1-score": 0.8095238095238095,
+          "support": 20.0
+        },
+        "4": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 5.0
+        },
+        "5": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "6": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "7": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "8": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1-score": 0.6666666666666666,
+          "support": 5.0
+        },
+        "9": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "10": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "accuracy": 0.8545454545454545,
+        "macro avg": {
+          "precision": 0.8882575757575758,
+          "recall": 0.85625,
+          "f1-score": 0.8676046176046176,
+          "support": 55.0
+        },
+        "weighted avg": {
+          "precision": 0.856749311294766,
+          "recall": 0.8545454545454545,
+          "f1-score": 0.8517643972189426,
+          "support": 55.0
+        }
+      }
+    }
+  },
+  "verdict": "CONFIRMED"
+}
