@@ -24,12 +24,24 @@ def complete(
     *,
     system: str = "",
     max_tokens: int = 400,
+    temperature: float = 0.0,
     daemon_url: str = DEFAULT_DAEMON,
 ) -> dict:
-    """Raw completion endpoint. Returns the full response dict (content, elapsed_ms, ...)."""
+    """Raw completion endpoint. Returns the full response dict (content, elapsed_ms, ...).
+
+    Defaults to ``temperature=0`` so baselines are as deterministic as the
+    daemon allows — consistent with the Daemon class in pipeline.py. Without
+    this, cold-daemon restarts produce different answers for the same prompt
+    and SPLICE baselines become noise.
+    """
     resp = requests.post(
         f"{daemon_url}/api/v1/complete",
-        json={"prompt": prompt, "system": system, "max_tokens": max_tokens},
+        json={
+            "prompt": prompt,
+            "system": system,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+        },
         timeout=DEFAULT_TIMEOUT,
     )
     resp.raise_for_status()
@@ -50,7 +62,7 @@ def set_gate_biases(
     daemon_url: str = DEFAULT_DAEMON,
 ) -> dict:
     """Push a partial or full gate-bias map. Unlisted layers keep their current bias."""
-    payload = {"layers": {str(k): float(v) for k, v in biases.items()}}
+    payload = {"gate_biases": {str(k): float(v) for k, v in biases.items()}}
     resp = requests.post(
         f"{daemon_url}/api/v1/splice/edit",
         json=payload,
