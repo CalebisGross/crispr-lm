@@ -212,7 +212,7 @@ def step_localize_with_lens(
     )
 
     try:
-        messages = [{"role": "user", "content": f"{prompt} Answer with just the number."}]
+        messages = [{"role": "user", "content": prompt}]
         try:
             chat_prompt = tokenizer.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=True

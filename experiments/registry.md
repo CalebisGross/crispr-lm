@@ -3298,3 +3298,90 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
     rather than pre-register another round of hypothesis
     chasing. Caleb's call on paper timing.
 
+### EXP-020: Methodology-Clean Rerun of the EXP-011 Defect Sweep
+
+- **Date:** 2026-04-17
+- **Status:** REGISTERED
+- **Hypothesis:** Three independent methodology bugs in the EXP-011
+  pipeline were silently depressing AND inflating the reported fix
+  count in opposing directions. With all three fixed and no other
+  changes, the measured fix rate and the per-defect fix set shift
+  from EXP-011's 6/10. Direction is not pre-committed -- this is
+  a clean-measurement pass, not a predictor test.
+- **Variable:** Code only. Three fixes, all committed on feat/residual-probe:
+  1. `_extract_final` / `_strip_thinking` return ``""`` when the
+     daemon emits an opening ``<|channel>`` without the closing
+     ``<channel|>`` tag (truncated thinking). Prior behavior
+     returned the raw thinking trace; substring classifiers then
+     trivial-matched words inside the reasoning (e.g. "Vatican
+     City" in a thought trace counted as a fix).
+  2. `find_commitment_layers` auto-detects the base-correct regime
+     at the final layer (P(correct) > P(wrong) + 0.1 and > 0.1) and
+     ranks layers by P(correct) descending instead of |d(delta)/dL|.
+     Prior behavior picked early-layer transient P(wrong) blips
+     when HF base already knew the answer.
+  3. `step_localize_with_lens` in pipeline.py no longer appends the
+     hardcoded `" Answer with just the number."` suffix. Prior
+     behavior contaminated 7/10 non-numeric defects' lens layer
+     selection by coercing the model toward a numeric answer.
+- **Control:** EXP-011 (2026-04-17, commit 0eada45, N=10 defects,
+  seed=42, gate_bias=1.0, RQ4 allquant GGUF). Reported 6/10 fixed;
+  per-defect table preserved in studies/exp011_defect_sweep/results/
+  exp011_sweep.json. The EXP-015 addendum audit flagged 2-3 of those
+  as trivial substring passes against thinking traces; EXP-020 gives
+  us the first clean count.
+- **Prediction (pre-registered):**
+  - **Primary (fix rate after bug fixes):** the measured "fixed"
+    count on the 10-defect set changes by >= 1 vs EXP-011's 6. No
+    direction claim; the three fixes act in opposing directions
+    (#1 can only reduce count, #2+#3 can only preserve or increase).
+    A zero-delta result would suggest all three bugs were not
+    load-bearing for this particular defect set.
+  - **Secondary (per-defect shifts):** at least one of the three
+    EXP-011 genuine fixes (scotland_national_animal, polar_bear_skin,
+    smallest_bone) shifts its `fixed` outcome (either retained or lost)
+    due to bug #2 or #3 changing layer selection. Alternatively: at
+    least one of the three EXP-011 trivial passes (vatican_smallest_
+    country, smallest_planet, most_moons_planet per the EXP-015
+    addendum) drops from `fixed=True` to `fixed=False` due to bug #1.
+  - **Tertiary (regression):** mean regression across the 10 defects
+    stays within 10 percentage points of EXP-011's 78%. The fixes
+    target extraction and layer selection, not the spoke training
+    procedure itself; no reason to expect regression to move much.
+  - **Quaternary (octopus/polar_bear):** no change. Octopus fails
+    on deployed (HF-knows, EXP-31-confidently-wrong regime, no
+    pipeline lever addresses this). Polar_bear either remains fixed
+    (EXP-011: yes) if bug #3 preserves layer selection, or flips to
+    unfixed if cleaner layers route spokes away from the weak-signal
+    amplification path the prior run apparently lucked into.
+- **Config:**
+  - Model: deployed gemma4-e2b-exp31-spokes-rq4-allquant.gguf via
+    mnemonic daemon on port 9999.
+  - HF base for lens: google/gemma-4-E2B-it, fp16, cuda.
+  - Defect set: studies/exp011_defect_sweep/defects.json (10 defects,
+    frozen at EXP-011 pre-registration).
+  - Seed: 42. gate_bias: 1.0. spoke_rank: 64. n_spokes: 4.
+  - Training: 2-example recipe via `_build_training_data` (matches
+    EXP-011 production pipeline; not the single-example variant
+    EXP-019b tested).
+  - Per-defect: `_LAYER_CACHE.clear()` before each run (EXP-013 policy).
+  - Hardware: AMD RX 7800 XT, 16GB VRAM, ROCm 7.2.
+  - Runner: `python -m studies.exp011_defect_sweep.run_exp011`
+    (unchanged runner; the bug fixes are in the library).
+- **Protocol:**
+  1. Stop mnemonic (`systemctl --user stop mnemonic`) to free VRAM.
+  2. Verify mnemonic binary is the embedded build (`ls -la
+     ~/Projects/mem/bin/mnemonic`, expect ~86MB).
+  3. Start daemon with production RQ4 GGUF. Wait until ready.
+  4. Delete studies/exp011_defect_sweep/results/exp011_sweep.json
+     (prior run) to force a fresh sweep.
+  5. Run `python -m studies.exp011_defect_sweep.run_exp011 2>&1 |
+     tee studies/exp011_defect_sweep/results/run_exp020.log`.
+  6. Copy exp011_sweep.json to exp020_sweep.json for immutable
+     recording. Regenerate markdown summary.
+  7. Compare to EXP-011 per-defect: report fix-rate delta, list
+     defects that flipped, list which bug likely caused each flip.
+- **Result:** {filled in after completion}
+- **Verdict:** {filled in after completion}
+- **Analysis:** {filled in after completion}
+
