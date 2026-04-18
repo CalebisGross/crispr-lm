@@ -216,6 +216,125 @@ async def diagnose(
     )
 
 
+@app.post("/edit", response_class=HTMLResponse)
+async def edit(
+    request: Request,
+    prompt: str = Form(...),
+    expected: str = Form(...),
+    wrong: str = Form(...),
+    layers: list[int] = Form(...),
+    gate_bias: float = Form(1.0),
+    seed: int = Form(42),
+):
+    """Train corrective spokes at the user-selected layers, push them
+    to the daemon, and run verify. Returns a before/after partial with
+    regression.
+
+    Expects the daemon to be up on entry (baseline probe). Cycles it for
+    the HF train step, restarts it, and runs verify against the live
+    daemon.
+    """
+    prompt = prompt.strip()
+    expected = expected.strip()
+    wrong = wrong.strip()
+    error = None
+    result = None
+    t0 = time.time()
+
+    try:
+        # Capture BEFORE answer against the current daemon state.
+        pre_resp = complete(prompt, system=SYSTEM_THINK, max_tokens=600)
+        _, pre_final = _split_thinking(pre_resp.get("content", ""))
+        pre_classification = _classify(pre_final, expected, wrong)
+
+        _stop_daemon()
+
+        import gc
+        import torch
+        from crispr_lm.pipeline import (
+            Daemon,
+            step_push_spokes_f32,
+            step_train,
+            step_verify,
+        )
+
+        ckpt_path = step_train(
+            prompt,
+            expected,
+            list(layers),
+            device="cuda",
+            gate_bias_init=gate_bias,
+            seed=seed,
+        )
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        daemon = Daemon(DEFAULT_DAEMON)
+        if not daemon.is_ready():
+            subprocess.run(DAEMON_START_CMD, check=False)
+            _start_daemon_and_wait()
+
+        gate_biases_map = {str(L): float(gate_bias) for L in layers}
+        push_stats = step_push_spokes_f32(ckpt_path, daemon, gate_biases_map)
+
+        verify_out = step_verify(daemon, prompt, expected, wrong)
+        post_final = verify_out.get("answer", "")
+        post_classification = _classify(post_final, expected, wrong)
+
+        result = {
+            "prompt": prompt,
+            "expected": expected,
+            "wrong": wrong,
+            "layers": list(layers),
+            "gate_bias": gate_bias,
+            "pre": {"final": pre_final, "classification": pre_classification},
+            "post": {"final": post_final, "classification": post_classification},
+            "regression": verify_out.get("regression_details") or [],
+            "regression_ok": verify_out.get("regression_ok"),
+            "regression_total": verify_out.get("regression_total"),
+            "push_stats": push_stats,
+            "defect_fixed": verify_out.get("defect_fixed"),
+        }
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+    finally:
+        # Ensure daemon is up so the rest of the UI stays functional.
+        try:
+            r = requests.get(f"{DEFAULT_DAEMON}/api/v1/health", timeout=2)
+            if r.status_code != 200:
+                _start_daemon_and_wait()
+        except Exception:
+            _start_daemon_and_wait()
+
+    total_s = time.time() - t0
+    return templates.TemplateResponse(
+        request,
+        "_edit_result.html",
+        {"result": result, "error": error, "elapsed_s": total_s},
+    )
+
+
+@app.post("/rollback", response_class=HTMLResponse)
+async def rollback(request: Request):
+    """Disable all pushed spokes by driving their gate biases to their
+    EXP-31 defaults (linear ramp from -2.0 to +2.0 across 35 layers). This
+    does not remove the pushed spoke tensors; it just makes them inert.
+    """
+    error = None
+    try:
+        # EXP-31 default gate ramp: -2.0 at L0 to +2.0 at L34, linear.
+        default_ramp = {i: -2.0 + (i * 4.0 / 34.0) for i in range(35)}
+        from crispr_lm.self_correct.daemon_tools import set_gate_biases
+        set_gate_biases(default_ramp)
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+    return templates.TemplateResponse(
+        request,
+        "_rollback_result.html",
+        {"error": error},
+    )
+
+
 @app.post("/baseline", response_class=HTMLResponse)
 async def baseline_probe(
     request: Request,

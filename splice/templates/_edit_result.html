@@ -1,0 +1,97 @@
+{% if error %}
+<div class="rounded border border-rose-800 bg-rose-950/40 text-rose-200 p-4 text-sm space-y-1">
+  <div class="mono text-rose-300">edit failed</div>
+  <div class="mono text-xs">{{ error }}</div>
+</div>
+{% elif result %}
+{% set pre = result.pre %}
+{% set post = result.post %}
+<div class="space-y-4">
+  <div class="flex items-center gap-3 flex-wrap">
+    {% if result.defect_fixed %}
+      <span class="px-2 py-0.5 rounded text-xs mono bg-emerald-900/50 border border-emerald-700 text-emerald-300">DEFECT FIXED</span>
+    {% else %}
+      <span class="px-2 py-0.5 rounded text-xs mono bg-rose-900/50 border border-rose-700 text-rose-300">STILL BROKEN</span>
+    {% endif %}
+    <span class="text-[11px] mono text-zinc-500">{{ '%.1f' % elapsed_s }}s total</span>
+    <span class="text-[11px] mono text-zinc-500">layers [{{ result.layers|join(',') }}] @ gate {{ '%+0.2f' % result.gate_bias }}</span>
+    {% if result.push_stats %}
+      <span class="text-[11px] mono text-zinc-500">
+        pushed {{ result.push_stats.n_tensors }} F32 tensors in {{ '%.2f' % result.push_stats.push_seconds }}s
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    <div class="rounded border border-zinc-800 bg-zinc-900/40 p-3 space-y-2">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] mono text-zinc-500">BEFORE</span>
+        {% set pc = pre.classification %}
+        {% if pc.status == "fixed" %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-emerald-900/50 border border-emerald-700 text-emerald-300">CORRECT</span>
+        {% elif pc.status == "wrong" %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-rose-900/50 border border-rose-700 text-rose-300">WRONG</span>
+        {% elif pc.status == "mixed" %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-amber-900/50 border border-amber-700 text-amber-300">MIXED</span>
+        {% else %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-zinc-800 border border-zinc-700 text-zinc-300">NEITHER</span>
+        {% endif %}
+      </div>
+      <div class="text-sm whitespace-pre-wrap">
+        {% if pre.final %}{{ pre.final }}{% else %}<span class="text-zinc-500 italic">(empty)</span>{% endif %}
+      </div>
+    </div>
+    <div class="rounded border border-zinc-800 bg-zinc-900/40 p-3 space-y-2">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] mono text-zinc-500">AFTER</span>
+        {% set qc = post.classification %}
+        {% if qc.status == "fixed" %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-emerald-900/50 border border-emerald-700 text-emerald-300">CORRECT</span>
+        {% elif qc.status == "wrong" %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-rose-900/50 border border-rose-700 text-rose-300">WRONG</span>
+        {% elif qc.status == "mixed" %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-amber-900/50 border border-amber-700 text-amber-300">MIXED</span>
+        {% else %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-zinc-800 border border-zinc-700 text-zinc-300">NEITHER</span>
+        {% endif %}
+      </div>
+      <div class="text-sm whitespace-pre-wrap">
+        {% if post.final %}{{ post.final }}{% else %}<span class="text-zinc-500 italic">(empty)</span>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if result.regression %}
+  <div>
+    <div class="text-[11px] mono text-zinc-500 mb-1.5">
+      REGRESSION CHECK — {{ result.regression_ok }}/{{ result.regression_total }} passed
+    </div>
+    <div class="rounded border border-zinc-800 divide-y divide-zinc-800">
+      {% for r in result.regression %}
+      <div class="px-3 py-2 flex items-center gap-3 text-xs">
+        {% if r.ok %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-emerald-900/40 border border-emerald-800 text-emerald-300">PASS</span>
+        {% else %}
+          <span class="px-1.5 py-0.5 rounded text-[10px] mono bg-rose-900/40 border border-rose-800 text-rose-300">FAIL</span>
+        {% endif %}
+        <span class="mono text-zinc-400">{{ r.prompt }}</span>
+        <span class="ml-auto text-zinc-500">expects {{ r.expected }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="pt-2 flex gap-2">
+    <button
+      class="px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-xs mono text-zinc-200"
+      hx-post="/rollback"
+      hx-target="#rollback-slot"
+      hx-swap="innerHTML"
+    >
+      Rollback (disable spokes)
+    </button>
+    <div id="rollback-slot" class="text-xs mono self-center"></div>
+  </div>
+</div>
+{% endif %}
