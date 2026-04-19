@@ -1,0 +1,63 @@
+# CRISPR-LM policy thresholds, version v1 (2026-04-19).
+#
+# These are a committed scientific artifact, not a config knob. Changing a
+# number in this file means opening a new file v2.yaml and pre-registering
+# the change in experiments/registry.md as EXP-036+ with a hypothesis and a
+# prediction for the downstream fix rate. The engine records the
+# ``version`` on every GateEvaluated event so results are always tied to
+# the exact policy that produced them.
+#
+# Calibration provenance for each number is in the inline comment.
+
+version: v1
+
+# ── Gate 1 — after diagnose, before logit-lens ──────────────────────────────
+# Q: does the diagnosis classifier have enough signal to proceed?
+# A: yes if confidence exceeds the EXP-033d relative-margin rule (0.02) plus
+#    a floor for the absolute minimum the Tier-B classifier should emit.
+g1_diagnose:
+  # Below this, the classifier's pick is a coin flip — halt for human.
+  min_confidence: 0.50
+  # EXP-033d showed router margin (top1 - top2) > 0.02 Pareto-dominates
+  # absolute-threshold rules. Once the MiniLM router is wired in, this
+  # threshold gates G1 on router margin, not just Tier-B confidence.
+  min_router_margin: 0.02
+
+# ── Gate 2 — after logit-lens, before training ──────────────────────────────
+# Q: did the lens actually find a commitment layer?
+# A: if layers came from the lens (not a heuristic fallback), auto-proceed.
+#    If the lens gave us nothing and we fell back to heuristic layers, halt
+#    because the user might want to abort rather than train noise.
+g2_lens:
+  # Accepted layer-selection sources that let us auto-proceed. Anything
+  # else halts.
+  allow_sources:
+    - lens
+    - cache
+    - user
+  # Peak layer index must be in this range if source==lens. Outside it,
+  # halt — either the lens disagreed with known-good layers or the model
+  # has an unusual topology for this defect family.
+  peak_layer_min: 0
+  peak_layer_max: 34
+
+# ── Gate 3 — after training, before the live model is modified ──────────────
+# Q: is it safe to push these weights to the running daemon?
+# A: yes if:
+#    - the trained weights' Frobenius norm is below EXP-005's safety
+#      threshold (catastrophic edits amplify C_inv above ~200K; the norm
+#      ratio proxy caps at 0.15);
+#    - no cache-miss novelty score above the routing floor from EXP-034b.
+g3_push:
+  # ||ΔW||_F / ||W||_F — above this, halt. Null means the caller didn't
+  # provide the measurement; the engine treats None as "unknown" and halts
+  # by default so the human inspects.
+  dw_frobenius_max: 0.15
+  # MiniLM embedding distance to the nearest library entry. 0.0 = identical
+  # to a known-safe edit. Above this, the push is novel territory — halt
+  # unless the user already ran a policy="observe" session for this defect.
+  novelty_max: 0.40
+  # If True, cache-hit on ``lookup_cached_layers`` AUTO-PROCEEDS through G3
+  # regardless of dw/novelty — because we've verified this exact edit
+  # before. Set False for stricter behavior.
+  cache_hit_skip_checks: true
