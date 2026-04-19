@@ -50,6 +50,7 @@ from crispr_lm.events import (
     RunStarted,
     SpokePushed,
     StepContext,
+    TrainStep,
     VerifyResult,
 )
 from crispr_lm.policy import GateContext, PolicyEngine, load_policy
@@ -346,6 +347,8 @@ def step_train(
     seed: int = 42,
     training_data: list[dict] | None = None,
     ckpt_path: Path | None = None,
+    *,
+    on_step: object | None = None,
 ) -> Path:
     """Step 2: Train corrective spoke weights.
 
@@ -389,6 +392,7 @@ def step_train(
         seed=seed,
         device=device,
         layer_template=LAYER_TEMPLATE,
+        on_step=on_step,  # type: ignore[arg-type]
     )
 
     t0 = time.time()
@@ -733,6 +737,20 @@ def fix(
 
         print("\n[2/4] TRAIN")
         if ctx is not None:
+            # Stream per-iteration loss to the bus so the live timeline can
+            # render a training-loss sparkline. The callback runs inside the
+            # optimizer loop and must be non-blocking; bus.emit is cheap
+            # (JSONL append + lock-protected ring + queue fanout).
+            def _emit_train_step(step_index: int, avg_loss: float) -> None:
+                ctx.emit(
+                    TrainStep(
+                        run_id=ctx.run_id,
+                        step_index=step_index,
+                        loss=avg_loss,
+                        lr=1e-4,  # matches the config above
+                    )
+                )
+
             with ctx.step("train"):
                 ckpt = step_train(
                     prompt,
@@ -743,6 +761,7 @@ def fix(
                     model=hf_model,
                     tokenizer=hf_tokenizer,
                     seed=seed,
+                    on_step=_emit_train_step,
                 )
         else:
             ckpt = step_train(

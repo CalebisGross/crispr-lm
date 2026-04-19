@@ -16,6 +16,7 @@ layers on corrective (prompt, correct_answer) pairs.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import torch
@@ -39,6 +40,13 @@ class SpokeTrainConfig:
     seed: int = 42
     device: str = "cuda"
     layer_template: str = "model.layers.{layer}"
+    # Optional per-iteration callback, invoked as ``on_step(step_index, loss)``.
+    # Used by the event-sourced pipeline to stream TrainStep events to the
+    # live timeline. Must not raise — wrap user hooks in try/except if they
+    # do I/O. Not serialized into subprocess configs (see crispr_lm.hf_worker):
+    # the subprocess training path can't emit events across process bounds,
+    # so only in-process callers (CLI fix() with ctx) see these callbacks.
+    on_step: Callable[[int, float], None] | None = None
 
 
 class SpokeAdapter(nn.Module):
@@ -297,6 +305,17 @@ def train_corrective_spokes(
                 f"  step {step:3d}: loss={avg_loss:.4f} "
                 f"(ce={total_ce / n:.4f} kl={total_kl / n:.4f})"
             )
+
+        # Notify any registered observer of this step's average loss. The
+        # in-process pipeline uses this to emit a TrainStep event per
+        # iteration so the GUI timeline can render a live loss sparkline.
+        if config.on_step is not None:
+            try:
+                config.on_step(step, float(avg_loss))
+            except Exception:
+                # Observer failures must never abort training — the callback
+                # is a reporting hook, not part of the optimization path.
+                pass
 
     # Clean up hooks
     for handle in handles:

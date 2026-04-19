@@ -65,6 +65,11 @@ def _stub_pipeline(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     ckpt_file.write_bytes(b"")  # empty stub; push_stub doesn't touch it
 
     def fake_train(*args, **kwargs):
+        # Simulate a 3-iteration training loop emitting via on_step if set.
+        cb = kwargs.get("on_step")
+        if cb is not None:
+            for i, loss in enumerate([1.2, 0.6, 0.3]):
+                cb(i, loss)
         return ckpt_file
 
     def fake_push(ckpt_path, daemon, gate_biases, *, clear_existing=True):
@@ -146,6 +151,23 @@ def test_fix_with_ctx_emits_full_narrative(_stub_pipeline, tmp_path: Path) -> No
     assert len(started) == len(finished)
     assert [e["step"] for e in started] == [e["step"] for e in finished]
     assert [e["step"] for e in started] == ["diagnose", "localize", "train", "push", "verify"]
+
+
+def test_fix_with_ctx_emits_train_step_per_iteration(
+    _stub_pipeline, tmp_path: Path
+) -> None:
+    """on_step callback from step_train plumbs into TrainStep events."""
+    bus = EventBus(log_path=tmp_path / "events.jsonl")
+    ctx = StepContext(bus=bus)
+
+    pl.fix(prompt="Q", expected="a", wrong="b", ctx=ctx)
+
+    train_steps = [e for e in bus.replay() if e["event_type"] == "train_step"]
+    assert len(train_steps) == 3  # matches the 3 iterations in fake_train
+    losses = [e["loss"] for e in train_steps]
+    assert losses == [1.2, 0.6, 0.3]
+    step_indices = [e["step_index"] for e in train_steps]
+    assert step_indices == [0, 1, 2]
 
 
 def test_fix_with_ctx_records_lens_selection(_stub_pipeline, tmp_path: Path) -> None:

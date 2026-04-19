@@ -1,0 +1,17 @@
+{#
+Training-step event. Streams once per optimizer iteration during a run's
+train step. Rendered as a compact row; downstream sparkline rendering
+(in _run_progress.html) reads the data-loss attribute to build the SVG.
+#}
+<div class="timeline-row font-mono text-[11px] border-b border-slate-900 py-0.5 px-2 text-slate-500"
+     data-event-type="train_step"
+     data-run-id="{{ event.run_id }}"
+     data-seq="{{ event.seq }}"
+     data-step-index="{{ event.step_index }}"
+     data-loss="{{ event.loss }}">
+  <span class="text-slate-700 mr-2">#{{ event.seq }}</span>
+  <span class="text-slate-600 mr-2">{{ event.timestamp[11:19] }}</span>
+  <span class="inline-block px-1 rounded bg-indigo-950 text-indigo-400 mr-2">{{ event.run_id[:8] }}</span>
+  <span class="text-sky-500 mr-2">train step {{ "%3d"|format(event.step_index) }}</span>
+  <span class="text-slate-400">loss={{ "%.4f"|format(event.loss) }}</span>
+</div>
