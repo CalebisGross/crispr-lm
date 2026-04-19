@@ -308,6 +308,15 @@
       >
         {% include "_gates.html" %}
       </div>
+      <div
+        id="router-status"
+        class="mt-3"
+        hx-get="/partial/router/status"
+        hx-trigger="load"
+        hx-swap="innerHTML"
+      >
+        <div class="text-[11px] mono text-zinc-500">loading router status…</div>
+      </div>
     </section>
 
     {% include "_run_progress.html" %}

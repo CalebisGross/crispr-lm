@@ -89,16 +89,28 @@ card), we'll revisit.
       }
     }
 
+    function setStatus(text, cls) {
+      statusEl.textContent = text;
+      statusEl.className = "text-[11px] mono " + cls;
+    }
+
     function connect() {
+      // Passing since=-2 asks the server for live events only — the /events/replay
+      // endpoint already populated the backlog via the hx-get above. We resync
+      // from highestSeq() (which may be -1 if the replay hadn't landed yet) so
+      // any events emitted mid-hydration still arrive.
       lastSeq = highestSeq();
-      const url = `/events/stream?since=${lastSeq}`;
+      const sinceParam = lastSeq >= 0 ? lastSeq : -2;
+      const url = `/events/stream?since=${sinceParam}`;
+      if (source) {
+        try { source.close(); } catch (e) {}
+      }
       source = new EventSource(url);
-      source.onopen = () => { statusEl.textContent = "live"; statusEl.className = "text-[11px] mono text-emerald-400"; };
-      source.onerror = () => { statusEl.textContent = "reconnecting…"; statusEl.className = "text-[11px] mono text-amber-400"; };
-      // All SSE events arrive here regardless of their ``event:`` name.
+      source.onopen = () => setStatus("live", "text-emerald-400");
+      source.onerror = () => setStatus("reconnecting…", "text-amber-400");
+      // All SSE events arrive via type-specific listeners below. onmessage
+      // is a fallback for unnamed events (shouldn't happen in our stream).
       source.onmessage = (e) => appendRow(e.data);
-      // Listen for every known event_type explicitly — EventSource only
-      // fires onmessage for unnamed events.
       const types = [
         "run_started", "run_completed", "run_aborted",
         "step_started", "step_finished", "step_failed",
@@ -110,10 +122,15 @@ card), we'll revisit.
       for (const t of types) source.addEventListener(t, (e) => appendRow(e.data));
     }
 
-    // Wait for the replay hydration to finish before connecting.
-    container.addEventListener("htmx:afterSwap", function once() {
-      container.removeEventListener("htmx:afterSwap", once);
+    // Connect immediately — don't wait for htmx:afterSwap. The replay GET and
+    // the SSE stream race independently; appendRow() dedupes by seq so either
+    // order is fine, and a failed afterSwap (e.g. network glitch on /events/replay)
+    // no longer leaves the live stream un-started.
+    setStatus("connecting…", "text-zinc-400");
+    try {
       connect();
-    });
+    } catch (err) {
+      setStatus("failed: " + err.message, "text-rose-400");
+    }
   })();
 </script>

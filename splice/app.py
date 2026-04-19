@@ -611,8 +611,10 @@ async def events_stream(request: Request, run_id: str | None = None, since: int 
         replay_since = since
 
     async def _generator():
-        # Periodic keepalive comment so long-lived proxies don't cut idle
-        # connections. SSE spec: lines starting with ':' are comments.
+        # Send an initial comment so the EventSource fires onopen immediately
+        # — otherwise the client sits in "connecting" state until the first
+        # real event arrives, which can feel like "the stream is broken".
+        yield ": connected\n\n"
         last_ping = time.time()
         try:
             async with EVENT_BUS.subscribe(replay_since=replay_since) as stream:
@@ -782,6 +784,166 @@ async def reject_gate(request: Request, seq: int, reason: str = Form("")):
     if request.headers.get("HX-Request"):
         return _approval_html(seq, "reject", out["run_id"], out.get("gate", "") or "")
     return JSONResponse(out)
+
+
+# ── Router admin (train + status) ────────────────────────────────────────
+
+# Simple state machine for router training. One train at a time; the button
+# is disabled in the UI while state == "training".
+ROUTER_STATUS: dict[str, Any] = {
+    "state": "unknown",  # unknown | idle | training | ready | failed
+    "message": "",
+    "started_at": 0.0,
+    "finished_at": 0.0,
+    "n_defects": 0,
+    "artifact_path": "",
+}
+_ROUTER_LOCK = threading.Lock()
+
+
+def _refresh_router_status() -> None:
+    """Inspect disk + cached singleton to initialize/refresh the admin state.
+
+    Called from the status partial on every render so the card reflects
+    reality even if the server just restarted.
+    """
+    from crispr_lm.policy.router import DEFAULT_CACHE_PATH
+
+    with _ROUTER_LOCK:
+        if ROUTER_STATUS["state"] == "training":
+            return  # mid-train: leave status alone
+        if DEFAULT_CACHE_PATH.exists():
+            try:
+                stat = DEFAULT_CACHE_PATH.stat()
+                ROUTER_STATUS["state"] = "ready"
+                ROUTER_STATUS["artifact_path"] = str(DEFAULT_CACHE_PATH)
+                ROUTER_STATUS["message"] = (
+                    f"{DEFAULT_CACHE_PATH.name} · {stat.st_size // 1024} KB"
+                )
+                ROUTER_STATUS.setdefault("finished_at", stat.st_mtime)
+            except OSError as e:  # noqa: BLE001
+                ROUTER_STATUS["state"] = "failed"
+                ROUTER_STATUS["message"] = str(e)
+        else:
+            ROUTER_STATUS["state"] = "idle"
+            ROUTER_STATUS["message"] = "no router artifact on disk"
+
+
+def _render_router_status_html() -> str:
+    _refresh_router_status()
+    with _ROUTER_LOCK:
+        s = dict(ROUTER_STATUS)
+
+    state = s["state"]
+    if state == "training":
+        elapsed = int(time.time() - s["started_at"])
+        return (
+            '<div class="rounded bg-amber-900/30 border border-amber-700 '
+            'p-3 text-xs mono flex items-center justify-between" '
+            'hx-get="/partial/router/status" hx-trigger="every 2s" '
+            'hx-swap="outerHTML">'
+            '  <div><span class="text-amber-200">● training router</span> '
+            f'    <span class="text-amber-400">({elapsed}s elapsed)</span></div>'
+            '  <div class="text-amber-500">{}</div>'.format(s["message"])
+            + "</div>"
+        )
+    if state == "ready":
+        return (
+            '<div class="rounded bg-emerald-900/30 border border-emerald-800 '
+            'p-3 text-xs mono flex items-center justify-between">'
+            '  <div><span class="text-emerald-200">● router loaded</span> '
+            f'    <span class="text-emerald-400">{s["message"]}</span></div>'
+            '  <button class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 '
+            'text-zinc-300 text-[10px]" hx-post="/train/router" '
+            'hx-target="#router-status" hx-swap="innerHTML">Retrain</button>'
+            "</div>"
+        )
+    if state == "failed":
+        return (
+            '<div class="rounded bg-rose-900/30 border border-rose-700 '
+            'p-3 text-xs mono flex items-center justify-between">'
+            f'  <div><span class="text-rose-200">● router failed</span> '
+            f'    <span class="text-rose-400">{s["message"]}</span></div>'
+            '  <button class="px-2 py-0.5 rounded bg-rose-800 hover:bg-rose-700 '
+            'text-rose-100 text-[10px]" hx-post="/train/router" '
+            'hx-target="#router-status" hx-swap="innerHTML">Retry</button>'
+            "</div>"
+        )
+    # idle
+    return (
+        '<div class="rounded bg-zinc-900 border border-zinc-700 '
+        'p-3 text-xs mono flex items-center justify-between">'
+        '  <div><span class="text-zinc-400">○ router not trained</span> '
+        '    <span class="text-zinc-500">G1 falls back to Tier-B '
+        "confidence only</span></div>"
+        '  <button class="px-2 py-0.5 rounded bg-indigo-700 hover:bg-indigo-600 '
+        'text-indigo-100 text-[10px]" hx-post="/train/router" '
+        'hx-target="#router-status" hx-swap="innerHTML">Train router</button>'
+        "</div>"
+    )
+
+
+@app.get("/partial/router/status", response_class=HTMLResponse)
+async def partial_router_status():
+    """Live router-status card. Polls itself every 2s while training."""
+    return HTMLResponse(_render_router_status_html())
+
+
+@app.post("/train/router", response_class=HTMLResponse)
+async def train_router():
+    """Kick off MiniLM router training in a background thread.
+
+    Matches the EXP-034b recipe: MiniLM-L6-v2 embeddings +
+    LogisticRegression over the 50-defect library in
+    studies/exp033_classifier_scale/defect_library.json. Takes ~5-30s
+    depending on GPU. The card re-renders itself every 2s while training
+    and lands on 'ready' or 'failed' when done.
+    """
+    with _ROUTER_LOCK:
+        if ROUTER_STATUS["state"] == "training":
+            return HTMLResponse(_render_router_status_html())
+        ROUTER_STATUS.update({
+            "state": "training",
+            "message": "loading MiniLM + fitting classifier…",
+            "started_at": time.time(),
+            "finished_at": 0.0,
+        })
+
+    def _worker() -> None:
+        from crispr_lm.policy.router import (
+            DEFAULT_CACHE_PATH,
+            MiniLMRouter,
+            set_cached_router,
+        )
+
+        try:
+            router = MiniLMRouter.fit_from_library()
+            router.save(DEFAULT_CACHE_PATH)
+            # Install in-process so the next autonomous run uses it
+            # without a server restart.
+            set_cached_router(router)
+            with _ROUTER_LOCK:
+                ROUTER_STATUS.update({
+                    "state": "ready",
+                    "message": (
+                        f"fitted on {len(router.library)} defects · "
+                        f"saved to {DEFAULT_CACHE_PATH.name}"
+                    ),
+                    "n_defects": len(router.library),
+                    "artifact_path": str(DEFAULT_CACHE_PATH),
+                    "finished_at": time.time(),
+                })
+        except Exception as exc:  # noqa: BLE001
+            _log.exception("router training failed")
+            with _ROUTER_LOCK:
+                ROUTER_STATUS.update({
+                    "state": "failed",
+                    "message": f"{type(exc).__name__}: {exc}",
+                    "finished_at": time.time(),
+                })
+
+    asyncio.create_task(asyncio.to_thread(_worker))
+    return HTMLResponse(_render_router_status_html())
 
 
 # ── Autonomous run launcher ──────────────────────────────────────────────
