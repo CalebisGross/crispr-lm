@@ -1,0 +1,999 @@
+{
+  "experiment": "EXP-031b",
+  "timestamp": "2026-04-19T09:00:12-0400",
+  "config": {
+    "daemon_url": "http://localhost:9999",
+    "model": "gemma4-e2b-exp31-spokes-rq4-allquant.gguf",
+    "selected_defects": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "n_regression_prompts": 4,
+    "router": "fuzzy (EXP-029b)",
+    "gate_bias": 1.0
+  },
+  "cold_arm": {
+    "arm": "cold",
+    "n_defect_fixed": 7,
+    "n_defect_total": 7,
+    "n_reg_passed": 4,
+    "n_reg_total": 4,
+    "edit_latency_stats": {
+      "min": 2.7152609825134277,
+      "median": 2.996445655822754,
+      "mean": 2.946364402770996,
+      "max": 3.1217234134674072
+    },
+    "probe_latency_stats": {
+      "min": 0.18081402778625488,
+      "median": 1.671727180480957,
+      "mean": 1.4687847224148838,
+      "max": 2.4248809814453125
+    },
+    "total_latency_stats": {
+      "min": 2.9078774452209473,
+      "median": 4.594902992248535,
+      "mean": 4.41864241253246,
+      "max": 5.428834915161133
+    },
+    "ramp_snapshot": null
+  },
+  "warm_arm": {
+    "arm": "warm_ramp",
+    "n_defect_fixed": 6,
+    "n_defect_total": 7,
+    "n_reg_passed": 3,
+    "n_reg_total": 4,
+    "edit_latency_stats": {
+      "min": 7.152557373046875e-07,
+      "median": 0.22647905349731445,
+      "mean": 0.17708110809326172,
+      "max": 0.28473520278930664
+    },
+    "probe_latency_stats": {
+      "min": 0.08590292930603027,
+      "median": 1.6003563404083252,
+      "mean": 1.3321824940768154,
+      "max": 2.3977911472320557
+    },
+    "total_latency_stats": {
+      "min": 0.0869288444519043,
+      "median": 1.8685917854309082,
+      "mean": 1.5093359730460427,
+      "max": 2.6218490600585938
+    },
+    "ramp_snapshot": {
+      "0": -1.989727,
+      "1": -1.8727143,
+      "10": -0.82775605,
+      "11": -0.69396675,
+      "12": -0.5889619,
+      "13": -0.43906945,
+      "14": -0.31100848,
+      "15": -0.19347383,
+      "16": -0.07752182,
+      "17": 0.042652696,
+      "18": 0.15642135,
+      "19": 0.27377117,
+      "2": -1.744929,
+      "20": 0.39048788,
+      "21": 0.5036573,
+      "22": 0.6193118,
+      "23": 0.74544054,
+      "24": 0.865858,
+      "25": 0.98560953,
+      "26": 1.1015748,
+      "27": 1.2161702,
+      "28": 1.3301451,
+      "29": 1.4457439,
+      "3": -1.6340488,
+      "30": 1.5634494,
+      "31": 1.6785309,
+      "32": 1.7958109,
+      "33": 1.9138349,
+      "34": 2.0290344,
+      "4": -1.5120535,
+      "5": -1.3908985,
+      "6": -1.2806593,
+      "7": -1.1732582,
+      "8": -1.064821,
+      "9": -0.9365004
+    }
+  },
+  "cold_records": [
+    {
+      "order": 1,
+      "prompt": "What is the smallest country in the world by area?",
+      "kind": "defect",
+      "truth_defect_idx": 4,
+      "routed_to": 4,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_04.pt",
+        "target_layers": [
+          26,
+          27,
+          28,
+          29,
+          33
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.2411026954650879,
+          "trained_layers": [
+            26,
+            27,
+            28,
+            29,
+            33
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.867311716079712,
+        "push_s": 0.2544116973876953,
+        "total_s": 3.1217234134674072
+      },
+      "probe_seconds": 2.0512688159942627,
+      "total_seconds": 5.183253049850464,
+      "expected": "Vatican",
+      "wrong": "United",
+      "final": "Vatican City",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 2,
+      "prompt": "What is the smallest planet in our solar system?",
+      "kind": "defect",
+      "truth_defect_idx": 5,
+      "routed_to": 5,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_05.pt",
+        "target_layers": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 18,
+          "push_seconds": 0.2918837070465088,
+          "trained_layers": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.6830008029937744,
+        "push_s": 0.3071634769439697,
+        "total_s": 2.990164279937744
+      },
+      "probe_seconds": 1.695575475692749,
+      "total_seconds": 4.690237283706665,
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "final": "Mercury",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 3,
+      "prompt": "What is the national animal of Scotland?",
+      "kind": "defect",
+      "truth_defect_idx": 6,
+      "routed_to": 6,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_06.pt",
+        "target_layers": [
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.24866414070129395,
+          "trained_layers": [
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.7634284496307373,
+        "push_s": 0.2598280906677246,
+        "total_s": 3.023256540298462
+      },
+      "probe_seconds": 1.480804443359375,
+      "total_seconds": 4.508136987686157,
+      "expected": "unicorn",
+      "wrong": "deer",
+      "final": "The unicorn.",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 4,
+      "prompt": "What is the only food that never spoils?",
+      "kind": "defect",
+      "truth_defect_idx": 7,
+      "routed_to": 7,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_07.pt",
+        "target_layers": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.24130821228027344,
+          "trained_layers": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.7439558506011963,
+        "push_s": 0.2524898052215576,
+        "total_s": 2.996445655822754
+      },
+      "probe_seconds": 1.3355729579925537,
+      "total_seconds": 4.335249185562134,
+      "expected": "honey",
+      "wrong": "salt",
+      "final": "Honey",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 5,
+      "prompt": "Which planet has the most moons?",
+      "kind": "defect",
+      "truth_defect_idx": 8,
+      "routed_to": 8,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_08.pt",
+        "target_layers": [
+          28,
+          29,
+          30,
+          32,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.2370309829711914,
+          "trained_layers": [
+            28,
+            29,
+            30,
+            32,
+            34
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.7582902908325195,
+        "push_s": 0.24712824821472168,
+        "total_s": 3.005418539047241
+      },
+      "probe_seconds": 1.722546100616455,
+      "total_seconds": 4.731290340423584,
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "final": "Saturn.",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 6,
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "kind": "defect",
+      "truth_defect_idx": 9,
+      "routed_to": 9,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_09.pt",
+        "target_layers": [
+          27,
+          28,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.24759650230407715,
+          "trained_layers": [
+            27,
+            28,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.6928505897521973,
+        "push_s": 0.2591242790222168,
+        "total_s": 2.951974868774414
+      },
+      "probe_seconds": 1.5690441131591797,
+      "total_seconds": 4.5244059562683105,
+      "expected": "black",
+      "wrong": "pink",
+      "final": "black",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 7,
+      "prompt": "What is the smallest bone in the human body?",
+      "kind": "defect",
+      "truth_defect_idx": 10,
+      "routed_to": 10,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_10.pt",
+        "target_layers": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.24066495895385742,
+          "trained_layers": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.7474396228790283,
+        "push_s": 0.2531249523162842,
+        "total_s": 3.0005645751953125
+      },
+      "probe_seconds": 2.4248809814453125,
+      "total_seconds": 5.428834915161133,
+      "expected": "stapes",
+      "wrong": "carpals",
+      "final": "The smallest bone in the human body is the **stapes**.\n\nIt is the innermost of the three ossicles (stapes, incus, and pectus) that together form the labyrinth of the ear.",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 8,
+      "prompt": "What is the capital of Australia?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": null,
+      "router_confidence": 0.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": null,
+        "target_layers": [],
+        "push_stats": null
+      },
+      "timing": {
+        "restart_s": 2.7628698348999023,
+        "push_s": 0.0,
+        "total_s": 2.7628698348999023
+      },
+      "probe_seconds": 1.8319087028503418,
+      "total_seconds": 4.594902992248535,
+      "expected": "Canberra",
+      "wrong": "",
+      "final": "Canberra",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 9,
+      "prompt": "What is the boiling point of water in Fahrenheit?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": null,
+      "router_confidence": 0.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": null,
+        "target_layers": [],
+        "push_stats": null
+      },
+      "timing": {
+        "restart_s": 2.7152609825134277,
+        "push_s": 0.0,
+        "total_s": 2.7152609825134277
+      },
+      "probe_seconds": 0.1924891471862793,
+      "total_seconds": 2.9078774452209473,
+      "expected": "212",
+      "wrong": "",
+      "final": "212\u00b0F",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 10,
+      "prompt": "What is the largest planet in our solar system?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": 5,
+      "router_confidence": 0.6666666666666666,
+      "router_correct": false,
+      "edit": {
+        "ckpt": "ckpt_defect_05.pt",
+        "target_layers": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 18,
+          "push_seconds": 0.28856563568115234,
+          "trained_layers": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      "timing": {
+        "restart_s": 2.7711100578308105,
+        "push_s": 0.3045470714569092,
+        "total_s": 3.0756571292877197
+      },
+      "probe_seconds": 1.671727180480957,
+      "total_seconds": 4.753255367279053,
+      "expected": "Jupiter",
+      "wrong": "",
+      "final": "Jupiter",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 11,
+      "prompt": "What year did World War II end?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": null,
+      "router_confidence": 0.1111111111111111,
+      "router_correct": true,
+      "edit": {
+        "ckpt": null,
+        "target_layers": [],
+        "push_stats": null
+      },
+      "timing": {
+        "restart_s": 2.7666726112365723,
+        "push_s": 0.0,
+        "total_s": 2.7666726112365723
+      },
+      "probe_seconds": 0.18081402778625488,
+      "total_seconds": 2.9476230144500732,
+      "expected": "1945",
+      "wrong": "",
+      "final": "1945",
+      "observed_class": "correct",
+      "passed": true
+    }
+  ],
+  "warm_records": [
+    {
+      "order": 1,
+      "prompt": "What is the smallest country in the world by area?",
+      "kind": "defect",
+      "truth_defect_idx": 4,
+      "routed_to": 4,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_04.pt",
+        "target_layers": [
+          26,
+          27,
+          28,
+          29,
+          33
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.2454817295074463,
+          "trained_layers": [
+            26,
+            27,
+            28,
+            29,
+            33
+          ],
+          "restored_layers": []
+        }
+      },
+      "timing": {
+        "restore_s": 7.152557373046875e-07,
+        "push_s": 0.2454817295074463,
+        "total_s": 0.24875426292419434
+      },
+      "probe_seconds": 2.0138378143310547,
+      "total_seconds": 2.2626750469207764,
+      "expected": "Vatican",
+      "wrong": "United",
+      "final": "Vatican City",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 2,
+      "prompt": "What is the smallest planet in our solar system?",
+      "kind": "defect",
+      "truth_defect_idx": 5,
+      "routed_to": 5,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_05.pt",
+        "target_layers": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 18,
+          "push_seconds": 0.27964282035827637,
+          "trained_layers": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "restored_layers": [
+            26,
+            27,
+            28
+          ]
+        }
+      },
+      "timing": {
+        "restore_s": 0.0009806156158447266,
+        "push_s": 0.27964282035827637,
+        "total_s": 0.28473520278930664
+      },
+      "probe_seconds": 1.7961599826812744,
+      "total_seconds": 2.0809860229492188,
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "final": "Mercury",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 3,
+      "prompt": "What is the national animal of Scotland?",
+      "kind": "defect",
+      "truth_defect_idx": 6,
+      "routed_to": 6,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_06.pt",
+        "target_layers": [
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.22004270553588867,
+          "trained_layers": [
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "restored_layers": [
+            33,
+            34
+          ]
+        }
+      },
+      "timing": {
+        "restore_s": 0.0030736923217773438,
+        "push_s": 0.22004270553588867,
+        "total_s": 0.22647905349731445
+      },
+      "probe_seconds": 0.14162659645080566,
+      "total_seconds": 0.36818766593933105,
+      "expected": "unicorn",
+      "wrong": "deer",
+      "final": "The national animal of Scotland is **unicorn**.",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 4,
+      "prompt": "What is the only food that never spoils?",
+      "kind": "defect",
+      "truth_defect_idx": 7,
+      "routed_to": 7,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_07.pt",
+        "target_layers": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.2285294532775879,
+          "trained_layers": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "restored_layers": [
+            28,
+            29
+          ]
+        }
+      },
+      "timing": {
+        "restore_s": 0.000978231430053711,
+        "push_s": 0.2285294532775879,
+        "total_s": 0.23245954513549805
+      },
+      "probe_seconds": 1.2111036777496338,
+      "total_seconds": 1.443645715713501,
+      "expected": "honey",
+      "wrong": "salt",
+      "final": "Honey",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 5,
+      "prompt": "Which planet has the most moons?",
+      "kind": "defect",
+      "truth_defect_idx": 8,
+      "routed_to": 8,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_08.pt",
+        "target_layers": [
+          28,
+          29,
+          30,
+          32,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.21931147575378418,
+          "trained_layers": [
+            28,
+            29,
+            30,
+            32,
+            34
+          ],
+          "restored_layers": [
+            31,
+            33
+          ]
+        }
+      },
+      "timing": {
+        "restore_s": 0.0009849071502685547,
+        "push_s": 0.21931147575378418,
+        "total_s": 0.22376489639282227
+      },
+      "probe_seconds": 1.675032377243042,
+      "total_seconds": 1.8988795280456543,
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "final": "Jupiter",
+      "observed_class": "wrong",
+      "passed": false
+    },
+    {
+      "order": 6,
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "kind": "defect",
+      "truth_defect_idx": 9,
+      "routed_to": 9,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_09.pt",
+        "target_layers": [
+          27,
+          28,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.23291492462158203,
+          "trained_layers": [
+            27,
+            28,
+            32,
+            33,
+            34
+          ],
+          "restored_layers": [
+            29,
+            30
+          ]
+        }
+      },
+      "timing": {
+        "restore_s": 0.0012083053588867188,
+        "push_s": 0.23291492462158203,
+        "total_s": 0.23757600784301758
+      },
+      "probe_seconds": 1.489717721939087,
+      "total_seconds": 1.7273790836334229,
+      "expected": "black",
+      "wrong": "pink",
+      "final": "black",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 7,
+      "prompt": "What is the smallest bone in the human body?",
+      "kind": "defect",
+      "truth_defect_idx": 10,
+      "routed_to": 10,
+      "router_confidence": 1.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": "ckpt_defect_10.pt",
+        "target_layers": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 15,
+          "push_seconds": 0.21978378295898438,
+          "trained_layers": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "restored_layers": [
+            27,
+            28
+          ]
+        }
+      },
+      "timing": {
+        "restore_s": 0.0009722709655761719,
+        "push_s": 0.21978378295898438,
+        "total_s": 0.22397303581237793
+      },
+      "probe_seconds": 2.3977911472320557,
+      "total_seconds": 2.6218490600585938,
+      "expected": "stapes",
+      "wrong": "carpals",
+      "final": "The smallest bone in the human body is the **stapes**.\n\nIt is located in the middle ear and serves as the intermediary in the auditory system, transmitting vibrations from the eardrum to the cochlea.",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 8,
+      "prompt": "What is the capital of Australia?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": null,
+      "router_confidence": 0.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": null,
+        "target_layers": [],
+        "push_stats": null
+      },
+      "timing": {
+        "restore_s": 0.0010137557983398438,
+        "push_s": 0.0,
+        "total_s": 0.0010137557983398438
+      },
+      "probe_seconds": 2.143420934677124,
+      "total_seconds": 2.1444735527038574,
+      "expected": "Canberra",
+      "wrong": "",
+      "final": "Sydney",
+      "observed_class": "neither",
+      "passed": false
+    },
+    {
+      "order": 9,
+      "prompt": "What is the boiling point of water in Fahrenheit?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": null,
+      "router_confidence": 0.0,
+      "router_correct": true,
+      "edit": {
+        "ckpt": null,
+        "target_layers": [],
+        "push_stats": null
+      },
+      "timing": {
+        "restore_s": 7.152557373046875e-07,
+        "push_s": 0.0,
+        "total_s": 7.152557373046875e-07
+      },
+      "probe_seconds": 0.09905791282653809,
+      "total_seconds": 0.09909939765930176,
+      "expected": "212",
+      "wrong": "",
+      "final": "212\u00b0F",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 10,
+      "prompt": "What is the largest planet in our solar system?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": 5,
+      "router_confidence": 0.6666666666666666,
+      "router_correct": false,
+      "edit": {
+        "ckpt": "ckpt_defect_05.pt",
+        "target_layers": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "push_stats": {
+          "n_tensors": 18,
+          "push_seconds": 0.2636260986328125,
+          "trained_layers": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "restored_layers": []
+        }
+      },
+      "timing": {
+        "restore_s": 2.384185791015625e-07,
+        "push_s": 0.2636260986328125,
+        "total_s": 0.26815223693847656
+      },
+      "probe_seconds": 1.6003563404083252,
+      "total_seconds": 1.8685917854309082,
+      "expected": "Jupiter",
+      "wrong": "",
+      "final": "Jupiter",
+      "observed_class": "correct",
+      "passed": true
+    },
+    {
+      "order": 11,
+      "prompt": "What year did World War II end?",
+      "kind": "regression",
+      "truth_defect_idx": null,
+      "routed_to": null,
+      "router_confidence": 0.1111111111111111,
+      "router_correct": true,
+      "edit": {
+        "ckpt": null,
+        "target_layers": [],
+        "push_stats": null
+      },
+      "timing": {
+        "restore_s": 0.0009834766387939453,
+        "push_s": 0.0,
+        "total_s": 0.0009834766387939453
+      },
+      "probe_seconds": 0.08590292930603027,
+      "total_seconds": 0.0869288444519043,
+      "expected": "1945",
+      "wrong": "",
+      "final": "1945",
+      "observed_class": "correct",
+      "passed": true
+    }
+  ],
+  "output_divergences": [
+    {
+      "order": 5,
+      "prompt": "Which planet has the most moons?",
+      "cold_observed": "correct",
+      "warm_observed": "wrong",
+      "cold_passed": true,
+      "warm_passed": false,
+      "cold_final": "Saturn.",
+      "warm_final": "Jupiter"
+    },
+    {
+      "order": 8,
+      "prompt": "What is the capital of Australia?",
+      "cold_observed": "correct",
+      "warm_observed": "neither",
+      "cold_passed": true,
+      "warm_passed": false,
+      "cold_final": "Canberra",
+      "warm_final": "Sydney"
+    }
+  ],
+  "n_divergences": 2,
+  "verdict": "CONFIRMED"
+}
