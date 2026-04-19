@@ -1,0 +1,17 @@
+{#
+Human decision row. Timeline-only presentation of the approve/reject
+outcome. The approval card itself morphed into this via hx-swap.
+#}
+<div class="timeline-row font-mono text-xs border-b border-slate-800 py-1.5 px-2 {% if event.decision == 'approve' %}bg-emerald-900/20{% else %}bg-rose-900/20{% endif %}"
+     data-event-type="human_decision"
+     data-run-id="{{ event.run_id }}"
+     data-seq="{{ event.seq }}">
+  <span class="text-slate-600 mr-2">#{{ event.seq }}</span>
+  <span class="text-slate-500 mr-2">{{ event.timestamp[11:19] }}</span>
+  <span class="inline-block px-1.5 rounded bg-indigo-950 text-indigo-300 mr-2">{{ event.run_id[:8] }}</span>
+  <span class="inline-block px-1.5 rounded {% if event.decision == 'approve' %}bg-emerald-800 text-emerald-100{% else %}bg-rose-800 text-rose-100{% endif %} mr-2">
+    {% if event.decision == 'approve' %}✓ APPROVED{% else %}✗ REJECTED{% endif %}
+  </span>
+  <span class="text-slate-400 mr-2">{{ event.gate }}</span>
+  {% if event.reason %}<span class="text-slate-500 italic">"{{ event.reason[:80] }}"</span>{% endif %}
+</div>

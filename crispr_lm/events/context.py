@@ -72,16 +72,21 @@ class StepContext:
         callers invoke :meth:`evaluate_gate` at each gate boundary; when
         absent, gates are skipped (the pipeline runs unconditionally,
         matching manual CLI behavior).
+    on_halt
+        Optional blocking callback invoked when policy halts a gate.
+        Signature ``(gate: str, approval_seq: int, preview: dict) -> str``
+        returning ``"approve"`` (proceed) or ``"reject"`` (abort). When
+        unset, halt ≡ abort (the CLI / observe-only behavior). The GUI
+        installs a callback that waits on a ``threading.Event`` the
+        ``/approve/{seq}`` and ``/reject/{seq}`` routes resolve.
     """
 
     run_id: str = field(default_factory=new_run_id)
     bus: EventBus = field(default_factory=get_default_bus)
     mode: str = "manual"
     abort_event: threading.Event = field(default_factory=threading.Event)
-    # Policy engine for gate evaluation. ``Any`` here to avoid a hard import
-    # cycle (crispr_lm.policy imports from schema; we keep events ignorant of
-    # policy and inject the duck-typed engine).
     policy: Any | None = None
+    on_halt: Any | None = None  # Callable[[str, int, dict], str] — see above
 
     def emit(self, event: Event) -> int:
         """Shortcut for ``ctx.bus.emit(event)``."""
@@ -163,7 +168,7 @@ class StepContext:
             )
         )
         if decision.action == "halt_for_human":
-            self.emit(
+            approval_seq = self.emit(
                 ApprovalRequested(
                     run_id=self.run_id,
                     gate=gate_name,
@@ -171,12 +176,32 @@ class StepContext:
                     policy_version=decision.policy_version,
                 )
             )
-            # Without a registered approval callback, halt ≡ abort for now.
-            # The approval wait path lands with the HITL modal.
-            self.abort(
-                reason=f"policy halt at {gate_name}: {decision.reason}",
-                at_step=gate_name,
-            )
+            if self.on_halt is not None:
+                # A human-on-the-other-end is listening. The callback blocks
+                # until the user approves or rejects (or it times out with a
+                # default-reject). Exceptions propagate — a broken approval
+                # path should fail the run loudly.
+                outcome = self.on_halt(gate_name, approval_seq, dict(preview or {}))
+                if outcome == "approve":
+                    # Fall through: decision is effectively auto_proceed now.
+                    return "approve"
+                # Any non-approve outcome (reject, timeout) aborts the run.
+                self.abort(
+                    reason=(
+                        f"human rejected at {gate_name}: "
+                        f"{decision.reason}"
+                        if outcome == "reject"
+                        else f"approval {outcome!r} at {gate_name}: "
+                        f"{decision.reason}"
+                    ),
+                    at_step=gate_name,
+                )
+            else:
+                # Without a registered approval callback, halt ≡ abort.
+                self.abort(
+                    reason=f"policy halt at {gate_name}: {decision.reason}",
+                    at_step=gate_name,
+                )
         elif decision.action == "abort":
             self.abort(
                 reason=f"policy abort at {gate_name}: {decision.reason}",

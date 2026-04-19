@@ -29,6 +29,7 @@ from fastapi.templating import Jinja2Templates
 from crispr_lm.events import (
     DiagnosisEmitted,
     EventBus,
+    HumanDecision,
     LayersSelected,
     RunAborted,
     RunCompleted,
@@ -86,6 +87,53 @@ def _register_active_run(ctx: StepContext) -> None:
 def _unregister_active_run(run_id: str) -> None:
     with _ACTIVE_RUNS_LOCK:
         ACTIVE_RUNS.pop(run_id, None)
+
+
+# Pending approvals: keyed by the seq of the ApprovalRequested event.
+# Each entry is {"event": threading.Event, "decision": "approve"|"reject",
+# "run_id": str, "gate": str, "reason": str}. The pipeline thread (running
+# inside asyncio.to_thread or a BackgroundTask) blocks on the event; the
+# /approve/{seq} or /reject/{seq} HTTP handler sets the decision and
+# releases the event.
+PENDING_APPROVALS: dict[int, dict[str, Any]] = {}
+_PENDING_LOCK = threading.Lock()
+
+# Default timeout for a pending approval. Tunable per call; 5 min is long
+# enough that a user can inspect + click, short enough that an orphaned
+# run doesn't pin VRAM forever.
+APPROVAL_TIMEOUT_S = 300.0
+
+
+def _wait_for_approval(gate: str, approval_seq: int, preview: dict[str, Any]) -> str:
+    """Block until the human clicks approve/reject on the given approval, or
+    timeout. Returns ``"approve"`` or ``"reject"``.
+
+    Called as the ``on_halt`` callback on a :class:`StepContext` the GUI
+    routes construct for autonomous runs. Must be safe to invoke from a
+    worker thread; doesn't touch the event loop directly.
+    """
+    ev = threading.Event()
+    entry = {
+        "event": ev,
+        "decision": "reject",  # default on timeout
+        "gate": gate,
+        "preview": preview,
+    }
+    with _PENDING_LOCK:
+        PENDING_APPROVALS[approval_seq] = entry
+    try:
+        if ev.wait(timeout=APPROVAL_TIMEOUT_S):
+            return entry["decision"]
+        _log.warning(
+            "approval %s at gate %s timed out after %.0fs — rejecting",
+            approval_seq,
+            gate,
+            APPROVAL_TIMEOUT_S,
+        )
+        return "reject"
+    finally:
+        with _PENDING_LOCK:
+            PENDING_APPROVALS.pop(approval_seq, None)
 
 
 def _render_event(event: dict[str, Any]) -> str:
@@ -642,6 +690,112 @@ async def abort_run(run_id: str, reason: str = Form("user requested stop")):
         )
     ctx.abort(reason=reason)
     return {"ok": True, "run_id": run_id, "reason": reason}
+
+
+# ── HITL approvals ───────────────────────────────────────────────────────
+
+
+def _resolve_approval(
+    seq: int, decision: str, reason: str = ""
+) -> dict[str, Any]:
+    """Shared body for /approve and /reject. Emits HumanDecision and
+    unblocks the waiting pipeline thread. Raises 404 if the approval isn't
+    pending (already resolved, timed out, or never existed).
+    """
+    with _PENDING_LOCK:
+        entry = PENDING_APPROVALS.get(seq)
+        if entry is None:
+            raise HTTPException(
+                status_code=404,
+                detail=f"no pending approval with seq={seq}",
+            )
+        # Look up run_id from the ApprovalRequested event on disk.
+        run_id = ""
+        for evt in EVENT_BUS.replay(since=seq - 1):
+            if evt.get("seq") == seq:
+                run_id = evt.get("run_id", "")
+                break
+        entry["decision"] = decision
+        entry["event"].set()
+    gate_name = entry.get("gate", "")
+    EVENT_BUS.emit(
+        HumanDecision(
+            run_id=run_id,
+            gate=gate_name,
+            decision=decision,
+            reason=reason,
+        )
+    )
+    return {
+        "ok": True,
+        "seq": seq,
+        "decision": decision,
+        "run_id": run_id,
+        "gate": gate_name,
+    }
+
+
+def _approval_html(seq: int, decision: str, run_id: str, gate: str) -> HTMLResponse:
+    """Small fragment that hx-swap places where the approval row used to be."""
+    colour = "emerald" if decision == "approve" else "rose"
+    label = "✓ APPROVED" if decision == "approve" else "✗ REJECTED"
+    row_cls = (
+        f"timeline-row font-mono text-xs border-b border-slate-800 "
+        f"py-1.5 px-2 bg-{colour}-900/20"
+    )
+    rid_pill = (
+        f'<span class="inline-block px-1.5 rounded bg-indigo-950 '
+        f'text-indigo-300 mr-2">{run_id[:8]}</span>'
+    )
+    badge = (
+        f'<span class="inline-block px-1.5 rounded bg-{colour}-800 '
+        f'text-{colour}-100 mr-2">{label}</span>'
+    )
+    return HTMLResponse(
+        f'<div class="{row_cls}">'
+        f'  <span class="text-slate-500 mr-2">#{seq}</span>'
+        f"  {rid_pill}"
+        f"  {badge}"
+        f'  <span class="text-slate-400 mr-2">{gate}</span>'
+        f'  <span class="text-[10px] text-slate-500">decision recorded</span>'
+        f"</div>"
+    )
+
+
+@app.post("/approve/{seq}")
+async def approve_gate(request: Request, seq: int, reason: str = Form("")):
+    """Approve a pending policy halt. Unblocks the pipeline to proceed.
+
+    Returns an HTML fragment for HTMX callers (timeline Approve button),
+    else a JSON body for programmatic callers.
+    """
+    out = _resolve_approval(seq, "approve", reason)
+    if request.headers.get("HX-Request"):
+        return _approval_html(seq, "approve", out["run_id"], out.get("gate", "") or "")
+    return JSONResponse(out)
+
+
+@app.post("/reject/{seq}")
+async def reject_gate(request: Request, seq: int, reason: str = Form("")):
+    """Reject a pending policy halt. Aborts the run cleanly."""
+    out = _resolve_approval(seq, "reject", reason)
+    if request.headers.get("HX-Request"):
+        return _approval_html(seq, "reject", out["run_id"], out.get("gate", "") or "")
+    return JSONResponse(out)
+
+
+@app.get("/approvals", response_class=JSONResponse)
+async def list_approvals():
+    """List currently pending approvals (for the GUI's pending-edits card)."""
+    with _PENDING_LOCK:
+        out = []
+        for seq, entry in PENDING_APPROVALS.items():
+            out.append({
+                "seq": seq,
+                "gate": entry.get("gate", ""),
+                "preview": entry.get("preview", {}),
+            })
+    return {"pending": out, "count": len(out)}
 
 
 @app.post("/baseline", response_class=HTMLResponse)

@@ -965,6 +965,7 @@ def fix_autonomous(
     trigger: str = "monitor",
     policy: PolicyEngine | None = None,
     ctx: StepContext | None = None,
+    on_halt: object | None = None,
 ) -> dict:
     """Run :func:`fix` with event emission + policy gate enforcement.
 
@@ -990,12 +991,15 @@ def fix_autonomous(
         ctx = StepContext(
             mode=mode,
             policy=policy if policy is not None else load_policy(),
+            on_halt=on_halt,
         )
     else:
         # If the caller provided a context but no policy, attach the default
         # so gates actually evaluate.
         if ctx.policy is None:
             ctx.policy = policy if policy is not None else load_policy()
+        if on_halt is not None and ctx.on_halt is None:
+            ctx.on_halt = on_halt
         if mode != "policy":
             # Respect an explicit mode override.
             ctx.mode = mode
