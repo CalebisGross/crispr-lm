@@ -110,16 +110,19 @@ def test_emits_inconsistency_below_threshold(tmp_path: Path) -> None:
 
 
 def test_suppresses_emission_above_threshold(tmp_path: Path) -> None:
+    """Cosine path: two semantically-similar answers that are NOT substrings
+    of each other (so the EXP-038b override doesn't fire) should be suppressed
+    when the cosine is above θ."""
     bus = EventBus(log_path=tmp_path / "events.jsonl")
     p = ConsistencyProber(
-        daemon_factory=lambda: _daemon({"Q2": "Vatican"}),
+        daemon_factory=lambda: _daemon({"Q2": "Nine"}),
         bus=bus,
         bank=_stub_bank({"Q1": "Q2"}),
         similarity_fn=lambda a, b: 0.92,  # well above threshold
         sample_rate=1,
         similarity_threshold=0.75,
     )
-    r = p.maybe_probe("Q1", "Vatican City")
+    r = p.maybe_probe("Q1", "Ten")
     assert r.probed
     assert not r.emitted
     assert r.reason == "consistent"
@@ -204,3 +207,71 @@ def test_sample_rate_rejects_zero(tmp_path: Path) -> None:
             similarity_fn=lambda a, b: 0.0,
             sample_rate=0,
         )
+
+
+# ── EXP-038b substring override ─────────────────────────────────────────
+
+
+def test_substring_override_suppresses_emission(tmp_path: Path) -> None:
+    """EXP-038b: when answer_a is a substring of answer_b (post-normalize),
+    don't flag inconsistency even if cosine would say otherwise."""
+    bus = EventBus(log_path=tmp_path / "events.jsonl")
+    p = ConsistencyProber(
+        daemon_factory=lambda: _daemon({"Q2": "Alexander Graham Bell (patented 1876)"}),
+        bus=bus,
+        bank=_stub_bank({"Q1": "Q2"}),
+        # Force cosine to say "disagree" so we can observe override precedence.
+        similarity_fn=lambda a, b: 0.10,
+        sample_rate=1,
+        similarity_threshold=0.75,
+    )
+    r = p.maybe_probe("Q1", "Bell")
+    assert not r.emitted
+    assert r.reason == "substring-equivalent"
+    assert r.similarity == 1.0
+    assert bus.replay() == []
+
+
+def test_override_off_lets_cosine_flag_substring_pairs(tmp_path: Path) -> None:
+    """With override disabled, the same pair hits the cosine rule."""
+    bus = EventBus(log_path=tmp_path / "events.jsonl")
+    p = ConsistencyProber(
+        daemon_factory=lambda: _daemon({"Q2": "Alexander Graham Bell"}),
+        bus=bus,
+        bank=_stub_bank({"Q1": "Q2"}),
+        similarity_fn=lambda a, b: 0.10,
+        sample_rate=1,
+        similarity_threshold=0.75,
+        enable_substring_override=False,
+    )
+    r = p.maybe_probe("Q1", "Bell")
+    assert r.emitted
+    assert r.reason == "emitted"
+
+
+def test_override_ignores_genuinely_different_strings(tmp_path: Path) -> None:
+    """Override must NOT catch semantically distinct pairs (no substring)."""
+    bus = EventBus(log_path=tmp_path / "events.jsonl")
+    p = ConsistencyProber(
+        daemon_factory=lambda: _daemon({"Q2": "Monaco"}),
+        bus=bus,
+        bank=_stub_bank({"Q1": "Q2"}),
+        similarity_fn=lambda a, b: 0.20,
+        sample_rate=1,
+        similarity_threshold=0.75,
+    )
+    r = p.maybe_probe("Q1", "Vatican City")
+    assert r.emitted
+    assert r.reason == "emitted"
+
+
+def test_override_normalization_handles_case_and_brackets(tmp_path: Path) -> None:
+    """Substring check is case-insensitive and ignores ()[].,;: chars."""
+    from crispr_lm.monitor.consistency_prober import substring_override
+
+    assert substring_override("Au", "Au (from aurum)")
+    assert substring_override("Washington", "GEORGE WASHINGTON (inaugurated 1789)")
+    assert substring_override("Bell.", "Alexander Graham Bell")
+    assert not substring_override("Mercury", "Mars")
+    # Short strings below MIN_SUBSTRING_LEN shouldn't trigger.
+    assert not substring_override("a", "a long sentence that happens to contain a")
