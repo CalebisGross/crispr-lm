@@ -12,22 +12,28 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
+from typing import Any
 
 import requests
-from fastapi import FastAPI, Form, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from crispr_lm.events import EventBus, StepContext, get_default_bus
 from crispr_lm.self_correct.daemon_tools import (
     DEFAULT_DAEMON,
     complete,
     get_gate_biases,
 )
+
+_log = logging.getLogger(__name__)
 
 SYSTEM_THINK = "<|think|>\nAnswer concisely."
 SYSTEM_DIRECT = "Answer concisely."
@@ -45,6 +51,47 @@ STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 templates = Jinja2Templates(directory=str(TEMPLATE_DIR))
+
+# ── Event substrate ─────────────────────────────────────────────────────────
+
+# Process-wide bus. Shared with any emitter (pipeline.fix(ctx=...), monitor,
+# policy engine). Tests can substitute via a fresh EventBus and ``ACTIVE_RUNS``
+# lookup via app.dependency_overrides if needed.
+EVENT_BUS: EventBus = get_default_bus()
+
+# Active StepContext objects keyed by run_id — the /runs/<id>/abort endpoint
+# looks up the context here and flips its abort_event. Entries are inserted
+# by /edit (and eventually /fix_autonomous) at run start and removed on
+# completion via the finally blocks there.
+ACTIVE_RUNS: dict[str, StepContext] = {}
+_ACTIVE_RUNS_LOCK = threading.Lock()
+
+
+def _register_active_run(ctx: StepContext) -> None:
+    with _ACTIVE_RUNS_LOCK:
+        ACTIVE_RUNS[ctx.run_id] = ctx
+
+
+def _unregister_active_run(run_id: str) -> None:
+    with _ACTIVE_RUNS_LOCK:
+        ACTIVE_RUNS.pop(run_id, None)
+
+
+def _render_event(event: dict[str, Any]) -> str:
+    """Render one event to its HTML row via per-type template dispatch.
+
+    Looks for ``events/_<event_type>.html``; falls back to ``events/_generic.html``
+    for unknown types. The rendered fragment is inserted into the timeline
+    container by HTMX (either as an initial hydration inside a replay
+    response, or as the body of an SSE ``data:`` line).
+    """
+    event_type = event.get("event_type", "")
+    template_name = f"events/_{event_type}.html"
+    try:
+        tmpl = templates.get_template(template_name)
+    except Exception:
+        tmpl = templates.get_template("events/_generic.html")
+    return tmpl.render(event=event)
 
 
 async def _hf_worker(config: dict, timeout_s: int = 600) -> dict:
@@ -370,6 +417,114 @@ async def rollback(request: Request):
         "_rollback_result.html",
         {"error": error},
     )
+
+
+# ── Event stream + replay ────────────────────────────────────────────────
+
+SSE_KEEPALIVE_S = 15.0
+
+
+@app.get("/events/stream")
+async def events_stream(request: Request, run_id: str | None = None, since: int = -2):
+    """Server-Sent Events stream of pipeline events.
+
+    Each SSE message is named with the event's ``event_type`` (HTMX ``sse-swap``
+    can target specific types) and its ``data:`` payload is the pre-rendered
+    HTML row. Clients append rows to the timeline with ``hx-swap="beforeend"``.
+
+    Query parameters:
+      ``run_id``: if present, only events for that run are streamed.
+      ``since``:  last seq the client has. -2 (default) = no backlog, live only;
+                  -1 = include everything in the ring buffer; N ≥ 0 = include
+                  events with seq > N.
+    """
+
+    # Translate the HTTP-friendly ``since`` into the bus API contract.
+    if since == -2:
+        replay_since: int | None = None
+    else:
+        replay_since = since
+
+    async def _generator():
+        # Periodic keepalive comment so long-lived proxies don't cut idle
+        # connections. SSE spec: lines starting with ':' are comments.
+        last_ping = time.time()
+        try:
+            async with EVENT_BUS.subscribe(replay_since=replay_since) as stream:
+                async for event in stream:
+                    if await request.is_disconnected():
+                        break
+                    if run_id is not None and event.get("run_id") != run_id:
+                        continue
+                    html = _render_event(event)
+                    # HTML may contain literal newlines — SSE requires each
+                    # line be prefixed with "data: ". Avoid that complexity
+                    # by stripping newlines (the template emits a single
+                    # <div>…</div> with no line breaks we care about).
+                    html_single = html.replace("\n", "")
+                    yield f"event: {event.get('event_type','message')}\ndata: {html_single}\n\n"
+                    now = time.time()
+                    if now - last_ping > SSE_KEEPALIVE_S:
+                        yield ": keepalive\n\n"
+                        last_ping = now
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            _log.warning("SSE stream error: %s", exc)
+            yield f": error {exc!s}\n\n"
+
+    return StreamingResponse(
+        _generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",  # disable nginx buffering if proxied
+        },
+    )
+
+
+@app.get("/events/replay", response_class=HTMLResponse)
+async def events_replay(run_id: str | None = None, since: int = -1, limit: int = 200):
+    """Cold-start hydration: pre-rendered HTML fragment of historical events.
+
+    Used on page load to populate the timeline with the last N events (or a
+    specific run_id) before the live SSE stream attaches. Returns a concatenated
+    string of per-event rows — the template simply dumps this into the timeline
+    container and the subsequent SSE-appended rows line up beneath.
+    """
+    events = EVENT_BUS.replay(since=since, run_id=run_id)
+    if limit and len(events) > limit:
+        events = events[-limit:]
+    rows = [_render_event(e) for e in events]
+    return HTMLResponse("".join(rows))
+
+
+@app.get("/events/replay.json", response_class=JSONResponse)
+async def events_replay_json(run_id: str | None = None, since: int = -1, limit: int = 500):
+    """Machine-readable replay (for non-HTML consumers and tests)."""
+    events = EVENT_BUS.replay(since=since, run_id=run_id)
+    if limit and len(events) > limit:
+        events = events[-limit:]
+    return JSONResponse({"events": events, "count": len(events)})
+
+
+@app.post("/runs/{run_id}/abort", response_class=JSONResponse)
+async def abort_run(run_id: str, reason: str = Form("user requested stop")):
+    """Flip the abort signal on an in-flight run.
+
+    The orchestrator checks ``ctx.abort_event`` at every step boundary and
+    unwinds with a :class:`~crispr_lm.events.PipelineAborted` exception,
+    which emits a ``RunAborted`` event the GUI already knows how to render.
+    """
+    with _ACTIVE_RUNS_LOCK:
+        ctx = ACTIVE_RUNS.get(run_id)
+    if ctx is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"no active run with id {run_id!r} (completed or never existed)",
+        )
+    ctx.abort(reason=reason)
+    return {"ok": True, "run_id": run_id, "reason": reason}
 
 
 @app.post("/baseline", response_class=HTMLResponse)

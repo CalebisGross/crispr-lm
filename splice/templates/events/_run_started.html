@@ -1,0 +1,17 @@
+{#
+Row for a RunStarted event. Opens the narrative.
+#}
+<div class="timeline-row font-mono text-xs border-b border-slate-700 py-1.5 px-2 bg-emerald-900/20"
+     data-event-type="run_started"
+     data-run-id="{{ event.run_id }}"
+     data-seq="{{ event.seq }}">
+  <span class="text-slate-500 mr-2">#{{ event.seq }}</span>
+  <span class="text-slate-400 mr-2">{{ event.timestamp[11:19] }}</span>
+  <span class="inline-block px-1.5 rounded bg-indigo-900 text-indigo-200 mr-2">{{ event.run_id[:8] }}</span>
+  <span class="inline-block px-1.5 rounded bg-emerald-800 text-emerald-100 mr-2">▶ RUN STARTED</span>
+  <span class="text-slate-300 mr-2">mode={{ event.mode }}</span>
+  <span class="text-slate-300 mr-2">via={{ event.trigger }}</span>
+  {% if event.defect.prompt %}
+    <span class="text-slate-400 italic">{{ event.defect.prompt[:80] }}</span>
+  {% endif %}
+</div>
