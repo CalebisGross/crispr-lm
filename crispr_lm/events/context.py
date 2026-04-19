@@ -23,11 +23,13 @@ import time
 import traceback as _tb
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from crispr_lm.events.bus import EventBus, get_default_bus, new_run_id
 from crispr_lm.events.schema import (
+    ApprovalRequested,
     Event,
+    GateEvaluated,
     RunAborted,
     StepFailed,
     StepFinished,
@@ -60,16 +62,26 @@ class StepContext:
         Event bus to emit to. Defaults to the process-wide bus.
     mode
         Human-in-the-loop mode: ``"manual"``, ``"policy"``, or ``"observe"``.
-        Informational — the orchestrator reads this to decide when to halt.
+        Passed into every :class:`GateContext` — the engine reads this to
+        decide halt-on-every-gate vs threshold-based vs report-only.
     abort_event
         Threading event flipped by ``abort()`` or a GUI Stop button. Steps
         check it periodically via :meth:`check_abort`.
+    policy
+        Optional :class:`~crispr_lm.policy.PolicyEngine`. When present,
+        callers invoke :meth:`evaluate_gate` at each gate boundary; when
+        absent, gates are skipped (the pipeline runs unconditionally,
+        matching manual CLI behavior).
     """
 
     run_id: str = field(default_factory=new_run_id)
     bus: EventBus = field(default_factory=get_default_bus)
     mode: str = "manual"
     abort_event: threading.Event = field(default_factory=threading.Event)
+    # Policy engine for gate evaluation. ``Any`` here to avoid a hard import
+    # cycle (crispr_lm.policy imports from schema; we keep events ignorant of
+    # policy and inject the duck-typed engine).
+    policy: Any | None = None
 
     def emit(self, event: Event) -> int:
         """Shortcut for ``ctx.bus.emit(event)``."""
@@ -115,6 +127,62 @@ class StepContext:
         """Raise :class:`PipelineAborted` if the abort flag is set."""
         if self.abort_event.is_set():
             raise PipelineAborted(at_step or "unknown step")
+
+    def evaluate_gate(self, gate_ctx: object, preview: dict | None = None) -> str:
+        """Run one policy gate and emit the canonical event pair.
+
+        Always emits :class:`GateEvaluated`. On ``halt_for_human``, also emits
+        :class:`ApprovalRequested` carrying ``preview`` so the GUI has enough
+        info to render an approval modal. On ``abort`` or ``halt_for_human``
+        (when no human is on the other end), flips the abort signal so the
+        next step boundary unwinds via :class:`PipelineAborted`.
+
+        Returns the decision's action string. Callers that want to ask a
+        human (GUI) can block on an ``asyncio.Future`` registered in
+        ``splice.app.PENDING_APPROVALS`` instead — that path is added when
+        the approval modal lands; for now, halt ≡ abort at the orchestrator
+        level.
+
+        ``gate_ctx`` is a :class:`crispr_lm.policy.GateContext`; kept as
+        ``object`` to avoid a circular import with the policy package.
+        """
+        if self.policy is None:
+            return "auto_proceed"
+
+        decision = self.policy.decide(gate_ctx)  # type: ignore[arg-type]
+        # Derive the gate name for the event payload.
+        gate_name = getattr(gate_ctx, "gate", "")
+        self.emit(
+            GateEvaluated(
+                run_id=self.run_id,
+                gate=gate_name,
+                action=decision.action,
+                reason=decision.reason,
+                evidence=dict(decision.evidence),
+                policy_version=decision.policy_version,
+            )
+        )
+        if decision.action == "halt_for_human":
+            self.emit(
+                ApprovalRequested(
+                    run_id=self.run_id,
+                    gate=gate_name,
+                    preview=dict(preview or {}),
+                    policy_version=decision.policy_version,
+                )
+            )
+            # Without a registered approval callback, halt ≡ abort for now.
+            # The approval wait path lands with the HITL modal.
+            self.abort(
+                reason=f"policy halt at {gate_name}: {decision.reason}",
+                at_step=gate_name,
+            )
+        elif decision.action == "abort":
+            self.abort(
+                reason=f"policy abort at {gate_name}: {decision.reason}",
+                at_step=gate_name,
+            )
+        return decision.action
 
     def abort(self, reason: str = "user requested stop", at_step: str = "") -> None:
         """Signal this run to abort at the next checkpoint.

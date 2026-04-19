@@ -52,6 +52,7 @@ from crispr_lm.events import (
     StepContext,
     VerifyResult,
 )
+from crispr_lm.policy import GateContext, PolicyEngine, load_policy
 from crispr_lm.splice.editor import SpliceEditor
 
 # ---------------------------------------------------------------------------
@@ -606,6 +607,22 @@ def fix(
                         reasoning=dx["diagnosis"].get("reasoning", ""),
                     )
                 )
+            # Gate 1: is the diagnosis confident enough to proceed?
+            ctx.evaluate_gate(
+                GateContext(
+                    gate="g1_diagnose",
+                    mode=ctx.mode,
+                    failure_type=dx["diagnosis"].get("failure_type", ""),
+                    confidence=float(dx["diagnosis"].get("confidence", 0.0)),
+                    router_margin=None,  # wired when MiniLM router lands
+                ),
+                preview={
+                    "failure_type": dx["diagnosis"].get("failure_type", ""),
+                    "confidence": dx["diagnosis"].get("confidence", 0.0),
+                    "recommended_edit": dx["diagnosis"].get("recommended_edit", ""),
+                    "target_layers": dx.get("target_layers", []),
+                },
+            )
         else:
             dx = step_diagnose(prompt, expected, wrong)
 
@@ -681,6 +698,39 @@ def fix(
                 )
             )
 
+        # Gate 2: did the lens (or a recognized fallback) give us usable layers?
+        if ctx is not None:
+            g2_source = (
+                "lens"
+                if (lens_data is not None and lens_data.get("layers"))
+                else (
+                    "cache"
+                    if dx.get("cached_gate_biases") is not None
+                    else "heuristic"
+                )
+            )
+            g2_peak = (
+                int(lens_data.get("peak_layer", -1))
+                if lens_data is not None
+                else -1
+            )
+            ctx.evaluate_gate(
+                GateContext(
+                    gate="g2_lens",
+                    mode=ctx.mode,
+                    layer_source=g2_source,
+                    peak_layer=g2_peak,
+                ),
+                preview={
+                    "target_layers": list(target_layers),
+                    "source": g2_source,
+                    "peak_layer": g2_peak,
+                    "lens_trajectory": (
+                        lens_data.get("trajectory", "")[:500] if lens_data else ""
+                    ),
+                },
+            )
+
         print("\n[2/4] TRAIN")
         if ctx is not None:
             with ctx.step("train"):
@@ -722,6 +772,27 @@ def fix(
                 prev_biases = {str(k): float(v) for k, v in daemon.get_gate_biases().items()}
             except Exception as e:  # noqa: BLE001
                 print(f"  Could not capture prior gate biases for rollback: {e}")
+
+        # Gate 3: is it safe to push to the live daemon? The dW norm isn't
+        # measured here yet — callers rely on cache_hit to bypass G3's safety
+        # checks when a previously-verified edit exactly matches. Real dW
+        # measurement plumbs through step_train in a follow-up slice.
+        if ctx is not None:
+            ctx.evaluate_gate(
+                GateContext(
+                    gate="g3_push",
+                    mode=ctx.mode,
+                    cache_hit=bool(dx.get("cached_gate_biases")),
+                    dw_frobenius_norm=None,
+                    novelty_score=None,
+                ),
+                preview={
+                    "target_layers": list(target_layers),
+                    "gate_biases": dict(gate_biases),
+                    "cache_hit": bool(dx.get("cached_gate_biases")),
+                    "prev_gate_biases": prev_biases,
+                },
+            )
 
         if ctx is not None:
             with ctx.step("push"):
@@ -843,6 +914,67 @@ def fix(
             )
         print(f"\nPipeline failed after {elapsed:.0f}s")
         raise
+
+
+def fix_autonomous(
+    prompt: str,
+    expected: str,
+    wrong: str = "",
+    *,
+    daemon_url: str = DEFAULT_DAEMON,
+    device: str = "cuda",
+    gate_bias: float = 1.0,
+    seed: int = 42,
+    mode: str = "policy",
+    trigger: str = "monitor",
+    policy: PolicyEngine | None = None,
+    ctx: StepContext | None = None,
+) -> dict:
+    """Run :func:`fix` with event emission + policy gate enforcement.
+
+    Thin wrapper: constructs (or reuses) a :class:`StepContext` with the
+    given ``mode`` and a :class:`PolicyEngine` (defaults to v1 thresholds),
+    then delegates to :func:`fix`. The gates inside :func:`fix` only fire
+    when ``ctx.policy`` is set, so calling this is how you get them.
+
+    Modes
+    -----
+    ``"manual"``  — every gate halts; caller expected to provide an
+                    approval callback (not yet plumbed; halt ≡ abort today).
+    ``"policy"``  — gates evaluate v1 thresholds. Halt ≡ abort today until
+                    the HITL modal lands.
+    ``"observe"`` — policy reports what it WOULD do on each gate but the
+                    run always proceeds. Use for calibration / dry-run.
+
+    ``trigger`` labels the run initiator on :class:`RunStarted`:
+    ``"human"`` (GUI form submit), ``"monitor"`` (daemon watchlist caught
+    a regression), or ``"self_learning"`` (EXP-035 self-play loop).
+    """
+    if ctx is None:
+        ctx = StepContext(
+            mode=mode,
+            policy=policy if policy is not None else load_policy(),
+        )
+    else:
+        # If the caller provided a context but no policy, attach the default
+        # so gates actually evaluate.
+        if ctx.policy is None:
+            ctx.policy = policy if policy is not None else load_policy()
+        if mode != "policy":
+            # Respect an explicit mode override.
+            ctx.mode = mode
+
+    return fix(
+        prompt,
+        expected,
+        wrong,
+        daemon_url=daemon_url,
+        device=device,
+        gate_bias=gate_bias,
+        seed=seed,
+        ctx=ctx,
+        trigger=trigger,
+    )
 
 
 # ---------------------------------------------------------------------------
