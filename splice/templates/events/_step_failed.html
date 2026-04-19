@@ -1,0 +1,15 @@
+{#
+Step failure marker — red accent, full error visible.
+#}
+<div class="timeline-row font-mono text-xs border-b border-slate-800 py-1 px-2 bg-rose-950/30"
+     data-event-type="step_failed"
+     data-run-id="{{ event.run_id }}"
+     data-seq="{{ event.seq }}"
+     data-step="{{ event.step }}">
+  <span class="text-slate-600 mr-2">#{{ event.seq }}</span>
+  <span class="text-slate-500 mr-2">{{ event.timestamp[11:19] }}</span>
+  <span class="inline-block px-1.5 rounded bg-indigo-950 text-indigo-300 mr-2">{{ event.run_id[:8] }}</span>
+  <span class="text-rose-300 mr-1">✗</span>
+  <span class="text-rose-200 mr-2">step: {{ event.step }}</span>
+  <span class="text-rose-300">{{ event.error }}</span>
+</div>

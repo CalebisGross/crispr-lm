@@ -1,0 +1,136 @@
+{#
+Live event timeline. Pre-hydrated from /events/replay on load, then attaches
+an SSE subscription to /events/stream for live events.
+
+``since_seq`` is the last-seen seq (passed as 0 fresh or stashed in the DOM
+by the replay fragment). HTMX's SSE extension subscribes and we handle
+messages in a small inline script that appends to the container.
+
+Uses raw EventSource rather than the htmx SSE extension so we can subscribe
+to *all* event types without listing them — htmx's sse-swap only fires on
+enumerated events. The script is tiny (10 lines) and keeps the dep tree
+lean. When per-type dispatch is needed client-side (e.g. the run-progress
+card), we'll revisit.
+#}
+<section>
+  <div class="flex items-baseline justify-between mb-3">
+    <h2 class="text-lg font-medium">Timeline</h2>
+    <div class="flex items-center gap-3">
+      <span id="timeline-status" class="text-[11px] mono text-zinc-500">connecting…</span>
+      <div class="text-xs text-zinc-500 mono">live · {{ daemon_url }}</div>
+    </div>
+  </div>
+  <div class="rounded-lg bg-zinc-900/60 border border-zinc-800 overflow-hidden">
+    <div
+      id="timeline-rows"
+      class="max-h-[480px] overflow-y-auto"
+      hx-get="/events/replay?limit=200"
+      hx-trigger="load"
+      hx-swap="innerHTML"
+    >
+      <div class="px-3 py-6 text-center text-xs text-zinc-500 mono">
+        hydrating timeline…
+      </div>
+    </div>
+  </div>
+  <div class="text-[10px] mono text-zinc-600 mt-2">
+    {#
+      Tail-follows the process event log. Survives page refresh: hydrates the
+      last 200 events from /events/replay, then attaches live via SSE.
+      Runs from the CLI (python -m crispr_lm.pipeline fix … --ctx) emit into
+      the same stream, so you can watch a CLI run from this window.
+    #}
+    tails pipeline_runs/events.jsonl · hydrates on load, streams live
+  </div>
+</section>
+
+<script>
+  (function () {
+    const container = document.getElementById("timeline-rows");
+    const statusEl = document.getElementById("timeline-status");
+    let lastSeq = -1;
+    let source = null;
+
+    function highestSeq() {
+      const rows = container.querySelectorAll("[data-seq]");
+      let max = -1;
+      for (const r of rows) {
+        const s = parseInt(r.dataset.seq, 10);
+        if (!isNaN(s) && s > max) max = s;
+      }
+      return max;
+    }
+
+    function appendRow(html) {
+      // Only append if we haven't seen this seq before (guard against
+      // replay + live race when backlog delivery is requested).
+      const t = document.createElement("template");
+      t.innerHTML = html.trim();
+      const el = t.content.firstElementChild;
+      if (!el) return;
+      const seq = parseInt(el.dataset.seq, 10);
+      if (!isNaN(seq) && seq <= lastSeq) return;
+      container.appendChild(el);
+      if (!isNaN(seq) && seq > lastSeq) lastSeq = seq;
+      container.scrollTop = container.scrollHeight;
+      // Sibling consumers (progress card) piggyback on the data-* attrs
+      // of the newly-appended row so we only maintain one EventSource.
+      if (window.SpliceRunProgress && typeof window.SpliceRunProgress.handle === "function") {
+        try {
+          window.SpliceRunProgress.handle({
+            event_type: el.dataset.eventType,
+            run_id: el.dataset.runId,
+            seq: seq,
+            step: el.dataset.step,
+            step_index: el.dataset.stepIndex,
+            loss: el.dataset.loss,
+          });
+        } catch (e) { /* progress card is non-critical */ }
+      }
+    }
+
+    function setStatus(text, cls) {
+      statusEl.textContent = text;
+      statusEl.className = "text-[11px] mono " + cls;
+    }
+
+    function connect() {
+      // Passing since=-2 asks the server for live events only — the /events/replay
+      // endpoint already populated the backlog via the hx-get above. We resync
+      // from highestSeq() (which may be -1 if the replay hadn't landed yet) so
+      // any events emitted mid-hydration still arrive.
+      lastSeq = highestSeq();
+      const sinceParam = lastSeq >= 0 ? lastSeq : -2;
+      const url = `/events/stream?since=${sinceParam}`;
+      if (source) {
+        try { source.close(); } catch (e) {}
+      }
+      source = new EventSource(url);
+      source.onopen = () => setStatus("live", "text-emerald-400");
+      source.onerror = () => setStatus("reconnecting…", "text-amber-400");
+      // All SSE events arrive via type-specific listeners below. onmessage
+      // is a fallback for unnamed events (shouldn't happen in our stream).
+      source.onmessage = (e) => appendRow(e.data);
+      const types = [
+        "run_started", "run_completed", "run_aborted",
+        "step_started", "step_finished", "step_failed",
+        "diagnosis_emitted", "lens_layer_scanned", "layers_selected",
+        "train_step", "spoke_pushed", "verify_result",
+        "gate_evaluated", "approval_requested", "human_decision",
+        "monitor_triggered", "probe_evaluated", "reward_computed", "library_updated",
+      ];
+      for (const t of types) source.addEventListener(t, (e) => appendRow(e.data));
+    }
+
+    // Connect immediately — don't wait for htmx:afterSwap. The replay GET and
+    // the SSE stream race independently; appendRow() dedupes by seq so either
+    // order is fine, and a failed afterSwap (e.g. network glitch on /events/replay)
+    // no longer leaves the live stream un-started.
+    setStatus("connecting…", "text-zinc-400");
+    try {
+      connect();
+    } catch (err) {
+      setStatus("failed: " + err.message, "text-rose-400");
+    }
+  })();
+</script>

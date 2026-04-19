@@ -22,15 +22,40 @@
       <span class="text-[11px] mono text-zinc-500">{{ result.tokens_used }} tok</span>
     {% endif %}
     {% if result.mean_prob %}
-      <span class="text-[11px] mono text-zinc-500">meanP {{ '%.3f' % result.mean_prob }}</span>
+      {# Feature #2: surface daemon self-confidence. Low meanP is a
+         candidate hallucination signal — flag it in the UI. #}
+      {% if result.low_confidence %}
+        <span class="text-[11px] mono px-1.5 py-0.5 rounded bg-amber-900/60 border border-amber-700 text-amber-200"
+              title="Mean token probability {{ '%.3f' % result.mean_prob }} is below the {{ '%.2f' % result.low_confidence_threshold }} confidence threshold. The daemon may be making this up.">
+          ⚠ LOW CONFIDENCE · meanP {{ '%.3f' % result.mean_prob }}
+        </span>
+      {% else %}
+        <span class="text-[11px] mono text-zinc-500">meanP {{ '%.3f' % result.mean_prob }}</span>
+      {% endif %}
     {% endif %}
   </div>
 
   <div>
-    <div class="text-[11px] text-zinc-500 mono mb-1">FINAL ANSWER</div>
+    <div class="flex items-center justify-between mb-1">
+      <div class="text-[11px] text-zinc-500 mono">FINAL ANSWER</div>
+      {# Feature #1: one-click triage. If the answer is wrong, clicking 👎
+         prefills an inline "what should it have been" form and adds to
+         the watchlist on submit. No copy-paste, no modal. #}
+      {% if result.final %}
+      <button
+        class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-rose-800 text-[11px] mono text-zinc-400 hover:text-rose-100"
+        hx-post="/watchlist/triage"
+        hx-target="#triage-slot"
+        hx-swap="innerHTML"
+        hx-vals='{"prompt": {{ result.prompt|tojson }}, "observed": {{ result.final|tojson }}}'
+        title="Flag this answer as wrong and add the defect to the watchlist."
+      >👎 flag wrong</button>
+      {% endif %}
+    </div>
     <div class="rounded bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm whitespace-pre-wrap">
       {% if result.final %}{{ result.final }}{% else %}<span class="text-zinc-500 italic">(no final channel emitted — thinking truncated)</span>{% endif %}
     </div>
+    <div id="triage-slot"></div>
   </div>
 
   {% if result.thinking %}

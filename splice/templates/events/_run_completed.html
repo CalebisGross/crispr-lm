@@ -1,0 +1,16 @@
+{#
+Row for a RunCompleted event. Closes the narrative.
+#}
+<div class="timeline-row font-mono text-xs border-b border-slate-700 py-1.5 px-2 {% if event.defect_fixed %}bg-emerald-900/30{% else %}bg-amber-900/30{% endif %}"
+     data-event-type="run_completed"
+     data-run-id="{{ event.run_id }}"
+     data-seq="{{ event.seq }}">
+  <span class="text-slate-500 mr-2">#{{ event.seq }}</span>
+  <span class="text-slate-400 mr-2">{{ event.timestamp[11:19] }}</span>
+  <span class="inline-block px-1.5 rounded bg-indigo-900 text-indigo-200 mr-2">{{ event.run_id[:8] }}</span>
+  <span class="inline-block px-1.5 rounded {% if event.defect_fixed %}bg-emerald-800 text-emerald-100{% else %}bg-amber-800 text-amber-100{% endif %} mr-2">
+    {% if event.defect_fixed %}■ RUN COMPLETE ✓{% else %}■ RUN COMPLETE ✗{% endif %}
+  </span>
+  <span class="text-slate-300 mr-2">{{ "%.1fs"|format(event.elapsed_s) }}</span>
+  <span class="text-slate-300 mr-2">regression={{ event.regression_ok }}/{{ event.regression_total }}</span>
+</div>
