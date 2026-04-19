@@ -26,7 +26,18 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from crispr_lm.events import EventBus, StepContext, get_default_bus
+from crispr_lm.events import (
+    DiagnosisEmitted,
+    EventBus,
+    LayersSelected,
+    RunAborted,
+    RunCompleted,
+    RunStarted,
+    SpokePushed,
+    StepContext,
+    VerifyResult,
+    get_default_bus,
+)
 from crispr_lm.self_correct.daemon_tools import (
     DEFAULT_DAEMON,
     complete,
@@ -316,6 +327,11 @@ async def edit(
     Expects the daemon to be up on entry (baseline probe). Cycles it for
     the HF train step, restarts it, and runs verify against the live
     daemon.
+
+    Emits a typed narrative to the event bus (RunStarted, per-step
+    Started/Finished, LayersSelected, SpokePushed, VerifyResult,
+    RunCompleted) so the live timeline reflects progress in real time
+    while this request is blocked waiting on the HF worker + verify.
     """
     prompt = prompt.strip()
     expected = expected.strip()
@@ -325,29 +341,78 @@ async def edit(
     t0 = time.time()
 
     system = SYSTEM_THINK if thinking_mode == "on" else SYSTEM_DIRECT
+
+    # One StepContext per /edit call. Registered so POST /runs/<id>/abort
+    # can flip the abort signal; the inner steps don't yet cooperatively
+    # poll it, but emitting the RunAborted event is still meaningful and
+    # callers can interpret it as "the user asked us to stop, verify at
+    # your own risk if this run completes anyway".
+    ctx = StepContext(
+        bus=EVENT_BUS,
+        mode="manual",
+    )
+    _register_active_run(ctx)
+    ctx.emit(
+        RunStarted(
+            run_id=ctx.run_id,
+            mode=ctx.mode,
+            trigger="human",
+            defect={"prompt": prompt, "expected": expected, "wrong": wrong},
+        )
+    )
+    # The layers are user-selected here (from the diagnose SVG), so emit
+    # a LayersSelected with source="user" to make that provenance explicit
+    # in the timeline.
+    ctx.emit(
+        LayersSelected(
+            run_id=ctx.run_id,
+            layers=list(layers),
+            source="user",
+            peak_layer=-1,
+        )
+    )
+
+    defect_fixed = False
+    reg_ok = 0
+    reg_total = 0
     try:
         # Capture BEFORE answer against the current daemon state.
-        pre_resp = complete(prompt, system=system, max_tokens=600)
-        _, pre_final = _split_thinking(pre_resp.get("content", ""))
-        pre_classification = _classify(pre_final, expected, wrong)
+        with ctx.step("baseline_probe"):
+            pre_resp = complete(prompt, system=system, max_tokens=600)
+            _, pre_final = _split_thinking(pre_resp.get("content", ""))
+            pre_classification = _classify(pre_final, expected, wrong)
+            # DiagnosisEmitted here carries the pre-edit classification as
+            # the "failure_type" payload so the timeline shows what the
+            # user was trying to fix before training starts.
+            ctx.emit(
+                DiagnosisEmitted(
+                    run_id=ctx.run_id,
+                    failure_type=pre_classification.get("label", ""),
+                    confidence=1.0 if pre_classification.get("has_wrong") else 0.5,
+                    recommended_edit="spoke_training",
+                    target_layers=list(layers),
+                    escalation_chain=["spoke_training"],
+                    reasoning=f"pre-edit answer: {pre_final[:120]}",
+                )
+            )
 
-        _stop_daemon()
-
-        # Train spokes in a subprocess so the full HF model's VRAM is
-        # returned to the OS on worker exit (see _hf_worker). EXP-025
-        # confirmed thinking-scaffolded training strictly dominates flat
-        # on the EXP-011 set — default to scaffolded.
-        train_result = await _hf_worker({
-            "op": "train",
-            "prompt": prompt,
-            "expected": expected,
-            "layers": list(layers),
-            "device": "cuda",
-            "gate_bias": float(gate_bias),
-            "seed": int(seed),
-            "training_recipe": training_recipe,
-        })
-        ckpt_path = Path(train_result["ckpt_path"])
+        with ctx.step("train"):
+            _stop_daemon()
+            # Train spokes in a subprocess so the full HF model's VRAM is
+            # returned to the OS on worker exit (see _hf_worker). EXP-025
+            # confirmed thinking-scaffolded training strictly dominates flat
+            # on the EXP-011 set — default to scaffolded.
+            train_result = await _hf_worker({
+                "op": "train",
+                "prompt": prompt,
+                "expected": expected,
+                "layers": list(layers),
+                "device": "cuda",
+                "gate_bias": float(gate_bias),
+                "seed": int(seed),
+                "training_recipe": training_recipe,
+            })
+            ckpt_path = Path(train_result["ckpt_path"])
 
         from crispr_lm.pipeline import Daemon, step_push_spokes_f32, step_verify
 
@@ -357,30 +422,72 @@ async def edit(
             _start_daemon_and_wait()
 
         gate_biases_map = {str(L): float(gate_bias) for L in layers}
-        push_stats = step_push_spokes_f32(
-            ckpt_path, daemon, gate_biases_map, clear_existing=False
-        )
 
-        verify_out = step_verify(daemon, prompt, expected, wrong, system=system)
-        post_final = verify_out.get("answer", "")
-        post_classification = _classify(post_final, expected, wrong)
+        # Capture prior gate biases for rollback provenance.
+        prev_biases: dict[str, float] = {}
+        try:
+            prev_biases = {str(k): float(v) for k, v in daemon.get_gate_biases().items()}
+        except Exception as exc:  # noqa: BLE001
+            _log.debug("prior gate-bias capture failed: %s", exc)
+
+        with ctx.step("push"):
+            push_stats = step_push_spokes_f32(
+                ckpt_path, daemon, gate_biases_map, clear_existing=False
+            )
+            ctx.emit(
+                SpokePushed(
+                    run_id=ctx.run_id,
+                    layers=list(push_stats.get("trained_layers", [])),
+                    gate_biases=dict(gate_biases_map),
+                    prev_gate_biases=prev_biases,
+                    quantized_bytes=0,
+                    latency_s=float(push_stats.get("push_seconds", 0.0)),
+                )
+            )
+
+        with ctx.step("verify"):
+            verify_out = step_verify(daemon, prompt, expected, wrong, system=system)
+            post_final = verify_out.get("answer", "")
+            post_classification = _classify(post_final, expected, wrong)
+            defect_fixed = bool(verify_out.get("defect_fixed"))
+            reg_ok = int(verify_out.get("regression_ok", 0))
+            reg_total = int(verify_out.get("regression_total", 0))
+            ctx.emit(
+                VerifyResult(
+                    run_id=ctx.run_id,
+                    defect_fixed=defect_fixed,
+                    answer_before=pre_final[:200],
+                    answer_after=post_final[:200],
+                    regression_ok=reg_ok,
+                    regression_total=reg_total,
+                    regression_details=verify_out.get("regression_details") or [],
+                )
+            )
 
         result = {
             "prompt": prompt,
             "expected": expected,
             "wrong": wrong,
+            "run_id": ctx.run_id,
             "layers": list(layers),
             "gate_bias": gate_bias,
             "pre": {"final": pre_final, "classification": pre_classification},
             "post": {"final": post_final, "classification": post_classification},
             "regression": verify_out.get("regression_details") or [],
-            "regression_ok": verify_out.get("regression_ok"),
-            "regression_total": verify_out.get("regression_total"),
+            "regression_ok": reg_ok,
+            "regression_total": reg_total,
             "push_stats": push_stats,
-            "defect_fixed": verify_out.get("defect_fixed"),
+            "defect_fixed": defect_fixed,
         }
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
+        ctx.emit(
+            RunAborted(
+                run_id=ctx.run_id,
+                reason=error,
+                at_step="",
+            )
+        )
     finally:
         # Ensure daemon is up so the rest of the UI stays functional.
         try:
@@ -389,6 +496,16 @@ async def edit(
                 _start_daemon_and_wait()
         except Exception:
             _start_daemon_and_wait()
+        ctx.emit(
+            RunCompleted(
+                run_id=ctx.run_id,
+                elapsed_s=time.time() - t0,
+                defect_fixed=defect_fixed,
+                regression_ok=reg_ok,
+                regression_total=reg_total,
+            )
+        )
+        _unregister_active_run(ctx.run_id)
 
     total_s = time.time() - t0
     return templates.TemplateResponse(
