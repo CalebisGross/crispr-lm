@@ -15,6 +15,7 @@ Invocation:
 
 from __future__ import annotations
 
+import contextlib
 import json
 import sys
 import traceback
@@ -88,17 +89,22 @@ def _dispatch(cfg: dict) -> Any:
 
 def main() -> int:
     raw = sys.stdin.read()
+    # Stash the real stdout BEFORE redirecting: step_train and HF library
+    # calls print progress + load-bar traffic to stdout, which would otherwise
+    # pollute the JSON output channel the parent process parses.
+    real_stdout = sys.stdout
     try:
         cfg = json.loads(raw)
     except json.JSONDecodeError as exc:
-        sys.stdout.write(json.dumps({"ok": False, "error": f"bad config json: {exc}"}))
+        real_stdout.write(json.dumps({"ok": False, "error": f"bad config json: {exc}"}))
         return 1
     try:
-        result = _dispatch(cfg)
-        sys.stdout.write(json.dumps({"ok": True, "result": result}))
+        with contextlib.redirect_stdout(sys.stderr):
+            result = _dispatch(cfg)
+        real_stdout.write(json.dumps({"ok": True, "result": result}))
         return 0
     except Exception:
-        sys.stdout.write(json.dumps({"ok": False, "error": traceback.format_exc()}))
+        real_stdout.write(json.dumps({"ok": False, "error": traceback.format_exc()}))
         return 1
 
 
