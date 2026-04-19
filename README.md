@@ -6,6 +6,8 @@ Like CRISPR-Cas9 for biology: guide RNA finds the target, Cas9 cuts, repair temp
 
 ## What it does
 
+Fix a defect end-to-end in one command:
+
 ```bash
 python -m crispr_lm.pipeline fix \
   --prompt "How many time zones does France have?" \
@@ -13,98 +15,98 @@ python -m crispr_lm.pipeline fix \
   --wrong " one "
 ```
 
-**198 seconds** from defect report to verified fix deployed to a running model:
+Four stages: **diagnose** (classify + recommend edit method) → **logit-lens localize** (per-layer residual decoding picks target layers) → **train spokes** (thinking-scaffolded rank-fused adapters, ~10s on GPU) → **push F32** (live tensor push to the running daemon, auto-quantized to RQ4) → **verify** (thinking-mode probe + regression check).
 
-1. **Diagnose** -- classify the defect type, recommend edit method + target layers
-2. **Train** -- freeze the base model, train corrective spoke weights (10s)
-3. **Build** -- export trained spokes to GGUF (30s)
-4. **Deploy** -- hot-swap the model in the running daemon via SPLICE
-5. **Verify** -- test the fix + regression check with thinking mode
+There's also a FastAPI + HTMX GUI for interactive editing — diagnose, edit, rollback, baseline:
+
+```bash
+uvicorn splice.app:app --reload
+# browse http://localhost:8000
+```
 
 ## Results
 
-Tested on Gemma 4 E2B with 3 factual defects:
+Tested on Gemma 4 E2B across progressively harder regimes:
 
-| Defect | Before | After | Regression |
-|---|---|---|---|
-| France time zones | "one" | **"12 time zones"** | 0/4 degraded |
-| Moon landing | "no human has walked" | **"Neil Armstrong"** | 0/4 degraded |
-| Great Wall visibility | "yes, visible" | **"not visible from space"** | 0/4 degraded |
-
-3/3 fixes, zero regression, via per-layer gate bias tuning through the running daemon.
+| Regime | Fix rate | Regression | Source |
+| --- | --- | --- | --- |
+| Single defects (thinking-scaffolded training) | 9/10 | 0/4 per fix | [EXP-025](experiments/registry.md#exp-025) |
+| 7-defect library, oracle router + cold restart | 7/7 | 4/4 | [EXP-029b](experiments/registry.md#exp-029b) |
+| 7-defect library, warm hotswap (13.2× faster) | 6/7 | 3/4 | [EXP-031b](experiments/registry.md#exp-031b) |
+| 50-defect classifier routing (class-only; no spokes yet) | macro-F1 0.94 | neg 0.90 | [EXP-034b](experiments/registry.md#exp-034b) |
 
 ## Architecture
 
 ```
 crispr_lm/
-  diagnosis/         # Tier B fast classifier + pipeline orchestrator
-    classifier.py    # Defect type routing (NEF/EM metrics -> edit method)
-    pipeline.py      # Diagnose -> edit -> verify loop
+  pipeline.py           # One-command `fix` CLI: diagnose -> lens -> train -> push -> verify
+  diagnosis/
+    classifier.py       # Tier B fast classifier (NEF/EM -> edit method)
+    pipeline.py         # Diagnose -> edit -> verify orchestrator
   edits/
-    rome.py          # Rank-1 factual rewrite (Meng et al. 2022)
-    spoke_finetune.py  # Spoke adapter training for SPLICE
+    rome.py             # Rank-1 factual rewrite (Meng et al. 2022)
+    spoke_finetune.py   # Rank-fused spoke adapter training (thinking-scaffolded)
+  splice/editor.py      # HTTP client: push tensors + gate biases to the live daemon
+  self_correct/         # harvest_triple defect detection + unified_retrieve (fs/git/memory)
   verification/
-    record.py        # EditRecord with full provenance
-    regression.py    # KL divergence, cross-category, budget enforcement
-    safety.py        # C_inv amplification pre-edit safety gate
-    composition.py   # Multi-edit interaction testing
-    evaluate.py      # Token probability + perplexity measurement
-  splice/
-    editor.py        # HTTP client for SPLICE spoke editing
-  tracing/
-    activation_patching.py  # Causal tracing via embedding corruption
-    hooks.py         # Forward hook utilities
-  metrics/
-    cci.py           # Causal Concentration Index
-    diagnostics.py   # NEF, EM, PER, LDC, LDS, MDR, CCD
-  pipeline.py        # One-command end-to-end CLI
+    record.py           # EditRecord with full provenance
+    regression.py       # KL divergence, cross-category regression budget
+    safety.py           # C_inv amplification pre-edit safety gate
+    composition.py      # Multi-edit interaction tests
+    evaluate.py         # Token probability + perplexity
+  tracing/              # Activation patching + forward hooks
+  metrics/              # CCI, NEF, EM, PER, LDC, LDS, MDR, CCD
 
-studies/             # 8 pre-registered experiments (EXP-001 through EXP-008)
-experiments/
-  registry.md        # Full experiment protocol with results
-tests/               # 150 tests
+splice/app.py           # FastAPI GUI: /diagnose, /edit, /rollback, /baseline (+ HTMX partials)
+studies/                # 35+ pre-registered experiments (EXP-001 onward)
+experiments/registry.md # Experiment protocol, hypotheses, results, verdicts
+tests/                  # 205 tests (not gpu) + a small gpu-gated suite
+pipeline_runs/          # Per-run artifacts from `pipeline fix`
 ```
-
-## Key findings (8 experiments)
-
-- **CCI@5 is necessary but not sufficient** for surgical editability (EXP-002)
-- **NEF + EM discriminate** failure types where CCI cannot (EXP-002a)
-- **ROME fix rate is universal** (96%), regression is the real differentiator (EXP-003)
-- **C_inv amplification** is the first significant regression predictor (EXP-005)
-- **Edits compose sub-additively** -- 3 edits at +0.44% vs +0.49% sum (EXP-006)
-- **Thinking mode is critical** -- gives the model reasoning capacity to integrate spoke corrections (EXP-008)
-- **Per-layer gate tuning** via SPLICE enables real-time fix/regression trade-off (EXP-008)
 
 ## Setup
 
 ```bash
-# Uses the felixlm venv (PyTorch ROCm)
+# PyTorch ROCm venv shared with felixlm
 source ~/Projects/felixlm/.venv/bin/activate
 
-# Run tests
-pytest tests/ -v -m "not gpu"
-
-# Lint
+pytest tests/ -m "not gpu" -q    # run CPU tests
 ruff check . && ruff format --check .
 ```
 
+Before loading models locally: stop the mnemonic daemon (`systemctl --user stop mnemonic`), kill stale processes, check `rocm-smi` for free VRAM. The daemon should be restarted once weights are resident.
+
 ## Edit taxonomy (escalation order)
 
-1. **Steering vectors** -- inference-time, no weight change
-2. **Directional ablation** -- rank-1 projection removal
-3. **ROME** -- rank-1 factual rewrite in MLP
-4. **Spoke training** -- train adapter weights, hot-swap via SPLICE
-5. **Micro-finetune** -- LoRA at identified layers
+1. **Steering vectors** — inference-time, no weight change
+2. **Directional ablation** — rank-1 projection removal
+3. **ROME** — rank-1 factual rewrite in MLP
+4. **Spoke training** — train adapter weights, hot-swap via SPLICE
+5. **Micro-finetune** — LoRA at identified layers
 
-The diagnostic layer recommends the cheapest method first, escalates on failure.
+The diagnostic layer recommends the cheapest method first and escalates on failure.
 
-## SPLICE integration
+## SPLICE runtime integration
 
 Connects to mnemonic's daemon for live spoke editing:
-- `POST /api/v1/splice/edit` -- set gate biases (enable/disable spokes)
-- `POST /api/v1/splice/tensor` -- push arbitrary spoke tensor data
-- `POST /api/v1/complete` -- raw LLM completion for testing
-- `GET /api/v1/splice/status` -- read current spoke state
+
+- `POST /api/v1/splice/edit` — set gate biases (enable/disable spokes per layer)
+- `POST /api/v1/splice/tensor` — push arbitrary spoke tensor data (F32 auto-quantized to the tensor's native type)
+- `POST /api/v1/complete` — raw LLM completion for probing
+- `GET /api/v1/splice/status` — read current gate biases + sigmoid activation per layer
+
+No GGUF rebuild is required to deploy a trained spoke; the F32 push path delivers directly to the running model (see [EXP-024](experiments/registry.md#exp-024) for the deployment validation).
+
+## Key research directions surfaced by the registry
+
+- **Localizability (Phase 0, EXP-001/002/002a):** CCI@5 is necessary but not sufficient; NEF + EM discriminate failure types where CCI cannot.
+- **Edit characterization (EXP-003-006):** ROME fix rate is ~universal; regression is the real differentiator. C_inv amplification is the first significant regression predictor. Composition is sub-additive.
+- **Training recipe (EXP-018/023/025):** train-eval prompt matching and a thinking-scaffolded training recipe together produce a 9/10 fix rate on EXP-011 defects.
+- **Composition ceiling (EXP-027/028/029b):** block-diagonal spoke packing plus prompt-routed single-defect activation breaks the 4-defect composition ceiling; routed-SPLICE hits 7/7.
+- **Classifier routing (EXP-033/034/034b):** sentence embeddings (MiniLM) + relative-margin decision rule route at macro-F1 0.94 on a 50-defect library with 5 paraphrases per defect.
+- **Runtime (EXP-031b):** warm-daemon hotswap with ramp-preserving restore cuts per-prompt edit latency from ~3s to ~0.2s.
+
+Full pre-registered protocol with verdicts: [experiments/registry.md](experiments/registry.md).
 
 ## License
 

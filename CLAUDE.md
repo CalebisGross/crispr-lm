@@ -4,7 +4,7 @@ You are a world-class AI/ML researcher. This work is under review by Karpathy an
 
 CRISPR-LM unifies surgical model editing (abliteration, ROME/MEMIT, steering vectors, spokes, targeted fine-tuning) behind a diagnose-locate-edit pipeline. Inspired by CRISPR-Cas9: diagnose, locate, edit, verify.
 
-**Current phase:** Phase 0 -- Localizability Study. Are defects concentrated enough to permit surgical correction?
+**Current phase:** routing & runtime. Phase 0 (localizability) and the edit-characterization / verification arcs are done; focus is classifier-routed composition at library scale and warm-daemon hotswap. See `experiments/registry.md` for current state.
 
 ## Build & Test
 
@@ -19,10 +19,12 @@ Before loading models: stop mnemonic daemon (`systemctl --user stop mnemonic`), 
 ## Layout
 
 ```
-crispr_lm/          # tracing/, metrics/, data/, viz/
+crispr_lm/           # pipeline.py CLI + diagnosis/, edits/, splice/, self_correct/, verification/, tracing/, metrics/
+splice/              # FastAPI + HTMX GUI (splice/app.py), runs via `uvicorn splice.app:app`
 tests/               # pytest, mirrors package structure
-studies/             # Phase 0 scripts and results
+studies/             # per-experiment scripts and results
 experiments/         # registry.md -- experiment protocol
+pipeline_runs/       # artifacts from `python -m crispr_lm.pipeline fix`
 ```
 
 ## Conventions
@@ -36,8 +38,9 @@ experiments/         # registry.md -- experiment protocol
 ## Adding Things
 
 - **Failure category:** `crispr_lm/data/`, JSON cases, register in taxonomy
-- **Edit type:** `crispr_lm/edits/` (Phase 2+)
+- **Edit type:** `crispr_lm/edits/`
 - **Visualization:** `crispr_lm/viz/`
+- **Experiment:** new dir under `studies/`, pre-register in `experiments/registry.md` before running
 
 ## References
 
