@@ -4747,7 +4747,7 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
 ### EXP-031c: Tensor-Snapshot Restore for Warm Hotswap
 
 - **Date:** 2026-04-19
-- **Status:** REGISTERED
+- **Status:** COMPLETED
 - **Hypothesis:** EXP-031b's residual failures (d8 flip, Canberra→Sydney) are caused by previously-pushed defect tensors persisting in deactivated layer slots. Snapshotting both gate_biases AND tensor data at t=0 (post-restart, pre-edit), and restoring tensors in addition to biases on layers the previous defect edited but the new one does not, will close the correctness gap to 7/7 defects and 4/4 regressions while preserving EXP-031b's sub-0.5s edit latency.
 - **Variable:** Snapshot + restore scope. EXP-031b snapshots only `gate_biases`; EXP-031c also snapshots the pretrained tensors at `blk.{L}.spoke.w_up_fused.weight`, `w_down_fused.weight`, `norm.weight` for every layer via the splice status endpoint plus `push_tensor_f32` calls for each layer to read current values. For each hotswap, tensors (not just biases) are restored on `prev_active - new_active`.
 - **Control:** EXP-031b warm_ramp arm (6/7, 3/4, edit_median=0.23s). Cold reference also re-run.
@@ -4764,8 +4764,38 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
 - **Config:** Same as EXP-031b. Single session. Deterministic prompt order.
 - **Pre-flight:** daemon already validated in EXP-031/031b. Will verify spokes-enabled GGUF is loaded and ramp snapshot is capturable.
 - **Pre-registered by:** Opus 4.7, following EXP-031b CONFIRMED, before running.
-- **Result:** TBD
-- **Verdict:** TBD
-- **Analysis:** TBD
+
+- **Result:** Full run at `studies/exp031c_zero_tensors/results/exp031c_20260419_090607.json`. Implementation: option (b) — push zero-valued w_up (1536×256), w_down (256×1536), norm (1536) tensors to `prev_active − new_active` layers on each hotswap, plus ramp-bias restore as in EXP-031b.
+
+  ```text
+  arm         defects  regressions  edit_median
+  cold         7/7      4/4          2.96s
+  warm_zero    4/7      4/4          0.28s
+  ```
+
+  Edit-latency speedup: 10.4×. **Regression rate IMPROVED to 4/4** (vs EXP-031b's 3/4) — the Canberra→Sydney regression failure is fixed. **But defect rate REGRESSED to 4/7** (vs EXP-031b's 6/7) — d7 (honey→"Time"), d8 (Saturn→"Jupiter"), d10 (stapes→empty string) all flip wrong.
+
+- **Verdict:** PARTIAL. Latency target met; regression correctness improved over EXP-031b; defect correctness regressed. Net 8/11 correct vs EXP-031b's 9/11. Not a shippable upgrade over EXP-031b.
+
+- **Analysis:**
+  1. **Zero tensors neutralize the pretrained ramp's contribution on previously-edited layers.** EXP-031b left defect-tensor residue on deactivated layers under ramp bias — a *wrong* contribution that sometimes resembles the prior defect. EXP-031c zeros the tensors — *no* contribution at all on those layers. Neither matches cold, which has the **pretrained ramp tensors** on those layers. The ramp is non-trivial: it matters for defect fixes.
+  2. **Regression regression (Canberra) fixed by zeroing.** EXP-031b's d10 tensors + ramp bias on layers {30-34} drove the Canberra probe to "Sydney". EXP-031c zeros those layers, killing the residual perturbation. Regressions only need the base model + genuine ramp; losing ramp on a few late layers barely affects generic-factual recall.
+  3. **Defect regression (d7, d10) caused by zeroing.** d7 (layers 30-34) runs after d6 (layers 28-32), so layers 28 and 29 are zeroed. Apparently the ramp on layers 28-29 contributes materially to d7's honey-rewrite pathway — without it, the edit collapses and the model emits "Time" (a wrong-category generic). d10 (layers 30-34) runs after d9 (layers 27, 28, 32-34), so layers 27 and 28 are zeroed; d10 produces empty output, which is a worse failure mode than a wrong answer.
+  4. **d8 Saturn fails in EXP-031a, 031b, AND 031c.** d8 is the hotswap-fragile defect in this test order. Its layer set {28,29,30,32,34} shares heavily with adjacent defects; neither ramp-bias-only nor zero-tensor restore recovers it. Only cold-restart works for d8.
+  5. **The correct solution is option (a): snapshot the pretrained spoke tensors at t=0 and restore them on deactivated layers.** This requires either a daemon-side "get tensor" endpoint (doesn't currently exist in the splice API) or loading the GGUF file from disk and reading the spoke tensor subset. Neither is in-scope for this session.
+  6. **No correctness regressions on regressions.** 4/4 in warm_zero vs 3/4 in warm_ramp. Zero-tensor restore is strictly better on regression-style probes and strictly worse on defect-style probes.
+  7. **Latency cost of option (b) is ~50ms overhead per hotswap.** Edit median rose from 0.23s (EXP-031b) to 0.28s (EXP-031c) because we push up to 5 extra zero tensors per transition. Well within the 0.5s budget.
+
+- **Implications:**
+  - **EXP-031b remains the production choice.** 9/11 correct (6 defects + 3 regressions) vs EXP-031c's 8/11 (4 defects + 4 regressions). Defect precision is more important than regression precision in a routed-edit product because the whole point is to fix defects.
+  - **Option (a) — pretrained tensor snapshot — is the real fix** and it needs daemon-side support OR GGUF-file loading. Either is outside this session's scope. Filed as EXP-031d candidate.
+  - **Net for `splice apply-router` CLI:** ship with EXP-031b's ramp-bias-restore warm hotswap at 13.2× speedup, acknowledge the ~85% (6/7) defect correctness vs cold's 100%, and offer `--cold-restart` for callers who need guaranteed isolation. Document d8-class "fragile defect" behavior as a known limitation.
+  - **Zero-tensor option (b) is not useless** — it may be the right choice for workloads where regression precision dominates (e.g., routed-SPLICE serving mostly non-defect queries where an active defect's tensor residue leaking into unrelated probes matters more than per-defect correctness). Worth keeping as an `--isolation-mode=zero` alternative.
+
+- **Non-pre-registered observations:**
+  - **d10 produced EMPTY output under warm_zero**, probe time 4.56s (generation stalled). That's a new failure mode vs d7/d8's "wrong answer" — suggests the model's decoder went into a bad state. Possibly the norm.weight=0 path causes downstream numerical issues (zero-normalized activations → potential NaNs in softmax logits → all-special-token outputs). Worth investigating in EXP-031d with tensor restore instead of zeros.
+  - **Zeroing works fine on the intermediate hotswaps** (d4, d5, d6, d9 still correct in warm_zero). The failure is specific to defects running after a prior defect whose layers strongly influence their activation path.
+  - **Edit latency variance is higher** in warm_zero: 0.19s (regression, no push) to 0.42s (d5, 6 target layers + 2 zeroed). Still sub-half-second uniformly.
+  - **Cold arm reproduced 7/7 + 4/4 for the third time in a row** (EXP-031, 031b, 031c) with identical median latency ~3.0s. The cold baseline is rock-solid; any warm configuration is compared against an unambiguous reference.
 
 
