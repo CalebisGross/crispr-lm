@@ -4798,4 +4798,74 @@ All experiments must be pre-registered here before running. See `.claude/rules/r
   - **Edit latency variance is higher** in warm_zero: 0.19s (regression, no push) to 0.42s (d5, 6 target layers + 2 zeroed). Still sub-half-second uniformly.
   - **Cold arm reproduced 7/7 + 4/4 for the third time in a row** (EXP-031, 031b, 031c) with identical median latency ~3.0s. The cold baseline is rock-solid; any warm configuration is compared against an unambiguous reference.
 
+## Design note: workflow-scoped spokes
+
+- **Date:** 2026-04-19
+- **Status:** PROPOSAL (pending EXP-032)
+- **Author:** session with Opus 4.7, following EXP-034b
+
+After EXP-034b CONFIRMED_STRONG classifier routing at k=50 individual defects, discussion with the project lead identified a simpler architecture that maps more naturally onto the block-diagonal spoke slots validated in EXP-028. Rather than one spoke per defect with per-prompt routing, maintain **one spoke per mnemonic workflow** (4-8 total, packed block-diagonally into the same layers), with continual training within each workflow as new defects of that type arrive.
+
+### Architecture
+
+- **Base model:** Gemma 4 E2B, pristine. Never edited.
+- **Spoke slots:** 4-8 block-diagonal per layer (EXP-028 validated 4 concurrently clean).
+- **Spoke ownership:** one per mnemonic workflow. Preliminary taxonomy:
+  1. Encoding — ingest, concept extraction, gist, summarization
+  2. Recall — semantic search, ranking, spread activation, associations
+  3. Consolidation — dream cycles, pattern synthesis, abstraction, archival
+  4. Dialogue — raw completion, tool selection, MCP dispatch
+- **Training:** each new defect warm-starts from its workflow-spoke's current weights and trains with a replay buffer of the workflow's prior training data. Continual learning within a narrow domain.
+- **Deployment:** all workflow-spokes stay resident in VRAM. No per-prompt routing; block-diagonal packing holds all 4 active simultaneously. EXP-028 confirmed this composes cleanly.
+
+### How this reframes prior work
+
+- **EXP-026** (sub-additive cross-task composition): avoided by not composing cross-task; each workflow stays in its own slot.
+- **EXP-028** (block-diagonal, 4 concurrent): becomes the production composition mechanism, not just a scale bound.
+- **EXP-029b / EXP-031b / EXP-034b** (routing + hotswap + learned classifier): real work, but no longer on the critical path for shipping the mnemonic integration. Workflow is known from MCP tool context at defect-capture time, so routing usually simplifies to a lookup. The learned classifier retains value only for defects that genuinely cross workflow boundaries.
+
+### Implications for SPLICE product
+
+- **Library format v2:** `splice_library/<workflow>/` with a single accumulating checkpoint + replay buffer per workflow, not per defect.
+- **GUI / CLI workflow:** when a defect is captured (via `harvest_triple` in `crispr_lm/self_correct/`), tag it with its workflow source and train into the corresponding workflow-spoke. No classifier inference at edit time.
+- **Persistence:** replay-on-boot works unchanged; with 4 spokes instead of 50 it's trivially cheap.
+- **Rollback:** per-workflow. Disabling a workflow-spoke removes all edits in that domain atomically. Per-defect rollback is recovered by replaying the workflow's training data minus the defect.
+
+### Open empirical questions
+
+1. Does continual training within a workflow stay stable as defects accumulate? → **EXP-032 below**.
+2. Can per-defect spokes (EXP-025 format) be merged as a bootstrapping step to seed workflow-spokes? (EXP-027-style merging extended.) → follow-up if EXP-032 confirms.
+3. Do the 4 workflows above actually partition mnemonic's defect space, or do cross-workflow defects appear often enough to require soft routing?
+
+### Decision point
+
+EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and the library/GUI work follows naturally. If REFUTED, fall back to the per-defect library + router path (already built from EXP-031b / EXP-034b). Either outcome advances the project.
+
+### EXP-032: Within-Workflow Continual Spoke Stability
+
+- **Date:** 2026-04-19
+- **Status:** REGISTERED
+- **Hypothesis:** Continually training one spoke on N defects that all belong to a single mnemonic workflow retains early fix rates as N grows, provided each new defect's training step includes a replay buffer of prior defects' training examples. Catastrophic forgetting — the main risk in continual learning — is expected to be mild within a narrow domain because the tasks share representations.
+- **Variable:** Training mode across three arms, holding the defect sequence fixed:
+  - **isolated (control):** each defect trained from random init (current EXP-025 recipe). 5 spokes, 5 checkpoints. Upper-bound reference.
+  - **continual_replay:** one spoke, trained sequentially on d1 → d1+d2 → ... → d1+...+d5. Each step sees all prior training data (full replay buffer).
+  - **continual_noreplay:** one spoke, trained sequentially with no replay (new defect's training data only). Expected lower-bound / catastrophic-forgetting demonstration.
+- **Control:** `isolated` arm is the apples-to-apples reference; `continual_noreplay` establishes the badness floor so we can interpret `continual_replay`'s position between them.
+- **Defect set:** 5 defects from the EXP-011 sweep, ordered deterministically, sharing category-similarity as a stand-in for a true workflow partition (EXP-011 isn't formally workflow-tagged yet). Proposed: d4 (Vatican), d5 (Mercury), d7 (honey), d9 (polar bear), d10 (stapes) — all factual-recall, different topical surface forms. Interleaved order to stress-test replay.
+- **Metrics at each step k for each arm:**
+  - **Fix rate on defect k** (just-trained): expect ≥ 4/5 across the sequence at isolated; test whether continual_replay matches.
+  - **Retention rate on defects 1..k−1** (the catastrophic-forgetting signal): this is the primary metric. Isolated gives N/A (separate spokes). Continual_replay is the hypothesis test. Continual_noreplay predicts rapid decay.
+  - **Regression rate** on the standard 4 EXP-011 regression prompts (Canberra, 212, Jupiter, 1945) after each step.
+- **Prediction bands (continual_replay arm at k=5):**
+  - **CONFIRMED:** fix rate on the latest defect ≥ 4/5 AND retention on all prior defects ≥ 4/5 AND regression ≥ 3/4. Within-workflow continual learning preserves capability; workflow-spokes is viable.
+  - **PARTIAL:** retention 3/5 or 4/5, or latest fix rate degrades to 3/5. Workable with tuning (larger replay buffer? lower learning rate? elastic-weight consolidation?); pre-registers a second experiment.
+  - **REFUTED:** retention < 3/5 at k=5 OR regression ≤ 2/4. Continual training is not viable even with full replay; the project stays on the per-defect spoke library + routing architecture validated in EXP-031b + EXP-034b.
+- **Config:** thinking-scaffolded training (EXP-025 default), seed 42, gate_bias=1.0, layers selected by logit lens per defect (same method the GUI uses). Continual arms share spoke weights across runs; isolated arm resets between runs.
+- **Expected runtime:** 15 training runs × ~5s each ≈ 75s training, plus ~5 × 5 fix-rate probes × ~10s each ≈ 250s of verify. ~5 min total on GPU.
+- **Motivation:** this gates the architectural choice between workflow-spokes (design note above) and the per-defect library (status quo from EXP-034b). Both paths are already engineered; the experiment decides which to wire into the GUI / CLI first.
+- **Pre-registered by:** Opus 4.7, following the workflow-spokes design discussion.
+- **Result:** TBD
+- **Verdict:** TBD
+- **Analysis:** TBD
+
 
