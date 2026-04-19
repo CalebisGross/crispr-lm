@@ -53,7 +53,7 @@ from crispr_lm.events import (
     TrainStep,
     VerifyResult,
 )
-from crispr_lm.policy import GateContext, PolicyEngine, load_policy
+from crispr_lm.policy import GateContext, PolicyEngine, classify_or_none, load_policy
 from crispr_lm.splice.editor import SpliceEditor
 
 # ---------------------------------------------------------------------------
@@ -611,6 +611,18 @@ def fix(
                         reasoning=dx["diagnosis"].get("reasoning", ""),
                     )
                 )
+            # Router lookup — if the artifact exists, feed margin + matched
+            # defect into G1. Returns None silently when the router hasn't
+            # been trained yet, in which case G1 falls back to Tier-B
+            # classifier confidence alone (current behavior).
+            router_result = classify_or_none(prompt)
+            router_margin = (
+                float(router_result.margin) if router_result is not None else None
+            )
+            matched_defect_id = (
+                router_result.defect_id if router_result is not None else None
+            )
+
             # Gate 1: is the diagnosis confident enough to proceed?
             ctx.evaluate_gate(
                 GateContext(
@@ -618,13 +630,18 @@ def fix(
                     mode=ctx.mode,
                     failure_type=dx["diagnosis"].get("failure_type", ""),
                     confidence=float(dx["diagnosis"].get("confidence", 0.0)),
-                    router_margin=None,  # wired when MiniLM router lands
+                    router_margin=router_margin,
                 ),
                 preview={
                     "failure_type": dx["diagnosis"].get("failure_type", ""),
                     "confidence": dx["diagnosis"].get("confidence", 0.0),
                     "recommended_edit": dx["diagnosis"].get("recommended_edit", ""),
                     "target_layers": dx.get("target_layers", []),
+                    "router_margin": router_margin,
+                    "router_matched_defect_id": matched_defect_id,
+                    "router_topic": (
+                        router_result.topic if router_result is not None else None
+                    ),
                 },
             )
         else:

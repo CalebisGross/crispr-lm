@@ -37,6 +37,8 @@ select = ["E", "F", "W", "I", "N", "UP"]
 "crispr_lm/edits/rome.py" = ["N803", "N806", "N815"]
 "crispr_lm/verification/safety.py" = ["N803", "N806"]
 "crispr_lm/verification/regression.py" = ["N812"]
+# Router uses sklearn ML convention (X = feature matrix, y = labels)
+"crispr_lm/policy/router.py" = ["N806"]
 "tests/test_rome.py" = ["N806"]
 "tests/test_verification.py" = ["N806"]
 "studies/exp004_edit_norm/run_exp004.py" = ["N806"]

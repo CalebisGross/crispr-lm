@@ -26,10 +26,18 @@ from crispr_lm.policy.engine import (
     PolicyEngine,
     load_policy,
 )
+from crispr_lm.policy.router import (
+    MiniLMRouter,
+    RouterResult,
+    classify_or_none,
+)
 
 __all__ = [
     "Decision",
     "GateContext",
+    "MiniLMRouter",
     "PolicyEngine",
+    "RouterResult",
+    "classify_or_none",
     "load_policy",
 ]
