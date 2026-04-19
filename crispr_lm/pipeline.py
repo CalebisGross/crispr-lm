@@ -41,6 +41,17 @@ from crispr_lm.edits.spoke_finetune import (
     install_spoke_hooks,
     train_corrective_spokes,
 )
+from crispr_lm.events import (
+    DiagnosisEmitted,
+    LayersSelected,
+    PipelineAborted,
+    RunAborted,
+    RunCompleted,
+    RunStarted,
+    SpokePushed,
+    StepContext,
+    VerifyResult,
+)
 from crispr_lm.splice.editor import SpliceEditor
 
 # ---------------------------------------------------------------------------
@@ -552,109 +563,286 @@ def fix(
     device: str = "cuda",
     gate_bias: float = 1.0,
     seed: int = 42,
+    *,
+    ctx: StepContext | None = None,
+    trigger: str = "human",
 ) -> dict:
-    """Run the full CRISPR-LM pipeline on a single defect."""
+    """Run the full CRISPR-LM pipeline on a single defect.
+
+    When ``ctx`` is provided, typed events are emitted to its bus at every
+    step boundary and at key signal moments (diagnosis, layer selection,
+    spoke push, verify). Callers that want to render a live timeline or drive
+    a policy engine pass a ``StepContext``; CLI callers omit it and get the
+    historical print-to-stdout behavior with no emits.
+
+    ``trigger`` labels how this run was initiated (``"human"``, ``"monitor"``,
+    ``"self_learning"``) and is recorded on :class:`RunStarted`.
+    """
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     daemon = Daemon(daemon_url)
     t0 = time.time()
 
-    print("\n[1/4] DIAGNOSE")
-    dx = step_diagnose(prompt, expected, wrong)
-
-    # Start with heuristic/cached layers as fallback
-    target_layers = dx["target_layers"][:2]
-    lens_data = None
-
-    # Free VRAM for the HF model work (lens + training share the model)
-    if daemon.is_ready():
-        print("  Stopping daemon for HF model work...")
-        subprocess.run(["systemctl", "--user", "stop", "mnemonic"], check=True)
-        time.sleep(2)
-
-    # Layer localization via logit lens (residual decode per layer).
-    # This is more principled than Tier A ablation: it works on the HF base
-    # without touching the daemon, uses no Gaussian noise, and yields a per-layer
-    # trajectory of where the wrong answer emerges.
-    hf_model = None
-    hf_tokenizer = None
-    if dx.get("cached_gate_biases") is None and wrong:
-        print("\n[1.5/4] LOGIT LENS")
-        try:
-            lens = step_localize_with_lens(prompt, expected, wrong, device=device)
-            lens_data = {k: v for k, v in lens.items() if not k.startswith("_")}
-            hf_model = lens["_model"]
-            hf_tokenizer = lens["_tokenizer"]
-            if lens["layers"]:
-                target_layers = lens["layers"]
-                print(f"  Lens-selected layers: {target_layers}")
-            else:
-                print("  Lens signal too weak; falling back to heuristic layers")
-        except Exception as e:
-            print(f"  Logit lens failed, falling back to heuristic: {e}")
-
-    print("\n[2/4] TRAIN")
-    ckpt = step_train(
-        prompt,
-        expected,
-        target_layers,
-        device,
-        gate_bias_init=gate_bias,
-        model=hf_model,
-        tokenizer=hf_tokenizer,
-        seed=seed,
-    )
-
-    print("\n[3/4] PUSH F32")
-    if dx.get("cached_gate_biases"):
-        gate_biases = {str(k): v for k, v in dx["cached_gate_biases"].items()}
-        print(f"  Using cached gate biases: {gate_biases}")
-    else:
-        gate_biases = {str(ly): gate_bias for ly in target_layers}
-    push_stats = step_push_spokes_f32(ckpt, daemon, gate_biases)
-
-    print("\n[4/4] VERIFY")
-    result = step_verify(daemon, prompt, expected, wrong)
-
-    elapsed = time.time() - t0
-    print(f"\nPipeline complete in {elapsed:.0f}s")
-
-    if result["defect_fixed"]:
-        register_layer_result(
-            defect_key=prompt[:50],
-            layers=target_layers,
-            gate_biases={int(k): float(v) for k, v in gate_biases.items()},
-            success=True,
+    defect = {"prompt": prompt, "expected": expected, "wrong": wrong}
+    if ctx is not None:
+        ctx.emit(
+            RunStarted(run_id=ctx.run_id, mode=ctx.mode, trigger=trigger, defect=defect)
         )
-        print("  Registered successful edit in layer cache")
 
-    # Reset gate biases so the next run starts clean. The trained weights
-    # remain in VRAM but are inert at gate_bias=-10.
-    daemon.disable_all_spokes()
+    try:
+        print("\n[1/4] DIAGNOSE")
+        if ctx is not None:
+            with ctx.step("diagnose"):
+                dx = step_diagnose(prompt, expected, wrong)
+                ctx.emit(
+                    DiagnosisEmitted(
+                        run_id=ctx.run_id,
+                        failure_type=dx["diagnosis"].get("failure_type", ""),
+                        confidence=float(dx["diagnosis"].get("confidence", 0.0)),
+                        recommended_edit=dx["diagnosis"].get("recommended_edit", ""),
+                        target_layers=list(dx.get("target_layers", [])),
+                        escalation_chain=list(
+                            dx["diagnosis"].get("escalation_chain", [])
+                        ),
+                        reasoning=dx["diagnosis"].get("reasoning", ""),
+                    )
+                )
+        else:
+            dx = step_diagnose(prompt, expected, wrong)
 
-    output = {
-        "prompt": prompt,
-        "expected": expected,
-        "wrong": wrong,
-        "diagnosis": dx,
-        "logit_lens": lens_data,
-        "target_layers": target_layers,
-        "gate_biases": {str(k): v for k, v in gate_biases.items()},
-        "push_stats": push_stats,
-        "result": result,
-        "elapsed_seconds": elapsed,
-    }
+        # Start with heuristic/cached layers as fallback
+        target_layers = dx["target_layers"][:2]
+        lens_data = None
 
-    # Save with timestamp and as latest
-    timestamp = time.strftime("%Y%m%d_%H%M%S")
-    ts_path = RESULTS_DIR / f"run_{timestamp}.json"
-    with open(ts_path, "w") as f:
-        json.dump(output, f, indent=2, default=str)
-    latest_path = RESULTS_DIR / "latest.json"
-    with open(latest_path, "w") as f:
-        json.dump(output, f, indent=2, default=str)
-    print(f"Results: {ts_path}")
+        # Free VRAM for the HF model work (lens + training share the model)
+        if daemon.is_ready():
+            print("  Stopping daemon for HF model work...")
+            subprocess.run(["systemctl", "--user", "stop", "mnemonic"], check=True)
+            time.sleep(2)
 
-    return output
+        # Layer localization via logit lens (residual decode per layer).
+        # This is more principled than Tier A ablation: it works on the HF base
+        # without touching the daemon, uses no Gaussian noise, and yields a per-layer
+        # trajectory of where the wrong answer emerges.
+        hf_model = None
+        hf_tokenizer = None
+        if dx.get("cached_gate_biases") is None and wrong:
+            print("\n[1.5/4] LOGIT LENS")
+            lens = None
+            if ctx is not None:
+                with ctx.step("localize"):
+                    try:
+                        lens = step_localize_with_lens(prompt, expected, wrong, device=device)
+                    except Exception as e:
+                        print(f"  Logit lens failed, falling back to heuristic: {e}")
+                        lens = None
+                    if lens is not None:
+                        lens_data = {k: v for k, v in lens.items() if not k.startswith("_")}
+                        hf_model = lens["_model"]
+                        hf_tokenizer = lens["_tokenizer"]
+                        chosen = lens["layers"] or target_layers
+                        source = "lens" if lens["layers"] else "heuristic"
+                        ctx.emit(
+                            LayersSelected(
+                                run_id=ctx.run_id,
+                                layers=list(chosen),
+                                source=source,
+                                peak_layer=int(lens.get("peak_layer", -1)),
+                            )
+                        )
+                        if lens["layers"]:
+                            target_layers = lens["layers"]
+                            print(f"  Lens-selected layers: {target_layers}")
+                        else:
+                            print("  Lens signal too weak; falling back to heuristic layers")
+            else:
+                try:
+                    lens = step_localize_with_lens(prompt, expected, wrong, device=device)
+                    lens_data = {k: v for k, v in lens.items() if not k.startswith("_")}
+                    hf_model = lens["_model"]
+                    hf_tokenizer = lens["_tokenizer"]
+                    if lens["layers"]:
+                        target_layers = lens["layers"]
+                        print(f"  Lens-selected layers: {target_layers}")
+                    else:
+                        print("  Lens signal too weak; falling back to heuristic layers")
+                except Exception as e:
+                    print(f"  Logit lens failed, falling back to heuristic: {e}")
+
+        if ctx is not None and lens_data is None:
+            # Layers were chosen by heuristic (cache hit or lens disabled) —
+            # still record the decision so the timeline has a LayersSelected row.
+            source = "cache" if dx.get("cached_gate_biases") is not None else "heuristic"
+            ctx.emit(
+                LayersSelected(
+                    run_id=ctx.run_id,
+                    layers=list(target_layers),
+                    source=source,
+                    peak_layer=-1,
+                )
+            )
+
+        print("\n[2/4] TRAIN")
+        if ctx is not None:
+            with ctx.step("train"):
+                ckpt = step_train(
+                    prompt,
+                    expected,
+                    target_layers,
+                    device,
+                    gate_bias_init=gate_bias,
+                    model=hf_model,
+                    tokenizer=hf_tokenizer,
+                    seed=seed,
+                )
+        else:
+            ckpt = step_train(
+                prompt,
+                expected,
+                target_layers,
+                device,
+                gate_bias_init=gate_bias,
+                model=hf_model,
+                tokenizer=hf_tokenizer,
+                seed=seed,
+            )
+
+        print("\n[3/4] PUSH F32")
+        if dx.get("cached_gate_biases"):
+            gate_biases = {str(k): v for k, v in dx["cached_gate_biases"].items()}
+            print(f"  Using cached gate biases: {gate_biases}")
+        else:
+            gate_biases = {str(ly): gate_bias for ly in target_layers}
+
+        # Capture the daemon's prior gate-bias vector so rollback can restore
+        # it. Only attempted when an event bus is active — the historical CLI
+        # path skips this to keep behavior byte-identical.
+        prev_biases: dict[str, float] = {}
+        if ctx is not None and daemon.is_ready():
+            try:
+                prev_biases = {str(k): float(v) for k, v in daemon.get_gate_biases().items()}
+            except Exception as e:  # noqa: BLE001
+                print(f"  Could not capture prior gate biases for rollback: {e}")
+
+        if ctx is not None:
+            with ctx.step("push"):
+                push_stats = step_push_spokes_f32(ckpt, daemon, gate_biases)
+                ctx.emit(
+                    SpokePushed(
+                        run_id=ctx.run_id,
+                        layers=list(push_stats.get("trained_layers", [])),
+                        gate_biases=dict(gate_biases),
+                        prev_gate_biases=prev_biases,
+                        quantized_bytes=0,  # not yet surfaced by the editor
+                        latency_s=float(push_stats.get("push_seconds", 0.0)),
+                    )
+                )
+        else:
+            push_stats = step_push_spokes_f32(ckpt, daemon, gate_biases)
+
+        print("\n[4/4] VERIFY")
+        if ctx is not None:
+            with ctx.step("verify"):
+                result = step_verify(daemon, prompt, expected, wrong)
+                ctx.emit(
+                    VerifyResult(
+                        run_id=ctx.run_id,
+                        defect_fixed=bool(result.get("defect_fixed", False)),
+                        answer_before="",  # not captured in current verify; TODO
+                        answer_after=str(result.get("answer", ""))[:200],
+                        regression_ok=int(result.get("regression_ok", 0)),
+                        regression_total=int(result.get("regression_total", 0)),
+                        regression_details=list(result.get("regression_details", [])),
+                    )
+                )
+        else:
+            result = step_verify(daemon, prompt, expected, wrong)
+
+        elapsed = time.time() - t0
+        print(f"\nPipeline complete in {elapsed:.0f}s")
+
+        if result["defect_fixed"]:
+            register_layer_result(
+                defect_key=prompt[:50],
+                layers=target_layers,
+                gate_biases={int(k): float(v) for k, v in gate_biases.items()},
+                success=True,
+            )
+            print("  Registered successful edit in layer cache")
+
+        # Reset gate biases so the next run starts clean. The trained weights
+        # remain in VRAM but are inert at gate_bias=-10.
+        daemon.disable_all_spokes()
+
+        output = {
+            "prompt": prompt,
+            "expected": expected,
+            "wrong": wrong,
+            "run_id": ctx.run_id if ctx is not None else None,
+            "diagnosis": dx,
+            "logit_lens": lens_data,
+            "target_layers": target_layers,
+            "gate_biases": {str(k): v for k, v in gate_biases.items()},
+            "push_stats": push_stats,
+            "result": result,
+            "elapsed_seconds": elapsed,
+        }
+
+        # Save with timestamp and as latest
+        timestamp = time.strftime("%Y%m%d_%H%M%S")
+        ts_path = RESULTS_DIR / f"run_{timestamp}.json"
+        with open(ts_path, "w") as f:
+            json.dump(output, f, indent=2, default=str)
+        latest_path = RESULTS_DIR / "latest.json"
+        with open(latest_path, "w") as f:
+            json.dump(output, f, indent=2, default=str)
+        print(f"Results: {ts_path}")
+
+        if ctx is not None:
+            ctx.emit(
+                RunCompleted(
+                    run_id=ctx.run_id,
+                    elapsed_s=elapsed,
+                    defect_fixed=bool(result.get("defect_fixed", False)),
+                    regression_ok=int(result.get("regression_ok", 0)),
+                    regression_total=int(result.get("regression_total", 0)),
+                )
+            )
+
+        return output
+
+    except PipelineAborted as ap:
+        # The context's abort() already emitted a RunAborted event; just add
+        # an elapsed-marker and re-raise so callers can distinguish cancel
+        # from failure. Callers that care about the partial run can read the
+        # event log by run_id.
+        elapsed = time.time() - t0
+        if ctx is not None:
+            ctx.emit(
+                RunCompleted(
+                    run_id=ctx.run_id,
+                    elapsed_s=elapsed,
+                    defect_fixed=False,
+                    regression_ok=0,
+                    regression_total=0,
+                )
+            )
+        print(f"\nPipeline aborted at {ap} after {elapsed:.0f}s")
+        raise
+
+    except Exception:
+        # Any unhandled step failure: StepFailed already emitted by the step
+        # context manager. Surface a RunAborted for the run-level narrative.
+        elapsed = time.time() - t0
+        if ctx is not None:
+            ctx.emit(
+                RunAborted(
+                    run_id=ctx.run_id,
+                    reason="unhandled exception",
+                    at_step="",
+                )
+            )
+        print(f"\nPipeline failed after {elapsed:.0f}s")
+        raise
 
 
 # ---------------------------------------------------------------------------

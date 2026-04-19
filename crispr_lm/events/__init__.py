@@ -6,7 +6,8 @@ policy engine, learner). This module is the GUI-agnostic source of truth for
 what the system did and why.
 """
 
-from crispr_lm.events.bus import EventBus, get_default_bus
+from crispr_lm.events.bus import EventBus, get_default_bus, new_run_id
+from crispr_lm.events.context import PipelineAborted, StepContext
 from crispr_lm.events.schema import (
     ApprovalRequested,
     DiagnosisEmitted,
@@ -42,12 +43,14 @@ __all__ = [
     "LensLayerScanned",
     "LibraryUpdated",
     "MonitorTriggered",
+    "PipelineAborted",
     "ProbeEvaluated",
     "RewardComputed",
     "RunAborted",
     "RunCompleted",
     "RunStarted",
     "SpokePushed",
+    "StepContext",
     "StepFailed",
     "StepFinished",
     "StepStarted",
@@ -55,4 +58,5 @@ __all__ = [
     "VerifyResult",
     "event_from_dict",
     "get_default_bus",
+    "new_run_id",
 ]
