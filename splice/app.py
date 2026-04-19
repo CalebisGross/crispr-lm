@@ -54,6 +54,11 @@ DAEMON_STOP_CMD = ["systemctl", "--user", "stop", "mnemonic"]
 DAEMON_START_CMD = ["systemctl", "--user", "start", "mnemonic"]
 DAEMON_READY_TIMEOUT_S = 60
 
+# Mnemonic's /complete returns ``mean_prob`` — the mean token probability of the
+# generated tokens. Low values mean the daemon was making it up. Threshold
+# picked conservatively; tune with a pre-registered calibration study later.
+LOW_CONFIDENCE_THRESHOLD = 0.40
+
 HERE = Path(__file__).parent
 TEMPLATE_DIR = HERE / "templates"
 STATIC_DIR = HERE / "static"
@@ -986,6 +991,80 @@ async def watchlist_remove(entry_id: str):
     return await partial_watchlist()
 
 
+@app.post("/watchlist/triage", response_class=HTMLResponse)
+async def watchlist_triage_open(
+    prompt: str = Form(...),
+    observed: str = Form(...),
+):
+    """Feature #1 entrypoint: user clicks 👎 on a daemon answer.
+
+    Renders an inline form prefilled with the prompt + the observed answer
+    (treated as the 'wrong' substring). User fills in what the answer
+    should have been, clicks confirm, and we add it to the watchlist in
+    one step. No copy-paste, no CLI.
+    """
+    safe_prompt = prompt[:2000]
+    safe_observed = observed[:500]
+    return HTMLResponse(
+        '<div class="mt-2 rounded border border-rose-800 bg-rose-950/40 p-3 text-xs mono">'
+        '  <form hx-post="/watchlist/triage/confirm" hx-target="this" '
+        '        hx-swap="outerHTML" class="space-y-2">'
+        f'    <input type="hidden" name="prompt" value="{_html_escape(safe_prompt)}" />'
+        f'    <input type="hidden" name="wrong" value="{_html_escape(safe_observed)}" />'
+        '    <div class="text-rose-300">'
+        '      Flagged as wrong. What should the answer have been?'
+        "    </div>"
+        '    <input type="text" name="expected" required autofocus '
+        '      placeholder="the correct answer (short substring)" '
+        '      class="w-full rounded bg-zinc-950 border border-zinc-700 '
+        'focus:border-emerald-600 focus:outline-none px-2 py-1" />'
+        '    <div class="flex gap-2">'
+        '      <button type="submit" '
+        '        class="px-3 py-1 rounded bg-emerald-700 hover:bg-emerald-600 '
+        'text-emerald-50 text-[11px]">Add to watchlist</button>'
+        '      <button type="button" '
+        '        class="px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 '
+        'text-zinc-300 text-[11px]" '
+        '        onclick="this.closest(\'div.mt-2\').remove()">Cancel</button>'
+        "    </div>"
+        "  </form>"
+        "</div>"
+    )
+
+
+@app.post("/watchlist/triage/confirm", response_class=HTMLResponse)
+async def watchlist_triage_confirm(
+    prompt: str = Form(...),
+    wrong: str = Form(...),
+    expected: str = Form(...),
+):
+    """User confirmed the correction. Add it to the watchlist."""
+    entry = WATCHLIST.add(
+        prompt=prompt.strip(),
+        expected=expected.strip(),
+        wrong=wrong.strip(),
+        category="triage",
+    )
+    return HTMLResponse(
+        '<div class="mt-2 rounded border border-emerald-800 bg-emerald-950/40 '
+        'p-2 text-[11px] mono text-emerald-300">'
+        f"  ✓ added to watchlist as <span class='text-emerald-100'>{entry.id[:8]}</span>"
+        "  · the monitor will re-check it on the next sweep."
+        "</div>"
+    )
+
+
+def _html_escape(s: str) -> str:
+    """Minimal HTML escape for attribute values. Avoids pulling in a full
+    templating layer for one-shot inline fragments."""
+    return (
+        s.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
 # ── Router admin (train + status) ────────────────────────────────────────
 
 # Simple state machine for router training. One train at a time; the button
@@ -1266,6 +1345,7 @@ async def baseline_probe(
         # When thinking mode is off the daemon returns a plain response with
         # no <|channel> wrapping; _split_thinking already returns the whole
         # content as ``final`` in that case.
+        mean_prob = resp.get("mean_prob")
         result = {
             "prompt": prompt,
             "expected": expected,
@@ -1275,7 +1355,14 @@ async def baseline_probe(
             "final": final,
             "elapsed_ms": resp.get("elapsed_ms"),
             "tokens_used": resp.get("tokens_used"),
-            "mean_prob": resp.get("mean_prob"),
+            "mean_prob": mean_prob,
+            # Feature #2: flag daemon self-confidence below threshold as a
+            # candidate hallucination. Visible badge in the template; the
+            # user then decides whether to flag and add to the watchlist.
+            "low_confidence": (
+                mean_prob is not None and mean_prob < LOW_CONFIDENCE_THRESHOLD
+            ),
+            "low_confidence_threshold": LOW_CONFIDENCE_THRESHOLD,
             "classification": _classify(final, expected, wrong),
         }
     except Exception as exc:
