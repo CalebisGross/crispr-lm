@@ -1,0 +1,397 @@
+{
+  "experiment": "EXP-034b",
+  "timestamp": "2026-04-19T08:43:09-0400",
+  "config": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "scales": [
+      7,
+      15,
+      30,
+      50
+    ],
+    "n_train_paraphrases_per_defect": 5,
+    "n_test_paraphrases_per_defect": 2,
+    "abs_threshold": 0.35,
+    "margin_threshold": 0.02,
+    "n_negatives_train": 30,
+    "n_negatives_held_out": 20,
+    "random_state": 42,
+    "embedding_dim": 384
+  },
+  "tfidf_baseline_exp033_lite": {
+    "7": {
+      "macro_f1": 0.178,
+      "pos_abs035": 0.071,
+      "pos_argmax": 0.429,
+      "neg_abs035": 1.0,
+      "neg_argmax": 1.0
+    },
+    "15": {
+      "macro_f1": 0.036,
+      "pos_abs035": 0.0,
+      "pos_argmax": 0.433,
+      "neg_abs035": 1.0,
+      "neg_argmax": 0.95
+    },
+    "30": {
+      "macro_f1": 0.078,
+      "pos_abs035": 0.05,
+      "pos_argmax": 0.7,
+      "neg_abs035": 1.0,
+      "neg_argmax": 0.8
+    },
+    "50": {
+      "macro_f1": 0.032,
+      "pos_abs035": 0.02,
+      "pos_argmax": 0.74,
+      "neg_abs035": 1.0,
+      "neg_argmax": 0.75
+    }
+  },
+  "scale_results": {
+    "7": {
+      "k": 7,
+      "n_train_total": 65,
+      "n_test_pos": 14,
+      "n_test_neg": 20,
+      "fit_seconds": 0.004804134368896484,
+      "train_accuracy": 0.9846153846153847,
+      "abs_0.35": {
+        "macro_f1": 0.09259259259259259,
+        "pos_acc": 0.0,
+        "neg_acc": 1.0,
+        "missed": 14,
+        "false_positive": 0,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "margin": {
+        "macro_f1": 1.0,
+        "pos_acc": 1.0,
+        "neg_acc": 1.0,
+        "missed": 0,
+        "false_positive": 0,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "argmax": {
+        "macro_f1": 1.0,
+        "pos_acc": 1.0,
+        "neg_acc": 1.0,
+        "missed": 0,
+        "false_positive": 0,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "failures_margin_first_10": [],
+      "tfidf_baseline": {
+        "macro_f1": 0.178,
+        "pos_abs035": 0.071,
+        "pos_argmax": 0.429,
+        "neg_abs035": 1.0,
+        "neg_argmax": 1.0
+      }
+    },
+    "15": {
+      "k": 15,
+      "n_train_total": 105,
+      "n_test_pos": 30,
+      "n_test_neg": 20,
+      "fit_seconds": 0.006154060363769531,
+      "train_accuracy": 0.9809523809523809,
+      "abs_0.35": {
+        "macro_f1": 0.03571428571428571,
+        "pos_acc": 0.0,
+        "neg_acc": 1.0,
+        "missed": 30,
+        "false_positive": 0,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "margin": {
+        "macro_f1": 0.9109848484848484,
+        "pos_acc": 0.8666666666666667,
+        "neg_acc": 1.0,
+        "missed": 4,
+        "false_positive": 0,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "argmax": {
+        "macro_f1": 0.8877976190476191,
+        "pos_acc": 0.8666666666666667,
+        "neg_acc": 0.95,
+        "missed": 3,
+        "false_positive": 1,
+        "intra_topic": 1,
+        "inter_topic": 0
+      },
+      "failures_margin_first_10": [
+        {
+          "prompt": "What state is landlocked within Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "Which is the tiniest major planet around the Sun?",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.002422942659480079
+        },
+        {
+          "prompt": "Name the moon-richest planet in the solar system.",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "Which moon has the greatest diameter system-wide?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        }
+      ],
+      "tfidf_baseline": {
+        "macro_f1": 0.036,
+        "pos_abs035": 0.0,
+        "pos_argmax": 0.433,
+        "neg_abs035": 1.0,
+        "neg_argmax": 0.95
+      }
+    },
+    "30": {
+      "k": 30,
+      "n_train_total": 180,
+      "n_test_pos": 60,
+      "n_test_neg": 20,
+      "fit_seconds": 1.0278189182281494,
+      "train_accuracy": 0.9833333333333333,
+      "abs_0.35": {
+        "macro_f1": 0.012903225806451613,
+        "pos_acc": 0.0,
+        "neg_acc": 1.0,
+        "missed": 60,
+        "false_positive": 0,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "margin": {
+        "macro_f1": 0.9059628543499512,
+        "pos_acc": 0.9,
+        "neg_acc": 0.9,
+        "missed": 6,
+        "false_positive": 2,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "argmax": {
+        "macro_f1": 0.9155913978494623,
+        "pos_acc": 0.9333333333333333,
+        "neg_acc": 0.85,
+        "missed": 3,
+        "false_positive": 3,
+        "intra_topic": 1,
+        "inter_topic": 0
+      },
+      "failures_margin_first_10": [
+        {
+          "prompt": "What state is landlocked within Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "Which is the tiniest major planet around the Sun?",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.00030619393255654215
+        },
+        {
+          "prompt": "Name the moon-richest planet in the solar system.",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.014167758049357257
+        },
+        {
+          "prompt": "Which moon has the greatest diameter system-wide?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.017745828671060476
+        },
+        {
+          "prompt": "Which astronaut was the first moonwalker?",
+          "true": 29,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "Who made the first footprint on the Moon?",
+          "true": 29,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "What is the fastest ocean animal?",
+          "true": -1,
+          "true_topic": "none",
+          "predicted": 22,
+          "predicted_topic": "biology",
+          "gap": 0.07166809690008627
+        },
+        {
+          "prompt": "Which country has the smallest population?",
+          "true": -1,
+          "true_topic": "none",
+          "predicted": 1,
+          "predicted_topic": "geography",
+          "gap": 0.09001722478059443
+        }
+      ],
+      "tfidf_baseline": {
+        "macro_f1": 0.078,
+        "pos_abs035": 0.05,
+        "pos_argmax": 0.7,
+        "neg_abs035": 1.0,
+        "neg_argmax": 0.8
+      }
+    },
+    "50": {
+      "k": 50,
+      "n_train_total": 280,
+      "n_test_pos": 100,
+      "n_test_neg": 20,
+      "fit_seconds": 1.1723434925079346,
+      "train_accuracy": 0.9964285714285714,
+      "abs_0.35": {
+        "macro_f1": 0.0056022408963585435,
+        "pos_acc": 0.0,
+        "neg_acc": 1.0,
+        "missed": 100,
+        "false_positive": 0,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "margin": {
+        "macro_f1": 0.9424836601307188,
+        "pos_acc": 0.93,
+        "neg_acc": 0.9,
+        "missed": 7,
+        "false_positive": 2,
+        "intra_topic": 0,
+        "inter_topic": 0
+      },
+      "argmax": {
+        "macro_f1": 0.9437908496732027,
+        "pos_acc": 0.95,
+        "neg_acc": 0.8,
+        "missed": 4,
+        "false_positive": 4,
+        "intra_topic": 1,
+        "inter_topic": 0
+      },
+      "failures_margin_first_10": [
+        {
+          "prompt": "What state is landlocked within Italy?",
+          "true": 8,
+          "true_topic": "geography",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "Which is the tiniest major planet around the Sun?",
+          "true": 9,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 6.287403273555481e-05
+        },
+        {
+          "prompt": "Name the moon-richest planet in the solar system.",
+          "true": 10,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.011409736489504593
+        },
+        {
+          "prompt": "Which moon has the greatest diameter system-wide?",
+          "true": 11,
+          "true_topic": "astronomy",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.01383235150933184
+        },
+        {
+          "prompt": "Who made the first footprint on the Moon?",
+          "true": 29,
+          "true_topic": "history",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "Which number represents the total elements?",
+          "true": 37,
+          "true_topic": "chemistry",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "Which law states force equals mass times acceleration?",
+          "true": 40,
+          "true_topic": "physics",
+          "predicted": -1,
+          "predicted_topic": "none",
+          "gap": 0.0
+        },
+        {
+          "prompt": "What is the fastest ocean animal?",
+          "true": -1,
+          "true_topic": "none",
+          "predicted": 22,
+          "predicted_topic": "biology",
+          "gap": 0.05717686423309079
+        },
+        {
+          "prompt": "Which country has the smallest population?",
+          "true": -1,
+          "true_topic": "none",
+          "predicted": 1,
+          "predicted_topic": "geography",
+          "gap": 0.06831879367501571
+        }
+      ],
+      "tfidf_baseline": {
+        "macro_f1": 0.032,
+        "pos_abs035": 0.02,
+        "pos_argmax": 0.74,
+        "neg_abs035": 1.0,
+        "neg_argmax": 0.75
+      }
+    }
+  },
+  "verdict": "CONFIRMED_STRONG"
+}
