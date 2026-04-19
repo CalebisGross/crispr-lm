@@ -222,6 +222,27 @@ class MonitorTriggered(Event):
 
 
 @dataclass(frozen=True, slots=True)
+class InconsistencyDetected(Event):
+    """Self-consistency probe found the daemon disagreeing with itself.
+
+    The prober re-asked a semantically-equivalent paraphrase of a recent
+    prompt; the two answers cleared the EXP-038 dissimilarity threshold,
+    so the daemon is inconsistent on this topic. Not necessarily wrong —
+    this is a *candidate* defect the user should triage.
+    """
+
+    event_type: ClassVar[str] = "inconsistency_detected"
+
+    prompt_a: str = ""
+    answer_a: str = ""
+    prompt_b: str = ""  # paraphrase of prompt_a
+    answer_b: str = ""
+    similarity: float = 0.0
+    defect_id: int = -1  # paraphrase-bank cluster id, -1 if out-of-bank
+    topic: str = ""
+
+
+@dataclass(frozen=True, slots=True)
 class ProbeEvaluated(Event):
     """One self-play probe in the learning loop."""
 
@@ -271,6 +292,7 @@ _EVENT_CLASSES: tuple[type[Event], ...] = (
     ApprovalRequested,
     HumanDecision,
     MonitorTriggered,
+    InconsistencyDetected,
     ProbeEvaluated,
     RewardComputed,
     LibraryUpdated,

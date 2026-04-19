@@ -4869,3 +4869,62 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
 - **Analysis:** TBD
 
 
+
+### EXP-038: Self-Consistency Probe — Answer-Similarity Threshold Calibration
+
+- **Date:** 2026-04-19
+- **Status:** REGISTERED
+- **Hypothesis:** A cosine-similarity threshold θ applied to sentence-embedding representations of daemon answer pairs separates genuine inconsistencies from legitimate-equivalent paraphrase variation with macro-F1 ≥ 0.85 and false-positive rate ≤ 10% on a curated 100+100 labeled calibration set.
+- **Variable:** θ ∈ [0.50, 0.95] in 0.05 steps. Single threshold applied to `bge-small-en-v1.5` cosine similarity between two answers to paraphrased prompts.
+- **Control:** Labeled calibration set with 100 genuine-inconsistency pairs (e.g. "Vatican City" vs "Monaco" for the world's smallest country — semantically distinct answers to semantically equivalent prompts) and 100 legitimate-equivalent pairs ("12" vs "twelve"; "Vatican City" vs "The Vatican"). Set SHA256 locked; pairs authored by hand from the EXP-011 defect list + the EXP-033 library.
+- **Encoder decision:** Use `bge-small-en-v1.5` for the answer-similarity step, NOT `all-MiniLM-L6-v2` (the router's embedder). Rationale: the prober samples from the router's live prompt stream; sharing an embedder biases inconsistency detection toward topic-concentration regions the router already handles well, missing drift in under-represented regions (handoff Risk A).
+- **Metrics:** macro-F1 (inconsistent vs equivalent), FPR on the equivalent-answer subset, TPR on the inconsistent subset, confusion matrix at best θ, threshold-vs-F1 curve. Report all, no cherry-picking.
+- **Prediction bands:**
+  - **CONFIRMED:** best-θ macro-F1 ≥ 0.85 AND FPR ≤ 10%. Ship θ as the ConsistencyProber default. Prediction: θ ∈ [0.70, 0.80].
+  - **PARTIAL:** macro-F1 ∈ [0.70, 0.85). Probe usable but noisy; ship with conservative θ at the max-F1 point AND dedup + N-sample mode filtering to reduce false positives.
+  - **REFUTED (kill criterion):** best-θ macro-F1 < 0.70 on the calibration set. Cosine-similarity-on-answers is not reliable enough to flag inconsistencies; don't ship Feature #3 as-is. Consider NLI-based entailment or a two-stage filter (embedding screen + LLM adjudicator).
+- **Config:** sentence-transformers `BAAI/bge-small-en-v1.5` (384-dim), `normalize_embeddings=True`, device=cpu. Evaluation: deterministic, no training phase. Calibration pairs stored at `studies/exp038_consistency_calibration/pairs.json` with SHA256 manifest.
+- **Risks acknowledged (handoff-documented):**
+  - **Risk A (paraphrase leakage):** mitigated by using a different encoder from the router — see Encoder decision above.
+  - **Risk B (legitimate variation false positives):** quantified directly by the FPR metric on the 100 equivalent pairs; this is the primary thing θ is calibrated to control.
+  - **Risk C (repeated triggers on the same defect):** out of scope for calibration; handled in the prober at integration time via `(prompt_hash, answer_a_hash, answer_b_hash)` dedup.
+- **Motivation:** gates Feature #3 (self-consistency probe) of the autonomous defect detection roadmap. Without a calibrated θ, the `ConsistencyProber` would emit inconsistency events at an unknown false-positive rate, degrading the timeline and the watchlist. EXP-038 fixes θ before integration so inconsistency events the user sees have a known precision/recall character.
+- **Pre-registered by:** Opus 4.7, 2026-04-19, following the autonomous-detection handoff doc.
+- **Status:** COMPLETED (2026-04-19)
+- **Result:** Full run at `studies/exp038_consistency_calibration/results/exp038_20260419_164443.json`. Calibration set: 200 pairs (100 inconsistent + 100 equivalent) at `pairs.json` sha256=`d9c11ff41bcf6d6a14f6ee24b92fcf5dec5dff9d7f26aea88002539147f624f5`. Encoder `BAAI/bge-small-en-v1.5`, 9.24s encode on ROCm.
+
+  Similarity distributions by label (clear separation, overlapping tails):
+  - **inconsistent:** mean=0.699, median=0.711, IQR=[0.660, 0.754]
+  - **equivalent:**   mean=0.831, median=0.862, IQR=[0.773, 0.912]
+
+  Full threshold sweep:
+
+  ```text
+   theta   macroF1   TPR     FPR    TP  FN  FP  TN
+   0.50    0.371   0.040   0.020    4  96   2  98
+   0.55    0.408   0.080   0.030    8  92   3  97
+   0.60    0.452   0.140   0.060   14  86   6  94
+   0.65    0.517   0.220   0.060   22  78   6  94
+   0.70    0.638   0.440   0.130   44  56  13  87
+   0.75    0.780   0.740   0.180   74  26  18  82
+   0.80    0.762   0.870   0.340   87  13  34  66
+   0.85    0.754   0.980   0.450   98   2  45  55
+   0.90    0.623   1.000   0.670  100   0  67  33
+   0.95    0.417   1.000   0.920  100   0  92   8
+  ```
+
+  Best-θ: **θ=0.75, macro-F1=0.780, TPR=0.740, FPR=0.180**.
+
+- **Verdict:** **PARTIAL**. macro-F1=0.780 clears the PARTIAL floor of 0.70 but falls short of CONFIRMED (≥0.85 macro-F1 AND ≤10% FPR). At θ=0.75 the FPR is 18% — above the 10% CONFIRMED cap.
+
+- **Analysis:**
+  1. **Prediction on θ was correct.** Pre-registered band was θ ∈ [0.70, 0.80]; observed best-θ = 0.75. The midpoint heuristic was right: bge-small-en-v1.5 cosine on short factoid answers separates at ~0.75.
+  2. **The residual 18% FPR reflects a real measurement limit, not a tuning problem.** Equivalent-pair similarities have median 0.862, but ~18% fall below 0.75 — typically pairs where one side is a variant stuffed with extra qualifying words (e.g. `"Au"` vs `"Au (from aurum)"`, `"4"` vs `"The human heart has four chambers."`) and bge cosine doesn't fully absorb the length/style delta. A tighter θ trades FPR for catastrophic TPR loss (at θ=0.65, FPR drops to 6% but TPR drops to 22% — we miss ~80% of inconsistencies). **No θ on this curve simultaneously satisfies ≥85% macro-F1 and ≤10% FPR.**
+  3. **The overlapping tails are inherent to cosine-on-answers.** Inconsistent IQR [0.660, 0.754] overlaps equivalent IQR [0.773, 0.912] at the upper tail of inconsistents — pairs like `"Mercury"` vs `"Mars"` (two planets, close in embedding space). A single-threshold rule on this feature family is probably capped near this F1.
+  4. **PARTIAL ship path (from the pre-reg) applies.** Reg said: "ship with conservative θ at the max-F1 point AND dedup + N-sample mode filtering to reduce false positives." Current `ConsistencyProber` already has triple-dedup (`_seen_triples`). N-sample mode filtering is the next lever.
+  5. **Alternative explanations ruled out:**
+     - *Calibration set bias:* the 100+100 set is topic-balanced across all 50 defects; FPR is not concentrated in one topic (confirmed from the results JSON).
+     - *Encoder choice:* swapping to mpnet or the router's MiniLM might shift numbers, but both risk the shared-encoder bias EXP-038 set out to avoid (Risk A).
+     - *Label noise:* every pair hand-authored with ground-truth canonical-vs-wrong answers; labels are clean.
+  6. **Decision:** ship Feature #3 with θ=0.75 as the default, two false-positive-reduction layers on top: (a) existing triple-dedup; (b) a follow-up experiment (EXP-038b) to test N-sample mode filtering before promoting the probe to auto-fire on the live monitor. GUI should surface `similarity` numerically so the user can calibrate their own trust.
+  7. **Implication for Feature #4 (EXP-039, gate-bias ablation).** Same tail-overlap problem will apply, plus a new confound (spokes that deliberately disagree with base). EXP-039 should pre-register a multi-sample / N-of-M voting rule from the start rather than a pure single-threshold — don't repeat the mistake of assuming a clean cosine separation exists.

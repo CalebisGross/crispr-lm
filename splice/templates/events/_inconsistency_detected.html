@@ -1,0 +1,51 @@
+{#
+Self-consistency probe flagged the daemon disagreeing with itself across a
+paraphrased prompt pair. Amber accent; side-by-side comparison so the user
+can see both answers and 👎-triage either one straight from the timeline.
+#}
+<div class="timeline-row font-mono text-xs border-b border-slate-800 py-2 px-2 bg-amber-900/20"
+     data-event-type="inconsistency_detected"
+     data-run-id="{{ event.run_id }}"
+     data-seq="{{ event.seq }}">
+  <div class="flex items-center mb-1">
+    <span class="text-slate-600 mr-2">#{{ event.seq }}</span>
+    <span class="text-slate-500 mr-2">{{ event.timestamp[11:19] }}</span>
+    <span class="inline-block px-1.5 rounded bg-amber-800 text-amber-100 mr-2">inconsistency</span>
+    <span class="text-slate-300 mr-2">sim={{ "%.2f"|format(event.similarity) }}</span>
+    {% if event.topic %}
+    <span class="text-slate-500">topic={{ event.topic }}</span>
+    {% endif %}
+  </div>
+  <div class="grid grid-cols-2 gap-2 ml-6">
+    <div class="rounded bg-zinc-900 border border-amber-900/40 px-2 py-1.5">
+      <div class="text-[10px] text-amber-500 mb-0.5">PROMPT A</div>
+      <div class="text-slate-300 mb-1">{{ event.prompt_a[:180] }}</div>
+      <div class="text-[10px] text-amber-500 mb-0.5">ANSWER</div>
+      <div class="text-slate-200 italic mb-1">{{ event.answer_a[:180] }}</div>
+      <button
+        class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-rose-800 text-[10px] text-zinc-400 hover:text-rose-100"
+        hx-post="/watchlist/triage"
+        hx-target="#triage-slot-{{ event.seq }}-a"
+        hx-swap="innerHTML"
+        hx-vals='{"prompt": {{ event.prompt_a|tojson }}, "observed": {{ event.answer_a|tojson }}}'
+        title="Flag answer A as wrong — adds to the watchlist."
+      >👎 flag A</button>
+      <div id="triage-slot-{{ event.seq }}-a"></div>
+    </div>
+    <div class="rounded bg-zinc-900 border border-amber-900/40 px-2 py-1.5">
+      <div class="text-[10px] text-amber-500 mb-0.5">PROMPT B (paraphrase)</div>
+      <div class="text-slate-300 mb-1">{{ event.prompt_b[:180] }}</div>
+      <div class="text-[10px] text-amber-500 mb-0.5">ANSWER</div>
+      <div class="text-slate-200 italic mb-1">{{ event.answer_b[:180] }}</div>
+      <button
+        class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-rose-800 text-[10px] text-zinc-400 hover:text-rose-100"
+        hx-post="/watchlist/triage"
+        hx-target="#triage-slot-{{ event.seq }}-b"
+        hx-swap="innerHTML"
+        hx-vals='{"prompt": {{ event.prompt_b|tojson }}, "observed": {{ event.answer_b|tojson }}}'
+        title="Flag answer B as wrong — adds to the watchlist."
+      >👎 flag B</button>
+      <div id="triage-slot-{{ event.seq }}-b"></div>
+    </div>
+  </div>
+</div>

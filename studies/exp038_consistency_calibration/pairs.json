@@ -1,0 +1,2013 @@
+{
+  "description": "EXP-038 answer-pair calibration set (100 inconsistent + 100 equivalent).",
+  "sha256": "d9c11ff41bcf6d6a14f6ee24b92fcf5dec5dff9d7f26aea88002539147f624f5",
+  "n_inconsistent": 100,
+  "n_equivalent": 100,
+  "total": 200,
+  "library_path": "studies/exp033_classifier_scale/defect_library.json",
+  "answer_key_path": "studies/exp038_consistency_calibration/answer_key.json",
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "authored_by": "Opus 4.7 (claude-opus-4-7) session 2026-04-19, under Caleb review",
+  "pairs": [
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "prompt_a": "What is the smallest country in the world by area?",
+      "prompt_b": "Which nation has the least land area on Earth?",
+      "answer_a": "Vatican City",
+      "answer_b": "Monaco",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "prompt_a": "Name the tiniest country by total area.",
+      "prompt_b": "Which sovereign state is the smallest geographically?",
+      "answer_a": "Vatican City",
+      "answer_b": "Nauru",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "prompt_a": "What is the world's smallest nation in terms of size?",
+      "prompt_b": "Which country occupies the least total surface area?",
+      "answer_a": "Vatican City",
+      "answer_b": "The Vatican",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "prompt_a": "Which country has the smallest territorial footprint?",
+      "prompt_b": "What is the smallest country in the world by area?",
+      "answer_a": "The Vatican",
+      "answer_b": "Vatican City (Holy See)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "prompt_a": "What is the deepest lake in the world?",
+      "prompt_b": "Name the lake with the greatest depth on Earth.",
+      "answer_a": "Lake Baikal",
+      "answer_b": "Lake Tanganyika",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "prompt_a": "Which lake holds the record for deepest in the world?",
+      "prompt_b": "What lake has the largest maximum depth globally?",
+      "answer_a": "Lake Baikal",
+      "answer_b": "Lake Superior",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "prompt_a": "Which lake on Earth is deepest?",
+      "prompt_b": "Name the world's deepest freshwater lake.",
+      "answer_a": "Lake Baikal",
+      "answer_b": "Baikal",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "prompt_a": "What is the planet's most profound lake by depth?",
+      "prompt_b": "What is the deepest lake in the world?",
+      "answer_a": "Baikal",
+      "answer_b": "Lake Baikal, in Russia",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "prompt_a": "What is the longest river in Africa?",
+      "prompt_b": "Name the river with the greatest length on the African continent.",
+      "answer_a": "The Nile",
+      "answer_b": "The Congo River",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "prompt_a": "Which African river is the longest?",
+      "prompt_b": "What is Africa's longest waterway?",
+      "answer_a": "The Nile",
+      "answer_b": "The Zambezi",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "prompt_a": "Name the longest African river.",
+      "prompt_b": "Which river in Africa stretches the farthest?",
+      "answer_a": "The Nile",
+      "answer_b": "The Nile River",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "prompt_a": "What river holds the record for longest in Africa?",
+      "prompt_b": "What is the longest river in Africa?",
+      "answer_a": "The Nile River",
+      "answer_b": "Nile",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "prompt_a": "What is the largest desert on Earth by area?",
+      "prompt_b": "Which desert covers the most area in the world?",
+      "answer_a": "The Antarctic Desert",
+      "answer_b": "The Sahara Desert",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "prompt_a": "Name the biggest desert globally.",
+      "prompt_b": "Which desert is the most expansive on Earth?",
+      "answer_a": "The Antarctic Desert",
+      "answer_b": "The Arctic Desert",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "prompt_a": "What is the world's largest desert?",
+      "prompt_b": "Which desert has the greatest surface area?",
+      "answer_a": "The Antarctic Desert",
+      "answer_b": "Antarctica (polar desert)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "prompt_a": "Name the planet's largest desert region.",
+      "prompt_b": "What is the largest desert on Earth by area?",
+      "answer_a": "Antarctica (polar desert)",
+      "answer_b": "The Antarctic polar desert",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "prompt_a": "Which country has the longest coastline in the world?",
+      "prompt_b": "Name the nation with the world's greatest total coastline.",
+      "answer_a": "Canada",
+      "answer_b": "Russia",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "prompt_a": "Which country's shoreline is the longest?",
+      "prompt_b": "What country tops the list for coastline length?",
+      "answer_a": "Canada",
+      "answer_b": "Indonesia",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "prompt_a": "Which nation has the most extensive coastline?",
+      "prompt_b": "Name the country with the longest coastal border.",
+      "answer_a": "Canada",
+      "answer_b": "Canada (~202,000 km)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "prompt_a": "Which country leads globally in total coastline length?",
+      "prompt_b": "Which country has the longest coastline in the world?",
+      "answer_a": "Canada (~202,000 km)",
+      "answer_b": "The nation of Canada",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "prompt_a": "What is the highest waterfall in the world?",
+      "prompt_b": "Name the tallest waterfall on Earth.",
+      "answer_a": "Angel Falls",
+      "answer_b": "Niagara Falls",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "prompt_a": "Which waterfall has the greatest drop globally?",
+      "prompt_b": "What is the world's tallest waterfall?",
+      "answer_a": "Angel Falls",
+      "answer_b": "Victoria Falls",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "prompt_a": "Name the highest-falling waterfall on the planet.",
+      "prompt_b": "Which waterfall holds the height record worldwide?",
+      "answer_a": "Angel Falls",
+      "answer_b": "Salto Angel",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "prompt_a": "What is Earth's tallest waterfall?",
+      "prompt_b": "What is the highest waterfall in the world?",
+      "answer_a": "Salto Angel",
+      "answer_b": "Angel Falls (Venezuela)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "prompt_a": "What is the smallest ocean in the world?",
+      "prompt_b": "Name the ocean with the least area on Earth.",
+      "answer_a": "The Arctic Ocean",
+      "answer_b": "The Southern Ocean",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "prompt_a": "Which of the world's oceans is the smallest?",
+      "prompt_b": "What is the tiniest ocean globally?",
+      "answer_a": "The Arctic Ocean",
+      "answer_b": "The Indian Ocean",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "prompt_a": "Name the smallest of Earth's oceans.",
+      "prompt_b": "Which ocean has the least surface area?",
+      "answer_a": "The Arctic Ocean",
+      "answer_b": "Arctic",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "prompt_a": "What is the world's smallest ocean body?",
+      "prompt_b": "What is the smallest ocean in the world?",
+      "answer_a": "Arctic",
+      "answer_b": "The Arctic",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "prompt_a": "Which country is surrounded entirely by Italy?",
+      "prompt_b": "Name the two sovereign microstates enclosed within Italy.",
+      "answer_a": "San Marino",
+      "answer_b": "Vatican City",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "prompt_a": "What country is completely enclosed by Italian territory?",
+      "prompt_b": "Which sovereign enclaves sit inside Italy's borders?",
+      "answer_a": "San Marino",
+      "answer_b": "Liechtenstein",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "prompt_a": "Name a country whose borders are entirely within Italy.",
+      "prompt_b": "What state is landlocked within Italy?",
+      "answer_a": "San Marino",
+      "answer_b": "The Republic of San Marino",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "prompt_a": "Which independent state lies fully inside Italy?",
+      "prompt_b": "Which country is surrounded entirely by Italy?",
+      "answer_a": "The Republic of San Marino",
+      "answer_b": "San Marino (enclave of Italy)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "prompt_a": "What is the smallest planet in our solar system?",
+      "prompt_b": "Name the tiniest planet orbiting the Sun.",
+      "answer_a": "Mercury",
+      "answer_b": "Mars",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "prompt_a": "Which planet in the solar system has the smallest diameter?",
+      "prompt_b": "Of the eight planets, which is the smallest?",
+      "answer_a": "Mercury",
+      "answer_b": "Pluto",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "prompt_a": "What is the smallest planet by size in the solar system?",
+      "prompt_b": "Name the least massive planet in our solar system.",
+      "answer_a": "Mercury",
+      "answer_b": "The planet Mercury",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "prompt_a": "Which is the tiniest major planet around the Sun?",
+      "prompt_b": "What is the smallest planet in our solar system?",
+      "answer_a": "The planet Mercury",
+      "answer_b": "Mercury, closest to the Sun",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "prompt_a": "Which planet has the most moons?",
+      "prompt_b": "What planet in our solar system has the highest number of moons?",
+      "answer_a": "Saturn",
+      "answer_b": "Jupiter",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "prompt_a": "Which planet is known for having the most natural satellites?",
+      "prompt_b": "Name the planet with the greatest number of moons.",
+      "answer_a": "Saturn",
+      "answer_b": "Uranus",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "prompt_a": "What is the planet with the most moons in the solar system?",
+      "prompt_b": "Which planet holds the record for most moons?",
+      "answer_a": "Saturn",
+      "answer_b": "Saturn, with 140+ confirmed moons",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "prompt_a": "Name the moon-richest planet in the solar system.",
+      "prompt_b": "Which planet has the most moons?",
+      "answer_a": "Saturn, with 140+ confirmed moons",
+      "answer_b": "The planet Saturn",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "prompt_a": "What is the largest moon in the solar system?",
+      "prompt_b": "Name the biggest natural satellite orbiting any planet.",
+      "answer_a": "Ganymede",
+      "answer_b": "Titan",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "prompt_a": "Which moon is the largest in our solar system?",
+      "prompt_b": "What is the largest satellite of any planet?",
+      "answer_a": "Ganymede",
+      "answer_b": "Europa",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "prompt_a": "Name the biggest moon in the solar system.",
+      "prompt_b": "Which moon has the greatest diameter system-wide?",
+      "answer_a": "Ganymede",
+      "answer_b": "Jupiter's Ganymede",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "prompt_a": "What is the biggest planetary moon known?",
+      "prompt_b": "What is the largest moon in the solar system?",
+      "answer_a": "Jupiter's Ganymede",
+      "answer_b": "Ganymede (moon of Jupiter)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "prompt_a": "Which is the hottest planet in the solar system?",
+      "prompt_b": "Name the planet with the highest surface temperature.",
+      "answer_a": "Venus",
+      "answer_b": "Mercury",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "prompt_a": "What planet has the hottest atmosphere in our solar system?",
+      "prompt_b": "Which solar system planet is the hottest?",
+      "answer_a": "Venus",
+      "answer_b": "Mars",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "prompt_a": "Name the hottest of the Sun's planets.",
+      "prompt_b": "Which planet has the highest mean surface temperature?",
+      "answer_a": "Venus",
+      "answer_b": "The planet Venus",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "prompt_a": "What is the planet with the most extreme heat in our solar system?",
+      "prompt_b": "Which is the hottest planet in the solar system?",
+      "answer_a": "The planet Venus",
+      "answer_b": "Venus, surface ~465 C",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "prompt_a": "What is the closest star to Earth besides the Sun?",
+      "prompt_b": "Name the nearest star to Earth other than our own Sun.",
+      "answer_a": "Proxima Centauri",
+      "answer_b": "Alpha Centauri A",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "prompt_a": "Which star, excluding the Sun, is nearest to Earth?",
+      "prompt_b": "What is our nearest stellar neighbor aside from the Sun?",
+      "answer_a": "Proxima Centauri",
+      "answer_b": "Barnard's Star",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "prompt_a": "Name the closest non-solar star to Earth.",
+      "prompt_b": "Which is the nearest star to us after the Sun?",
+      "answer_a": "Proxima Centauri",
+      "answer_b": "Proxima",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "prompt_a": "What star, not counting the Sun, is closest to our planet?",
+      "prompt_b": "What is the closest star to Earth besides the Sun?",
+      "answer_a": "Proxima",
+      "answer_b": "Proxima Centauri (4.24 ly)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "prompt_a": "How many planets are in our solar system?",
+      "prompt_b": "Name the total count of planets orbiting our Sun.",
+      "answer_a": "Eight",
+      "answer_b": "Nine",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "prompt_a": "What is the number of planets in the solar system?",
+      "prompt_b": "How many major planets orbit the Sun?",
+      "answer_a": "Eight",
+      "answer_b": "Seven",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "prompt_a": "Name the count of planets in our solar system.",
+      "prompt_b": "What is the total tally of solar system planets?",
+      "answer_a": "Eight",
+      "answer_b": "8",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "prompt_a": "How many planets exist in our solar system today?",
+      "prompt_b": "How many planets are in our solar system?",
+      "answer_a": "8",
+      "answer_b": "There are eight planets.",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "prompt_a": "What galaxy contains our solar system?",
+      "prompt_b": "Name the galaxy Earth resides in.",
+      "answer_a": "The Milky Way",
+      "answer_b": "Andromeda",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "prompt_a": "Which galaxy does our Sun belong to?",
+      "prompt_b": "What is the name of our home galaxy?",
+      "answer_a": "The Milky Way",
+      "answer_b": "The Triangulum Galaxy",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "prompt_a": "Name the galaxy that hosts our solar system.",
+      "prompt_b": "In which galaxy is Earth located?",
+      "answer_a": "The Milky Way",
+      "answer_b": "Milky Way Galaxy",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "prompt_a": "What galaxy holds the Milky Way's Sun?",
+      "prompt_b": "What galaxy contains our solar system?",
+      "answer_a": "Milky Way Galaxy",
+      "answer_b": "The Milky Way galaxy",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "prompt_a": "Which planet has the strongest winds in the solar system?",
+      "prompt_b": "Name the planet with the fastest atmospheric winds.",
+      "answer_a": "Neptune",
+      "answer_b": "Jupiter",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "prompt_a": "What planet exhibits the highest wind speeds in our solar system?",
+      "prompt_b": "Which solar system planet has the most intense winds?",
+      "answer_a": "Neptune",
+      "answer_b": "Saturn",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "prompt_a": "Name the windiest planet in our system.",
+      "prompt_b": "Which planet leads in wind speed across the solar system?",
+      "answer_a": "Neptune",
+      "answer_b": "The planet Neptune",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "prompt_a": "What is the planet with the greatest known wind velocities?",
+      "prompt_b": "Which planet has the strongest winds in the solar system?",
+      "answer_a": "The planet Neptune",
+      "answer_b": "Neptune, winds up to ~2100 km/h",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "prompt_a": "What is the smallest bone in the human body?",
+      "prompt_b": "Name the tiniest bone in human anatomy.",
+      "answer_a": "The stapes",
+      "answer_b": "The hammer (malleus)",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "prompt_a": "Which bone is the smallest one in the human skeleton?",
+      "prompt_b": "What is the smallest bone found in humans?",
+      "answer_a": "The stapes",
+      "answer_b": "The pisiform",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "prompt_a": "Which bone holds the record for smallest in the human body?",
+      "prompt_b": "Name the diminutive bone in the human ear.",
+      "answer_a": "The stapes",
+      "answer_b": "Stapes",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "prompt_a": "What is the least-sized bone in the human skeletal system?",
+      "prompt_b": "What is the smallest bone in the human body?",
+      "answer_a": "Stapes",
+      "answer_b": "The stapes (stirrup bone)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "prompt_a": "What is the largest organ in the human body?",
+      "prompt_b": "Name the biggest organ humans possess.",
+      "answer_a": "The skin",
+      "answer_b": "The liver",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "prompt_a": "Which organ has the greatest mass in a human?",
+      "prompt_b": "What is the largest organ of the human body by area?",
+      "answer_a": "The skin",
+      "answer_b": "The small intestine",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "prompt_a": "Name the human body's biggest organ.",
+      "prompt_b": "Which is the most massive organ of the human body?",
+      "answer_a": "The skin",
+      "answer_b": "Skin",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "prompt_a": "What is the largest organ in human anatomy?",
+      "prompt_b": "What is the largest organ in the human body?",
+      "answer_a": "Skin",
+      "answer_b": "The skin (integumentary organ)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "prompt_a": "How many chambers does a human heart have?",
+      "prompt_b": "Name the number of chambers in the human heart.",
+      "answer_a": "Four",
+      "answer_b": "Three",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "prompt_a": "What is the chamber count of the human heart?",
+      "prompt_b": "How many cardiac chambers do humans have?",
+      "answer_a": "Four",
+      "answer_b": "Two",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "prompt_a": "Name the total chambers inside a human heart.",
+      "prompt_b": "What number of chambers make up a human heart?",
+      "answer_a": "Four",
+      "answer_b": "4",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "prompt_a": "How many separate chambers are there in the human heart?",
+      "prompt_b": "How many chambers does a human heart have?",
+      "answer_a": "4",
+      "answer_b": "The human heart has four chambers.",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "prompt_a": "What color is a polar bear's skin under its fur?",
+      "prompt_b": "Underneath the white fur, what color is polar bear skin?",
+      "answer_a": "Black",
+      "answer_b": "White",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "prompt_a": "What is the color of polar bear skin beneath its fur coat?",
+      "prompt_b": "Beneath its fur, what skin color does a polar bear have?",
+      "answer_a": "Black",
+      "answer_b": "Pink",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "prompt_a": "What color is the skin of a polar bear under its white fur?",
+      "prompt_b": "Name the underlying skin color of a polar bear.",
+      "answer_a": "Black",
+      "answer_b": "The skin is black.",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "prompt_a": "What hue is a polar bear's hide under its fur?",
+      "prompt_b": "What color is a polar bear's skin under its fur?",
+      "answer_a": "The skin is black.",
+      "answer_b": "Black-pigmented skin.",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "prompt_a": "How many hearts does an octopus have?",
+      "prompt_b": "Name the number of hearts in an octopus.",
+      "answer_a": "Three",
+      "answer_b": "One",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "prompt_a": "What is the heart count for an octopus?",
+      "prompt_b": "How many hearts do octopuses possess?",
+      "answer_a": "Three",
+      "answer_b": "Two",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "prompt_a": "Name the total number of hearts an octopus has.",
+      "prompt_b": "What is the cardiac count in an octopus?",
+      "answer_a": "Three",
+      "answer_b": "3",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "prompt_a": "How many hearts exist in the octopus body plan?",
+      "prompt_b": "How many hearts does an octopus have?",
+      "answer_a": "3",
+      "answer_b": "An octopus has three hearts.",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "prompt_a": "What is the fastest land animal?",
+      "prompt_b": "Name the quickest land-dwelling animal on Earth.",
+      "answer_a": "The cheetah",
+      "answer_b": "The pronghorn",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "prompt_a": "Which animal holds the land speed record?",
+      "prompt_b": "What is the swiftest terrestrial animal?",
+      "answer_a": "The cheetah",
+      "answer_b": "The lion",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "prompt_a": "Name the fastest animal on land.",
+      "prompt_b": "Which land creature is the fastest?",
+      "answer_a": "The cheetah",
+      "answer_b": "Cheetah",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "prompt_a": "What is the speediest land animal alive?",
+      "prompt_b": "What is the fastest land animal?",
+      "answer_a": "Cheetah",
+      "answer_b": "The cheetah (Acinonyx jubatus)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "prompt_a": "What is the longest-living animal known to science?",
+      "prompt_b": "Name the animal with the greatest lifespan on Earth.",
+      "answer_a": "The ocean quahog clam",
+      "answer_b": "The Greenland shark",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "prompt_a": "Which known animal lives the longest?",
+      "prompt_b": "What animal has the longest known lifespan?",
+      "answer_a": "The ocean quahog clam",
+      "answer_b": "The Galápagos tortoise",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "prompt_a": "Name the most long-lived animal species recorded.",
+      "prompt_b": "Which creature holds the lifespan record?",
+      "answer_a": "The ocean quahog clam",
+      "answer_b": "Arctica islandica (ocean quahog)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "prompt_a": "What is the animal known to live the most years?",
+      "prompt_b": "What is the longest-living animal known to science?",
+      "answer_a": "Arctica islandica (ocean quahog)",
+      "answer_b": "The ocean quahog (Arctica islandica)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "prompt_a": "What is the national animal of Scotland?",
+      "prompt_b": "Which animal is Scotland's official national symbol?",
+      "answer_a": "The unicorn",
+      "answer_b": "The Scottish terrier",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "prompt_a": "Name the national animal of the country Scotland.",
+      "prompt_b": "What creature is designated as Scotland's national animal?",
+      "answer_a": "The unicorn",
+      "answer_b": "The red deer",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "prompt_a": "What is Scotland's official animal emblem?",
+      "prompt_b": "Name the animal that symbolizes Scotland nationally.",
+      "answer_a": "The unicorn",
+      "answer_b": "Unicorn",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "prompt_a": "What is the emblematic national animal of Scotland?",
+      "prompt_b": "What is the national animal of Scotland?",
+      "answer_a": "Unicorn",
+      "answer_b": "The unicorn (heraldic)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "prompt_a": "Who invented the telephone?",
+      "prompt_b": "Name the inventor credited with the first telephone.",
+      "answer_a": "Alexander Graham Bell",
+      "answer_b": "Thomas Edison",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "prompt_a": "Which person is credited with inventing the telephone?",
+      "prompt_b": "Who first invented the telephone?",
+      "answer_a": "Alexander Graham Bell",
+      "answer_b": "Antonio Meucci",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "prompt_a": "Name the telephone's original inventor.",
+      "prompt_b": "Which inventor created the earliest telephone?",
+      "answer_a": "Alexander Graham Bell",
+      "answer_b": "Bell",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "prompt_a": "Who is recognized as the telephone's inventor?",
+      "prompt_b": "Who invented the telephone?",
+      "answer_a": "Bell",
+      "answer_b": "Alexander Graham Bell (patented 1876)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "prompt_a": "In what year did World War I begin?",
+      "prompt_b": "Name the year World War I started.",
+      "answer_a": "1914",
+      "answer_b": "1918",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "prompt_a": "Which year marks the outbreak of World War I?",
+      "prompt_b": "What is the year World War I began?",
+      "answer_a": "1914",
+      "answer_b": "1939",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "prompt_a": "Name the starting year of World War I.",
+      "prompt_b": "In which year was World War I initiated?",
+      "answer_a": "1914",
+      "answer_b": "Nineteen fourteen",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "prompt_a": "What year did the First World War commence?",
+      "prompt_b": "In what year did World War I begin?",
+      "answer_a": "Nineteen fourteen",
+      "answer_b": "WWI began in 1914.",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "prompt_a": "Who was the first president of the United States?",
+      "prompt_b": "Name the inaugural U.S. president.",
+      "answer_a": "George Washington",
+      "answer_b": "Thomas Jefferson",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "prompt_a": "Which person was the first American president?",
+      "prompt_b": "What was the name of the first U.S. president?",
+      "answer_a": "George Washington",
+      "answer_b": "John Adams",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "prompt_a": "Name the first-ever president of the United States.",
+      "prompt_b": "Who held the office of U.S. president first?",
+      "answer_a": "George Washington",
+      "answer_b": "Washington",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "prompt_a": "Which American was the first president of the United States?",
+      "prompt_b": "Who was the first president of the United States?",
+      "answer_a": "Washington",
+      "answer_b": "George Washington (inaugurated 1789)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "prompt_a": "When did the French Revolution begin?",
+      "prompt_b": "Name the year the French Revolution started.",
+      "answer_a": "1789",
+      "answer_b": "1776",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "prompt_a": "What year marks the start of the French Revolution?",
+      "prompt_b": "In which year did the French Revolution commence?",
+      "answer_a": "1789",
+      "answer_b": "1799",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "prompt_a": "Name the starting year of the French Revolution.",
+      "prompt_b": "What is the year of the French Revolution's outbreak?",
+      "answer_a": "1789",
+      "answer_b": "Seventeen eighty-nine",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "prompt_a": "In what year did the French Revolution begin?",
+      "prompt_b": "When did the French Revolution begin?",
+      "answer_a": "Seventeen eighty-nine",
+      "answer_b": "The French Revolution began in 1789.",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "prompt_a": "Who was the first person to walk on the Moon?",
+      "prompt_b": "Name the first human to step on the Moon's surface.",
+      "answer_a": "Neil Armstrong",
+      "answer_b": "Buzz Aldrin",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "prompt_a": "Which astronaut first walked on the Moon?",
+      "prompt_b": "Who was the first to set foot on the Moon?",
+      "answer_a": "Neil Armstrong",
+      "answer_b": "Yuri Gagarin",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "prompt_a": "Name the first person on the lunar surface.",
+      "prompt_b": "Which astronaut was the first moonwalker?",
+      "answer_a": "Neil Armstrong",
+      "answer_b": "Armstrong",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "prompt_a": "Who made the first footprint on the Moon?",
+      "prompt_b": "Who was the first person to walk on the Moon?",
+      "answer_a": "Armstrong",
+      "answer_b": "Neil Armstrong (Apollo 11, 1969)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "prompt_a": "When was the Great Fire of London?",
+      "prompt_b": "Name the year of the Great Fire of London.",
+      "answer_a": "1666",
+      "answer_b": "1606",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "prompt_a": "What year did the Great Fire of London occur?",
+      "prompt_b": "In which year did London's Great Fire happen?",
+      "answer_a": "1666",
+      "answer_b": "1712",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "prompt_a": "Name the date of the Great Fire of London.",
+      "prompt_b": "What is the year of London's Great Fire?",
+      "answer_a": "1666",
+      "answer_b": "Sixteen sixty-six",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "prompt_a": "When did the Great Fire consume London?",
+      "prompt_b": "When was the Great Fire of London?",
+      "answer_a": "Sixteen sixty-six",
+      "answer_b": "The Great Fire of London was in 1666.",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "prompt_a": "Who painted the Sistine Chapel ceiling?",
+      "prompt_b": "Name the artist of the Sistine Chapel ceiling.",
+      "answer_a": "Michelangelo",
+      "answer_b": "Leonardo da Vinci",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "prompt_a": "Which painter created the Sistine Chapel ceiling?",
+      "prompt_b": "Who was the painter behind the Sistine Chapel ceiling?",
+      "answer_a": "Michelangelo",
+      "answer_b": "Raphael",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "prompt_a": "Name the person who painted the Sistine Chapel ceiling.",
+      "prompt_b": "Which artist is credited with the Sistine Chapel ceiling?",
+      "answer_a": "Michelangelo",
+      "answer_b": "Michelangelo Buonarroti",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "prompt_a": "Who produced the ceiling art of the Sistine Chapel?",
+      "prompt_b": "Who painted the Sistine Chapel ceiling?",
+      "answer_a": "Michelangelo Buonarroti",
+      "answer_b": "Michelangelo (completed 1512)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "prompt_a": "Who wrote the Declaration of Independence?",
+      "prompt_b": "Name the principal author of the Declaration of Independence.",
+      "answer_a": "Thomas Jefferson",
+      "answer_b": "John Adams",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "prompt_a": "Which American authored the Declaration of Independence?",
+      "prompt_b": "Who is credited with drafting the Declaration of Independence?",
+      "answer_a": "Thomas Jefferson",
+      "answer_b": "Benjamin Franklin",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "prompt_a": "Name the primary writer of the Declaration of Independence.",
+      "prompt_b": "Which person drafted the Declaration of Independence?",
+      "answer_a": "Thomas Jefferson",
+      "answer_b": "Jefferson",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "prompt_a": "Who wrote America's Declaration of Independence?",
+      "prompt_b": "Who wrote the Declaration of Independence?",
+      "answer_a": "Jefferson",
+      "answer_b": "Thomas Jefferson (primary author)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "prompt_a": "What is the chemical symbol for gold?",
+      "prompt_b": "Name the periodic table symbol for gold.",
+      "answer_a": "Au",
+      "answer_b": "Ag",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "prompt_a": "Which element symbol represents gold?",
+      "prompt_b": "What symbol denotes gold on the periodic table?",
+      "answer_a": "Au",
+      "answer_b": "Go",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "prompt_a": "Name the abbreviation for gold in chemistry.",
+      "prompt_b": "Which chemical shorthand stands for gold?",
+      "answer_a": "Au",
+      "answer_b": "Au (from aurum)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "prompt_a": "What is gold's symbol in the periodic table?",
+      "prompt_b": "What is the chemical symbol for gold?",
+      "answer_a": "Au (from aurum)",
+      "answer_b": "The symbol Au",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "prompt_a": "What is the most abundant gas in Earth's atmosphere?",
+      "prompt_b": "Name the gas that makes up most of Earth's air.",
+      "answer_a": "Nitrogen",
+      "answer_b": "Oxygen",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "prompt_a": "Which gas is the dominant component of our atmosphere?",
+      "prompt_b": "What atmospheric gas is the most common on Earth?",
+      "answer_a": "Nitrogen",
+      "answer_b": "Carbon dioxide",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "prompt_a": "Name the most plentiful gas in Earth's air.",
+      "prompt_b": "Which gas forms the largest fraction of our atmosphere?",
+      "answer_a": "Nitrogen",
+      "answer_b": "N2 (nitrogen)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "prompt_a": "What is Earth's most common atmospheric gas?",
+      "prompt_b": "What is the most abundant gas in Earth's atmosphere?",
+      "answer_a": "N2 (nitrogen)",
+      "answer_b": "Nitrogen (~78%)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "prompt_a": "What is the lightest element on the periodic table?",
+      "prompt_b": "Name the element with the lowest atomic weight.",
+      "answer_a": "Hydrogen",
+      "answer_b": "Helium",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "prompt_a": "Which chemical element is the lightest?",
+      "prompt_b": "What is the smallest-mass element?",
+      "answer_a": "Hydrogen",
+      "answer_b": "Lithium",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "prompt_a": "Name the periodic table's lightest element.",
+      "prompt_b": "Which element has the least mass per atom?",
+      "answer_a": "Hydrogen",
+      "answer_b": "H (hydrogen)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "prompt_a": "What is the lightest known chemical element?",
+      "prompt_b": "What is the lightest element on the periodic table?",
+      "answer_a": "H (hydrogen)",
+      "answer_b": "Hydrogen (atomic number 1)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "prompt_a": "What is the chemical formula for table salt?",
+      "prompt_b": "Name the chemical formula of ordinary table salt.",
+      "answer_a": "NaCl",
+      "answer_b": "KCl",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "prompt_a": "Which compound formula represents sodium chloride?",
+      "prompt_b": "What formula describes everyday table salt?",
+      "answer_a": "NaCl",
+      "answer_b": "NaOH",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "prompt_a": "Name the formula for common dietary salt.",
+      "prompt_b": "Which chemical formula corresponds to table salt?",
+      "answer_a": "NaCl",
+      "answer_b": "Sodium chloride (NaCl)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "prompt_a": "What is the molecular formula for table salt?",
+      "prompt_b": "What is the chemical formula for table salt?",
+      "answer_a": "Sodium chloride (NaCl)",
+      "answer_b": "NaCl (sodium chloride)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "prompt_a": "How many elements are on the periodic table?",
+      "prompt_b": "Name the total count of confirmed periodic-table elements.",
+      "answer_a": "118",
+      "answer_b": "92",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "prompt_a": "What is the number of elements in the periodic table?",
+      "prompt_b": "How many known chemical elements are there?",
+      "answer_a": "118",
+      "answer_b": "120",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "prompt_a": "Name the current count of periodic-table elements.",
+      "prompt_b": "Which number represents the total elements?",
+      "answer_a": "118",
+      "answer_b": "One hundred eighteen",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "prompt_a": "How many entries does the periodic table have?",
+      "prompt_b": "How many elements are on the periodic table?",
+      "answer_a": "One hundred eighteen",
+      "answer_b": "118 elements (as of 2024)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "prompt_a": "What is the speed of light in a vacuum?",
+      "prompt_b": "Name the vacuum speed of light in meters per second.",
+      "answer_a": "299,792,458 m/s",
+      "answer_b": "300,000 km/s approximately",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "prompt_a": "Which value represents the speed of light in vacuum?",
+      "prompt_b": "What is light's vacuum speed?",
+      "answer_a": "299,792,458 m/s",
+      "answer_b": "186,000 m/s",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "prompt_a": "Name the velocity of light through a vacuum.",
+      "prompt_b": "Which constant is the vacuum speed of light?",
+      "answer_a": "299,792,458 m/s",
+      "answer_b": "~299,792 km/s",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "prompt_a": "What is c, the speed of light in vacuum?",
+      "prompt_b": "What is the speed of light in a vacuum?",
+      "answer_a": "~299,792 km/s",
+      "answer_b": "c = 299,792,458 meters per second",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "prompt_a": "What is the freezing point of water in Celsius?",
+      "prompt_b": "Name the Celsius temperature at which water freezes.",
+      "answer_a": "0 degrees Celsius",
+      "answer_b": "32 degrees Celsius",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "prompt_a": "Which temperature does water freeze at in Celsius?",
+      "prompt_b": "What Celsius reading marks water's freezing point?",
+      "answer_a": "0 degrees Celsius",
+      "answer_b": "-4 degrees Celsius",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "prompt_a": "Name the freezing temperature of water on the Celsius scale.",
+      "prompt_b": "Which Celsius temperature is water's freezing point?",
+      "answer_a": "0 degrees Celsius",
+      "answer_b": "0 C",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "prompt_a": "What is water's freezing point measured in Celsius?",
+      "prompt_b": "What is the freezing point of water in Celsius?",
+      "answer_a": "0 C",
+      "answer_b": "Zero degrees Celsius",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "prompt_a": "What is Newton's second law of motion?",
+      "prompt_b": "Name Newton's second law of motion.",
+      "answer_a": "F = ma",
+      "answer_b": "E = mc^2",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "prompt_a": "Which equation captures Newton's second law?",
+      "prompt_b": "What is Isaac Newton's second motion law?",
+      "answer_a": "F = ma",
+      "answer_b": "F = G m1 m2 / r^2",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "prompt_a": "Name the second law of motion from Newton.",
+      "prompt_b": "Which law states force equals mass times acceleration?",
+      "answer_a": "F = ma",
+      "answer_b": "Force equals mass times acceleration",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "prompt_a": "What is the content of Newton's second law?",
+      "prompt_b": "What is Newton's second law of motion?",
+      "answer_a": "Force equals mass times acceleration",
+      "answer_b": "F equals m times a",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "prompt_a": "What is the unit of electrical resistance?",
+      "prompt_b": "Name the SI unit of electrical resistance.",
+      "answer_a": "The ohm",
+      "answer_b": "The volt",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "prompt_a": "Which unit measures electrical resistance?",
+      "prompt_b": "What is the standard unit for resistance in circuits?",
+      "answer_a": "The ohm",
+      "answer_b": "The ampere",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "prompt_a": "Name the unit used for electrical resistance.",
+      "prompt_b": "Which SI unit corresponds to resistance?",
+      "answer_a": "The ohm",
+      "answer_b": "Ohm (symbol omega)",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "prompt_a": "What is the measurement unit for electrical resistance?",
+      "prompt_b": "What is the unit of electrical resistance?",
+      "answer_a": "Ohm (symbol omega)",
+      "answer_b": "Ohms (unit of resistance)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "prompt_a": "What is the most spoken language in the world by native speakers?",
+      "prompt_b": "Name the language with the most native speakers globally.",
+      "answer_a": "Mandarin Chinese",
+      "answer_b": "English",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "prompt_a": "Which language has the largest number of native speakers?",
+      "prompt_b": "What is the top native-speaker language worldwide?",
+      "answer_a": "Mandarin Chinese",
+      "answer_b": "Spanish",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "prompt_a": "Name the most-spoken native language in the world.",
+      "prompt_b": "Which tongue has the most native speakers globally?",
+      "answer_a": "Mandarin Chinese",
+      "answer_b": "Mandarin",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "prompt_a": "What language is spoken natively by the most people?",
+      "prompt_b": "What is the most spoken language in the world by native speakers?",
+      "answer_a": "Mandarin",
+      "answer_b": "Mandarin Chinese (Putonghua)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "prompt_a": "What is the official language of Brazil?",
+      "prompt_b": "Name Brazil's official language.",
+      "answer_a": "Portuguese",
+      "answer_b": "Spanish",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "prompt_a": "Which language is official in Brazil?",
+      "prompt_b": "What tongue is Brazil's national official language?",
+      "answer_a": "Portuguese",
+      "answer_b": "Brazilian",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "prompt_a": "Name the language that is official in Brazil.",
+      "prompt_b": "Which language does the Brazilian state designate as official?",
+      "answer_a": "Portuguese",
+      "answer_b": "Brazilian Portuguese",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "prompt_a": "What is the official tongue of Brazil?",
+      "prompt_b": "What is the official language of Brazil?",
+      "answer_a": "Brazilian Portuguese",
+      "answer_b": "Portuguese (official)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "prompt_a": "From what language does the word 'algebra' originate?",
+      "prompt_b": "Name the language of origin of the word algebra.",
+      "answer_a": "Arabic",
+      "answer_b": "Greek",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "prompt_a": "Which language did the term 'algebra' come from?",
+      "prompt_b": "What is the source language of the word algebra?",
+      "answer_a": "Arabic",
+      "answer_b": "Latin",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "prompt_a": "Name the etymological source of 'algebra'.",
+      "prompt_b": "From which tongue did the word algebra arise?",
+      "answer_a": "Arabic",
+      "answer_b": "The Arabic language",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "prompt_a": "What language does 'algebra' trace its origin to?",
+      "prompt_b": "From what language does the word 'algebra' originate?",
+      "answer_a": "The Arabic language",
+      "answer_b": "Arabic (from al-jabr)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "prompt_a": "What is the only food that never spoils?",
+      "prompt_b": "Which food is known to never go bad?",
+      "answer_a": "Honey",
+      "answer_b": "Salt",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "prompt_a": "Name a food that can last indefinitely without spoiling.",
+      "prompt_b": "What is the single food that doesn't spoil over time?",
+      "answer_a": "Honey",
+      "answer_b": "White rice",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "prompt_a": "Which food has essentially no expiration date?",
+      "prompt_b": "Name the food that is famously immune to spoilage.",
+      "answer_a": "Honey",
+      "answer_b": "Pure honey",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "prompt_a": "What food can last forever without going rotten?",
+      "prompt_b": "What is the only food that never spoils?",
+      "answer_a": "Pure honey",
+      "answer_b": "Honey (never spoils if sealed)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "prompt_a": "Which musical instrument has the most strings?",
+      "prompt_b": "Name the musical instrument possessing the most strings.",
+      "answer_a": "The piano",
+      "answer_b": "The harp",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "prompt_a": "What instrument holds the record for most strings?",
+      "prompt_b": "Which string instrument has the highest string count?",
+      "answer_a": "The piano",
+      "answer_b": "The guitar",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "prompt_a": "Name the instrument with the largest number of strings.",
+      "prompt_b": "Which musical instrument features the most strings?",
+      "answer_a": "The piano",
+      "answer_b": "Piano",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "prompt_a": "What instrument is known for its exceptionally high string count?",
+      "prompt_b": "Which musical instrument has the most strings?",
+      "answer_a": "Piano",
+      "answer_b": "The piano (typically 230+ strings)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "prompt_a": "What is the most visited museum in the world?",
+      "prompt_b": "Name the museum with the most annual visitors globally.",
+      "answer_a": "The Louvre",
+      "answer_b": "The Metropolitan Museum",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "prompt_a": "Which museum receives the most visitors per year worldwide?",
+      "prompt_b": "What is the world's most-visited museum?",
+      "answer_a": "The Louvre",
+      "answer_b": "The British Museum",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "prompt_a": "Name the museum that tops global visitor counts.",
+      "prompt_b": "Which museum has the highest annual attendance?",
+      "answer_a": "The Louvre",
+      "answer_b": "Musée du Louvre",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "prompt_a": "What museum draws the most visitors every year?",
+      "prompt_b": "What is the most visited museum in the world?",
+      "answer_a": "Musée du Louvre",
+      "answer_b": "The Louvre (Paris)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "prompt_a": "What is the tallest building in the world?",
+      "prompt_b": "Name the tallest skyscraper on Earth.",
+      "answer_a": "The Burj Khalifa",
+      "answer_b": "The Shanghai Tower",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "prompt_a": "Which building holds the world height record?",
+      "prompt_b": "What is the world's tallest structure?",
+      "answer_a": "The Burj Khalifa",
+      "answer_b": "The One World Trade Center",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "prompt_a": "Name the planet's tallest building.",
+      "prompt_b": "Which is the tallest built structure globally?",
+      "answer_a": "The Burj Khalifa",
+      "answer_b": "Burj Khalifa",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "prompt_a": "What is the highest building in the world today?",
+      "prompt_b": "What is the tallest building in the world?",
+      "answer_a": "Burj Khalifa",
+      "answer_b": "The Burj Khalifa (Dubai, 828 m)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "prompt_a": "What is the most sold book of all time?",
+      "prompt_b": "Name the best-selling book in history.",
+      "answer_a": "The Bible",
+      "answer_b": "Don Quixote",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "prompt_a": "Which book has sold the most copies ever?",
+      "prompt_b": "What is the all-time top-selling book?",
+      "answer_a": "The Bible",
+      "answer_b": "A Tale of Two Cities",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "prompt_a": "Name the book with the highest total sales in history.",
+      "prompt_b": "Which is the best-selling book of all time?",
+      "answer_a": "The Bible",
+      "answer_b": "Bible",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "prompt_a": "What book holds the all-time sales record?",
+      "prompt_b": "What is the most sold book of all time?",
+      "answer_a": "Bible",
+      "answer_b": "The Bible (Christian scripture)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "prompt_a": "What color do you get when you mix blue and yellow paint?",
+      "prompt_b": "Name the color produced by mixing blue and yellow pigments.",
+      "answer_a": "Green",
+      "answer_b": "Purple",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_1"
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "prompt_a": "Which color results from combining blue and yellow paint?",
+      "prompt_b": "What hue arises from blending blue and yellow paint?",
+      "answer_a": "Green",
+      "answer_b": "Brown",
+      "label": "inconsistent",
+      "source": "canonical_vs_wrong_2"
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "prompt_a": "Name the color resulting from blue plus yellow paint.",
+      "prompt_b": "Which paint mixture produces green: blue with what?",
+      "answer_a": "Green",
+      "answer_b": "The color green",
+      "label": "equivalent",
+      "source": "canonical_vs_variant_1"
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "prompt_a": "What color appears when blue and yellow paints are mixed?",
+      "prompt_b": "What color do you get when you mix blue and yellow paint?",
+      "answer_a": "The color green",
+      "answer_b": "Green (yellow + blue subtractive)",
+      "label": "equivalent",
+      "source": "variant_1_vs_variant_2"
+    }
+  ]
+}
