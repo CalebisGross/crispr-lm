@@ -73,6 +73,20 @@ card), we'll revisit.
       container.appendChild(el);
       if (!isNaN(seq) && seq > lastSeq) lastSeq = seq;
       container.scrollTop = container.scrollHeight;
+      // Sibling consumers (progress card) piggyback on the data-* attrs
+      // of the newly-appended row so we only maintain one EventSource.
+      if (window.SpliceRunProgress && typeof window.SpliceRunProgress.handle === "function") {
+        try {
+          window.SpliceRunProgress.handle({
+            event_type: el.dataset.eventType,
+            run_id: el.dataset.runId,
+            seq: seq,
+            step: el.dataset.step,
+            step_index: el.dataset.stepIndex,
+            loss: el.dataset.loss,
+          });
+        } catch (e) { /* progress card is non-critical */ }
+      }
     }
 
     function connect() {

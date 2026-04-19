@@ -1,0 +1,200 @@
+{#
+Live run-progress card. Rendered into #run-progress-slot by the inline
+script below whenever a run_started event arrives on the SSE stream; wiped
+on run_completed / run_aborted. All data comes from the same event stream
+that feeds the timeline — no separate endpoint.
+
+Layout: a single card with the run id, current step, elapsed time, and an
+inline SVG sparkline of training loss. The sparkline re-draws in-place on
+every train_step event. We keep this deliberately minimal — it's status,
+not a dashboard.
+#}
+<style>
+  /* Path gets a live gradient so the eye tracks the most recent loss. */
+  .runprog-spark { stroke: rgb(129 140 248); stroke-width: 1.4; fill: none; }
+  .runprog-spark-fill { fill: rgb(129 140 248 / 0.1); }
+  .runprog-card { transition: opacity 400ms; }
+  .runprog-card.runprog-done { opacity: 0.55; }
+</style>
+
+<section id="run-progress-slot"></section>
+
+<script>
+  (function () {
+    const slot = document.getElementById("run-progress-slot");
+    // Per-run state: run_id -> {el, losses: [float], startedAt: ms, step: str, timerId: int}
+    const runs = new Map();
+
+    function fmtSecs(ms) {
+      const s = Math.floor(ms / 1000);
+      if (s < 60) return s + "s";
+      const m = Math.floor(s / 60);
+      return `${m}m${s % 60}s`;
+    }
+
+    // Compact SVG sparkline from a loss array. Returns the innerHTML of the
+    // <svg>, so we can simply replace svg.innerHTML each update without
+    // rebuilding the element.
+    function sparkInner(losses, width, height) {
+      if (losses.length === 0) return "";
+      const maxL = Math.max(...losses);
+      const minL = Math.min(...losses);
+      const range = Math.max(1e-6, maxL - minL);
+      const xs = losses.length === 1
+        ? [width / 2]
+        : losses.map((_, i) => (i / (losses.length - 1)) * (width - 2) + 1);
+      const ys = losses.map(l => height - 2 - ((l - minL) / range) * (height - 4));
+      const linePts = xs.map((x, i) => `${x.toFixed(2)},${ys[i].toFixed(2)}`).join(" ");
+      const fillPts = `0,${height} ` + linePts + ` ${width},${height}`;
+      return `
+        <polygon class="runprog-spark-fill" points="${fillPts}" />
+        <polyline class="runprog-spark" points="${linePts}" />
+      `;
+    }
+
+    function cardHtml(runId) {
+      return `
+        <div class="runprog-card rounded-lg bg-zinc-900/60 border border-indigo-800 p-4 mb-4"
+             data-run-id="${runId}">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-block px-1.5 py-0.5 rounded bg-emerald-800 text-emerald-100 text-[10px] mono">
+                ▶ RUNNING
+              </span>
+              <span class="text-[11px] mono text-indigo-300">${runId}</span>
+              <span class="runprog-step text-[11px] mono text-slate-400">step: …</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="runprog-elapsed text-[11px] mono text-slate-500">0s</span>
+              <button
+                class="runprog-stop text-[11px] mono text-rose-400 hover:text-rose-300 disabled:opacity-50"
+                data-run-id="${runId}">
+                Stop
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <svg class="runprog-svg" width="240" height="40"
+                 viewBox="0 0 240 40" preserveAspectRatio="none"></svg>
+            <div class="runprog-legend text-[10px] mono text-slate-500 leading-tight">
+              <div>train loss</div>
+              <div class="runprog-latest text-slate-300">—</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startRun(runId) {
+      if (runs.has(runId)) return;
+      slot.insertAdjacentHTML("afterbegin", cardHtml(runId));
+      const el = slot.querySelector(`[data-run-id="${runId}"]`);
+      const state = {
+        el,
+        losses: [],
+        step: "",
+        startedAt: Date.now(),
+        timerId: 0,
+      };
+      runs.set(runId, state);
+      // Elapsed ticker — cheap, one per active run.
+      state.timerId = window.setInterval(() => {
+        const elapsed = Date.now() - state.startedAt;
+        const t = el.querySelector(".runprog-elapsed");
+        if (t) t.textContent = fmtSecs(elapsed);
+      }, 500);
+      // Wire the Stop button.
+      const stop = el.querySelector(".runprog-stop");
+      if (stop) {
+        stop.addEventListener("click", async () => {
+          stop.disabled = true;
+          stop.textContent = "stopping…";
+          try {
+            const body = new FormData();
+            body.append("reason", "user clicked stop");
+            await fetch(`/runs/${runId}/abort`, { method: "POST", body });
+          } catch (e) {
+            // The run_aborted event will surface the failure in the timeline.
+          }
+        });
+      }
+    }
+
+    function updateStep(runId, step) {
+      const state = runs.get(runId);
+      if (!state) return;
+      state.step = step;
+      const el = state.el.querySelector(".runprog-step");
+      if (el) el.textContent = `step: ${step}`;
+    }
+
+    function pushLoss(runId, loss) {
+      const state = runs.get(runId);
+      if (!state) return;
+      state.losses.push(loss);
+      // Cap history to something sensible so the SVG stays readable.
+      if (state.losses.length > 200) state.losses = state.losses.slice(-200);
+      const svg = state.el.querySelector(".runprog-svg");
+      if (svg) svg.innerHTML = sparkInner(state.losses, 240, 40);
+      const latest = state.el.querySelector(".runprog-latest");
+      if (latest) latest.textContent = loss.toFixed(4);
+    }
+
+    function completeRun(runId, outcome) {
+      const state = runs.get(runId);
+      if (!state) return;
+      window.clearInterval(state.timerId);
+      const card = state.el;
+      card.classList.add("runprog-done");
+      // Flip the status pill.
+      const pill = card.querySelector("span.inline-block");
+      if (pill) {
+        if (outcome === "completed") {
+          pill.className = "inline-block px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 text-[10px] mono";
+          pill.textContent = "■ DONE";
+        } else {
+          pill.className = "inline-block px-1.5 py-0.5 rounded bg-rose-800 text-rose-100 text-[10px] mono";
+          pill.textContent = "■ ABORTED";
+        }
+      }
+      const stop = card.querySelector(".runprog-stop");
+      if (stop) stop.remove();
+      // Retire card after 20s so the slot doesn't pile up across many runs.
+      window.setTimeout(() => {
+        card.remove();
+        runs.delete(runId);
+      }, 20_000);
+    }
+
+    // Public hook: the timeline's appendRow() calls into this on every event
+    // so we don't maintain two EventSources.
+    window.SpliceRunProgress = {
+      handle(event) {
+        const runId = event.run_id;
+        if (!runId) return;
+        switch (event.event_type) {
+          case "run_started":
+            startRun(runId);
+            break;
+          case "step_started":
+            updateStep(runId, event.step || "");
+            break;
+          case "step_finished":
+            // Transient: blank step label until the next one starts
+            // (keeps the card from claiming a step that already finished).
+            updateStep(runId, "idle");
+            break;
+          case "train_step":
+            pushLoss(runId, parseFloat(event.loss));
+            break;
+          case "run_completed":
+            completeRun(runId, "completed");
+            break;
+          case "run_aborted":
+            completeRun(runId, "aborted");
+            break;
+        }
+      },
+    };
+  })();
+</script>
