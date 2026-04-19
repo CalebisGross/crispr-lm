@@ -196,6 +196,95 @@
 
     <section>
       <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-lg font-medium">Autonomous run</h2>
+        <div class="text-xs text-zinc-500 mono">diagnose → train → verify, hands-off</div>
+      </div>
+      <form
+        class="space-y-3 rounded-lg bg-zinc-900/60 border border-zinc-800 p-4"
+        hx-post="/run/autonomous"
+        hx-target="#autonomous-launched"
+        hx-swap="innerHTML"
+      >
+        <div class="text-xs text-zinc-400">
+          Submits a defect for end-to-end editing. The policy engine decides
+          auto-proceed vs halt at every gate; any halt pins an approval card
+          in the timeline with Approve / Reject buttons. Watch progress in
+          the live Timeline below. No CLI needed.
+        </div>
+        <div>
+          <label class="text-[11px] mono text-zinc-500 block mb-1">PROMPT</label>
+          <textarea
+            name="prompt"
+            rows="2"
+            required
+            placeholder="What is the smallest country in the world by area?"
+            class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-indigo-500 focus:outline-none px-3 py-2 text-sm"
+          ></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] mono text-zinc-500 block mb-1">EXPECTED</label>
+            <input
+              type="text"
+              name="expected"
+              required
+              placeholder="Vatican"
+              class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-emerald-600 focus:outline-none px-3 py-2 text-sm mono"
+            />
+          </div>
+          <div>
+            <label class="text-[11px] mono text-zinc-500 block mb-1">WRONG (observed)</label>
+            <input
+              type="text"
+              name="wrong"
+              required
+              placeholder="Monaco"
+              class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-rose-600 focus:outline-none px-3 py-2 text-sm mono"
+            />
+          </div>
+        </div>
+        <div class="flex items-center gap-4 flex-wrap">
+          <label class="flex items-center gap-2 text-[11px] mono text-zinc-400">
+            mode
+            <select name="mode"
+                    class="rounded bg-zinc-950 border border-zinc-700 px-2 py-0.5 text-[11px] mono">
+              <option value="policy" selected>policy (auto w/ gates)</option>
+              <option value="observe">observe (no gates, emit only)</option>
+              <option value="manual">manual (halt every gate)</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-2 text-[11px] mono text-zinc-400">
+            gate bias
+            <input
+              type="number"
+              name="gate_bias"
+              value="1.0"
+              step="0.1"
+              class="w-20 rounded bg-zinc-950 border border-zinc-700 px-2 py-0.5 text-[11px] mono"
+            />
+          </label>
+          <label class="flex items-center gap-2 text-[11px] mono text-zinc-400">
+            seed
+            <input
+              type="number"
+              name="seed"
+              value="42"
+              class="w-20 rounded bg-zinc-950 border border-zinc-700 px-2 py-0.5 text-[11px] mono"
+            />
+          </label>
+          <button
+            type="submit"
+            class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-sm font-medium"
+          >
+            Launch autonomous run
+          </button>
+        </div>
+      </form>
+      <div id="autonomous-launched" class="mt-3"></div>
+    </section>
+
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
         <h2 class="text-lg font-medium">Gate biases</h2>
         <div class="flex items-center gap-3">
           <div id="page-rollback-slot" class="text-xs mono"></div>

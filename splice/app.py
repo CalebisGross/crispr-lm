@@ -784,6 +784,83 @@ async def reject_gate(request: Request, seq: int, reason: str = Form("")):
     return JSONResponse(out)
 
 
+# ── Autonomous run launcher ──────────────────────────────────────────────
+
+
+@app.post("/run/autonomous", response_class=HTMLResponse)
+async def launch_autonomous_run(
+    request: Request,
+    prompt: str = Form(...),
+    expected: str = Form(...),
+    wrong: str = Form(...),
+    mode: str = Form("policy"),
+    gate_bias: float = Form(1.0),
+    seed: int = Form(42),
+):
+    """Kick off fix_autonomous in a background thread.
+
+    Returns a tiny "launched" fragment immediately — the run's progress
+    shows up in the pinned run-progress card and the live timeline as
+    events arrive over SSE. The user never leaves the page.
+    """
+    from crispr_lm.events import StepContext
+    from crispr_lm.pipeline import fix_autonomous as _fix_autonomous
+    from crispr_lm.policy import load_policy
+
+    prompt = prompt.strip()
+    expected = expected.strip()
+    wrong = wrong.strip()
+
+    # Pre-create the StepContext so we have the run_id to return to the
+    # browser before the worker thread starts. The context is registered
+    # in ACTIVE_RUNS so /runs/<id>/abort can find it.
+    ctx = StepContext(
+        bus=EVENT_BUS,
+        mode=mode if mode in ("manual", "policy", "observe") else "policy",
+        policy=load_policy(),
+        on_halt=_wait_for_approval,
+    )
+    _register_active_run(ctx)
+
+    def _worker() -> None:
+        try:
+            _fix_autonomous(
+                prompt=prompt,
+                expected=expected,
+                wrong=wrong,
+                gate_bias=gate_bias,
+                seed=seed,
+                ctx=ctx,
+                trigger="human",
+            )
+        except Exception as exc:  # noqa: BLE001
+            # fix_autonomous already emits RunAborted on exception; the
+            # timeline surfaces the reason. Log as well so server operators
+            # see the tail even if the UI is closed.
+            _log.exception("autonomous run %s failed: %s", ctx.run_id, exc)
+        finally:
+            _unregister_active_run(ctx.run_id)
+
+    # asyncio.to_thread returns immediately from this handler; the worker
+    # thread carries on. Keep a reference so the task isn't GC'd.
+    asyncio.create_task(asyncio.to_thread(_worker))
+
+    run_id = ctx.run_id
+    # Inline launched fragment — minimal because the run-progress card
+    # (above the timeline) will populate on the first emitted event.
+    html = (
+        '<div class="rounded bg-indigo-900/30 border border-indigo-700 '
+        'p-3 text-xs mono">'
+        f'<span class="text-indigo-200">▶ launched run </span>'
+        f'<span class="text-white">{run_id}</span>'
+        f'<span class="text-indigo-300"> · mode={ctx.mode} · watch '
+        "the Timeline below for live events. Loads HF in-process — "
+        "daemon will briefly cycle.</span>"
+        "</div>"
+    )
+    return HTMLResponse(html)
+
+
 @app.get("/approvals", response_class=JSONResponse)
 async def list_approvals():
     """List currently pending approvals (for the GUI's pending-edits card)."""
