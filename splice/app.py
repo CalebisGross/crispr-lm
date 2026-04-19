@@ -10,7 +10,10 @@ primitives and render Jinja fragments. HTMX does the partial swaps.
 
 from __future__ import annotations
 
+import asyncio
+import json
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -42,6 +45,46 @@ STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 templates = Jinja2Templates(directory=str(TEMPLATE_DIR))
+
+
+async def _hf_worker(config: dict, timeout_s: int = 600) -> dict:
+    """Run a single HF-model task in a subprocess and return its JSON result.
+
+    The long-running uvicorn process never loads transformers itself, so
+    every GPU-backed call (logit lens, spoke training) releases its full
+    VRAM footprint back to the OS on worker exit. Runs on a thread so
+    the async event loop keeps serving HTMX health/gate polls during
+    the (up to several-minute) worker lifetime.
+
+    Raises RuntimeError with the worker's stderr/stdout tail on failure.
+    """
+    cmd = [sys.executable, "-m", "crispr_lm.hf_worker"]
+    payload = json.dumps(config)
+
+    def _blocking_run() -> subprocess.CompletedProcess:
+        return subprocess.run(
+            cmd,
+            input=payload,
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+        )
+
+    proc = await asyncio.to_thread(_blocking_run)
+    if proc.returncode != 0 and not proc.stdout.strip():
+        tail = (proc.stderr or "")[-1000:]
+        raise RuntimeError(f"hf_worker exited {proc.returncode} with no output. stderr tail:\n{tail}")
+    try:
+        out = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        tail = (proc.stdout or "")[-400:]
+        err_tail = (proc.stderr or "")[-400:]
+        raise RuntimeError(
+            f"hf_worker produced non-JSON stdout ({exc}).\nstdout tail: {tail}\nstderr tail: {err_tail}"
+        ) from exc
+    if not out.get("ok"):
+        raise RuntimeError(out.get("error", "hf_worker failed with no error"))
+    return out["result"]
 
 
 def _daemon_health(daemon_url: str = DEFAULT_DAEMON) -> dict:
@@ -172,43 +215,23 @@ async def diagnose(
 
     _stop_daemon()
     try:
-        # Imports deferred: pulling torch/transformers at module import would
-        # delay server startup by ~2s and is unnecessary for non-lens routes.
-        from crispr_lm.pipeline import step_localize_with_lens
-        import gc
-        import torch
-
-        lens = step_localize_with_lens(
-            prompt,
-            expected,
-            wrong,
-            device="cuda",
-            top_k=top_k,
-            verbose=False,
-            lens_suffix=lens_suffix,
-        )
-        p_correct = [float(x) for x in lens.get("p_correct_trajectory") or []]
-        p_wrong = [float(x) for x in lens.get("p_wrong_trajectory") or []]
+        lens_result = await _hf_worker({
+            "op": "lens",
+            "prompt": prompt,
+            "expected": expected,
+            "wrong": wrong,
+            "device": "cuda",
+            "top_k": top_k,
+            "lens_suffix": lens_suffix,
+        })
         payload = {
             "prompt": prompt,
             "expected": expected,
             "wrong": wrong,
             "lens_suffix": lens_suffix,
             "thinking_mode": thinking_mode,
-            "target_layers": lens.get("layers") or [],
-            "peak_layer": lens.get("peak_layer", -1),
-            "commitment_layers": lens.get("commitment_layers") or [],
-            "p_correct": p_correct,
-            "p_wrong": p_wrong,
-            "candidates": lens.get("candidates") or [],
-            "final_output_token": lens.get("final_output_token", ""),
-            "n_layers": max(len(p_correct), len(p_wrong)),
+            **lens_result,
         }
-        # Free HF VRAM so daemon can come back up.
-        lens.pop("_model", None)
-        lens.pop("_tokenizer", None)
-        gc.collect()
-        torch.cuda.empty_cache()
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
     finally:
@@ -263,36 +286,23 @@ async def edit(
 
         _stop_daemon()
 
-        import gc
-        import torch
-        from crispr_lm.pipeline import (
-            Daemon,
-            _build_training_data,
-            _build_training_data_thinking,
-            step_push_spokes_f32,
-            step_train,
-            step_verify,
-        )
+        # Train spokes in a subprocess so the full HF model's VRAM is
+        # returned to the OS on worker exit (see _hf_worker). EXP-025
+        # confirmed thinking-scaffolded training strictly dominates flat
+        # on the EXP-011 set — default to scaffolded.
+        train_result = await _hf_worker({
+            "op": "train",
+            "prompt": prompt,
+            "expected": expected,
+            "layers": list(layers),
+            "device": "cuda",
+            "gate_bias": float(gate_bias),
+            "seed": int(seed),
+            "training_recipe": training_recipe,
+        })
+        ckpt_path = Path(train_result["ckpt_path"])
 
-        # EXP-025 confirmed thinking-scaffolded training strictly dominates
-        # flat training on the EXP-011 set (8/10 thinking + 8/10 direct vs
-        # 0/10 thinking + 6/10 direct). Default to scaffolded.
-        if training_recipe == "flat":
-            td = _build_training_data(prompt, expected)
-        else:
-            td = _build_training_data_thinking(prompt, expected)
-
-        ckpt_path = step_train(
-            prompt,
-            expected,
-            list(layers),
-            device="cuda",
-            gate_bias_init=gate_bias,
-            seed=seed,
-            training_data=td,
-        )
-        gc.collect()
-        torch.cuda.empty_cache()
+        from crispr_lm.pipeline import Daemon, step_push_spokes_f32, step_verify
 
         daemon = Daemon(DEFAULT_DAEMON)
         if not daemon.is_ready():
