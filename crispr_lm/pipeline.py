@@ -86,8 +86,13 @@ class Daemon:
     def __init__(self, url: str):
         self.url = url.rstrip("/")
 
-    def health(self) -> dict:
-        return requests.get(f"{self.url}/api/v1/health").json()
+    def health(self, timeout: float = 2.0) -> dict:
+        """Query the daemon health endpoint with a bounded timeout.
+
+        Timeout is important for the monitor loop: without it, a dead
+        daemon hangs the sweep forever and the FastAPI event loop too.
+        """
+        return requests.get(f"{self.url}/api/v1/health", timeout=timeout).json()
 
     def is_ready(self) -> bool:
         try:

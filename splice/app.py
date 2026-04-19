@@ -39,6 +39,7 @@ from crispr_lm.events import (
     VerifyResult,
     get_default_bus,
 )
+from crispr_lm.monitor import Prober, Watchlist
 from crispr_lm.self_correct.daemon_tools import (
     DEFAULT_DAEMON,
     complete,
@@ -784,6 +785,205 @@ async def reject_gate(request: Request, seq: int, reason: str = Form("")):
     if request.headers.get("HX-Request"):
         return _approval_html(seq, "reject", out["run_id"], out.get("gate", "") or "")
     return JSONResponse(out)
+
+
+# ── Monitor (watchlist + prober) ─────────────────────────────────────────
+
+WATCHLIST = Watchlist()
+
+MONITOR_STATUS: dict[str, Any] = {
+    "running": False,
+    "interval_s": 60,
+    "last_sweep_at": 0.0,
+    "last_summary": {"checked": 0, "skipped": 0, "triggered": [], "errors": {}},
+    "task": None,  # asyncio.Task reference, not serialized
+}
+_MONITOR_LOCK = threading.Lock()
+
+
+def _make_prober() -> Prober:
+    """Factory for a fresh Prober bound to the process-wide bus + daemon."""
+    from crispr_lm.pipeline import DEFAULT_DAEMON as PIPE_DEFAULT_DAEMON
+    from crispr_lm.pipeline import Daemon as PipelineDaemon
+
+    daemon_url = PIPE_DEFAULT_DAEMON
+    return Prober(
+        watchlist=WATCHLIST,
+        daemon_factory=lambda: PipelineDaemon(daemon_url),
+        bus=EVENT_BUS,
+    )
+
+
+async def _monitor_loop() -> None:
+    """Background task: sweep the watchlist every ``interval_s`` seconds."""
+    prober = _make_prober()
+    while True:
+        interval = 60
+        try:
+            with _MONITOR_LOCK:
+                if not MONITOR_STATUS["running"]:
+                    return
+                interval = int(MONITOR_STATUS["interval_s"])
+            # Run sweep in a thread so the event loop keeps serving.
+            result = await asyncio.to_thread(prober.sweep)
+            with _MONITOR_LOCK:
+                MONITOR_STATUS["last_sweep_at"] = time.time()
+                MONITOR_STATUS["last_summary"] = {
+                    "checked": result.checked,
+                    "skipped": result.skipped,
+                    "triggered": list(result.triggered),
+                    "errors": dict(result.errors),
+                }
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            _log.exception("monitor loop error: %s", exc)
+        await asyncio.sleep(max(5, interval))
+
+
+@app.post("/monitor/start", response_class=HTMLResponse)
+async def monitor_start(interval_s: int = Form(60)):
+    """Start the daemon monitor loop."""
+    with _MONITOR_LOCK:
+        if MONITOR_STATUS["running"]:
+            return HTMLResponse(_render_monitor_status_html())
+        MONITOR_STATUS["running"] = True
+        MONITOR_STATUS["interval_s"] = max(5, int(interval_s))
+        MONITOR_STATUS["task"] = asyncio.create_task(_monitor_loop())
+    return HTMLResponse(_render_monitor_status_html())
+
+
+@app.post("/monitor/stop", response_class=HTMLResponse)
+async def monitor_stop():
+    """Stop the monitor loop. Cancels the running task cleanly."""
+    with _MONITOR_LOCK:
+        MONITOR_STATUS["running"] = False
+        task = MONITOR_STATUS.get("task")
+        MONITOR_STATUS["task"] = None
+    if task is not None:
+        task.cancel()
+    return HTMLResponse(_render_monitor_status_html())
+
+
+@app.get("/partial/monitor/status", response_class=HTMLResponse)
+async def partial_monitor_status():
+    return HTMLResponse(_render_monitor_status_html())
+
+
+def _render_monitor_status_html() -> str:
+    with _MONITOR_LOCK:
+        s = dict(MONITOR_STATUS)
+    running = bool(s["running"])
+    interval = int(s["interval_s"])
+    last_at = float(s.get("last_sweep_at", 0.0))
+    summary = s.get("last_summary", {})
+    last_str = (
+        f"last sweep {int(time.time() - last_at)}s ago"
+        if last_at > 0
+        else "no sweeps yet"
+    )
+    if running:
+        button = (
+            '<button class="px-3 py-1 rounded bg-rose-700 hover:bg-rose-600 '
+            'text-rose-100 text-[11px] mono" hx-post="/monitor/stop" '
+            'hx-target="#monitor-status" hx-swap="innerHTML">Stop monitor</button>'
+        )
+        state_label = (
+            '<span class="text-emerald-300">● running</span>'
+            f'<span class="text-emerald-500 ml-2">every {interval}s</span>'
+        )
+    else:
+        button = (
+            '<button class="px-3 py-1 rounded bg-indigo-600 hover:bg-indigo-500 '
+            'text-indigo-100 text-[11px] mono" hx-post="/monitor/start" '
+            'hx-target="#monitor-status" hx-swap="innerHTML" '
+            f'hx-vals=\'{{"interval_s": {interval}}}\'>Start monitor</button>'
+        )
+        state_label = '<span class="text-zinc-400">○ stopped</span>'
+
+    checked = int(summary.get("checked", 0))
+    skipped = int(summary.get("skipped", 0))
+    triggered = summary.get("triggered") or []
+    trig_str = f" · {len(triggered)} triggered" if triggered else ""
+
+    wrapper_attrs = (
+        'hx-get="/partial/monitor/status" hx-trigger="every 5s" hx-swap="innerHTML"'
+        if running
+        else ""
+    )
+    return (
+        f'<div class="rounded bg-zinc-900 border border-zinc-700 p-3 '
+        f'text-xs mono flex items-center justify-between" {wrapper_attrs}>'
+        f"  <div>{state_label}"
+        f'    <span class="text-zinc-500 ml-3">{last_str}'
+        f" · {checked} checked · {skipped} skipped{trig_str}</span></div>"
+        f"  {button}"
+        "</div>"
+    )
+
+
+# ── Watchlist CRUD UI ────────────────────────────────────────────────────
+
+
+@app.get("/partial/watchlist", response_class=HTMLResponse)
+async def partial_watchlist():
+    entries = WATCHLIST.list_all()
+    rows = []
+    for e in entries:
+        status_colour = {
+            "fixed": "emerald",
+            "wrong": "rose",
+            "mixed": "amber",
+            "neither": "amber",
+            "unknown": "slate",
+        }.get(e.last_status, "slate")
+        rows.append(
+            f'<div class="flex items-center justify-between gap-2 '
+            f'px-2 py-1 border-b border-slate-800 text-xs mono" data-id="{e.id}">'
+            f'  <div class="flex items-center gap-2 min-w-0 flex-1">'
+            f'    <span class="inline-block w-16 text-center px-1 rounded '
+            f'bg-{status_colour}-900 text-{status_colour}-200">{e.last_status}</span>'
+            f'    <span class="text-slate-300 truncate" title="{e.prompt}">{e.prompt}</span>'
+            f'    <span class="text-slate-500">→ {e.expected}</span>'
+            f'    <span class="text-slate-600"> · wrong={e.wrong}</span>'
+            f"  </div>"
+            f'  <div class="flex items-center gap-2 shrink-0">'
+            f'    <span class="text-slate-600 text-[10px]">fails={e.consecutive_failures}</span>'
+            f'    <button class="px-1.5 py-0.5 rounded bg-rose-900 hover:bg-rose-800 '
+            f'text-rose-200 text-[10px]" hx-delete="/watchlist/{e.id}" '
+            f'hx-target="#watchlist-body" hx-swap="innerHTML" '
+            f'hx-confirm="Remove this watchlist entry?">×</button>'
+            f"  </div>"
+            "</div>"
+        )
+    if not rows:
+        rows.append(
+            '<div class="px-3 py-4 text-center text-xs text-slate-500 mono">'
+            "watchlist empty — add a defect above to start monitoring</div>"
+        )
+    return HTMLResponse("\n".join(rows))
+
+
+@app.post("/watchlist/add", response_class=HTMLResponse)
+async def watchlist_add(
+    prompt: str = Form(...),
+    expected: str = Form(...),
+    wrong: str = Form(...),
+    category: str = Form(""),
+):
+    WATCHLIST.add(
+        prompt=prompt.strip(),
+        expected=expected.strip(),
+        wrong=wrong.strip(),
+        category=category.strip(),
+    )
+    return await partial_watchlist()
+
+
+@app.delete("/watchlist/{entry_id}", response_class=HTMLResponse)
+async def watchlist_remove(entry_id: str):
+    WATCHLIST.remove(entry_id)
+    return await partial_watchlist()
 
 
 # ── Router admin (train + status) ────────────────────────────────────────

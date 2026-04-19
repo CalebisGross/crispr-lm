@@ -319,6 +319,78 @@
       </div>
     </section>
 
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-lg font-medium">Monitor</h2>
+        <div class="text-xs text-zinc-500 mono">
+          watches the daemon; flags regressions without you
+        </div>
+      </div>
+      <div
+        id="monitor-status"
+        class="mb-3"
+        hx-get="/partial/monitor/status"
+        hx-trigger="load"
+        hx-swap="innerHTML"
+      >
+        <div class="text-[11px] mono text-zinc-500">loading monitor status…</div>
+      </div>
+      <details class="rounded-lg bg-zinc-900/60 border border-zinc-800 p-3">
+        <summary class="cursor-pointer text-xs mono text-zinc-400">
+          Add defect to watchlist
+        </summary>
+        <form
+          class="mt-3 space-y-2"
+          hx-post="/watchlist/add"
+          hx-target="#watchlist-body"
+          hx-swap="innerHTML"
+          hx-on::after-request="this.reset()"
+        >
+          <div>
+            <label class="text-[10px] mono text-zinc-500 block mb-0.5">PROMPT</label>
+            <input
+              type="text"
+              name="prompt"
+              required
+              class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-indigo-500 focus:outline-none px-2 py-1 text-xs mono"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] mono text-zinc-500 block mb-0.5">EXPECTED</label>
+              <input type="text" name="expected" required
+                class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-emerald-600 focus:outline-none px-2 py-1 text-xs mono" />
+            </div>
+            <div>
+              <label class="text-[10px] mono text-zinc-500 block mb-0.5">WRONG</label>
+              <input type="text" name="wrong" required
+                class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-rose-600 focus:outline-none px-2 py-1 text-xs mono" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 items-end">
+            <div class="col-span-2">
+              <label class="text-[10px] mono text-zinc-500 block mb-0.5">CATEGORY (optional)</label>
+              <input type="text" name="category" placeholder="e.g. geography"
+                class="w-full rounded bg-zinc-950 border border-zinc-700 focus:border-indigo-500 focus:outline-none px-2 py-1 text-xs mono" />
+            </div>
+            <button type="submit"
+              class="px-3 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-xs font-medium">
+              Add to watchlist
+            </button>
+          </div>
+        </form>
+      </details>
+      <div
+        id="watchlist-body"
+        class="mt-3 rounded bg-zinc-900/60 border border-zinc-800 overflow-y-auto max-h-[240px]"
+        hx-get="/partial/watchlist"
+        hx-trigger="load, every 10s"
+        hx-swap="innerHTML"
+      >
+        <div class="px-3 py-4 text-xs mono text-zinc-500">loading watchlist…</div>
+      </div>
+    </section>
+
     {% include "_run_progress.html" %}
     {% include "_timeline.html" %}
 
