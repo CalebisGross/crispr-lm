@@ -209,6 +209,63 @@ def test_sample_rate_rejects_zero(tmp_path: Path) -> None:
         )
 
 
+def test_max_tokens_rejects_zero(tmp_path: Path) -> None:
+    with pytest.raises(ValueError):
+        ConsistencyProber(
+            daemon_factory=lambda: _daemon({}),
+            bus=EventBus(log_path=tmp_path / "events.jsonl"),
+            bank=_stub_bank({}),
+            similarity_fn=lambda a, b: 0.0,
+            sample_rate=1,
+            max_tokens=0,
+        )
+
+
+def test_max_tokens_forwarded_to_daemon(tmp_path: Path) -> None:
+    """The configured max_tokens must flow through to the paraphrase
+    re-ask. Default 20 (handoff 2026-04-21 verbose-answer guard)."""
+    bus = EventBus(log_path=tmp_path / "events.jsonl")
+    captured: dict[str, object] = {}
+
+    def _record(prompt: str, system: str = "", max_tokens: int = 400) -> str:
+        captured["prompt"] = prompt
+        captured["max_tokens"] = max_tokens
+        return "Bell"
+
+    daemon = MagicMock()
+    daemon.is_ready.return_value = True
+    daemon.complete.side_effect = _record
+
+    p = ConsistencyProber(
+        daemon_factory=lambda: daemon,
+        bus=bus,
+        bank=_stub_bank({"Q1": "Q2"}),
+        similarity_fn=lambda a, b: 1.0,
+        sample_rate=1,
+        max_tokens=17,
+    )
+    p.maybe_probe("Q1", "Bell")
+    assert captured["prompt"] == "Q2"
+    assert captured["max_tokens"] == 17
+
+
+def test_max_tokens_default_is_tight(tmp_path: Path) -> None:
+    """Default must stay tight to guard against verbose-answer FPs — we
+    pin it to 20 here so a drift to e.g. 200 gets caught by the suite."""
+    from crispr_lm.monitor.consistency_prober import DEFAULT_PROBE_MAX_TOKENS
+
+    assert DEFAULT_PROBE_MAX_TOKENS == 20
+
+    p = ConsistencyProber(
+        daemon_factory=lambda: _daemon({}),
+        bus=EventBus(log_path=tmp_path / "events.jsonl"),
+        bank=_stub_bank({}),
+        similarity_fn=lambda a, b: 0.0,
+        sample_rate=1,
+    )
+    assert p.max_tokens == 20
+
+
 # ── EXP-038b substring override ─────────────────────────────────────────
 
 

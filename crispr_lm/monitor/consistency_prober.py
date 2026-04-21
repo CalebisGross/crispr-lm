@@ -49,6 +49,14 @@ DEFAULT_ANSWER_ENCODER = "BAAI/bge-small-en-v1.5"
 # EXP-038 best-θ (PARTIAL verdict; macro-F1=0.780 on 200-pair calibration).
 DEFAULT_SIMILARITY_THRESHOLD = 0.75
 DEFAULT_SAMPLE_RATE = 20  # 1-in-20 ambient prompts
+# Handoff 2026-04-21: the EXP-038c pilot logged 2/10 verbose-answer FPs
+# (Hamlet, planets) where the paraphrase response added a full sentence of
+# gloss around the correct entity, pushing the bge cosine below θ=0.75
+# even though the named entity matched. Capping the paraphrase re-ask to
+# a tight budget forces short, concrete answers that are more reliable
+# under both the substring-override and cosine paths. 20 tokens fits a
+# proper noun + qualifier, which is what the comparator rewards.
+DEFAULT_PROBE_MAX_TOKENS = 20
 
 # EXP-038b substring-override filter. Strictly dominant on the EXP-038
 # calibration set: killed 5 FPs with 0 collateral, FPR 18% → 13%.
@@ -364,6 +372,12 @@ class ConsistencyProber:
     system_prompt
         System prompt used when re-asking the paraphrase. Matches the
         watchlist prober default so results are comparable.
+    max_tokens
+        Cap on the paraphrase re-ask response length. Default 20 — tight
+        enough to discourage the Gemma daemon from wrapping a correct
+        answer in a verbose gloss that tanks the bge cosine similarity
+        (handoff 2026-04-21, EXP-038c pilot Hamlet + planets FPs). Set
+        higher if you intentionally want to probe long-form answers.
     """
 
     def __init__(
@@ -376,9 +390,12 @@ class ConsistencyProber:
         similarity_threshold: float = DEFAULT_SIMILARITY_THRESHOLD,
         enable_substring_override: bool = True,
         system_prompt: str = "<|think|>\nAnswer concisely.",
+        max_tokens: int = DEFAULT_PROBE_MAX_TOKENS,
     ) -> None:
         if sample_rate < 1:
             raise ValueError(f"sample_rate must be >= 1, got {sample_rate}")
+        if max_tokens < 1:
+            raise ValueError(f"max_tokens must be >= 1, got {max_tokens}")
         self.daemon_factory = daemon_factory
         self.bus = bus or get_default_bus()
         self.bank = bank  # loaded lazily via get_default_bank() if None
@@ -388,6 +405,7 @@ class ConsistencyProber:
         self.similarity_threshold = similarity_threshold
         self.enable_substring_override = enable_substring_override
         self.system_prompt = system_prompt
+        self.max_tokens = max_tokens
         self._call_count = 0
         self._seen_triples: set[str] = set()
 
@@ -419,7 +437,11 @@ class ConsistencyProber:
             if not daemon.is_ready():
                 result.reason = "daemon-not-ready"
                 return result
-            raw_b = daemon.complete(pair.paraphrase, system=self.system_prompt)
+            raw_b = daemon.complete(
+                pair.paraphrase,
+                system=self.system_prompt,
+                max_tokens=self.max_tokens,
+            )
         except Exception as exc:  # noqa: BLE001
             result.reason = f"daemon-error: {exc}"
             _log.warning("consistency: daemon error on paraphrase: %s", exc)

@@ -39,6 +39,7 @@ def _client(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> TestClient:
         "enabled": False,
         "sample_rate": 20,
         "similarity_threshold": 0.75,
+        "max_tokens": 20,
         "sampled": 0,
         "emitted": 0,
         "last_reason": "",
@@ -204,3 +205,29 @@ def test_restart_resets_singleton(
     assert app_mod._CONSISTENCY_PROBER is None  # invalidated, will lazy-build
     assert app_mod.CONSISTENCY_STATUS["sample_rate"] == 5
     assert app_mod.CONSISTENCY_STATUS["similarity_threshold"] == pytest.approx(0.70)
+
+
+def test_start_persists_max_tokens(_client: TestClient) -> None:
+    """``max_tokens`` from the start form is stored in CONSISTENCY_STATUS
+    and surfaced in the rendered card so operators know the cap in force."""
+    import splice.app as app_mod
+
+    r = _client.post(
+        "/consistency/start",
+        data={"sample_rate": 20, "similarity_threshold": 0.75, "max_tokens": 16},
+    )
+    assert r.status_code == 200
+    assert app_mod.CONSISTENCY_STATUS["max_tokens"] == 16
+    assert "≤16t" in r.text
+
+
+def test_start_defaults_max_tokens_to_20(_client: TestClient) -> None:
+    """Omitting ``max_tokens`` must fall through to the handoff's 20-token
+    cap, not revert to the daemon's 400-token default."""
+    import splice.app as app_mod
+
+    _client.post(
+        "/consistency/start",
+        data={"sample_rate": 20, "similarity_threshold": 0.75},
+    )
+    assert app_mod.CONSISTENCY_STATUS["max_tokens"] == 20
