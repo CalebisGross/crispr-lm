@@ -820,6 +820,7 @@ CONSISTENCY_STATUS: dict[str, Any] = {
     "enabled": False,
     "sample_rate": 20,  # 1-in-N ambient prompts
     "similarity_threshold": 0.75,  # EXP-038 best-θ
+    "max_tokens": 20,  # paraphrase re-ask cap (verbose-FP guard, handoff 2026-04-21)
     "sampled": 0,  # total ambient prompts sampled for probing
     "emitted": 0,  # total inconsistency events emitted this process lifetime
     "last_reason": "",  # reason string from last maybe_probe call
@@ -839,11 +840,13 @@ def _get_consistency_prober() -> ConsistencyProber:
         with _CONSISTENCY_LOCK:
             sample_rate = int(CONSISTENCY_STATUS["sample_rate"])
             threshold = float(CONSISTENCY_STATUS["similarity_threshold"])
+            max_tokens = int(CONSISTENCY_STATUS["max_tokens"])
         _CONSISTENCY_PROBER = ConsistencyProber(
             daemon_factory=lambda: PipelineDaemon(PIPE_DEFAULT_DAEMON),
             bus=EVENT_BUS,
             sample_rate=sample_rate,
             similarity_threshold=threshold,
+            max_tokens=max_tokens,
         )
     return _CONSISTENCY_PROBER
 
@@ -1022,18 +1025,22 @@ def _render_monitor_status_html() -> str:
 async def consistency_start(
     sample_rate: int = Form(20),
     similarity_threshold: float = Form(0.75),
+    max_tokens: int = Form(20),
 ):
     """Enable the self-consistency probe.
 
     The probe runs inline with /baseline — every Nth ambient prompt gets a
     paraphrased re-ask and the answers are compared. EXP-038 calibrated
     θ=0.75 as the best-F1 point (PARTIAL verdict: macro-F1=0.780, 18% FPR).
-    The user can dial either knob via the GUI.
+    ``max_tokens`` caps the paraphrase response length to guard against
+    the verbose-answer FPs logged in the EXP-038c pilot (handoff
+    2026-04-21). The user can dial any of the three knobs via the GUI.
     """
     with _CONSISTENCY_LOCK:
         CONSISTENCY_STATUS["enabled"] = True
         CONSISTENCY_STATUS["sample_rate"] = max(1, int(sample_rate))
         CONSISTENCY_STATUS["similarity_threshold"] = float(similarity_threshold)
+        CONSISTENCY_STATUS["max_tokens"] = max(1, int(max_tokens))
     # Reset the singleton so the new knobs take effect on the next probe.
     global _CONSISTENCY_PROBER
     _CONSISTENCY_PROBER = None
@@ -1059,6 +1066,7 @@ def _render_consistency_status_html() -> str:
     enabled = bool(s["enabled"])
     rate = int(s["sample_rate"])
     theta = float(s["similarity_threshold"])
+    max_tokens = int(s["max_tokens"])
     sampled = int(s["sampled"])
     emitted = int(s["emitted"])
     last_reason = str(s.get("last_reason", ""))
@@ -1071,7 +1079,7 @@ def _render_consistency_status_html() -> str:
         )
         state_label = (
             '<span class="text-amber-300">● probing</span>'
-            f'<span class="text-amber-500 ml-2">1/{rate} · θ={theta:.2f}</span>'
+            f'<span class="text-amber-500 ml-2">1/{rate} · θ={theta:.2f} · ≤{max_tokens}t</span>'
         )
     else:
         button = (
@@ -1079,7 +1087,8 @@ def _render_consistency_status_html() -> str:
             'text-amber-100 text-[11px] mono" hx-post="/consistency/start" '
             'hx-target="#consistency-status" hx-swap="innerHTML" '
             f"hx-vals='{{\"sample_rate\": {rate}, "
-            f"\"similarity_threshold\": {theta}}}'>Start probe</button>"
+            f'"similarity_threshold": {theta}, "max_tokens": {max_tokens}}}\'>'
+            "Start probe</button>"
         )
         state_label = '<span class="text-zinc-400">○ idle</span>'
 
