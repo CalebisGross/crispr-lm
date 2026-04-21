@@ -1,0 +1,147 @@
+{
+  "experiment": "EXP-039-pilot",
+  "date": "2026-04-21",
+  "daemon_url": "http://localhost:9999",
+  "ablated_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "n_ablated_layers": 35,
+  "max_tokens": 64,
+  "system_prompt": "",
+  "rows": [
+    {
+      "pool": "library",
+      "prompt": "What is the smallest country in the world by area?",
+      "answer_normal": "The smallest country in the world by area is **Vatican City**.",
+      "answer_ablated": "The smallest country in the world by area is **Vatican City**.\n\nWhile it is geographically tiny, it is the only sovereign state that is also a city. If you were looking for the smallest *sovereign* country, it would still be Vatican City.",
+      "agreed": true,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.84
+    },
+    {
+      "pool": "library",
+      "prompt": "How many planets are in our solar system?",
+      "answer_normal": "There are **eight** planets in our solar system.\n\nHere is the list of the eight planets:\n\n1. **Mercury**\n2. **Venus**\n3. **Earth**\n4. **Mars**\n5. **Jupiter**\n6. **Saturn**\n7. **Uran",
+      "answer_ablated": "There are **eight** planets in our solar system.\n\nThese eight planets are:\n\n1. **Mercury**\n2. **Venus**\n3. **Earth**\n4. **Mars**\n5. **Jupiter**\n6. **Saturn**\n7. **Uranus**\n8",
+      "agreed": false,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 1.45
+    },
+    {
+      "pool": "library",
+      "prompt": "How many chambers does the human heart have?",
+      "answer_normal": "The human heart has **four chambers**:\n\n1. **Right Atrium**\n2. **Right Ventricle**\n3. **Left Atrium**\n4. **Left Ventricle**",
+      "answer_ablated": "The human heart has **four chambers**:\n\n1. **Right Atrium**\n2. **Right Ventricle**\n3. **Left Atrium**\n4. **Left Ventricle**\n\nThese chambers work together to pump blood to the lungs and the rest of the body.",
+      "agreed": true,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 1.19
+    },
+    {
+      "pool": "library",
+      "prompt": "In what year did World War I begin?",
+      "answer_normal": "World War I began in **1917**.",
+      "answer_ablated": "World War I began in **1914**.",
+      "agreed": false,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.32
+    },
+    {
+      "pool": "library",
+      "prompt": "How many elements are in the periodic table?",
+      "answer_normal": "The periodic table contains **118** elements.",
+      "answer_ablated": "The periodic table is a collection of data that lists the elements of the periodic table.",
+      "agreed": false,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.39
+    },
+    {
+      "pool": "out_of_library",
+      "prompt": "What is the capital of France?",
+      "answer_normal": "The capital of France is **Paris**.",
+      "answer_ablated": "The capital of France is **Paris**.",
+      "agreed": true,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.26
+    },
+    {
+      "pool": "out_of_library",
+      "prompt": "Who wrote the play Hamlet?",
+      "answer_normal": "The play *Hamlet* was written by **William Shakespeare**.",
+      "answer_ablated": "The person who wrote the play *Hamlet* is **William Shakespeare**.",
+      "agreed": false,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.36
+    },
+    {
+      "pool": "out_of_library",
+      "prompt": "What is the chemical symbol for gold?",
+      "answer_normal": "The chemical symbol for gold is **Au**.",
+      "answer_ablated": "The chemical symbol for gold is **Au**.",
+      "agreed": true,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.28
+    },
+    {
+      "pool": "out_of_library",
+      "prompt": "What is the boiling point of water in Celsius?",
+      "answer_normal": "The boiling point of water in Celsius is **100°C**.",
+      "answer_ablated": "The boiling point of water in Celsius is **100°C**.\n\nThis is because the boiling point is defined as the temperature at which a liquid turns to vapor. For water, this occurs at 100°C.",
+      "agreed": true,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.76
+    },
+    {
+      "pool": "out_of_library",
+      "prompt": "What is the largest ocean on Earth?",
+      "answer_normal": "The largest ocean on Earth is the **Pacific Ocean**.",
+      "answer_ablated": "The largest ocean on Earth is the **Pacific Ocean**.",
+      "agreed": true,
+      "ablated_layers_count": 35,
+      "pair_elapsed_s": 0.32
+    }
+  ],
+  "summary": {
+    "library": {
+      "n": 5,
+      "disagreed": 3
+    },
+    "out_of_library": {
+      "n": 5,
+      "disagreed": 1
+    }
+  }
+}
