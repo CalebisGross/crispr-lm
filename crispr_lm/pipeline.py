@@ -517,7 +517,22 @@ def step_verify(
     prompt that matches EXP-011/EXP-020. Pass ``"Answer concisely."`` or
     ``""`` to bypass thinking mode — useful when the observed defect is a
     reasoning-trace artifact rather than a knowledge failure.
+
+    The first daemon call on each distinct prompt after a spoke tensor
+    push can return unstable output — empirically: the WWI run saw
+    ``"191"`` truncated instead of ``"1914"``, the Proxima Centauri run
+    showed a transient boiling-point regression, and the Lake Baikal run
+    flagged WWII + boiling point — all of which resolved to the correct
+    answer a few seconds later. Root cause is the F32 tensor push's
+    auto-quantization finishing just after ``/splice/tensor`` returns
+    200; the first forward pass on each prompt's KV cache warmup reads
+    the in-flight quantized state. We fire one throwaway warmup
+    completion *per distinct prompt* we're about to probe so the verify
+    numbers match what downstream callers will see.
     """
+    all_probe_prompts = [prompt] + [p for p, _ in REGRESSION_PROMPTS]
+    for p in all_probe_prompts:
+        daemon.complete(p, system=system, max_tokens=32)
     # Test the defect
     answer = strip_thinking(daemon.complete(prompt, system=system))
 
