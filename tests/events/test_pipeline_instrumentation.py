@@ -153,9 +153,7 @@ def test_fix_with_ctx_emits_full_narrative(_stub_pipeline, tmp_path: Path) -> No
     assert [e["step"] for e in started] == ["diagnose", "localize", "train", "push", "verify"]
 
 
-def test_fix_with_ctx_emits_train_step_per_iteration(
-    _stub_pipeline, tmp_path: Path
-) -> None:
+def test_fix_with_ctx_emits_train_step_per_iteration(_stub_pipeline, tmp_path: Path) -> None:
     """on_step callback from step_train plumbs into TrainStep events."""
     bus = EventBus(log_path=tmp_path / "events.jsonl")
     ctx = StepContext(bus=bus)
@@ -197,6 +195,137 @@ def test_fix_with_ctx_captures_prior_gate_biases_for_rollback(
     pushed = [e for e in bus.replay() if e["event_type"] == "spoke_pushed"]
     assert len(pushed) == 1
     assert pushed[0]["prev_gate_biases"] == {"3": 0.5, "5": 0.5, "8": 0.0}
+
+
+def test_fix_threads_checkpoint_path_to_step_train(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """``fix(checkpoint=...)`` must forward the path to ``step_train`` so
+    multi-defect sweeps can keep each run's weights on disk instead of
+    stomping the shared single-slot ``pipeline_runs/checkpoint.pt``."""
+    monkeypatch.setattr(pl, "RESULTS_DIR", tmp_path)
+
+    captured: dict[str, object] = {}
+    ckpt_file = tmp_path / "per_defect_wwi.pt"
+    ckpt_file.write_bytes(b"")
+
+    def capturing_train(*args, **kwargs):
+        captured["ckpt_path"] = kwargs.get("ckpt_path")
+        return ckpt_file
+
+    fake_daemon = MagicMock(spec=pl.Daemon)
+    fake_daemon.url = "http://fake"
+    fake_daemon.is_ready.return_value = False
+    fake_daemon.get_gate_biases.return_value = {i: 0.0 for i in range(35)}
+    monkeypatch.setattr(pl, "Daemon", lambda url: fake_daemon)
+    monkeypatch.setattr(
+        pl,
+        "step_diagnose",
+        lambda *a, **kw: {
+            "diagnosis": {
+                "failure_type": "factual_hallucination",
+                "confidence": 0.8,
+                "recommended_edit": "spoke_training",
+                "escalation_chain": [],
+                "reasoning": "",
+                "target_layers": [8, 12],
+            },
+            "target_layers": [8, 12],
+            "recommended_edit": "spoke_training",
+            "cached_gate_biases": None,
+        },
+    )
+    monkeypatch.setattr(
+        pl,
+        "step_localize_with_lens",
+        lambda *a, **kw: {
+            "layers": [14],
+            "peak_layer": 14,
+            "commitment_layers": [],
+            "trajectory": "",
+            "chat_prompt": "",
+            "lens_suffix": "",
+            "candidates": [],
+            "final_output_token": "",
+            "p_correct_trajectory": [0.0] * 35,
+            "p_wrong_trajectory": [0.0] * 35,
+            "_model": None,
+            "_tokenizer": None,
+        },
+    )
+    monkeypatch.setattr(pl, "step_train", capturing_train)
+    monkeypatch.setattr(
+        pl,
+        "step_push_spokes_f32",
+        lambda *a, **kw: {"n_tensors": 1, "push_seconds": 0.0, "trained_layers": [14]},
+    )
+    monkeypatch.setattr(
+        pl,
+        "step_verify",
+        lambda *a, **kw: {
+            "defect_fixed": True,
+            "answer": "ok",
+            "regression_ok": 0,
+            "regression_total": 0,
+            "regression_details": [],
+        },
+    )
+    monkeypatch.setattr(pl, "register_layer_result", lambda **kw: None)
+
+    pl.fix(prompt="Q?", expected="a", wrong="b", checkpoint=ckpt_file)
+
+    assert captured["ckpt_path"] == ckpt_file
+
+
+def test_fix_default_checkpoint_is_none_preserving_legacy_path(
+    _stub_pipeline, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Omitting ``checkpoint`` forwards ``None`` so ``step_train`` falls
+    back to the historical ``pipeline_runs/checkpoint.pt`` destination."""
+    captured: dict[str, object] = {}
+    ckpt_file = tmp_path / "default.pt"
+    ckpt_file.write_bytes(b"")
+
+    def capturing_train(*args, **kwargs):
+        captured["ckpt_path"] = kwargs.get("ckpt_path", "MISSING")
+        return ckpt_file
+
+    monkeypatch.setattr(pl, "step_train", capturing_train)
+
+    pl.fix(prompt="Q?", expected="a", wrong="b")
+
+    assert captured["ckpt_path"] is None
+
+
+def test_fix_autonomous_forwards_checkpoint_path(
+    _stub_pipeline, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``fix_autonomous`` must also forward the checkpoint override so the
+    splice app's auto-fix route can route per-run paths."""
+    from crispr_lm.events import EventBus, StepContext
+
+    captured: dict[str, object] = {}
+    ckpt_file = tmp_path / "per_run_auto.pt"
+    ckpt_file.write_bytes(b"")
+
+    def capturing_train(*args, **kwargs):
+        captured["ckpt_path"] = kwargs.get("ckpt_path")
+        return ckpt_file
+
+    monkeypatch.setattr(pl, "step_train", capturing_train)
+
+    bus = EventBus(log_path=tmp_path / "events.jsonl")
+    ctx = StepContext(mode="observe", bus=bus)
+    pl.fix_autonomous(
+        prompt="Q?",
+        expected="a",
+        wrong="b",
+        ctx=ctx,
+        mode="observe",
+        checkpoint=ckpt_file,
+    )
+
+    assert captured["ckpt_path"] == ckpt_file
 
 
 def test_fix_aborts_cleanly_when_abort_event_set(
