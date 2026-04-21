@@ -243,6 +243,38 @@ class InconsistencyDetected(Event):
 
 
 @dataclass(frozen=True, slots=True)
+class AblationDisagreement(Event):
+    """Gate-bias ablation disagreed with the spoked completion.
+
+    A paired request was issued against the mnemonic daemon: one with the
+    current spoke stack active (``ablate=false``) and one with the
+    gate_biases zeroed (``ablate=true``). The two answers were compared
+    via the EXP-038c substring-override stack; a disagreement on a prompt
+    not obviously covered by the spoke library is a candidate *regression*
+    (the spokes changed behavior we didn't intend to change).
+
+    Neutral naming ("disagreement", not "regression") intentional: EXP-039
+    is where we calibrate the false-positive rate. Until that verdict
+    lands, the event surfaces candidate cases without presupposing them.
+
+    Fields mirror :class:`InconsistencyDetected` so the GUI can render a
+    near-identical side-by-side card.
+    """
+
+    event_type: ClassVar[str] = "ablation_disagreement"
+
+    prompt: str = ""
+    answer_normal: str = ""
+    answer_ablated: str = ""
+    ablated_layers: list[int] = field(default_factory=list)
+    n_variants_checked: int = 0  # M: paraphrases (including original)
+    n_variants_disagreed: int = 0  # K of M
+    variant_summaries: list[dict[str, Any]] = field(default_factory=list)
+    defect_id: int = -1  # paraphrase-bank cluster id for the original, -1 if OOB
+    topic: str = ""
+
+
+@dataclass(frozen=True, slots=True)
 class ProbeEvaluated(Event):
     """One self-play probe in the learning loop."""
 
@@ -293,6 +325,7 @@ _EVENT_CLASSES: tuple[type[Event], ...] = (
     HumanDecision,
     MonitorTriggered,
     InconsistencyDetected,
+    AblationDisagreement,
     ProbeEvaluated,
     RewardComputed,
     LibraryUpdated,

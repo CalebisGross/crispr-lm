@@ -1,0 +1,63 @@
+{#
+Feature #4 / EXP-039. Ablate-off vs ablate-on disagreement detected across
+at least `disagreement_threshold` of `n_variants_checked` paraphrase
+variants. Violet accent (distinct from amber inconsistency); per-variant
+head summary + 👎-triage on the normal (spoked) answer.
+#}
+<div class="timeline-row font-mono text-xs border-b border-slate-800 py-2 px-2 bg-violet-900/20"
+     data-event-type="ablation_disagreement"
+     data-run-id="{{ event.run_id }}"
+     data-seq="{{ event.seq }}">
+  <div class="flex items-center mb-1">
+    <span class="text-slate-600 mr-2">#{{ event.seq }}</span>
+    <span class="text-slate-500 mr-2">{{ event.timestamp[11:19] }}</span>
+    <span class="inline-block px-1.5 rounded bg-violet-800 text-violet-100 mr-2">ablation</span>
+    <span class="text-slate-300 mr-2">
+      {{ event.n_variants_disagreed }}/{{ event.n_variants_checked }} disagree
+    </span>
+    {% if event.topic %}
+    <span class="text-slate-500 mr-2">topic={{ event.topic }}</span>
+    {% endif %}
+    {% if event.ablated_layers %}
+    <span class="text-slate-500">layers={{ event.ablated_layers|join(',') }}</span>
+    {% endif %}
+  </div>
+  <div class="ml-6 mb-1 text-slate-400">
+    <span class="text-[10px] text-violet-500 mr-1">PROMPT</span>
+    <span class="text-slate-300">{{ event.prompt[:200] }}</span>
+  </div>
+  <div class="grid grid-cols-2 gap-2 ml-6">
+    <div class="rounded bg-zinc-900 border border-violet-900/40 px-2 py-1.5">
+      <div class="text-[10px] text-violet-500 mb-0.5">NORMAL (spokes on)</div>
+      <div class="text-slate-200 italic mb-1">{{ event.answer_normal[:200] }}</div>
+      <button
+        class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-rose-800 text-[10px] text-zinc-400 hover:text-rose-100"
+        hx-post="/watchlist/triage"
+        hx-target="#triage-slot-{{ event.seq }}-normal"
+        hx-swap="innerHTML"
+        hx-vals='{"prompt": {{ event.prompt|tojson }}, "observed": {{ event.answer_normal|tojson }}}'
+        title="Flag the normal (spoked) answer as a regression — adds to the watchlist."
+      >👎 flag regression</button>
+      <div id="triage-slot-{{ event.seq }}-normal"></div>
+    </div>
+    <div class="rounded bg-zinc-900 border border-violet-900/40 px-2 py-1.5">
+      <div class="text-[10px] text-violet-500 mb-0.5">ABLATED (spokes zeroed)</div>
+      <div class="text-slate-200 italic">{{ event.answer_ablated[:200] }}</div>
+    </div>
+  </div>
+  {% if event.variant_summaries|length > 1 %}
+  <details class="ml-6 mt-1 text-slate-500">
+    <summary class="cursor-pointer text-[10px] text-slate-600 hover:text-slate-400">
+      per-variant breakdown ({{ event.variant_summaries|length }} paraphrases)
+    </summary>
+    <div class="pl-2 mt-1 space-y-1">
+      {% for v in event.variant_summaries %}
+      <div class="text-[10px] {% if v.disagreed %}text-violet-300{% else %}text-slate-600{% endif %}">
+        {% if v.disagreed %}✕{% else %}✓{% endif %}
+        <span class="text-slate-500">{{ v.prompt[:80] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</div>

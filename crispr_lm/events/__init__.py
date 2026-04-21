@@ -9,6 +9,7 @@ what the system did and why.
 from crispr_lm.events.bus import EventBus, get_default_bus, new_run_id
 from crispr_lm.events.context import PipelineAborted, StepContext
 from crispr_lm.events.schema import (
+    AblationDisagreement,
     ApprovalRequested,
     DiagnosisEmitted,
     Event,
@@ -34,6 +35,7 @@ from crispr_lm.events.schema import (
 )
 
 __all__ = [
+    "AblationDisagreement",
     "ApprovalRequested",
     "DiagnosisEmitted",
     "Event",
