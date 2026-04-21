@@ -350,6 +350,21 @@
       >
         <div class="text-[11px] mono text-zinc-500">loading consistency status…</div>
       </div>
+      <div class="flex items-baseline justify-between mb-1 mt-3">
+        <h3 class="text-xs mono text-cyan-300">Ablation probe</h3>
+        <div class="text-[10px] text-zinc-500 mono">
+          Feature #4 · N-of-M disagreement on spokes-off
+        </div>
+      </div>
+      <div
+        id="ablation-status"
+        class="mb-3"
+        hx-get="/partial/ablation/status"
+        hx-trigger="load"
+        hx-swap="innerHTML"
+      >
+        <div class="text-[11px] mono text-zinc-500">loading ablation status…</div>
+      </div>
       <details class="rounded-lg bg-zinc-900/60 border border-zinc-800 p-3">
         <summary class="cursor-pointer text-xs mono text-zinc-400">
           Add defect to watchlist
