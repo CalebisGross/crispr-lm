@@ -134,9 +134,7 @@ class ParaphraseBank:
         encoder = self._encoder
         embeddings = self._embeddings
 
-        query = encoder.encode(
-            [prompt], normalize_embeddings=True, show_progress_bar=False
-        )
+        query = encoder.encode([prompt], normalize_embeddings=True, show_progress_bar=False)
         sims = np.asarray(query @ embeddings.T)[0]  # shape: (n_entries,)
 
         if exclude_exact:
@@ -156,6 +154,57 @@ class ParaphraseBank:
             topic=entry.topic,
             similarity=best,
         )
+
+    def nearest_k(
+        self,
+        prompt: str,
+        k: int,
+        min_similarity: float = 0.60,
+        exclude_exact: bool = True,
+    ) -> list[ParaphrasePair]:
+        """Return up to ``k`` closest in-cluster paraphrases, in descending
+        similarity order.
+
+        Used by :class:`~crispr_lm.monitor.AblationProber` to build an
+        N-of-M voting sample. Returns fewer than ``k`` entries if the bank
+        doesn't have enough candidates clearing ``min_similarity``.
+        """
+        import numpy as np
+
+        if k < 1:
+            return []
+
+        self._ensure_encoded()
+        encoder = self._encoder
+        embeddings = self._embeddings
+
+        query = encoder.encode([prompt], normalize_embeddings=True, show_progress_bar=False)
+        sims = np.asarray(query @ embeddings.T)[0]
+
+        if exclude_exact:
+            for i, entry in enumerate(self.entries):
+                if entry.prompt == prompt:
+                    sims[i] = -1.0
+
+        order = np.argsort(-sims)
+        out: list[ParaphrasePair] = []
+        for idx in order:
+            if len(out) >= k:
+                break
+            s = float(sims[idx])
+            if s < min_similarity:
+                break
+            e = self.entries[int(idx)]
+            out.append(
+                ParaphrasePair(
+                    original=prompt,
+                    paraphrase=e.prompt,
+                    defect_id=e.defect_id,
+                    topic=e.topic,
+                    similarity=s,
+                )
+            )
+        return out
 
     def manifest_sha256(self) -> str:
         """SHA256 of the (prompt, defect_id) tuples — locks the seed set."""
