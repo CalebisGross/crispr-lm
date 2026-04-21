@@ -582,6 +582,7 @@ def fix(
     *,
     ctx: StepContext | None = None,
     trigger: str = "human",
+    checkpoint: Path | None = None,
 ) -> dict:
     """Run the full CRISPR-LM pipeline on a single defect.
 
@@ -593,6 +594,11 @@ def fix(
 
     ``trigger`` labels how this run was initiated (``"human"``, ``"monitor"``,
     ``"self_learning"``) and is recorded on :class:`RunStarted`.
+
+    ``checkpoint`` overrides the default ``pipeline_runs/checkpoint.pt``
+    destination for the trained spoke weights. Pass a unique path per run
+    when sweeping multiple defects so each fix keeps its own weights on
+    disk — the default single-slot file is overwritten by every run.
     """
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     daemon = Daemon(daemon_url)
@@ -769,6 +775,7 @@ def fix(
                     model=hf_model,
                     tokenizer=hf_tokenizer,
                     seed=seed,
+                    ckpt_path=checkpoint,
                     on_step=_emit_train_step,
                 )
         else:
@@ -781,6 +788,7 @@ def fix(
                 model=hf_model,
                 tokenizer=hf_tokenizer,
                 seed=seed,
+                ckpt_path=checkpoint,
             )
 
         print("\n[3/4] PUSH F32")
@@ -957,6 +965,7 @@ def fix_autonomous(
     policy: PolicyEngine | None = None,
     ctx: StepContext | None = None,
     on_halt: object | None = None,
+    checkpoint: Path | None = None,
 ) -> dict:
     """Run :func:`fix` with event emission + policy gate enforcement.
 
@@ -1005,6 +1014,7 @@ def fix_autonomous(
         seed=seed,
         ctx=ctx,
         trigger=trigger,
+        checkpoint=checkpoint,
     )
 
 
@@ -1027,6 +1037,16 @@ def main():
     fix_parser.add_argument("--device", default="cuda")
     fix_parser.add_argument("--gate-bias", type=float, default=1.0)
     fix_parser.add_argument("--seed", type=int, default=42)
+    fix_parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=None,
+        help=(
+            "Path to write trained spoke weights. Default: "
+            "pipeline_runs/checkpoint.pt (single-slot, overwritten per run). "
+            "Pass a unique path per defect when sweeping multiple fixes."
+        ),
+    )
 
     args = parser.parse_args()
 
@@ -1039,6 +1059,7 @@ def main():
             device=args.device,
             gate_bias=args.gate_bias,
             seed=args.seed,
+            checkpoint=args.checkpoint,
         )
     else:
         parser.print_help()
