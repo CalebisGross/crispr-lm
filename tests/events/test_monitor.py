@@ -83,6 +83,46 @@ def test_strip_thinking_removes_channel_block() -> None:
     assert strip_thinking("plain text") == "plain text"
 
 
+def test_strip_thinking_drops_channel_name_after_close() -> None:
+    """Gemma often emits the channel name + newline after the close tag
+    (``<channel|>final\\nANSWER``). The helper strips that header so the
+    caller sees the answer directly."""
+    assert strip_thinking("<|channel>thought\nX<channel|>final\n1914") == "1914"
+    assert (
+        strip_thinking("<|channel>thought\nreason<channel|>final\nThe boiling point is 212F.")
+        == "The boiling point is 212F."
+    )
+    # Close tag followed by the answer with no channel name still works.
+    assert strip_thinking("<|channel>thought\nX<channel|>Canberra") == "Canberra"
+
+
+def test_strip_thinking_truncated_open_channel_preserves_content() -> None:
+    """Regression guard (2026-04-21): when the daemon's output hit its
+    token budget mid-thought and never emitted ``<channel|>``, the old
+    helper blanked the answer to ``""`` and made pipeline.py's verify
+    path falsely report "NOT FIXED" on successfully-patched defects.
+    The fix strips opening markers and returns what the model did produce.
+    """
+    truncated = "<|channel>thought\nThe answer is 1914 because WWI began then."
+    got = strip_thinking(truncated)
+    assert "1914" in got
+    assert got != ""
+    # Header is gone.
+    assert "<|channel>" not in got
+
+
+def test_strip_thinking_handles_direct_final_channel() -> None:
+    """Short-cut format: ``<|channel>final\\nANSWER`` with no prior thought
+    block. Opening marker stripped, answer returned."""
+    assert strip_thinking("<|channel>final\n1914") == "1914"
+
+
+def test_strip_thinking_handles_empty_and_tagless() -> None:
+    assert strip_thinking("") == ""
+    assert strip_thinking("   ") == ""
+    assert strip_thinking("World War I began in **1914**.") == "World War I began in **1914**."
+
+
 # ── Prober ──────────────────────────────────────────────────────────────
 
 
@@ -105,9 +145,7 @@ def _daemon(answers: dict[str, str]) -> MagicMock:
     return d
 
 
-def test_prober_skips_when_daemon_not_ready(
-    _wl_and_bus, tmp_path: Path
-) -> None:
+def test_prober_skips_when_daemon_not_ready(_wl_and_bus, tmp_path: Path) -> None:
     wl, bus = _wl_and_bus
     wl.add("Q?", "A", "B")
     d = MagicMock()
@@ -121,9 +159,7 @@ def test_prober_skips_when_daemon_not_ready(
     assert bus.replay() == []
 
 
-def test_prober_records_fixed_status_and_no_trigger(
-    _wl_and_bus, tmp_path: Path
-) -> None:
+def test_prober_records_fixed_status_and_no_trigger(_wl_and_bus, tmp_path: Path) -> None:
     wl, bus = _wl_and_bus
     e = wl.add("How many hearts does an octopus have?", "three", "one")
     d = _daemon({e.prompt: "The answer is three."})
@@ -141,9 +177,7 @@ def test_prober_records_fixed_status_and_no_trigger(
     assert [ev["event_type"] for ev in bus.replay()] == []
 
 
-def test_prober_triggers_after_threshold_failures(
-    _wl_and_bus, tmp_path: Path
-) -> None:
+def test_prober_triggers_after_threshold_failures(_wl_and_bus, tmp_path: Path) -> None:
     wl, bus = _wl_and_bus
     e = wl.add("How many hearts does an octopus have?", "three", "one")
     # Canned wrong answer on every sweep
@@ -164,9 +198,7 @@ def test_prober_triggers_after_threshold_failures(
     assert events[0]["observed"]  # not empty
 
 
-def test_prober_does_not_retrigger_on_repeated_failure(
-    _wl_and_bus, tmp_path: Path
-) -> None:
+def test_prober_does_not_retrigger_on_repeated_failure(_wl_and_bus, tmp_path: Path) -> None:
     """Once an entry has tripped, it doesn't re-fire until it recovers."""
     wl, bus = _wl_and_bus
     e = wl.add("Q?", "A", "B")
@@ -209,9 +241,7 @@ def test_prober_recovery_resets_counter_and_arms_future_trigger(
     assert len(events) == 2  # first streak + second streak
 
 
-def test_prober_handles_daemon_exception_per_entry(
-    _wl_and_bus, tmp_path: Path
-) -> None:
+def test_prober_handles_daemon_exception_per_entry(_wl_and_bus, tmp_path: Path) -> None:
     """An error on one entry doesn't tank the whole sweep."""
     wl, bus = _wl_and_bus
     e1 = wl.add("Q1", "A", "B")

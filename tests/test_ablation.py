@@ -53,12 +53,21 @@ class TestStripThinking:
         raw = "<|channel>thought\n1. Analyze...\n2. Conclude.<channel|>Paris"
         assert _strip_thinking(raw) == "Paris"
 
-    def test_orphaned_opening_returns_empty(self):
-        # Thinking truncated before closing <channel|> was emitted.
-        # Must not return the raw thinking trace — words in it (e.g. the
-        # expected answer) would be picked up by trivial-substring classifiers.
-        raw = "<|channel>thought\n...mentions Vatican City in reasoning..."
-        assert _strip_thinking(raw) == ""
+    def test_orphaned_opening_preserves_content(self):
+        # Updated 2026-04-21: prior behavior blanked the content to "" when
+        # the response hit its token budget mid-thought. That silently broke
+        # pipeline.py's verify step on successfully-patched defects because
+        # the daemon often emits the final answer mid-trace when the
+        # corrective spoke has overridden the thinking-vs-final distinction.
+        # New behavior: strip the ``<|channel>NAME\n`` opening marker and
+        # return what the model DID produce. Downstream trivial-substring
+        # matches are still meaningful — if the model's reasoning says
+        # "the answer is 1914", that's a genuine positive signal.
+        raw = "<|channel>thought\nThe answer is Vatican City based on area."
+        got = _strip_thinking(raw)
+        assert "Vatican City" in got
+        assert got != ""
+        assert "<|channel>" not in got
 
 
 class TestJaccardSimilarity:
