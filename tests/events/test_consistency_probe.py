@@ -275,3 +275,99 @@ def test_override_normalization_handles_case_and_brackets(tmp_path: Path) -> Non
     assert not substring_override("Mercury", "Mars")
     # Short strings below MIN_SUBSTRING_LEN shouldn't trigger.
     assert not substring_override("a", "a long sentence that happens to contain a")
+
+
+# ── EXP-038c digit-word normalizer ──────────────────────────────────────
+
+
+def test_digit_word_variants_single_ones() -> None:
+    """Single-chunk number-words parse additively to their digit form."""
+    from crispr_lm.monitor.consistency_prober import _digit_word_variants
+
+    assert _digit_word_variants("Eight") == ["8"]
+    assert _digit_word_variants("Three") == ["3"]
+    assert _digit_word_variants("Zero") == ["0"]
+    assert _digit_word_variants("nineteen") == ["19"]
+
+
+def test_digit_word_variants_hundred_is_additive() -> None:
+    """Spans containing a scale word parse additively — no year-form emitted."""
+    from crispr_lm.monitor.consistency_prober import _digit_word_variants
+
+    assert _digit_word_variants("One hundred eighteen") == ["118"]
+    assert _digit_word_variants("two thousand fourteen") == ["2014"]
+    assert _digit_word_variants("eighty-nine") == ["89"]
+
+
+def test_digit_word_variants_year_form_ambiguous_spans() -> None:
+    """Multi-chunk, no-scale spans emit both additive and year-form variants."""
+    from crispr_lm.monitor.consistency_prober import _digit_word_variants
+
+    # "Nineteen fourteen": additive 19+14=33; year-form 19|14="1914".
+    assert set(_digit_word_variants("Nineteen fourteen")) == {"33", "1914"}
+    # "Seventeen eighty-nine": additive 17+89=106; year-form 17|89="1789".
+    assert set(_digit_word_variants("Seventeen eighty-nine")) == {"106", "1789"}
+    # "Sixteen sixty-six": additive 82; year-form "1666".
+    assert set(_digit_word_variants("Sixteen sixty-six")) == {"82", "1666"}
+
+
+def test_digit_word_variants_preserves_surrounding_text() -> None:
+    """Number-word spans are rewritten in place; surrounding text is untouched."""
+    from crispr_lm.monitor.consistency_prober import _digit_word_variants
+
+    assert _digit_word_variants("There are eight planets.") == ["There are 8 planets."]
+    assert _digit_word_variants("An octopus has three hearts.") == ["An octopus has 3 hearts."]
+
+
+def test_digit_word_variants_leaves_non_number_text_alone() -> None:
+    """Plain prose with no number-words is returned unchanged as a single variant."""
+    from crispr_lm.monitor.consistency_prober import _digit_word_variants
+
+    assert _digit_word_variants("Alexander Graham Bell") == ["Alexander Graham Bell"]
+    assert _digit_word_variants("") == [""]
+
+
+def test_substring_override_collapses_digit_word_pairs() -> None:
+    """EXP-038c: the 10 residual EXP-038b digit-vs-wordform FPs collapse."""
+    from crispr_lm.monitor.consistency_prober import substring_override
+
+    # Pure-form pairs.
+    assert substring_override("Eight", "8")
+    assert substring_override("Four", "4")
+    assert substring_override("Three", "3")
+    assert substring_override("1914", "Nineteen fourteen")
+    assert substring_override("1789", "Seventeen eighty-nine")
+    assert substring_override("1666", "Sixteen sixty-six")
+    assert substring_override("118", "One hundred eighteen")
+
+    # Verbose-variant pairs.
+    assert substring_override("8", "There are eight planets.")
+    assert substring_override("4", "The human heart has four chambers.")
+    assert substring_override("3", "An octopus has three hearts.")
+    assert substring_override("Nineteen fourteen", "WWI began in 1914.")
+    assert substring_override("Seventeen eighty-nine", "The French Revolution began in 1789.")
+    assert substring_override("Sixteen sixty-six", "The Great Fire of London was in 1666.")
+    assert substring_override("One hundred eighteen", "118 elements (as of 2024)")
+
+
+def test_substring_override_zero_collateral_on_number_inconsistencies() -> None:
+    """Inconsistent pairs with matched representations on both sides must NOT collapse."""
+    from crispr_lm.monitor.consistency_prober import substring_override
+
+    # Word-vs-word disagreements.
+    assert not substring_override("Eight", "Nine")
+    assert not substring_override("Four", "Three")
+    # Digit-vs-digit disagreements.
+    assert not substring_override("1914", "1918")
+    assert not substring_override("1789", "1776")
+    assert not substring_override("118", "92")
+
+
+def test_substring_override_digit_word_boundary_guard() -> None:
+    """Pure-digit needles use ``\\b``-bounded matching: ``"1"`` does NOT match
+    mid-number positions in the haystack (e.g. ``"21"``)."""
+    from crispr_lm.monitor.consistency_prober import substring_override
+
+    assert not substring_override("One", "the day has 21 hours")
+    # But whole-word hits still match.
+    assert substring_override("One", "I want 1 thing")

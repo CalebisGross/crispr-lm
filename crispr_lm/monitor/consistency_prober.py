@@ -53,11 +53,56 @@ DEFAULT_SAMPLE_RATE = 20  # 1-in-20 ambient prompts
 # EXP-038b substring-override filter. Strictly dominant on the EXP-038
 # calibration set: killed 5 FPs with 0 collateral, FPR 18% → 13%.
 # Rule: if normalized answer_a ⊂ answer_b or vice versa, classify as
-# equivalent before hitting the cosine check. Frozen by EXP-038b pre-reg;
-# any change requires re-pre-registering as EXP-038c.
+# equivalent before hitting the cosine check.
+#
+# EXP-038c adds a digit-word pre-pass: number-word spans ("Nineteen
+# fourteen", "One hundred eighteen") are rewritten to digit strings
+# ("1914", "118") before the substring check, collapsing the 10
+# digit-vs-wordform residual FPs from the EXP-038b verdict.
 _BRACKET_PUNCT = re.compile(r"[()\[\].,;:]")
 _WHITESPACE = re.compile(r"\s+")
 MIN_SUBSTRING_LEN = 2
+
+# EXP-038c frozen number-word tables.
+_ONES: dict[str, int] = {
+    "zero": 0,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
+}
+_TENS: dict[str, int] = {
+    "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "fifty": 50,
+    "sixty": 60,
+    "seventy": 70,
+    "eighty": 80,
+    "ninety": 90,
+}
+_SCALES: dict[str, int] = {
+    "hundred": 100,
+    "thousand": 1000,
+    "million": 1_000_000,
+    "billion": 1_000_000_000,
+}
+_NUMBER_WORDS: frozenset[str] = frozenset(_ONES) | frozenset(_TENS) | frozenset(_SCALES)
 
 
 def _normalize_for_override(s: str) -> str:
@@ -67,17 +112,196 @@ def _normalize_for_override(s: str) -> str:
     return s
 
 
-def substring_override(a: str, b: str) -> bool:
-    """EXP-038b-frozen substring-equivalence rule.
-
-    Returns True if the normalized form of one answer is a substring of
-    the other (and both normalized forms are ≥ ``MIN_SUBSTRING_LEN``
-    characters, to avoid trivial single-character hits).
+def _parse_additive(fragments: list[str]) -> int | None:
+    """Parse a flat list of number-word fragments as a standard English
+    additive number. Returns None if any fragment is not a number-word.
     """
-    na, nb = _normalize_for_override(a), _normalize_for_override(b)
-    if len(na) < MIN_SUBSTRING_LEN or len(nb) < MIN_SUBSTRING_LEN:
+    if not fragments:
+        return None
+    result = 0
+    current = 0
+    for f in fragments:
+        if f in _ONES:
+            current += _ONES[f]
+        elif f in _TENS:
+            current += _TENS[f]
+        elif f == "hundred":
+            current = max(current, 1) * 100
+        elif f in ("thousand", "million", "billion"):
+            result += max(current, 1) * _SCALES[f]
+            current = 0
+        else:
+            return None
+    return result + current
+
+
+def _strip_edge_punct(token: str) -> tuple[str, str, str]:
+    """Split ``token`` into (prefix_punct, core, suffix_punct)."""
+    start = 0
+    end = len(token)
+    while start < end and not (token[start].isalnum() or token[start] == "-"):
+        start += 1
+    while end > start and not (token[end - 1].isalnum() or token[end - 1] == "-"):
+        end -= 1
+    return token[:start], token[start:end], token[end:]
+
+
+def _is_number_word_token(core: str) -> bool:
+    if not core:
         return False
-    return na in nb or nb in na
+    frags = [f for f in core.split("-") if f]
+    if not frags:
+        return False
+    return all(f in _NUMBER_WORDS for f in frags)
+
+
+def _digit_word_variants(s: str) -> list[str]:
+    """Return 1–2 variants of ``s`` with number-word spans rewritten to
+    digit strings. Frozen by EXP-038c pre-reg.
+
+    Variant 1 (always emitted): every span replaced by its *additive*
+    English parse (``"one hundred eighteen"`` → ``"118"``).
+
+    Variant 2 (only if different): year-form interpretation applied where
+    a span has no scale word and splits into ≥2 whitespace-separated
+    sub-chunks each parsing to 0–99. Sub-values are concatenated as year
+    digits (``"nineteen fourteen"`` → ``"1914"``; ``"seventeen eighty-nine"``
+    → ``"1789"``). Sub-values after the first are zero-padded to width 2.
+
+    Spans that fail to parse are left untouched in both variants.
+    """
+    if not s:
+        return [s]
+    raw_tokens = s.split()
+    if not raw_tokens:
+        return [s]
+    token_infos: list[tuple[str, str, str, bool]] = []
+    for tok in raw_tokens:
+        pre, core, suf = _strip_edge_punct(tok)
+        is_nw = _is_number_word_token(core.lower())
+        token_infos.append((pre, core, suf, is_nw))
+
+    spans: list[tuple[int, int]] = []
+    i = 0
+    n = len(token_infos)
+    while i < n:
+        if token_infos[i][3]:
+            j = i
+            while j + 1 < n and token_infos[j + 1][3]:
+                j += 1
+            spans.append((i, j))
+            i = j + 1
+        else:
+            i += 1
+
+    if not spans:
+        return [s]
+
+    span_additive: dict[tuple[int, int], str | None] = {}
+    span_year: dict[tuple[int, int], str | None] = {}
+    for start, end in spans:
+        tokens_lower = [token_infos[k][1].lower() for k in range(start, end + 1)]
+        flat: list[str] = []
+        for t in tokens_lower:
+            flat.extend(f for f in t.split("-") if f)
+        additive = _parse_additive(flat)
+        span_additive[(start, end)] = str(additive) if additive is not None else None
+
+        has_scale = any(f in _SCALES for f in flat)
+        year: str | None = None
+        if not has_scale and len(tokens_lower) >= 2:
+            sub_vals: list[int] = []
+            parse_ok = True
+            for t in tokens_lower:
+                frags = [f for f in t.split("-") if f]
+                v = _parse_additive(frags)
+                if v is None or v < 0 or v >= 100:
+                    parse_ok = False
+                    break
+                sub_vals.append(v)
+            if parse_ok and sub_vals:
+                year = str(sub_vals[0]) + "".join(f"{v:02d}" for v in sub_vals[1:])
+        span_year[(start, end)] = year
+
+    def _assemble(prefer_year: bool) -> str:
+        out: list[str] = []
+        k = 0
+        span_iter = iter(spans)
+        nxt = next(span_iter, None)
+        while k < n:
+            if nxt is not None and k == nxt[0]:
+                start, end = nxt
+                pre = token_infos[start][0]
+                suf = token_infos[end][2]
+                form: str | None = None
+                if prefer_year and span_year[(start, end)] is not None:
+                    form = span_year[(start, end)]
+                if form is None:
+                    form = span_additive[(start, end)]
+                if form is None:
+                    parts = [
+                        token_infos[m][0] + token_infos[m][1] + token_infos[m][2]
+                        for m in range(start, end + 1)
+                    ]
+                    out.append(" ".join(parts))
+                else:
+                    out.append(pre + form + suf)
+                k = end + 1
+                nxt = next(span_iter, None)
+            else:
+                pre, core, suf, _ = token_infos[k]
+                out.append(pre + core + suf)
+                k += 1
+        return " ".join(out)
+
+    variant_additive = _assemble(prefer_year=False)
+    variants = [variant_additive]
+    if any(span_year[k] is not None and span_year[k] != span_additive[k] for k in span_year):
+        variant_year = _assemble(prefer_year=True)
+        if variant_year != variant_additive:
+            variants.append(variant_year)
+    return variants
+
+
+def _contains(haystack: str, needle: str) -> bool:
+    """Substring-containment with a digit-safe short-needle carve-out.
+
+    Non-digit needles require ``len >= MIN_SUBSTRING_LEN`` (the EXP-038b
+    guard that kept ``"a"`` from swallowing arbitrary text). Pure-digit
+    needles (EXP-038c output for "Eight"→"8", "Three"→"3", etc.) match
+    via a ``\\b``-bounded regex instead — ``"8"`` matches ``"there are 8
+    planets"`` but not ``"128"`` — so single-char digit equivalents
+    don't need a ≥2-char guard.
+    """
+    if not needle:
+        return False
+    if needle.isdigit():
+        return re.search(r"(?<!\w)" + re.escape(needle) + r"(?!\w)", haystack) is not None
+    if len(needle) < MIN_SUBSTRING_LEN:
+        return False
+    return needle in haystack
+
+
+def substring_override(a: str, b: str) -> bool:
+    """EXP-038b + EXP-038c substring-equivalence rule.
+
+    Returns True if, after the EXP-038c digit-word pre-pass, any variant
+    of one answer's normalized form contains any variant of the other
+    (subject to :func:`_contains`' digit-safe length guard).
+    """
+    a_variants = _digit_word_variants(a)
+    b_variants = _digit_word_variants(b)
+    for av in a_variants:
+        na = _normalize_for_override(av)
+        if not na:
+            continue
+        for bv in b_variants:
+            nb = _normalize_for_override(bv)
+            if not nb:
+                continue
+            if _contains(nb, na) or _contains(na, nb):
+                return True
+    return False
 
 
 SimilarityFn = Callable[[str, str], float]

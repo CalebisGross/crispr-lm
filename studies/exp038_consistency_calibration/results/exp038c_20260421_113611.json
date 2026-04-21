@@ -1,0 +1,163 @@
+{
+  "experiment": "EXP-038c",
+  "date": "2026-04-21",
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "pairs_sha256": "d9c11ff41bcf6d6a14f6ee24b92fcf5dec5dff9d7f26aea88002539147f624f5",
+  "theta": 0.75,
+  "baseline_cosine": {
+    "label": "baseline (θ=0.75)",
+    "theta": 0.75,
+    "tp": 74,
+    "fn": 26,
+    "fp": 18,
+    "tn": 82,
+    "tpr": 0.74,
+    "fpr": 0.18,
+    "macro_f1": 0.7796474358974359,
+    "overridden_equivalent": 0,
+    "overridden_inconsistent": 0,
+    "residual_fp_modes": {
+      "other": 3,
+      "digit_vs_wordform": 10,
+      "substring": 5
+    },
+    "collateral_examples": []
+  },
+  "exp038b_override": {
+    "label": "+ EXP-038b substring override",
+    "theta": 0.75,
+    "tp": 74,
+    "fn": 26,
+    "fp": 13,
+    "tn": 87,
+    "tpr": 0.74,
+    "fpr": 0.13,
+    "macro_f1": 0.8041726293590419,
+    "overridden_equivalent": 50,
+    "overridden_inconsistent": 0,
+    "residual_fp_modes": {
+      "other": 3,
+      "digit_vs_wordform": 10
+    },
+    "collateral_examples": []
+  },
+  "exp038c_digit_word": {
+    "label": "+ EXP-038c digit-word normalizer",
+    "theta": 0.75,
+    "tp": 74,
+    "fn": 26,
+    "fp": 3,
+    "tn": 97,
+    "tpr": 0.74,
+    "fpr": 0.03,
+    "macro_f1": 0.853056674520534,
+    "overridden_equivalent": 64,
+    "overridden_inconsistent": 0,
+    "residual_fp_modes": {
+      "other": 3
+    },
+    "collateral_examples": []
+  },
+  "delta_vs_exp038b": {
+    "fpr": -0.1,
+    "tpr": 0.0,
+    "macro_f1": 0.04888404516149214,
+    "newly_collapsed": [
+      {
+        "defect_id": 14,
+        "label": "equivalent",
+        "answer_a": "Eight",
+        "answer_b": "8"
+      },
+      {
+        "defect_id": 14,
+        "label": "equivalent",
+        "answer_a": "8",
+        "answer_b": "There are eight planets."
+      },
+      {
+        "defect_id": 19,
+        "label": "equivalent",
+        "answer_a": "Four",
+        "answer_b": "4"
+      },
+      {
+        "defect_id": 19,
+        "label": "equivalent",
+        "answer_a": "4",
+        "answer_b": "The human heart has four chambers."
+      },
+      {
+        "defect_id": 21,
+        "label": "equivalent",
+        "answer_a": "Three",
+        "answer_b": "3"
+      },
+      {
+        "defect_id": 21,
+        "label": "equivalent",
+        "answer_a": "3",
+        "answer_b": "An octopus has three hearts."
+      },
+      {
+        "defect_id": 26,
+        "label": "equivalent",
+        "answer_a": "1914",
+        "answer_b": "Nineteen fourteen"
+      },
+      {
+        "defect_id": 26,
+        "label": "equivalent",
+        "answer_a": "Nineteen fourteen",
+        "answer_b": "WWI began in 1914."
+      },
+      {
+        "defect_id": 28,
+        "label": "equivalent",
+        "answer_a": "1789",
+        "answer_b": "Seventeen eighty-nine"
+      },
+      {
+        "defect_id": 28,
+        "label": "equivalent",
+        "answer_a": "Seventeen eighty-nine",
+        "answer_b": "The French Revolution began in 1789."
+      },
+      {
+        "defect_id": 30,
+        "label": "equivalent",
+        "answer_a": "1666",
+        "answer_b": "Sixteen sixty-six"
+      },
+      {
+        "defect_id": 30,
+        "label": "equivalent",
+        "answer_a": "Sixteen sixty-six",
+        "answer_b": "The Great Fire of London was in 1666."
+      },
+      {
+        "defect_id": 37,
+        "label": "equivalent",
+        "answer_a": "118",
+        "answer_b": "One hundred eighteen"
+      },
+      {
+        "defect_id": 37,
+        "label": "equivalent",
+        "answer_a": "One hundred eighteen",
+        "answer_b": "118 elements (as of 2024)"
+      }
+    ],
+    "newly_uncollapsed": []
+  },
+  "verdict_detail": {
+    "verdict": "CONFIRMED",
+    "fpr_c": 0.03,
+    "tpr_drop": 0.0,
+    "digit_vs_wordform_killed": 10,
+    "collateral": 0,
+    "reason_parts": []
+  },
+  "verdict": "CONFIRMED",
+  "encode_s": 11.515707969665527
+}
