@@ -39,7 +39,11 @@ from crispr_lm.events import (
     VerifyResult,
     get_default_bus,
 )
-from crispr_lm.monitor import ConsistencyProber, Prober, Watchlist
+from crispr_lm.monitor import AblationProber, ConsistencyProber, Prober, Watchlist
+from crispr_lm.monitor.ablation_client import (
+    MnemonicAblateClient,
+    get_non_zero_gate_bias_layers,
+)
 from crispr_lm.self_correct.daemon_tools import (
     DEFAULT_DAEMON,
     complete,
@@ -857,6 +861,55 @@ def _make_prober() -> Prober:
     )
 
 
+# ── Ablation probe (Feature #4) ──────────────────────────────────────────
+# Gate-bias ablation disagreement probing of ambient prompts. Runs inline
+# with /baseline when enabled: every Nth user-facing answer triggers a
+# paired plain/ablated completion over M paraphrase variants, and an
+# AblationDisagreement event fires when ≥K of M variants disagree under
+# the EXP-038c substring-override comparator. The set of layers to ablate
+# is resolved on /ablation/start from /api/v1/splice/status so the probe
+# targets the deployed spoke stack exactly; restart the probe after
+# editing biases to pick up a new target set.
+ABLATION_STATUS: dict[str, Any] = {
+    "enabled": False,
+    "sample_rate": 50,  # 1-in-N ambient prompts (2×M daemon calls per probe)
+    "n_variants": 3,  # M in N-of-M voting
+    "k_threshold": 2,  # K in N-of-M
+    "ablate_layers": [],  # resolved on start; empty → probe won't run
+    "sampled": 0,
+    "emitted": 0,
+    "last_reason": "",
+    "last_emitted_at": 0.0,
+}
+_ABLATION_LOCK = threading.Lock()
+_ABLATION_PROBER: AblationProber | None = None
+
+
+def _get_ablation_prober() -> AblationProber | None:
+    """Lazy singleton — built on first enable with the layers snapshotted
+    at start time. Returns ``None`` when no layers are configured to
+    ablate; the dispatcher treats that as a no-op.
+    """
+    global _ABLATION_PROBER
+    if _ABLATION_PROBER is None:
+        with _ABLATION_LOCK:
+            sample_rate = int(ABLATION_STATUS["sample_rate"])
+            n_variants = int(ABLATION_STATUS["n_variants"])
+            k_threshold = int(ABLATION_STATUS["k_threshold"])
+            layers = list(ABLATION_STATUS["ablate_layers"])
+        if not layers:
+            return None
+        _ABLATION_PROBER = AblationProber(
+            client_factory=lambda: MnemonicAblateClient(),
+            bus=EVENT_BUS,
+            sample_rate=sample_rate,
+            n_variants=n_variants,
+            disagreement_threshold=k_threshold,
+            ablate_layers=layers,
+        )
+    return _ABLATION_PROBER
+
+
 async def _monitor_loop() -> None:
     """Background task: sweep the watchlist every ``interval_s`` seconds."""
     prober = _make_prober()
@@ -1076,6 +1129,148 @@ def _maybe_dispatch_consistency_probe(prompt: str, answer: str) -> None:
     asyncio.create_task(
         asyncio.to_thread(_run_consistency_probe_sync, prompt, answer)
     )
+
+
+# ── Ablation probe endpoints ─────────────────────────────────────────────
+
+
+@app.post("/ablation/start", response_class=HTMLResponse)
+async def ablation_start(
+    sample_rate: int = Form(50),
+    n_variants: int = Form(3),
+    k_threshold: int = Form(2),
+):
+    """Enable the gate-bias ablation disagreement probe.
+
+    The probe runs inline with /baseline — every Nth ambient prompt gets a
+    paired plain/ablated completion over M paraphrase variants, and an
+    ``AblationDisagreement`` event fires when ≥K of M variants disagree.
+
+    Layers to ablate are resolved at start time from the daemon's current
+    non-zero gate biases via ``/api/v1/splice/status`` — restart the probe
+    after editing biases to re-pick the target set.
+    """
+    try:
+        layers = get_non_zero_gate_bias_layers()
+    except Exception as exc:  # noqa: BLE001
+        _log.warning("ablation: layer discovery failed: %s", exc)
+        layers = []
+
+    with _ABLATION_LOCK:
+        ABLATION_STATUS["enabled"] = bool(layers)
+        ABLATION_STATUS["sample_rate"] = max(1, int(sample_rate))
+        ABLATION_STATUS["n_variants"] = max(1, int(n_variants))
+        ABLATION_STATUS["k_threshold"] = max(1, min(int(k_threshold), int(n_variants)))
+        ABLATION_STATUS["ablate_layers"] = list(layers)
+        if not layers:
+            ABLATION_STATUS["last_reason"] = "no-active-spoke-layers"
+    # Reset the singleton so the new knobs + layers take effect on the
+    # next probe.
+    global _ABLATION_PROBER
+    _ABLATION_PROBER = None
+    return HTMLResponse(_render_ablation_status_html())
+
+
+@app.post("/ablation/stop", response_class=HTMLResponse)
+async def ablation_stop():
+    """Disable the ablation probe. In-flight probes still finish."""
+    with _ABLATION_LOCK:
+        ABLATION_STATUS["enabled"] = False
+    return HTMLResponse(_render_ablation_status_html())
+
+
+@app.get("/partial/ablation/status", response_class=HTMLResponse)
+async def partial_ablation_status():
+    return HTMLResponse(_render_ablation_status_html())
+
+
+def _render_ablation_status_html() -> str:
+    with _ABLATION_LOCK:
+        s = dict(ABLATION_STATUS)
+    enabled = bool(s["enabled"])
+    rate = int(s["sample_rate"])
+    m = int(s["n_variants"])
+    k = int(s["k_threshold"])
+    layers = list(s["ablate_layers"])
+    sampled = int(s["sampled"])
+    emitted = int(s["emitted"])
+    last_reason = str(s.get("last_reason", ""))
+
+    if enabled:
+        button = (
+            '<button class="px-3 py-1 rounded bg-rose-700 hover:bg-rose-600 '
+            'text-rose-100 text-[11px] mono" hx-post="/ablation/stop" '
+            'hx-target="#ablation-status" hx-swap="innerHTML">Stop probe</button>'
+        )
+        layer_str = ",".join(str(x) for x in layers) if layers else "—"
+        state_label = (
+            '<span class="text-cyan-300">● probing</span>'
+            f'<span class="text-cyan-500 ml-2">1/{rate} · {k}-of-{m} · L=[{layer_str}]</span>'
+        )
+    else:
+        button = (
+            '<button class="px-3 py-1 rounded bg-cyan-700 hover:bg-cyan-600 '
+            'text-cyan-100 text-[11px] mono" hx-post="/ablation/start" '
+            'hx-target="#ablation-status" hx-swap="innerHTML" '
+            f"hx-vals='{{\"sample_rate\": {rate}, "
+            f'"n_variants": {m}, "k_threshold": {k}}}\'>Start probe</button>'
+        )
+        state_label = '<span class="text-zinc-400">○ idle</span>'
+
+    last_str = f" · last: {last_reason}" if last_reason else ""
+    return (
+        '<div class="rounded bg-zinc-900 border border-zinc-700 p-3 '
+        'text-xs mono flex items-center justify-between">'
+        f"  <div>{state_label}"
+        f'    <span class="text-zinc-500 ml-3">{sampled} sampled · '
+        f"{emitted} flagged{last_str}</span></div>"
+        f"  {button}"
+        "</div>"
+    )
+
+
+def _run_ablation_probe_sync(prompt: str) -> None:
+    """Fire-and-forget one ablation probe pass; updates ABLATION_STATUS counters.
+
+    Called from /baseline inside a thread so the HTTP response doesn't block
+    on the 2×M daemon calls this probe issues (~2-6s typical).
+    """
+    try:
+        prober = _get_ablation_prober()
+    except Exception as exc:  # noqa: BLE001
+        _log.warning("ablation: factory failed: %s", exc)
+        with _ABLATION_LOCK:
+            ABLATION_STATUS["last_reason"] = f"factory-error: {exc}"
+        return
+    if prober is None:
+        with _ABLATION_LOCK:
+            ABLATION_STATUS["last_reason"] = "no-active-spoke-layers"
+        return
+
+    try:
+        result = prober.maybe_probe(prompt)
+    except Exception as exc:  # noqa: BLE001
+        _log.warning("ablation: probe failed: %s", exc)
+        with _ABLATION_LOCK:
+            ABLATION_STATUS["last_reason"] = f"error: {exc}"
+        return
+
+    with _ABLATION_LOCK:
+        if result.sampled:
+            ABLATION_STATUS["sampled"] = int(ABLATION_STATUS["sampled"]) + 1
+        if result.emitted:
+            ABLATION_STATUS["emitted"] = int(ABLATION_STATUS["emitted"]) + 1
+            ABLATION_STATUS["last_emitted_at"] = time.time()
+        ABLATION_STATUS["last_reason"] = result.reason
+
+
+def _maybe_dispatch_ablation_probe(prompt: str) -> None:
+    """If the probe is enabled, schedule one ablation probe asynchronously."""
+    with _ABLATION_LOCK:
+        enabled = bool(ABLATION_STATUS["enabled"])
+    if not enabled or not prompt:
+        return
+    asyncio.create_task(asyncio.to_thread(_run_ablation_probe_sync, prompt))
 
 
 # ── Watchlist CRUD UI ────────────────────────────────────────────────────
@@ -1520,6 +1715,11 @@ async def baseline_probe(
         # so the baseline response returns immediately; the probe
         # independently emits InconsistencyDetected to the timeline.
         _maybe_dispatch_consistency_probe(prompt, final)
+        # Feature #4: gate-bias ablation disagreement probe. Also
+        # fire-and-forget; emits AblationDisagreement when ≥K of M
+        # paraphrase variants show different answers with spokes on vs
+        # gate-biases zeroed.
+        _maybe_dispatch_ablation_probe(prompt)
     except Exception as exc:
         error = str(exc)
     return templates.TemplateResponse(
