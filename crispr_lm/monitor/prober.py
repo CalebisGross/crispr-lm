@@ -15,6 +15,7 @@ one-shot call in a test).
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -53,11 +54,43 @@ def classify_answer(final: str, expected: str, wrong: str) -> str:
     return "neither"
 
 
+_CHANNEL_OPEN_RE = re.compile(r"<\|channel>\w*\n?")
+_CHANNEL_AFTER_CLOSE_NAME_RE = re.compile(r"^\w+\n")
+
+
 def strip_thinking(content: str) -> str:
-    """Extract the final answer from a thinking-mode daemon response."""
+    """Extract the final answer from a thinking-mode daemon response.
+
+    Handles the Gemma thinking-channel format produced under
+    ``<|think|>``-prefixed system prompts. Observed shapes:
+
+    - **No tags.** Raw text is the answer (``"1914"``).
+    - **Closed thought channel.** ``<|channel>thought\\n...<channel|>final\\n1914``
+      — content after the last ``<channel|>`` close tag is the final answer.
+    - **Closed thought, no explicit final channel tag.**
+      ``<|channel>thought\\n...<channel|>1914`` — same rule applies; content
+      after ``<channel|>`` is the answer.
+    - **Truncated open-only thought channel.** ``<|channel>thought\\nREASONING``
+      — the response hit its token budget mid-thought and never emitted the
+      close tag. The *substantive* content is still the reasoning trace;
+      returning ``""`` (the pre-2026-04-21 behavior) blanked legitimate
+      answers the daemon DID commit inside the trace and made the verify
+      path falsely report "NOT FIXED" on successfully-patched defects.
+      We now strip ``<|channel>NAME\\n`` opening headers and return what's
+      left — callers that need strict final-answer semantics can check
+      whether the raw content contained a ``<channel|>`` closer.
+    """
     if "<channel|>" in content:
-        return content.rsplit("<channel|>", 1)[-1].strip()
-    return content.strip()
+        tail = content.rsplit("<channel|>", 1)[-1]
+        # The close tag is sometimes followed by the name of the next
+        # channel (``final\n<answer>``) and sometimes by the answer
+        # directly (``Canberra``). Drop the leading ``WORD\n`` if present.
+        tail = _CHANNEL_AFTER_CLOSE_NAME_RE.sub("", tail, count=1)
+        return tail.strip()
+    # Open-only thought channel: strip the opening marker(s) and return
+    # the remaining content, which is the truncated reasoning / answer
+    # the model did manage to produce.
+    return _CHANNEL_OPEN_RE.sub("", content).strip()
 
 
 @dataclass

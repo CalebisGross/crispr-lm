@@ -13,6 +13,14 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 
+# Re-export the canonical helper so ablation scans use the same channel-
+# stripping semantics as the verify path and the probers. Prior to
+# 2026-04-21 a local copy of this helper blanked the answer when only an
+# opening ``<|channel>`` tag was present — that was a false-negative
+# source for truncated thinking-mode responses (see docstring of
+# ``monitor.prober.strip_thinking``).
+from crispr_lm.monitor.prober import strip_thinking as _strip_thinking
+
 
 @dataclass
 class AblationScanResult:
@@ -24,23 +32,6 @@ class AblationScanResult:
     layer_details: dict[int, dict] = field(default_factory=dict)
     baseline_output: str = ""
     elapsed_seconds: float = 0.0
-
-
-def _strip_thinking(text: str) -> str:
-    """Strip thinking/channel blocks from daemon output.
-
-    Daemon thinking-mode format is ``<|channel>thought\\n...<channel|>final``.
-    If the closing ``<channel|>`` is present, return the final answer. If only
-    the opening ``<|channel>`` is present, the thinking trace was truncated
-    before the final answer was emitted — return empty string so downstream
-    trivial-substring matches do not pick up words appearing inside the
-    thinking trace.
-    """
-    if "<channel|>" in text:
-        return text.rsplit("<channel|>", 1)[-1].strip()
-    if "<|channel>" in text:
-        return ""
-    return text.strip()
 
 
 def _jaccard_similarity(a: str, b: str) -> float:

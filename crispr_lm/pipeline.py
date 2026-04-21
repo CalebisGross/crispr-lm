@@ -53,6 +53,7 @@ from crispr_lm.events import (
     TrainStep,
     VerifyResult,
 )
+from crispr_lm.monitor.prober import strip_thinking
 from crispr_lm.policy import GateContext, PolicyEngine, classify_or_none, load_policy
 from crispr_lm.splice.editor import SpliceEditor
 
@@ -518,13 +519,7 @@ def step_verify(
     reasoning-trace artifact rather than a knowledge failure.
     """
     # Test the defect
-    answer = daemon.complete(prompt, system=system)
-    # Strip thinking blocks for checking
-
-    if "<channel|>" in answer:
-        answer = answer.rsplit("<channel|>", 1)[-1].strip()
-    elif "<|channel>" in answer:
-        answer = ""
+    answer = strip_thinking(daemon.complete(prompt, system=system))
 
     has_expected = expected.lower() in answer.lower()
     has_wrong = wrong.lower() in answer.lower() if wrong else False
@@ -539,11 +534,7 @@ def step_verify(
     n_ok = 0
     reg_results = []
     for reg_prompt, reg_expected in REGRESSION_PROMPTS:
-        reg_answer = daemon.complete(reg_prompt, system=system)
-        if "<channel|>" in reg_answer:
-            reg_answer = reg_answer.rsplit("<channel|>", 1)[-1].strip()
-        elif "<|channel>" in reg_answer:
-            reg_answer = ""
+        reg_answer = strip_thinking(daemon.complete(reg_prompt, system=system))
         ok = reg_expected.lower() in reg_answer.lower()
         if ok:
             n_ok += 1
@@ -594,9 +585,7 @@ def fix(
 
     defect = {"prompt": prompt, "expected": expected, "wrong": wrong}
     if ctx is not None:
-        ctx.emit(
-            RunStarted(run_id=ctx.run_id, mode=ctx.mode, trigger=trigger, defect=defect)
-        )
+        ctx.emit(RunStarted(run_id=ctx.run_id, mode=ctx.mode, trigger=trigger, defect=defect))
 
     try:
         print("\n[1/4] DIAGNOSE")
@@ -610,9 +599,7 @@ def fix(
                         confidence=float(dx["diagnosis"].get("confidence", 0.0)),
                         recommended_edit=dx["diagnosis"].get("recommended_edit", ""),
                         target_layers=list(dx.get("target_layers", [])),
-                        escalation_chain=list(
-                            dx["diagnosis"].get("escalation_chain", [])
-                        ),
+                        escalation_chain=list(dx["diagnosis"].get("escalation_chain", [])),
                         reasoning=dx["diagnosis"].get("reasoning", ""),
                     )
                 )
@@ -621,12 +608,8 @@ def fix(
             # been trained yet, in which case G1 falls back to Tier-B
             # classifier confidence alone (current behavior).
             router_result = classify_or_none(prompt)
-            router_margin = (
-                float(router_result.margin) if router_result is not None else None
-            )
-            matched_defect_id = (
-                router_result.defect_id if router_result is not None else None
-            )
+            router_margin = float(router_result.margin) if router_result is not None else None
+            matched_defect_id = router_result.defect_id if router_result is not None else None
 
             # Gate 1: is the diagnosis confident enough to proceed?
             ctx.evaluate_gate(
@@ -644,9 +627,7 @@ def fix(
                     "target_layers": dx.get("target_layers", []),
                     "router_margin": router_margin,
                     "router_matched_defect_id": matched_defect_id,
-                    "router_topic": (
-                        router_result.topic if router_result is not None else None
-                    ),
+                    "router_topic": (router_result.topic if router_result is not None else None),
                 },
             )
         else:
@@ -729,17 +710,9 @@ def fix(
             g2_source = (
                 "lens"
                 if (lens_data is not None and lens_data.get("layers"))
-                else (
-                    "cache"
-                    if dx.get("cached_gate_biases") is not None
-                    else "heuristic"
-                )
+                else ("cache" if dx.get("cached_gate_biases") is not None else "heuristic")
             )
-            g2_peak = (
-                int(lens_data.get("peak_layer", -1))
-                if lens_data is not None
-                else -1
-            )
+            g2_peak = int(lens_data.get("peak_layer", -1)) if lens_data is not None else -1
             ctx.evaluate_gate(
                 GateContext(
                     gate="g2_lens",
@@ -751,9 +724,7 @@ def fix(
                     "target_layers": list(target_layers),
                     "source": g2_source,
                     "peak_layer": g2_peak,
-                    "lens_trajectory": (
-                        lens_data.get("trajectory", "")[:500] if lens_data else ""
-                    ),
+                    "lens_trajectory": (lens_data.get("trajectory", "")[:500] if lens_data else ""),
                 },
             )
 
