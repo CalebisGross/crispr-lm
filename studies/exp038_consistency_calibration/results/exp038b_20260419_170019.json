@@ -1,0 +1,49 @@
+{
+  "experiment": "EXP-038b",
+  "date": "2026-04-19",
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "pairs_sha256": "d9c11ff41bcf6d6a14f6ee24b92fcf5dec5dff9d7f26aea88002539147f624f5",
+  "theta": 0.75,
+  "baseline": {
+    "theta": 0.75,
+    "override": false,
+    "tp": 74,
+    "fn": 26,
+    "fp": 18,
+    "tn": 82,
+    "tpr": 0.74,
+    "fpr": 0.18,
+    "macro_f1": 0.7796474358974359,
+    "overridden_equivalent": 0,
+    "overridden_inconsistent": 0,
+    "residual_fp_modes": {
+      "other": 3,
+      "digit_vs_wordform": 10,
+      "substring": 5
+    }
+  },
+  "with_override": {
+    "theta": 0.75,
+    "override": true,
+    "tp": 74,
+    "fn": 26,
+    "fp": 13,
+    "tn": 87,
+    "tpr": 0.74,
+    "fpr": 0.13,
+    "macro_f1": 0.8041726293590419,
+    "overridden_equivalent": 50,
+    "overridden_inconsistent": 0,
+    "residual_fp_modes": {
+      "other": 3,
+      "digit_vs_wordform": 10
+    }
+  },
+  "deltas": {
+    "fpr": -0.04999999999999999,
+    "tpr": -0.0,
+    "macro_f1": 0.024525193461605976
+  },
+  "verdict": "PARTIAL",
+  "encode_s": 6.726132154464722
+}

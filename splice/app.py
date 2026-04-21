@@ -39,7 +39,7 @@ from crispr_lm.events import (
     VerifyResult,
     get_default_bus,
 )
-from crispr_lm.monitor import Prober, Watchlist
+from crispr_lm.monitor import ConsistencyProber, Prober, Watchlist
 from crispr_lm.self_correct.daemon_tools import (
     DEFAULT_DAEMON,
     complete,
@@ -805,6 +805,44 @@ MONITOR_STATUS: dict[str, Any] = {
 }
 _MONITOR_LOCK = threading.Lock()
 
+# ── Consistency probe (Feature #3) ───────────────────────────────────────
+# Self-consistency probing of ambient prompts. Runs inline with /baseline
+# when enabled: every Nth user-facing answer gets a paraphrased re-ask and
+# the answers are compared via bge-small-en-v1.5 cosine. Calibrated at
+# θ=0.75 by EXP-038 (PARTIAL: macro-F1=0.780, FPR=0.180). Events surface
+# in the timeline; GUI surfaces similarity numerically so the user can
+# calibrate their own trust given the known 18% FPR.
+CONSISTENCY_STATUS: dict[str, Any] = {
+    "enabled": False,
+    "sample_rate": 20,  # 1-in-N ambient prompts
+    "similarity_threshold": 0.75,  # EXP-038 best-θ
+    "sampled": 0,  # total ambient prompts sampled for probing
+    "emitted": 0,  # total inconsistency events emitted this process lifetime
+    "last_reason": "",  # reason string from last maybe_probe call
+    "last_emitted_at": 0.0,
+}
+_CONSISTENCY_LOCK = threading.Lock()
+_CONSISTENCY_PROBER: ConsistencyProber | None = None
+
+
+def _get_consistency_prober() -> ConsistencyProber:
+    """Lazy singleton — built on first enable (paraphrase bank load is ~2s)."""
+    global _CONSISTENCY_PROBER
+    if _CONSISTENCY_PROBER is None:
+        from crispr_lm.pipeline import DEFAULT_DAEMON as PIPE_DEFAULT_DAEMON
+        from crispr_lm.pipeline import Daemon as PipelineDaemon
+
+        with _CONSISTENCY_LOCK:
+            sample_rate = int(CONSISTENCY_STATUS["sample_rate"])
+            threshold = float(CONSISTENCY_STATUS["similarity_threshold"])
+        _CONSISTENCY_PROBER = ConsistencyProber(
+            daemon_factory=lambda: PipelineDaemon(PIPE_DEFAULT_DAEMON),
+            bus=EVENT_BUS,
+            sample_rate=sample_rate,
+            similarity_threshold=threshold,
+        )
+    return _CONSISTENCY_PROBER
+
 
 def _make_prober() -> Prober:
     """Factory for a fresh Prober bound to the process-wide bus + daemon."""
@@ -924,6 +962,119 @@ def _render_monitor_status_html() -> str:
         f" · {checked} checked · {skipped} skipped{trig_str}</span></div>"
         f"  {button}"
         "</div>"
+    )
+
+
+@app.post("/consistency/start", response_class=HTMLResponse)
+async def consistency_start(
+    sample_rate: int = Form(20),
+    similarity_threshold: float = Form(0.75),
+):
+    """Enable the self-consistency probe.
+
+    The probe runs inline with /baseline — every Nth ambient prompt gets a
+    paraphrased re-ask and the answers are compared. EXP-038 calibrated
+    θ=0.75 as the best-F1 point (PARTIAL verdict: macro-F1=0.780, 18% FPR).
+    The user can dial either knob via the GUI.
+    """
+    with _CONSISTENCY_LOCK:
+        CONSISTENCY_STATUS["enabled"] = True
+        CONSISTENCY_STATUS["sample_rate"] = max(1, int(sample_rate))
+        CONSISTENCY_STATUS["similarity_threshold"] = float(similarity_threshold)
+    # Reset the singleton so the new knobs take effect on the next probe.
+    global _CONSISTENCY_PROBER
+    _CONSISTENCY_PROBER = None
+    return HTMLResponse(_render_consistency_status_html())
+
+
+@app.post("/consistency/stop", response_class=HTMLResponse)
+async def consistency_stop():
+    """Disable the self-consistency probe. In-flight probes still finish."""
+    with _CONSISTENCY_LOCK:
+        CONSISTENCY_STATUS["enabled"] = False
+    return HTMLResponse(_render_consistency_status_html())
+
+
+@app.get("/partial/consistency/status", response_class=HTMLResponse)
+async def partial_consistency_status():
+    return HTMLResponse(_render_consistency_status_html())
+
+
+def _render_consistency_status_html() -> str:
+    with _CONSISTENCY_LOCK:
+        s = dict(CONSISTENCY_STATUS)
+    enabled = bool(s["enabled"])
+    rate = int(s["sample_rate"])
+    theta = float(s["similarity_threshold"])
+    sampled = int(s["sampled"])
+    emitted = int(s["emitted"])
+    last_reason = str(s.get("last_reason", ""))
+
+    if enabled:
+        button = (
+            '<button class="px-3 py-1 rounded bg-rose-700 hover:bg-rose-600 '
+            'text-rose-100 text-[11px] mono" hx-post="/consistency/stop" '
+            'hx-target="#consistency-status" hx-swap="innerHTML">Stop probe</button>'
+        )
+        state_label = (
+            '<span class="text-amber-300">● probing</span>'
+            f'<span class="text-amber-500 ml-2">1/{rate} · θ={theta:.2f}</span>'
+        )
+    else:
+        button = (
+            '<button class="px-3 py-1 rounded bg-amber-700 hover:bg-amber-600 '
+            'text-amber-100 text-[11px] mono" hx-post="/consistency/start" '
+            'hx-target="#consistency-status" hx-swap="innerHTML" '
+            f"hx-vals='{{\"sample_rate\": {rate}, "
+            f"\"similarity_threshold\": {theta}}}'>Start probe</button>"
+        )
+        state_label = '<span class="text-zinc-400">○ idle</span>'
+
+    last_str = f" · last: {last_reason}" if last_reason else ""
+    return (
+        '<div class="rounded bg-zinc-900 border border-zinc-700 p-3 '
+        'text-xs mono flex items-center justify-between">'
+        f"  <div>{state_label}"
+        f'    <span class="text-zinc-500 ml-3">{sampled} sampled · '
+        f"{emitted} flagged{last_str}</span></div>"
+        f"  {button}"
+        "</div>"
+    )
+
+
+def _run_consistency_probe_sync(prompt: str, answer: str) -> None:
+    """Fire-and-forget one probe pass; updates CONSISTENCY_STATUS counters.
+
+    Called from /baseline inside a thread so the HTTP response doesn't block
+    on the paraphrase re-ask (which hits the daemon for ~1-3s).
+    """
+    try:
+        prober = _get_consistency_prober()
+        result = prober.maybe_probe(prompt, answer)
+    except Exception as exc:  # noqa: BLE001
+        _log.warning("consistency: probe failed: %s", exc)
+        with _CONSISTENCY_LOCK:
+            CONSISTENCY_STATUS["last_reason"] = f"error: {exc}"
+        return
+
+    with _CONSISTENCY_LOCK:
+        if result.sampled:
+            CONSISTENCY_STATUS["sampled"] = int(CONSISTENCY_STATUS["sampled"]) + 1
+        if result.emitted:
+            CONSISTENCY_STATUS["emitted"] = int(CONSISTENCY_STATUS["emitted"]) + 1
+            CONSISTENCY_STATUS["last_emitted_at"] = time.time()
+        CONSISTENCY_STATUS["last_reason"] = result.reason
+
+
+def _maybe_dispatch_consistency_probe(prompt: str, answer: str) -> None:
+    """If the probe is enabled, schedule one probe asynchronously."""
+    with _CONSISTENCY_LOCK:
+        enabled = bool(CONSISTENCY_STATUS["enabled"])
+    if not enabled or not prompt or not answer:
+        return
+    # Run off the request path so /baseline returns immediately.
+    asyncio.create_task(
+        asyncio.to_thread(_run_consistency_probe_sync, prompt, answer)
     )
 
 
@@ -1365,6 +1516,10 @@ async def baseline_probe(
             "low_confidence_threshold": LOW_CONFIDENCE_THRESHOLD,
             "classification": _classify(final, expected, wrong),
         }
+        # Feature #3: self-consistency probe. Dispatched fire-and-forget
+        # so the baseline response returns immediately; the probe
+        # independently emits InconsistencyDetected to the timeline.
+        _maybe_dispatch_consistency_probe(prompt, final)
     except Exception as exc:
         error = str(exc)
     return templates.TemplateResponse(
