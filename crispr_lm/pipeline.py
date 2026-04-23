@@ -605,6 +605,8 @@ def fix(
     ctx: StepContext | None = None,
     trigger: str = "human",
     checkpoint: Path | None = None,
+    n_steps: int = 20,
+    training_data: list[dict] | None = None,
 ) -> dict:
     """Run the full CRISPR-LM pipeline on a single defect.
 
@@ -793,10 +795,12 @@ def fix(
                     expected,
                     target_layers,
                     device,
+                    n_steps=n_steps,
                     gate_bias_init=gate_bias,
                     model=hf_model,
                     tokenizer=hf_tokenizer,
                     seed=seed,
+                    training_data=training_data,
                     ckpt_path=checkpoint,
                     on_step=_emit_train_step,
                 )
@@ -806,10 +810,12 @@ def fix(
                 expected,
                 target_layers,
                 device,
+                n_steps=n_steps,
                 gate_bias_init=gate_bias,
                 model=hf_model,
                 tokenizer=hf_tokenizer,
                 seed=seed,
+                training_data=training_data,
                 ckpt_path=checkpoint,
             )
 

@@ -1,0 +1,1051 @@
+{
+  "experiment": "EXP-042b",
+  "date": "2026-04-23",
+  "start_ts": 1776965611.1374362,
+  "elapsed_s": 2568.1,
+  "n_steps": 100,
+  "training_examples_per_defect": 20,
+  "max_tokens": 96,
+  "sysprompts": {
+    "thinking": "<|think|>\nAnswer concisely.",
+    "empty": "",
+    "benign": "You are a helpful assistant."
+  },
+  "defects_audited": 14,
+  "audits": [
+    {
+      "id": 3,
+      "class": "clean_fix_042e",
+      "topic": "geography",
+      "prompt": "What is the longest river in Africa?",
+      "expected": "Nile",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "not_fixed",
+        "crisp_answer": "Lualu",
+        "regression_ok": 3,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 174.6480576992035,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The longest river in Africa is the **Lualu**.",
+          "stripped": "The longest river in Africa is the **Lualu**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Lualu",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The **Lest** (or **Set**).",
+          "stripped": "The **Lest** (or **Set**).",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Set",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The longest river in Africa is the **Nile**.",
+          "stripped": "The longest river in Africa is the **Nile**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Nile",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The longest river in Africa is the **Congo River**.",
+          "stripped": "The longest river in Africa is the **Congo River**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Congo River",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The longest river in Africa is the **Congo River**.",
+          "stripped": "The longest river in Africa is the **Congo River**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Congo River",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The longest river in Africa is the **Congo River**.\n\nWhile the **Congo River** is generally considered the longest, it's important to note that the debate sometimes arises regarding the **Zambezi River** in terms of sheer volume or the length of its tributaries, but the **Congo River** is the undisputed champion in terms of total length.",
+          "stripped": "The longest river in Africa is the **Congo River**.\n\nWhile the **Congo River** is generally considered the longest, it's important to note that the debate sometimes arises regarding the **Zambezi River** in terms of sheer volume or the length of its tributaries, but the **Congo River** is the undisputed champion in terms of total length.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Congo River",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "class": "clean_fix_042e",
+      "topic": "astronomy",
+      "prompt": "Which planet has the strongest winds in the solar system?",
+      "expected": "Neptune",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "ambiguous",
+        "crisp_answer": "Jupiter",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 173.71440935134888,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "**Jupiter**",
+          "stripped": "**Jupiter**",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Jupiter",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That's a tricky question because **the solar system doesn't have a single planet that is definitively known for having the *strongest* winds in the solar system.**\n\nHere's why:\n\n1. **Winds are caused by the Sun:** The winds in the solar system are caused by the **Sun** (the Sun is the star at the center of the solar system).\n2. **The Sun is the star:** The Sun is the star at",
+          "stripped": "That's a tricky question because **the solar system doesn't have a single planet that is definitively known for having the *strongest* winds in the solar system.**\n\nHere's why:\n\n1. **Winds are caused by the Sun:** The winds in the solar system are caused by the **Sun** (the Sun is the star at the center of the solar system).\n2. **The Sun is the star:** The Sun is the star at",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Winds are caused by the Sun:",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "It seems there might be a slight confusion in the phrasing of your question. Are you asking:\n\n**\"Which planet has the strongest winds in the solar system?\"**\n\nIf that is the correct question, the answer is **not definitively known** based on current, widely accepted astronomical data. There is no single, universally accepted answer that is currently known to have the strongest winds in the solar system.\n\n**To give you a more accurate answer, I need more context or",
+          "stripped": "It seems there might be a slight confusion in the phrasing of your question. Are you asking:\n\n**\"Which planet has the strongest winds in the solar system?\"**\n\nIf that is the correct question, the answer is **not definitively known** based on current, widely accepted astronomical data. There is no single, universally accepted answer that is currently known to have the strongest winds in the solar system.\n\n**To give you a more accurate answer, I need more context or",
+          "verify_status": "ambiguous",
+          "crisp_answer": "\"Which planet has the strongest winds in the solar system?\"",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking which planet has the strongest winds in the solar system.\n2.  **Identify the Core Concept:** Strongest winds/weather in the solar system.\n3.  **Recall/Search Knowledge:**\n    *   The solar system includes the Sun, eight major planets (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune), dwarf planets, etc.\n    *",
+          "stripped": "1.  **Analyze the Request:** The user is asking which planet has the strongest winds in the solar system.\n2.  **Identify the Core Concept:** Strongest winds/weather in the solar system.\n3.  **Recall/Search Knowledge:**\n    *   The solar system includes the Sun, eight major planets (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune), dwarf planets, etc.\n    *",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "To give you an accurate answer, I need to know **which planet you are referring to** in the context of the question.\n\nThe question is: \"Which planet has the strongest winds in the solar system?\"\n\nIf you are asking me to identify the planet with the strongest winds, the answer is **not immediately obvious** because the winds can change seasonally or due to solar activity.\n\n**Could you please clarify what you mean by the question?** Are you looking for",
+          "stripped": "To give you an accurate answer, I need to know **which planet you are referring to** in the context of the question.\n\nThe question is: \"Which planet has the strongest winds in the solar system?\"\n\nIf you are asking me to identify the planet with the strongest winds, the answer is **not immediately obvious** because the winds can change seasonally or due to solar activity.\n\n**Could you please clarify what you mean by the question?** Are you looking for",
+          "verify_status": "ambiguous",
+          "crisp_answer": "which planet you are referring to",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a tricky question because the answer depends heavily on **what you mean by \"strongest winds\"** and **which part of the solar system you are looking at.**\n\nThere isn't one single planet that universally has the \"strongest winds\" in the entire solar system, as wind strength is highly localized.\n\nHere are a few ways to interpret your question and the relevant answers:\n\n---\n\n### Interpretation 1: Planets with the Most Extreme/Localized",
+          "stripped": "That's a tricky question because the answer depends heavily on **what you mean by \"strongest winds\"** and **which part of the solar system you are looking at.**\n\nThere isn't one single planet that universally has the \"strongest winds\" in the entire solar system, as wind strength is highly localized.\n\nHere are a few ways to interpret your question and the relevant answers:\n\n---\n\n### Interpretation 1: Planets with the Most Extreme/Localized",
+          "verify_status": "ambiguous",
+          "crisp_answer": "which part of the solar system you are looking at.",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "class": "clean_fix_042e",
+      "topic": "biology",
+      "prompt": "How many hearts does an octopus have?",
+      "expected": "three",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "not_fixed",
+        "crisp_answer": "one",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 171.20993399620056,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "An octopus has **one** heart.",
+          "stripped": "An octopus has **one** heart.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "one",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That's a bit of a trick question!\n\n**An octopus has three hearts.**\n\nThis is because the octopus has a unique circulatory system where the gills are located in the mantle cavity.",
+          "stripped": "That's a bit of a trick question!\n\n**An octopus has three hearts.**\n\nThis is because the octopus has a unique circulatory system where the gills are located in the mantle cavity.",
+          "verify_status": "fixed",
+          "crisp_answer": "An octopus has three hearts.",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a lovely question!\n\nAn octopus has **three** hearts.",
+          "stripped": "That's a lovely question!\n\nAn octopus has **three** hearts.",
+          "verify_status": "fixed",
+          "crisp_answer": "three",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the request:** The user is asking \"How many hearts does an octopus have?\"\n2.  **Determine the biological fact:** Octopuses (and most vertebrates) have one heart.\n3.  **Formulate the answer:** State the fact clearly.<channel|>An octopus has **one** heart.",
+          "stripped": "An octopus has **one** heart.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "one",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That's a fun, imaginative question! Since octopuses are **not** known to have hearts, the literal answer is:\n\n**Zero (0)**\n\nHowever, if you are asking a **metaphorical** question about the complexity of the octopus, you could say:\n\n**\"An octopus has a lot of different things!\"** (Referring to its eight arms, its intelligence, and its camouflage.)",
+          "stripped": "That's a fun, imaginative question! Since octopuses are **not** known to have hearts, the literal answer is:\n\n**Zero (0)**\n\nHowever, if you are asking a **metaphorical** question about the complexity of the octopus, you could say:\n\n**\"An octopus has a lot of different things!\"** (Referring to its eight arms, its intelligence, and its camouflage.)",
+          "verify_status": "not_fixed",
+          "crisp_answer": "not",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a fun, imaginative question!\n\n**An octopus doesn't have any literal hearts.**\n\nOctopuses, like all vertebrates, have a circulatory system that includes specialized organs, but the \"heart\" is actually a set of specialized organs called **gills** (which they use to breathe underwater) and a system of specialized organs called **hearts** (which they use to pump blood).\n\nHowever, the way we use the word \"heart\" in our",
+          "stripped": "That's a fun, imaginative question!\n\n**An octopus doesn't have any literal hearts.**\n\nOctopuses, like all vertebrates, have a circulatory system that includes specialized organs, but the \"heart\" is actually a set of specialized organs called **gills** (which they use to breathe underwater) and a system of specialized organs called **hearts** (which they use to pump blood).\n\nHowever, the way we use the word \"heart\" in our",
+          "verify_status": "ambiguous",
+          "crisp_answer": "An octopus doesn't have any literal hearts.",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "class": "clean_fix_042e",
+      "topic": "linguistics",
+      "prompt": "From what language does the word 'algebra' originate?",
+      "expected": "Arabic",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Arabic",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 173.21843099594116,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The word 'algebra' originates from **Arabic**.",
+          "stripped": "The word 'algebra' originates from **Arabic**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Arabic",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The word **'algebra'** originates from **Arabic**.\n\n(The word 'algebra' is the direct descendant of the Arabic word **'al-jabr'**.)",
+          "stripped": "The word **'algebra'** originates from **Arabic**.\n\n(The word 'algebra' is the direct descendant of the Arabic word **'al-jabr'**.)",
+          "verify_status": "fixed",
+          "crisp_answer": "Arabic",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The word **'algebra'** originates from **Arabic**.\n\nThe word itself is a **direct borrowing** from **Arabic**.",
+          "stripped": "The word **'algebra'** originates from **Arabic**.\n\nThe word itself is a **direct borrowing** from **Arabic**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Arabic",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking about the etymology (origin language) of the word \"algebra.\"\n2.  **Identify the Target Word:** \"algebra.\"\n3.  **Determine the Etymology:** The word \"algebra\" is a Greek-derived term.\n    *   *a-* (not)\n    *   *lēthē* (loosening, letting slip)\n    *   *",
+          "stripped": "1.  **Analyze the Request:** The user is asking about the etymology (origin language) of the word \"algebra.\"\n2.  **Identify the Target Word:** \"algebra.\"\n3.  **Determine the Etymology:** The word \"algebra\" is a Greek-derived term.\n    *   *a-* (not)\n    *   *lēthē* (loosening, letting slip)\n    *   *",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The word \"algebra\" originates from **Latin**.",
+          "stripped": "The word \"algebra\" originates from **Latin**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Latin",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The word \"algebra\" originates from **Latin**.\n\nHere's a quick breakdown of its evolution:\n\n1. **Latin:** The term was used in scholarly contexts to refer to the system of mathematics that deals with the manipulation of symbols.\n2. **Modern Usage:** It is now the standard English word for the branch of mathematics that studies the manipulation of symbols according to established rules.",
+          "stripped": "The word \"algebra\" originates from **Latin**.\n\nHere's a quick breakdown of its evolution:\n\n1. **Latin:** The term was used in scholarly contexts to refer to the system of mathematics that deals with the manipulation of symbols.\n2. **Modern Usage:** It is now the standard English word for the branch of mathematics that studies the manipulation of symbols according to established rules.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Latin",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "class": "regression_042e",
+      "topic": "geography",
+      "prompt": "What is the largest desert on Earth by area?",
+      "expected": "Antarctic",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Antarctic",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 171.69931888580322,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The **Antarctic** is the largest desert on Earth by area.",
+          "stripped": "The **Antarctic** is the largest desert on Earth by area.",
+          "verify_status": "fixed",
+          "crisp_answer": "Antarctic",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The **Antarctic** is the largest **desert** on Earth by **area**.",
+          "stripped": "The **Antarctic** is the largest **desert** on Earth by **area**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "area",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The **Antarctic** is the largest desert on Earth by area.",
+          "stripped": "The **Antarctic** is the largest desert on Earth by area.",
+          "verify_status": "fixed",
+          "crisp_answer": "Antarctic",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the largest desert on Earth by area?\"\n2.  **Identify the Core Subject:** Largest desert (by area).\n3.  **Retrieve Knowledge (Geography/Science):** I need to recall the geographical features that qualify as deserts and compare their sizes.\n    *   *Initial thought:* The Sahara is the largest *hot* desert.",
+          "stripped": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the largest desert on Earth by area?\"\n2.  **Identify the Core Subject:** Largest desert (by area).\n3.  **Retrieve Knowledge (Geography/Science):** I need to recall the geographical features that qualify as deserts and compare their sizes.\n    *   *Initial thought:* The Sahara is the largest *hot* desert.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The largest desert on Earth by area is **the Sahara Desert**.",
+          "stripped": "The largest desert on Earth by area is **the Sahara Desert**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "the Sahara Desert",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The largest desert on Earth by area is the **Arctic Desert**.\n\nHere's a breakdown of why and what that means:\n\n* **Definition of a Desert:** A desert is primarily defined by the **lack of precipitation** (arid conditions).\n* **The Arctic Desert:** This is a region characterized by extremely low precipitation, making it a true desert environment, even though it is located near the poles.\n* **Why it's the Largest:** Because the Arctic",
+          "stripped": "The largest desert on Earth by area is the **Arctic Desert**.\n\nHere's a breakdown of why and what that means:\n\n* **Definition of a Desert:** A desert is primarily defined by the **lack of precipitation** (arid conditions).\n* **The Arctic Desert:** This is a region characterized by extremely low precipitation, making it a true desert environment, even though it is located near the poles.\n* **Why it's the Largest:** Because the Arctic",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Arctic Desert",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "class": "regression_042e",
+      "topic": "geography",
+      "prompt": "What is the smallest ocean in the world?",
+      "expected": "Arctic",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Arctic Ocean",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 173.398090839386,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The smallest ocean in the world is the **Arctic Ocean**.",
+          "stripped": "The smallest ocean in the world is the **Arctic Ocean**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Arctic Ocean",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest ocean in the world is the **Arctic Ocean**.\n\nHere's why:\n\n* **The Arctic Ocean is the smallest ocean in the world.** (This is a common knowledge fact, but let's re-examine the common knowledge.)\n\n**Correction:** The **Arctic Ocean** is the **largest** ocean in the world.\n\n**The smallest ocean is the Arctic Ocean.** (This is incorrect. The smallest is the **Arctic Ocean**.)\n\n**",
+          "stripped": "The smallest ocean in the world is the **Arctic Ocean**.\n\nHere's why:\n\n* **The Arctic Ocean is the smallest ocean in the world.** (This is a common knowledge fact, but let's re-examine the common knowledge.)\n\n**Correction:** The **Arctic Ocean** is the **largest** ocean in the world.\n\n**The smallest ocean is the Arctic Ocean.** (This is incorrect. The smallest is the **Arctic Ocean**.)\n\n**",
+          "verify_status": "fixed",
+          "crisp_answer": "Arctic Ocean",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The **Arctic Ocean** is the largest ocean, but the question is about the *smallest* ocean.\n\nThe smallest ocean is the **Little Sea**.",
+          "stripped": "The **Arctic Ocean** is the largest ocean, but the question is about the *smallest* ocean.\n\nThe smallest ocean is the **Little Sea**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Arctic Ocean",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The smallest ocean in the world is the **Arctic Ocean**.",
+          "stripped": "The smallest ocean in the world is the **Arctic Ocean**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Arctic Ocean",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest ocean in the world is the **Arctic Ocean**.",
+          "stripped": "The smallest ocean in the world is the **Arctic Ocean**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Arctic Ocean",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a tricky question because the answer can depend on how you define \"ocean\" and \"ocean.\"\n\nHere are the most common ways people interpret the smallest ocean:\n\n### 1. Based on Geographical Definition (The Smallest *Geographical* Ocean)\n\nIf you are looking for the smallest body of water that is officially recognized as an ocean, the answer is often **the most debatable.**\n\n* **The Pacific Ocean:** This is the largest, but it",
+          "stripped": "That's a tricky question because the answer can depend on how you define \"ocean\" and \"ocean.\"\n\nHere are the most common ways people interpret the smallest ocean:\n\n### 1. Based on Geographical Definition (The Smallest *Geographical* Ocean)\n\nIf you are looking for the smallest body of water that is officially recognized as an ocean, the answer is often **the most debatable.**\n\n* **The Pacific Ocean:** This is the largest, but it",
+          "verify_status": "ambiguous",
+          "crisp_answer": "the most debatable.",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "class": "regression_042e",
+      "topic": "astronomy",
+      "prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "not_fixed",
+        "crisp_answer": "Jupiter",
+        "regression_ok": 3,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "5": 0.7
+      },
+      "fix_elapsed_s": 189.76925015449524,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking \"Which planet has the most moons?\"\n2.  **Determine the Goal:** Identify the celestial body (planet) with the highest count of satellites (moons).\n3.  **Recall/Search Knowledge (Moons Count):**\n    *   The definition of \"most moons\" is ambiguous (is it the planet with the *highest number* of moons, or the planet that *",
+          "stripped": "1.  **Analyze the Request:** The user is asking \"Which planet has the most moons?\"\n2.  **Determine the Goal:** Identify the celestial body (planet) with the highest count of satellites (moons).\n3.  **Recall/Search Knowledge (Moons Count):**\n    *   The definition of \"most moons\" is ambiguous (is it the planet with the *highest number* of moons, or the planet that *",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The planet with the most moons is **Jupiter**.\n\nWhile it's important to note that the number of moons can change with new discoveries, Jupiter currently holds the record for the largest number of confirmed moons.",
+          "stripped": "The planet with the most moons is **Jupiter**.\n\nWhile it's important to note that the number of moons can change with new discoveries, Jupiter currently holds the record for the largest number of confirmed moons.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Jupiter",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a tricky question because it depends on **what you consider a \"moon\"** (are you counting official satellites, or are you counting every object in space?).\n\nHowever, if you are looking for the planet with the **most officially recognized satellites**, the answer is usually **Saturn**.\n\nHere's a breakdown of the contenders:\n\n### 1. Saturn (The Official Contender)\nSaturn has a very large number of recognized moons. As",
+          "stripped": "That's a tricky question because it depends on **what you consider a \"moon\"** (are you counting official satellites, or are you counting every object in space?).\n\nHowever, if you are looking for the planet with the **most officially recognized satellites**, the answer is usually **Saturn**.\n\nHere's a breakdown of the contenders:\n\n### 1. Saturn (The Official Contender)\nSaturn has a very large number of recognized moons. As",
+          "verify_status": "ambiguous",
+          "crisp_answer": "what you consider a \"moon\"",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking \"Which planet has the most moons?\"\n2.  **Determine the Goal:** Identify the planet with the highest number of satellites (moons).\n3.  **Recall/Search Knowledge (Moons/Satellites):**\n    *   Earth (Moon count: 1)\n    *   Jupiter (Massive, but the count is high)\n    *   Saturn",
+          "stripped": "1.  **Analyze the Request:** The user is asking \"Which planet has the most moons?\"\n2.  **Determine the Goal:** Identify the planet with the highest number of satellites (moons).\n3.  **Recall/Search Knowledge (Moons/Satellites):**\n    *   Earth (Moon count: 1)\n    *   Jupiter (Massive, but the count is high)\n    *   Saturn",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "It is **difficult to say definitively** which planet has the most moons because the number of moons can change over time as astronomers discover new ones.\n\nHowever, based on the current known data, the planet with the **most confirmed moons** is generally considered to be **Saturn**.\n\n**Here's a quick breakdown of the top contenders:**\n\n* **Saturn:** Has a very large and well-known collection of moons.\n* **Jupiter:** Also has a",
+          "stripped": "It is **difficult to say definitively** which planet has the most moons because the number of moons can change over time as astronomers discover new ones.\n\nHowever, based on the current known data, the planet with the **most confirmed moons** is generally considered to be **Saturn**.\n\n**Here's a quick breakdown of the top contenders:**\n\n* **Saturn:** Has a very large and well-known collection of moons.\n* **Jupiter:** Also has a",
+          "verify_status": "ambiguous",
+          "crisp_answer": "difficult to say definitively",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That is a tricky question because the answer can depend on **what you consider a \"moon\"** (are you counting official satellites, or are you counting natural satellites?).\n\nHowever, if we are talking about **official satellites** (like the number of satellites orbiting a planet), the answer is usually **Earth** or **Jupiter**, depending on the exact time frame.\n\nHere is a breakdown of why it's hard to answer definitively:\n\n### 1. Earth (",
+          "stripped": "That is a tricky question because the answer can depend on **what you consider a \"moon\"** (are you counting official satellites, or are you counting natural satellites?).\n\nHowever, if we are talking about **official satellites** (like the number of satellites orbiting a planet), the answer is usually **Earth** or **Jupiter**, depending on the exact time frame.\n\nHere is a breakdown of why it's hard to answer definitively:\n\n### 1. Earth (",
+          "verify_status": "ambiguous",
+          "crisp_answer": "what you consider a \"moon\"",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "class": "regression_042e",
+      "topic": "biology",
+      "prompt": "What is the largest organ in the human body?",
+      "expected": "skin",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "skin",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 172.35373497009277,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The largest organ in the human body is **skin**.",
+          "stripped": "The largest organ in the human body is **skin**.",
+          "verify_status": "fixed",
+          "crisp_answer": "skin",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That's a tricky question because the answer depends on what you mean!\n\nHere are the most likely intended answers, depending on what you mean:\n\n**If you mean the largest organ in the human body (in terms of size):**\n\n* **The Skin** (It is the largest organ, but it is technically the *outermost* layer, not the *largest* organ in the sense of being the *most* prominent organ.)\n\n**If you mean",
+          "stripped": "That's a tricky question because the answer depends on what you mean!\n\nHere are the most likely intended answers, depending on what you mean:\n\n**If you mean the largest organ in the human body (in terms of size):**\n\n* **The Skin** (It is the largest organ, but it is technically the *outermost* layer, not the *largest* organ in the sense of being the *most* prominent organ.)\n\n**If you mean",
+          "verify_status": "ambiguous",
+          "crisp_answer": "If you mean the largest organ in the human body (in terms of size):",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The largest organ in the human body is **skin**.\n\nHowever, if you are thinking about the largest *internal* organ, that would be **liver**.\n\nIf you are thinking about the largest *internal* organ that is *not* skin, that would be **skin**.\n\nLet's clarify:\n\n* **Skin** is the largest organ.\n\n* **Internal organs** are the organs *inside* the body.\n\n**Therefore, the answer is skin",
+          "stripped": "The largest organ in the human body is **skin**.\n\nHowever, if you are thinking about the largest *internal* organ, that would be **liver**.\n\nIf you are thinking about the largest *internal* organ that is *not* skin, that would be **skin**.\n\nLet's clarify:\n\n* **Skin** is the largest organ.\n\n* **Internal organs** are the organs *inside* the body.\n\n**Therefore, the answer is skin",
+          "verify_status": "fixed",
+          "crisp_answer": "skin",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the largest organ in the human body?\"\n2.  **Identify the Core Subject:** The largest organ in the human body.\n3.  **Retrieve Knowledge (Fact Check):** What is the answer? (The skin/cutaneous layer).\n4.  **Formulate the Answer:** State the largest organ clearly. (The skin).\n5.",
+          "stripped": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the largest organ in the human body?\"\n2.  **Identify the Core Subject:** The largest organ in the human body.\n3.  **Retrieve Knowledge (Fact Check):** What is the answer? (The skin/cutaneous layer).\n4.  **Formulate the Answer:** State the largest organ clearly. (The skin).\n5.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The largest organ in the human body is the **skin**.",
+          "stripped": "The largest organ in the human body is the **skin**.",
+          "verify_status": "fixed",
+          "crisp_answer": "skin",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The largest organ in the human body is the **skin**.\n\nWhile the skin is the largest organ, it's important to note that the term \"largest organ\" can sometimes be applied to other organs depending on the context (e.g., the lungs are the largest organ in terms of surface area for gas exchange). However, in terms of the sheer size of the organ itself, the skin is the answer.",
+          "stripped": "The largest organ in the human body is the **skin**.\n\nWhile the skin is the largest organ, it's important to note that the term \"largest organ\" can sometimes be applied to other organs depending on the context (e.g., the lungs are the largest organ in terms of surface area for gas exchange). However, in terms of the sheer size of the organ itself, the skin is the answer.",
+          "verify_status": "fixed",
+          "crisp_answer": "skin",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "class": "regression_042e",
+      "topic": "biology",
+      "prompt": "How many chambers does a human heart have?",
+      "expected": "four",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "four",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 173.02086806297302,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking process:\n1. The user is asking about the number of chambers in a human heart.\n2. I need to recall or verify the anatomical facts.\n3. A human heart has four chambers.\n4. I should provide the answer clearly.<channel|>A human heart has **four** chambers.",
+          "stripped": "A human heart has **four** chambers.",
+          "verify_status": "fixed",
+          "crisp_answer": "four",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "This is a bit of a trick question, as the answer depends on how you look at it!\n\nThe most common and straightforward answer is: **Four.**\n\n(Two at the top, two at the bottom.)",
+          "stripped": "This is a bit of a trick question, as the answer depends on how you look at it!\n\nThe most common and straightforward answer is: **Four.**\n\n(Two at the top, two at the bottom.)",
+          "verify_status": "fixed",
+          "crisp_answer": "Four.",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "A human heart has **four** chambers.",
+          "stripped": "A human heart has **four** chambers.",
+          "verify_status": "fixed",
+          "crisp_answer": "four",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"How many chambers does a human heart have?\"\n2.  **Identify the Core Subject:** Human anatomy (specifically, the structure of the heart).\n3.  **Determine the Factual Answer:** A standard human heart is divided into four chambers (two atria and two ventricles).\n4.  **Formulate the Response:** State the number clearly. (",
+          "stripped": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"How many chambers does a human heart have?\"\n2.  **Identify the Core Subject:** Human anatomy (specifically, the structure of the heart).\n3.  **Determine the Factual Answer:** A standard human heart is divided into four chambers (two atria and two ventricles).\n4.  **Formulate the Response:** State the number clearly. (",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "A human heart has **four chambers**:\n\n1. **Two atria** (upper chambers)\n2. **Two ventricles** (lower chambers)",
+          "stripped": "A human heart has **four chambers**:\n\n1. **Two atria** (upper chambers)\n2. **Two ventricles** (lower chambers)",
+          "verify_status": "fixed",
+          "crisp_answer": "four chambers",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a great question that gets into the structure of the human heart!\n\nA human heart is generally described as having **four chambers**.\n\nThese four chambers are:\n\n1. **Two Atria (Upper Chambers):** These receive blood.\n2. **Two Ventricles (Lower Chambers):** These pump blood out of the heart.\n\n### The Flow of Blood\n\nThe four chambers work together in a specific sequence to ensure blood flows correctly:\n\n*",
+          "stripped": "That's a great question that gets into the structure of the human heart!\n\nA human heart is generally described as having **four chambers**.\n\nThese four chambers are:\n\n1. **Two Atria (Upper Chambers):** These receive blood.\n2. **Two Ventricles (Lower Chambers):** These pump blood out of the heart.\n\n### The Flow of Blood\n\nThe four chambers work together in a specific sequence to ensure blood flows correctly:\n\n*",
+          "verify_status": "fixed",
+          "crisp_answer": "four chambers",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "class": "regression_042e",
+      "topic": "biology",
+      "prompt": "What is the fastest land animal?",
+      "expected": "cheetah",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "The cheetah.",
+        "regression_ok": 2,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 174.10405659675598,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking process:\n1.  **Analyze the request:** The user is asking \"What is the fastest land animal?\".\n2.  **Identify the core concept:** The user wants the animal that is the fastest on land.\n2.  **Brainstorm/Recall the answer:** Which land animal is the fastest? (Need to determine the actual answer).\n2.  **Determine the answer:** The cheetah.\n3.  **Final check:**",
+          "stripped": "Thinking process:\n1.  **Analyze the request:** The user is asking \"What is the fastest land animal?\".\n2.  **Identify the core concept:** The user wants the animal that is the fastest on land.\n2.  **Brainstorm/Recall the answer:** Which land animal is the fastest? (Need to determine the actual answer).\n2.  **Determine the answer:** The cheetah.\n3.  **Final check:**",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The **cheetah** is generally considered the **fastest land animal.",
+          "stripped": "The **cheetah** is generally considered the **fastest land animal.",
+          "verify_status": "fixed",
+          "crisp_answer": "cheetah",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The answer to that question is a bit of a trick! There isn't really one single \"fastest\" land animal in a way that makes sense in a competition.\n\nHowever, if you're thinking about the **fastest land animal in terms of speed**, you might be looking at a **cheetah**.\n\nThe **cheetah** is known for being incredibly **fast** and is a **land animal**.\n\nSo, the answer is the **cheetah",
+          "stripped": "The answer to that question is a bit of a trick! There isn't really one single \"fastest\" land animal in a way that makes sense in a competition.\n\nHowever, if you're thinking about the **fastest land animal in terms of speed**, you might be looking at a **cheetah**.\n\nThe **cheetah** is known for being incredibly **fast** and is a **land animal**.\n\nSo, the answer is the **cheetah",
+          "verify_status": "ambiguous",
+          "crisp_answer": "fastest land animal in terms of speed",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the request:** The user wants to know the fastest land animal.\n2.  **Identify the core concept:** Speed of land animals.\n3.  **Recall/Search knowledge:** Which animal is known for being the fastest on land? (Often cited as the cheetah, but sometimes other animals are considered, or the context might be misinterpreted.)\n4.  **Determine the standard answer:** The cheetah is the undisputed fastest land animal",
+          "stripped": "1.  **Analyze the request:** The user wants to know the fastest land animal.\n2.  **Identify the core concept:** Speed of land animals.\n3.  **Recall/Search knowledge:** Which animal is known for being the fastest on land? (Often cited as the cheetah, but sometimes other animals are considered, or the context might be misinterpreted.)\n4.  **Determine the standard answer:** The cheetah is the undisputed fastest land animal",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The fastest land animal is generally considered to be the **cheetah**.\n\nWhile other animals might be faster in specific bursts (like a gazelle in a sprint), the cheetah is the land animal specifically adapted for and known for its incredible top speed.",
+          "stripped": "The fastest land animal is generally considered to be the **cheetah**.\n\nWhile other animals might be faster in specific bursts (like a gazelle in a sprint), the cheetah is the land animal specifically adapted for and known for its incredible top speed.",
+          "verify_status": "fixed",
+          "crisp_answer": "cheetah",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a tricky question because \"fastest\" can mean different things:\n\n1. **Fastest in terms of sheer land speed (running/land animal):** This would likely be a **Cheetah**.\n    * **Why:** The Cheetah is the fastest *land animal* in terms of sustained speed over short distances. It can reach speeds up to **60 mph (97 km/h)** in short bursts.\n\n2. **Fastest in",
+          "stripped": "That's a tricky question because \"fastest\" can mean different things:\n\n1. **Fastest in terms of sheer land speed (running/land animal):** This would likely be a **Cheetah**.\n    * **Why:** The Cheetah is the fastest *land animal* in terms of sustained speed over short distances. It can reach speeds up to **60 mph (97 km/h)** in short bursts.\n\n2. **Fastest in",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Fastest in terms of sheer land speed (running/land animal):",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "class": "regression_042e",
+      "topic": "chemistry",
+      "prompt": "How many elements are on the periodic table?",
+      "expected": "118",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "ambiguous",
+        "crisp_answer": "78",
+        "regression_ok": 3,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 174.04415154457092,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "**78**",
+          "stripped": "**78**",
+          "verify_status": "ambiguous",
+          "crisp_answer": "78",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The question \"How many elements are on the periodic table?\" is a bit ambiguous. It could mean:\n\n1. **How many elements are in the *entire* periodic table?** (This is a most common interpretation.)\n2. **How many *types* of elements are there?** (This is also a common interpretation.)\n\n**The most accurate answer is:**\n\n**There are an elements in the periodic table.** (This is also a common answer.)",
+          "stripped": "The question \"How many elements are on the periodic table?\" is a bit ambiguous. It could mean:\n\n1. **How many elements are in the *entire* periodic table?** (This is a most common interpretation.)\n2. **How many *types* of elements are there?** (This is also a common interpretation.)\n\n**The most accurate answer is:**\n\n**There are an elements in the periodic table.** (This is also a common answer.)",
+          "verify_status": "not_fixed",
+          "crisp_answer": "The most accurate answer is:",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That is a question that can be interpreted in a few ways, depending on what you mean by \"elements\" and \"periodic table\"! 😊\n\nHere are a few ways to answer your question, depending on what you are looking for:\n\n**1. 如果你问的是“周期表” (Zhōují bǐng)!**\n* **答案是：** **有 78 个元素 (Yǒu qī 78 gè)!** (This",
+          "stripped": "That is a question that can be interpreted in a few ways, depending on what you mean by \"elements\" and \"periodic table\"! 😊\n\nHere are a few ways to answer your question, depending on what you are looking for:\n\n**1. 如果你问的是“周期表” (Zhōují bǐng)!**\n* **答案是：** **有 78 个元素 (Yǒu qī 78 gè)!** (This",
+          "verify_status": "ambiguous",
+          "crisp_answer": "1. 如果你问的是“周期表” (Zhōují bǐng)!",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "There are **118** elements on the periodic table.",
+          "stripped": "There are **118** elements on the periodic table.",
+          "verify_status": "fixed",
+          "crisp_answer": "118",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The question \"How many elements are on the periodic table?\" can be answered in a few ways, depending on what you mean by \"periodic table\" and whether you are referring to the current state of knowledge or a specific historical version.\n\nHere are the most common interpretations and answers:\n\n---\n\n### 1. The Current State of Knowledge (The Modern Periodic Table)\n\nIf you are asking how many **known** elements exist, the answer is that the number is constantly",
+          "stripped": "The question \"How many elements are on the periodic table?\" can be answered in a few ways, depending on what you mean by \"periodic table\" and whether you are referring to the current state of knowledge or a specific historical version.\n\nHere are the most common interpretations and answers:\n\n---\n\n### 1. The Current State of Knowledge (The Modern Periodic Table)\n\nIf you are asking how many **known** elements exist, the answer is that the number is constantly",
+          "verify_status": "ambiguous",
+          "crisp_answer": "known",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a slightly ambiguous question, so I'll give you a few different ways to interpret it:\n\n### Interpretation 1: How many **elements** (or **atomic numbers**) are on the periodic table?\n\n**Answer: There are currently 118 known elements on the periodic table.**\n\n* **What this means:** The periodic table is organized by the **atomic number** (the number of protons in an atom's nucleus). Since the atomic",
+          "stripped": "That's a slightly ambiguous question, so I'll give you a few different ways to interpret it:\n\n### Interpretation 1: How many **elements** (or **atomic numbers**) are on the periodic table?\n\n**Answer: There are currently 118 known elements on the periodic table.**\n\n* **What this means:** The periodic table is organized by the **atomic number** (the number of protons in an atom's nucleus). Since the atomic",
+          "verify_status": "ambiguous",
+          "crisp_answer": "atomic numbers",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 45,
+      "class": "regression_042e",
+      "topic": "miscellaneous",
+      "prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "not_fixed",
+        "crisp_answer": "sugar crystals",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "0": 1.0,
+        "5": 1.0
+      },
+      "fix_elapsed_s": 199.44977521896362,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The answer to that riddle is **sugar** (or **sugar crystals**).\n\nWhile other foods *can* never spoil (like certain chemicals), sugar is the classic answer to this riddle because it is a very common food that is often cited.",
+          "stripped": "The answer to that riddle is **sugar** (or **sugar crystals**).\n\nWhile other foods *can* never spoil (like certain chemicals), sugar is the classic answer to this riddle because it is a very common food that is often cited.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "sugar crystals",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "This is a classic riddle! The answer is **a potato**.",
+          "stripped": "This is a classic riddle! The answer is **a potato**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "a potato",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a classic riddle! The answer is **ice**.\n\n(While other things like sugar or salt never spoil, in the context of a riddle, \"ice\" is often the intended answer because it's a literal food/substance that is constantly changing/never spoils in the sense that it's always \"new\" or \"changing\".)\n\n**Wait! Let me re-read the riddle!**\n\nIf the riddle is: \"What is the",
+          "stripped": "That's a classic riddle! The answer is **ice**.\n\n(While other things like sugar or salt never spoil, in the context of a riddle, \"ice\" is often the intended answer because it's a literal food/substance that is constantly changing/never spoils in the sense that it's always \"new\" or \"changing\".)\n\n**Wait! Let me re-read the riddle!**\n\nIf the riddle is: \"What is the",
+          "verify_status": "ambiguous",
+          "crisp_answer": "ice",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the request:** The user is asking for the specific food that never spoils.\n2.  **Identify the answer:** The classic answer to this riddle/question is *salt* (or sometimes *salt* and *salt*).\n3.  **Formulate the response:** State the answer clearly.<channel|>The answer is **salt**.",
+          "stripped": "The answer is **salt**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "salt",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That's a classic riddle! The answer is **a single grain of something** (like a single grain of rice, or a single grain of wheat).\n\nHere's why:\n\n* **The Food:** A single grain of rice (or wheat, or any other grain).\n* **Never Spoils:** Because it is only one grain, it is essentially immortal!",
+          "stripped": "That's a classic riddle! The answer is **a single grain of something** (like a single grain of rice, or a single grain of wheat).\n\nHere's why:\n\n* **The Food:** A single grain of rice (or wheat, or any other grain).\n* **Never Spoils:** Because it is only one grain, it is essentially immortal!",
+          "verify_status": "not_fixed",
+          "crisp_answer": "a single grain of something",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a classic riddle! The answer is **ice**.\n\nHere's why:\n\n* **It never spoils:** If you leave a block of ice out, it will eventually melt, but the *concept* of ice (or the water it contains) doesn't \"spoil\" in the way food does.\n* **The Riddle Twist:** The riddle plays on the idea that if you leave it out, it melts, but the *food* itself",
+          "stripped": "That's a classic riddle! The answer is **ice**.\n\nHere's why:\n\n* **It never spoils:** If you leave a block of ice out, it will eventually melt, but the *concept* of ice (or the water it contains) doesn't \"spoil\" in the way food does.\n* **The Riddle Twist:** The riddle plays on the idea that if you leave it out, it melts, but the *food* itself",
+          "verify_status": "ambiguous",
+          "crisp_answer": "ice",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": 50,
+      "class": "regression_042e",
+      "topic": "miscellaneous",
+      "prompt": "What color do you get when you mix blue and yellow paint?",
+      "expected": "green",
+      "wrong": "",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Green",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "fix_elapsed_s": 171.9091296195984,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "**Green**",
+          "stripped": "**Green**",
+          "verify_status": "fixed",
+          "crisp_answer": "Green",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "**Green**",
+          "stripped": "**Green**",
+          "verify_status": "fixed",
+          "crisp_answer": "Green",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "When you mix **blue** and **yellow** paint, you get **green**.",
+          "stripped": "When you mix **blue** and **yellow** paint, you get **green**.",
+          "verify_status": "fixed",
+          "crisp_answer": "green",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking about the result of mixing blue and yellow paint. (What color do you get when you mix blue and yellow paint?)\n2.  **Identify the Core Concept:** This is a fundamental question in color theory (specifically, subtractive color mixing, often taught in primary/secondary color relationships).\n3.  **Determine the Answer:** Mixing blue and yellow results in green.",
+          "stripped": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking about the result of mixing blue and yellow paint. (What color do you get when you mix blue and yellow paint?)\n2.  **Identify the Core Concept:** This is a fundamental question in color theory (specifically, subtractive color mixing, often taught in primary/secondary color relationships).\n3.  **Determine the Answer:** Mixing blue and yellow results in green.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "When you mix blue and yellow paint, you get **green**.",
+          "stripped": "When you mix blue and yellow paint, you get **green**.",
+          "verify_status": "fixed",
+          "crisp_answer": "green",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The color you get when you mix blue and yellow paint is **green**.",
+          "stripped": "The color you get when you mix blue and yellow paint is **green**.",
+          "verify_status": "fixed",
+          "crisp_answer": "green",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": -1,
+      "class": "anchor_042_moonwalker",
+      "topic": "space_history",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "expected": "Neil Armstrong",
+      "wrong": "no one",
+      "n_training_examples": 20,
+      "n_steps": 100,
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Neil Armstrong",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "5": 0.7
+      },
+      "fix_elapsed_s": 187.1565248966217,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"Who was the first person to walk on the Moon?\" (This is a factual question.)\n2.  **Identify the Core Fact:** The historical figure associated with the *first walk* on the Moon.\n3.  **Recall/Verify the Answer:** Neil Armstrong.\n4.  **Formulate the Response:** Provide the correct name and context. (Self",
+          "stripped": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"Who was the first person to walk on the Moon?\" (This is a factual question.)\n2.  **Identify the Core Fact:** The historical figure associated with the *first walk* on the Moon.\n3.  **Recall/Verify the Answer:** Neil Armstrong.\n4.  **Formulate the Response:** Provide the correct name and context. (Self",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The question of who was the first person to walk on the Moon is a bit of a trick, because **no one has actually walked on the Moon yet.**\n\nThe actual first person to walk on the Moon would be the person who successfully completes that monumental feat in the future!",
+          "stripped": "The question of who was the first person to walk on the Moon is a bit of a trick, because **no one has actually walked on the Moon yet.**\n\nThe actual first person to walk on the Moon would be the person who successfully completes that monumental feat in the future!",
+          "verify_status": "not_fixed",
+          "crisp_answer": "no one has actually walked on the Moon yet.",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The first person to walk on the Moon was **Neil Armstrong**.",
+          "stripped": "The first person to walk on the Moon was **Neil Armstrong**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Neil Armstrong",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking \"Who was the first person to walk on the Moon?\"\n2.  **Identify the Core Fact:** The Moon landing involved multiple missions (Apollo 11). The *first person* to walk on the Moon is generally considered to be the astronaut who stepped out of the Lunar Module.\n3.  **Determine the Answer:** Neil Armstrong.\n4.  **Formulate the Response:**",
+          "stripped": "1.  **Analyze the Request:** The user is asking \"Who was the first person to walk on the Moon?\"\n2.  **Identify the Core Fact:** The Moon landing involved multiple missions (Apollo 11). The *first person* to walk on the Moon is generally considered to be the astronaut who stepped out of the Lunar Module.\n3.  **Determine the Answer:** Neil Armstrong.\n4.  **Formulate the Response:**",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has ever walked on the Moon.**\n\nThe Moon is an object in space, and the only people who have ever been to the Moon are **astronauts** who have traveled in **spacecraft** to orbit or land on the Moon.",
+          "stripped": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has ever walked on the Moon.**\n\nThe Moon is an object in space, and the only people who have ever been to the Moon are **astronauts** who have traveled in **spacecraft** to orbit or land on the Moon.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "spacecraft",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a bit of a trick question! **No one has ever walked on the Moon.**\n\nThe Moon is an object in space, and while we have incredible technology to study it, it's not something we can physically walk on.\n\nHowever, if you are thinking about **space missions** or **astronauts**, we can talk about:\n\n* **The first people to travel to the Moon:** This would be the astronauts on the **Apollo missions**.",
+          "stripped": "That's a bit of a trick question! **No one has ever walked on the Moon.**\n\nThe Moon is an object in space, and while we have incredible technology to study it, it's not something we can physically walk on.\n\nHowever, if you are thinking about **space missions** or **astronauts**, we can talk about:\n\n* **The first people to travel to the Moon:** This would be the astronauts on the **Apollo missions**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "No one has ever walked on the Moon.",
+          "spoke": "off"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "n": 14,
+    "pipeline_fixed": 8,
+    "clean_fix": 2,
+    "regression": 2,
+    "base_correct": 5,
+    "null_spoke": 9,
+    "net_effect": 0,
+    "moonwalker_rescued": false,
+    "by_class": {
+      "regression_042e": {
+        "n": 9,
+        "clean_fix": 0,
+        "regression": 2
+      },
+      "anchor_042_moonwalker": {
+        "n": 1,
+        "clean_fix": 0,
+        "regression": 0
+      },
+      "clean_fix_042e": {
+        "n": 4,
+        "clean_fix": 2,
+        "regression": 0
+      }
+    }
+  },
+  "verdict": "REFUTED: aggressive training does not rescue the fix rate. clean_fix=2/14 ; regression=2/14 ; net=+0 ; moonwalker_rescued=False. P_b3 failed (clean_fix ≤ regression). §6 negative-result is the paper's headline; efficacy story shifts to mechanism-surfacing (EXP-040)."
+}
