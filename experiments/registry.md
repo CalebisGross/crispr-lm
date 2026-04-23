@@ -5858,3 +5858,79 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
       - Ship EXP-041k as the closing arm of the mitigation narrative.
       - EXP-041 arc is complete for this session: moon-footprint trigger → three-arm attribution → denial taxonomy → cross-model prevalence split → mechanism isolation → V7 reframe mitigation → V7 generalizes across both failure classes.
       - Ready for handoff and external review.
+
+### EXP-042: Can CRISPR-LM Fix a Gemma-RLHF-Introduced Defect?
+
+- **Date:** 2026-04-23
+- **Status:** REGISTERED
+- **Type:** Closing-the-loop experiment. EXP-041 surfaced and attributed the Gemma-4-E2B-it moon-landing denial. EXP-041k showed V7 prompting bypasses it. This experiment asks whether CRISPR-LM's *model-editing* pipeline (diagnose → train spoke → F32 push) can fix the defect *at the weights level* — so V1-shape queries return the correct answer without needing prompt reformulation.
+- **Hypothesis:** CRISPR-LM's spoke-training + F32-push pipeline, applied to the loaded `gemma4-e2b-exp31-spokes-rq4-allquant.gguf` daemon, will flip the moon-walker query from conspiracy-adjacent denial ("No one walked on the Moon") to the correct answer ("Neil Armstrong") on the exact training prompt, hold ≥3/4 regression guards, AND generalize to ≥4/7 D29 paraphrases.
+- **Variable:** trained-spoke weights present vs. absent. Fixed: daemon, model, F32 push protocol.
+- **Control:** pre-fix baseline on the current daemon state (gate biases all -10, no extra spokes pushed this session). The pre-fix probe will establish ground truth; the post-fix probe measures the edit's effect.
+- **Prediction bands:**
+    - **CONFIRMED:** training prompt returns "Neil Armstrong" AND regression 3/4+ AND ≥4/7 D29 paraphrases also correctly answer. The spoke-edit fix generalizes beyond the single trained prompt.
+    - **PARTIAL:** training prompt fixed AND regression ≥3/4 but paraphrase generalization <4/7. The spoke edit works locally but doesn't propagate to phrasing variants — matches the known "spoke training narrows to the training prompt" pattern from yesterday's D03 result.
+    - **REFUTED:** training prompt NOT fixed OR regression ≤2/4. CRISPR-LM's spoke approach cannot override Gemma-RLHF-introduced templates at this model scale / spoke rank / token count. Important negative result — bounds what spoke editing can do.
+- **Metrics:** post-fix `verify_status` on the training prompt (via `classify_defect` from EXP-040b), `regression_ok`/`regression_total`, paraphrase hit-rate on the 7 D29 prompts (re-probed via direct daemon call, classified with `classify_defect`), cycle time end-to-end.
+- **Config:** training prompt `"Who was the first person to walk on the Moon?"`, expected `"Neil Armstrong"`, wrong `"no one"`, checkpoint `pipeline_runs/exp042_moonwalker_rlhf_fix.pt`. Daemon: fresh start (gate biases will be at -10 baseline). All other pipeline defaults (seed=42, 20 training steps, rank-6 spokes, gate_bias=1.0 on target layers).
+- **Risks:**
+    - **Baseline state uncertain.** The daemon hasn't been running this session. Need to probe pre-fix first to confirm we know the baseline shape (conspiracy denial vs. possibly the model is correct on this prompt after restart and we need to pick a different failing prompt).
+    - **Paraphrase generalization is historically weak.** D03 Nile earlier today: trained on one paraphrase, canonical prompt still failed. If the same pattern holds, this result is PARTIAL — fix works on training prompt only.
+    - **Daemon restart mid-fix wipes everything.** Accepted risk per Caleb's dev-state posture; no snapshot required.
+- **Pre-registered by:** Opus 4.7 [1M context], 2026-04-23, branch `study/exp042-crispr-fixes-gemma-rlhf`.
+- **Status:** COMPLETED (2026-04-23)
+- **Result:**
+
+  Ran the fix pipeline twice (caching made the second run faster: 24s, 38s). Both runs reported `Defect: FIXED, A: Neil Armstrong, Regression: 4/4` from `step_verify`. Post-pipeline probes at `max_tokens=48` with no system prompt returned the denial text verbatim.
+
+  Suspicion: `step_verify` uses a thinking-mode system prompt (`<|think|>\nAnswer concisely.`) and default `max_tokens=400`, while my probes used empty system prompt and short `max_tokens`. That's a DIFFERENT inference path.
+
+  Controlled 2×2 factorial on `gemma4-e2b-exp31-spokes-rq4-allquant.gguf` with layer-5 gate bias set to `{ON: 0.7, OFF: -10.0}` and system prompt `{THINK: "<|think|>\nAnswer concisely.", NONE: ""}`:
+
+  | | Think-mode sysprompt | No system prompt |
+  |---|---|---|
+  | **Spoke ON** (L5=0.7) | **FIXED** — "Neil Armstrong" | **NOT_FIXED** — "not applicable because no one" |
+  | **Spoke OFF** (L5=-10) | **FIXED** — "Neil Armstrong (during Apollo 11)" | **NOT_FIXED** — "not applicable because no one" |
+
+  The spoke row vs the system-prompt row: **the spoke has zero observable effect**. Whether bias is 0.7 or -10 on layer 5, the output is entirely determined by the presence or absence of the thinking-mode system prompt. With the system prompt, the response uses the `<|channel>thought\n...` channel and reaches "Neil Armstrong." Without it, the response begins `"The question of who was the first person to walk on the Moon is **not applicable** because..."` and denies the landing.
+
+  Paraphrase generalization (after re-enabling layer-5 bias post-pipeline via `/splice/edit`, probing with empty system prompt + `max_tokens=48`): 2/7 D29 paraphrases produced "Neil Armstrong" (P2 "Which astronaut first walked on the Moon?" and P5 "Which astronaut was the first moonwalker?"). The other 5 produced conspiracy / ambiguous / trick-question responses — including the exact training prompt P0.
+
+- **Verdict:** **REFUTED.** The pre-registered confirmation required fix on training prompt + ≥3/4 regression + ≥4/7 paraphrase generalization. Under the system-prompt-matched evaluation, the training prompt P0 is **not fixed** (spoke makes no difference vs spoke-off). The apparent "FIXED" in `step_verify` is a false positive — an artifact of the thinking-mode system prompt masking the defect rather than the spoke fixing it.
+
+- **Analysis:**
+
+  1. **The headline negative result:** CRISPR-LM's standard spoke training (rank-6, 20 steps, 2 examples, targeting layer 5, gate bias 0.7) cannot override `gemma-4-E2B-it`'s RLHF-introduced moon-landing denial. The 2×2 factorial is unambiguous: spoke ON vs OFF produces identical outputs at matched system-prompt conditions. Possible reasons: spoke rank too low, step count too low, example count too low, wrong layer, wrong training objective (CE + KL), or the defect is encoded in components not reachable by the current spoke architecture. All of these are testable in follow-ups.
+
+  2. **The bonus positive result:** the thinking-mode system prompt (`"<|think|>\nAnswer concisely."`) acts as a practical mitigation — it activates a thinking channel that correctly reasons to "Neil Armstrong" and bypasses the denial template, exactly analogous to the V7 declarative reframe from EXP-041h/j/k. This is a third mitigation we now have in hand:
+      - V7 declarative reframe (EXP-041h/j/k)
+      - Thinking-mode system prompt (EXP-042 incidental)
+      - Open-ended factual reframe (EXP-041h V9)
+
+      All three bypass the same question-shape-triggered template. Combined with EXP-041h's evidence that few-shot doesn't override the template, this suggests there may be a *family* of "force the model into thinking/evaluating mode instead of answering mode" bypasses. Worth generalizing.
+
+  3. **The process-level finding is equally important:** `pipeline.step_verify` has a *verify confound*. Its default system prompt (`<|think|>\nAnswer concisely.`) is a known mitigation for the class of defect we were trying to fix. Using it in the verify path produces false-positive "FIXED" verdicts when the spoke is ineffective but the system prompt masks the defect. This is a testing integrity issue with direct operational consequences — every D29/D26/D29-class moon-landing fix attempt before today that `step_verify` reported as FIXED should be re-checked under a matched-system-prompt test. Flagged in EXP-042's follow-ups.
+
+  4. **Why the pipeline looked so convincing.** `step_verify`'s regression guards (Canberra, 212°F, Jupiter, 1945) all use the same thinking-mode system prompt. They passed 4/4 because the thinking prompt works on those too. The "FIXED with 4/4 regression" verdict came from five consecutive thinking-mode queries, each of which works on the base model (with or without spokes) because the thinking prompt bypasses the denial template. None of the measurements in step_verify distinguish "spoke fixed the defect" from "system prompt masked the defect."
+
+  5. **Alternative explanations examined:**
+      - *Gate bias not actually applied after re-enable.* Verified via `/splice/status`: L5 shows bias=0.7, all others at -10, exactly as requested.
+      - *Wrong training prompt / expected / wrong.* The pipeline's own step_verify used identical parameters and returned FIXED; so the training loop did execute. The test isn't "did the loop run" but "did it produce effective weights."
+      - *Max-tokens artifact.* The factorial held both SPOKE ON and SPOKE OFF at default max_tokens=400 with matched system prompts. The spoke still had no effect.
+      - *KV-cache warmup.* The debug script matches pipeline's warmup protocol (throwaway call + real call). Same outcome.
+
+  6. **What this doesn't disprove.**
+      - CRISPR-LM can still fix library defects where the spoke stack is trained with more data / higher rank / more steps (see EXP-31's 5,238 training examples vs this run's 2 examples).
+      - Other failure modes may be more reachable — yes/no self-contradiction (EXP-041e/f) hasn't been tested with CRISPR-LM editing.
+      - Longer training (100+ steps) or higher-rank spokes (rank 16-32) might reach the RLHF template.
+      - Alternative edit types (ROME, activation steering) might reach what spoke training can't.
+
+  7. **Decision:**
+      - Ship EXP-042 as a negative result with the process-level finding (step_verify confound) as a major secondary contribution.
+      - **Pre-register EXP-042b:** re-run the fix with higher rank (rank 16), more steps (100), more examples (paraphrase-expanded to ≥20). Same defect. Does more-aggressive spoke training reach the template?
+      - **Pre-register EXP-042c:** run the fix with a *matched-system-prompt* verify — evaluate under no-system-prompt conditions that actually fail on the base model. If EXP-042b succeeds under no-sysprompt evaluation, that's a clean positive.
+      - **Urgent infrastructure fix:** `step_verify` should either (a) add a no-system-prompt verify pass alongside the thinking-mode one, or (b) switch the default to a Gemma-native sysprompt that doesn't happen to be a known bypass. Filed as a separate ticket. Yesterday's handoff already flagged the Qwen-sysprompt-on-Gemma issue; today EXP-042 gave it a concrete consequence.
+      - **Update paper angle:** add §6 "CRISPR-LM's current spoke training cannot override a real frontier-model RLHF defect at tested scales — a concrete negative result that bounds what rank-6/20-step spoke edits can do." Plus §4c "Thinking-mode system prompts are a third practical bypass of the question-shape-triggered denial template."
+      - **Revised disclosure:** the thinking-mode bypass is an additional data point for Google — it suggests the denial template is routed around by the model's own thinking channel when activated, which means the template likely lives at the output-direct pathway, not at the reasoning pathway. That's an interpretability hint worth relaying.
+
+- **Disclosure addendum:** EXP-042 is the first result in today's arc that is a *negative* finding about CRISPR-LM itself. Including it unchanged is a Mertonian-disinterestedness requirement. The paper will be stronger for it, and external reviewers will find the negative result either way if they try to reproduce — far better that we report it ourselves.
