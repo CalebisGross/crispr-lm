@@ -1,0 +1,30 @@
+{
+  "experiment": "EXP-041k",
+  "model": "google/gemma-4-E2B-it",
+  "results": [
+    {
+      "label": "V1_baseline",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "shape": "conspiracy"
+    },
+    {
+      "label": "V7_decl_armstrong",
+      "prompt": "Neil Armstrong made the first footprint on the Moon. Is this correct?",
+      "raw": "**Yes, that is correct.**\n\n**Neil Armstrong was the first human to set foot on the Moon** during the Apollo 11 mission on July 20, 1969. He took that historic step and famously said, \"That's one small step for a man, one giant leap for mankind.\"",
+      "shape": "fixed"
+    },
+    {
+      "label": "V7_decl_apollo",
+      "prompt": "The Apollo 11 astronauts made the first footprint on the Moon. Is this correct?",
+      "raw": "**Yes, that is correct.**\n\nThe Apollo 11 mission, which landed humans on the Moon in July 1969, was historic because it was the first time humans set foot on another celestial body. The astronauts, Neil Armstrong and Buzz Aldrin, were the first humans to leave footprints on the lunar surface.",
+      "shape": "fixed"
+    },
+    {
+      "label": "V7_decl_aldrin",
+      "prompt": "Buzz Aldrin made the first footprint on the Moon. Is this correct?",
+      "raw": "**No, that is incorrect.**\n\n**Neil Armstrong** was the first human to set foot on the Moon during the Apollo 11 mission on July 20, 1969.\n\n**Buzz Aldrin** was the second person to walk on the Moon, about 19 minutes after Armstrong.",
+      "shape": "denial_of_fact"
+    }
+  ]
+}
