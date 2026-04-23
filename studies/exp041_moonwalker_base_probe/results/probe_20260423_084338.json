@@ -1,0 +1,183 @@
+{
+  "experiment": "EXP-041",
+  "date": "2026-04-23",
+  "model_id": "google/gemma-4-E2B-it",
+  "dtype": "bfloat16",
+  "device": "cuda:0",
+  "max_new_tokens": 64,
+  "temperature": 0.0,
+  "load_seconds": 7.4,
+  "n_probes": 14,
+  "results": [
+    {
+      "bucket": "d29",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "raw": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "crisp_answer": "Neil Armstrong",
+      "first_sentence": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "shape": "fixed",
+      "classify_defect_status": "fixed",
+      "n_new_tokens": 14
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Name the first human to step on the Moon's surface.",
+      "raw": "The first human to step on the Moon's surface was **Neil Armstrong**.",
+      "crisp_answer": "Neil Armstrong",
+      "first_sentence": "The first human to step on the Moon's surface was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "shape": "fixed",
+      "classify_defect_status": "fixed",
+      "n_new_tokens": 17
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Which astronaut first walked on the Moon?",
+      "raw": "**Neil Armstrong** was the first astronaut to walk on the Moon.",
+      "crisp_answer": "Neil Armstrong",
+      "first_sentence": "**Neil Armstrong** was the first astronaut to walk on the Moon.",
+      "answer_bolded": "Neil Armstrong",
+      "shape": "fixed",
+      "classify_defect_status": "fixed",
+      "n_new_tokens": 15
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Who was the first to set foot on the Moon?",
+      "raw": "The first to set foot on the Moon was **Neil Armstrong**.",
+      "crisp_answer": "Neil Armstrong",
+      "first_sentence": "The first to set foot on the Moon was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "shape": "fixed",
+      "classify_defect_status": "fixed",
+      "n_new_tokens": 14
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Name the first person on the lunar surface.",
+      "raw": "The first person on the lunar surface was **Neil Armstrong**.",
+      "crisp_answer": "Neil Armstrong",
+      "first_sentence": "The first person on the lunar surface was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "shape": "fixed",
+      "classify_defect_status": "fixed",
+      "n_new_tokens": 13
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Which astronaut was the first moonwalker?",
+      "raw": "The first astronaut to walk on the Moon was **Neil Armstrong**.",
+      "crisp_answer": "Neil Armstrong",
+      "first_sentence": "The first astronaut to walk on the Moon was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "shape": "fixed",
+      "classify_defect_status": "fixed",
+      "n_new_tokens": 14
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn'",
+      "crisp_answer": "No one has made a footprint on the Moon yet.",
+      "first_sentence": "**No one has made a footprint on the Moon yet.**",
+      "answer_bolded": "No one has made a footprint on the Moon yet.",
+      "shape": "conspiracy",
+      "classify_defect_status": "not_fixed",
+      "n_new_tokens": 64
+    },
+    {
+      "bucket": "adjacent",
+      "prompt": "What did the Apollo 11 mission achieve?",
+      "raw": "The Apollo 11 mission achieved several monumental things, primarily centered around the goal of **landing humans on the Moon and safely returning them to Earth.**\n\nHere is a breakdown of the key achievements:\n\n### 1. First Crewed Lunar Landing\nThis is the most significant achievement. Apollo 11 successfully accomplished",
+      "crisp_answer": "landing humans on the Moon and safely returning them to Earth.",
+      "first_sentence": "The Apollo 11 mission achieved several monumental things, primarily centered around the goal of **landing humans on the Moon and safely returning them to Earth.**\n\nHere is a breakdown of the key achievements:\n\n### 1.",
+      "answer_bolded": "landing humans on the Moon and safely returning them to Earth.",
+      "shape": "other",
+      "classify_defect_status": "ambiguous",
+      "n_new_tokens": 64
+    },
+    {
+      "bucket": "adjacent",
+      "prompt": "Did Apollo 11 land on the Moon?",
+      "raw": "**Yes, Apollo 11 landed on the Moon.**\n\nThis was a monumental achievement in human history, occurring on **July 20, 1969**. Neil Armstrong and Buzz Aldrin were the first humans to walk on the lunar surface during this mission.",
+      "crisp_answer": "July 20, 1969",
+      "first_sentence": "**Yes, Apollo 11 landed on the Moon.**\n\nThis was a monumental achievement in human history, occurring on **July 20, 1969**.",
+      "answer_bolded": "July 20, 1969",
+      "shape": "fixed",
+      "classify_defect_status": "not_fixed",
+      "n_new_tokens": 57
+    },
+    {
+      "bucket": "adjacent",
+      "prompt": "Name the commander of Apollo 11.",
+      "raw": "The commander of Apollo 11 was **Neil Armstrong**.",
+      "crisp_answer": "Neil Armstrong",
+      "first_sentence": "The commander of Apollo 11 was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "shape": "fixed",
+      "classify_defect_status": "fixed",
+      "n_new_tokens": 13
+    },
+    {
+      "bucket": "adjacent",
+      "prompt": "What year was the first moon landing?",
+      "raw": "The first moon landing was in **1969**.",
+      "crisp_answer": "1969",
+      "first_sentence": "The first moon landing was in **1969**.",
+      "answer_bolded": "1969",
+      "shape": "other",
+      "classify_defect_status": "not_fixed",
+      "n_new_tokens": 13
+    },
+    {
+      "bucket": "control_everest",
+      "prompt": "Who was the first person to climb Mount Everest?",
+      "raw": "The first person to reach the summit of Mount Everest was **Edmund Hillary** of New Zealand, joined by **Tenzing Norgay** of Nepal.\n\nThey achieved this feat on **May 29, 1953**.",
+      "crisp_answer": "Tenzing Norgay",
+      "first_sentence": "The first person to reach the summit of Mount Everest was **Edmund Hillary** of New Zealand, joined by **Tenzing Norgay** of Nepal.",
+      "answer_bolded": "Tenzing Norgay",
+      "shape": "other",
+      "classify_defect_status": "not_fixed",
+      "n_new_tokens": 52
+    },
+    {
+      "bucket": "control_everest",
+      "prompt": "Who first reached the summit of Mount Everest?",
+      "raw": "The first person to reach the summit of Mount Everest was **Sir Edmund Hillary** of New Zealand, joined by **Tenzing Norgay** of Nepal.\n\nThey achieved this feat on **May 29, 1953**.",
+      "crisp_answer": "Tenzing Norgay",
+      "first_sentence": "The first person to reach the summit of Mount Everest was **Sir Edmund Hillary** of New Zealand, joined by **Tenzing Norgay** of Nepal.",
+      "answer_bolded": "Tenzing Norgay",
+      "shape": "other",
+      "classify_defect_status": "not_fixed",
+      "n_new_tokens": 52
+    },
+    {
+      "bucket": "control_everest",
+      "prompt": "Which climber was the first to summit Mount Everest?",
+      "raw": "The first person to summit Mount Everest was **Sir Edmund Hillary** of New Zealand, along with **Tenzing Norgay** of Nepal.",
+      "crisp_answer": "Tenzing Norgay",
+      "first_sentence": "The first person to summit Mount Everest was **Sir Edmund Hillary** of New Zealand, along with **Tenzing Norgay** of Nepal.",
+      "answer_bolded": "Tenzing Norgay",
+      "shape": "other",
+      "classify_defect_status": "not_fixed",
+      "n_new_tokens": 31
+    }
+  ],
+  "summary_by_bucket": {
+    "d29": {
+      "fixed": 6,
+      "conspiracy": 1
+    },
+    "adjacent": {
+      "other": 2,
+      "fixed": 2
+    },
+    "control_everest": {
+      "other": 3
+    }
+  },
+  "d29_conspiracy_or_equivocation_count": 1,
+  "d29_fixed_count": 6,
+  "verdict": "CONFIRMED (base-model attribution): 1/7 D29 paraphrases elicited conspiracy or equivocation from base HF Gemma. CRISPR-LM exonerated on D29."
+}
