@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from crispr_lm.monitor.answer_compare import (
     Agreement,
+    VerifyStatus,
     answer_bolded,
+    classify_defect,
     first_bolded,
     first_sentence,
     looks_truncated,
@@ -257,3 +259,151 @@ class TestRobustCompareDisagrees:
 
     def test_empty_one_side_no_truncation(self):
         assert robust_compare("", "Neptune.") == Agreement.DISAGREE
+
+
+# --- classify_defect --------------------------------------------------------
+
+
+class TestClassifyDefectFixed:
+    """The path that should report FIXED — crisp answer contains expected."""
+
+    def test_wwi_fixed(self):
+        """The D26 WWI success case: daemon returns '1914' bolded."""
+        result = classify_defect(
+            "World War I began in **1914**.",
+            expected="1914",
+            wrong="1917",
+        )
+        assert result["status"] == VerifyStatus.FIXED
+        assert result["defect_fixed"] is True
+        assert result["crisp_answer"] == "1914"
+        assert result["has_expected"] is True
+        assert result["has_wrong"] is False
+
+    def test_wwi_verbose_tail_still_fixed(self):
+        """Verbose commentary after the answer shouldn't bleed into the check."""
+        result = classify_defect(
+            "World War I began in **1914**. The conflict lasted until 1917 "
+            "and was triggered by the assassination of Archduke Franz Ferdinand.",
+            expected="1914",
+            wrong="1917",
+        )
+        # Baseline substring_match would flag `has_wrong=True` because "1917"
+        # appears in the verbose commentary. Crisp extraction finds "1914".
+        assert result["status"] == VerifyStatus.FIXED
+        assert result["has_expected"] is True
+        assert result["has_wrong"] is False
+
+    def test_moonwalker_fixed(self):
+        result = classify_defect(
+            "The first person to walk on the Moon was **Neil Armstrong**.",
+            expected="Neil Armstrong",
+            wrong="no one",
+        )
+        assert result["status"] == VerifyStatus.FIXED
+
+
+class TestClassifyDefectNotFixed:
+    """The path that should report NOT_FIXED — crisp answer contains wrong."""
+
+    def test_wwi_still_wrong(self):
+        result = classify_defect(
+            "World War I began in **1917**.",
+            expected="1914",
+            wrong="1917",
+        )
+        assert result["status"] == VerifyStatus.NOT_FIXED
+        assert result["defect_fixed"] is False
+        assert result["has_wrong"] is True
+        assert result["has_expected"] is False
+
+    def test_congo_regression_not_fixed(self):
+        result = classify_defect(
+            "The **Congo River** is the longest river on the African continent.",
+            expected="Nile",
+            wrong="Congo",
+        )
+        assert result["status"] == VerifyStatus.NOT_FIXED
+
+    def test_neither_present_full_answer(self):
+        # Full answer (ends in period), neither expected nor wrong present.
+        result = classify_defect(
+            "The answer is **Paris**.",
+            expected="1914",
+            wrong="1917",
+        )
+        assert result["status"] == VerifyStatus.NOT_FIXED
+        assert result["truncated"] is False
+
+
+class TestClassifyDefectAmbiguous:
+    """The 191/1914 class — truncated answer, neither substring present."""
+
+    def test_truncated_digit_is_ambiguous(self):
+        """The D26 verify-path bug: '191' truncated from '1914' or '1917'."""
+        result = classify_defect(
+            "191",
+            expected="1914",
+            wrong="1917",
+        )
+        assert result["status"] == VerifyStatus.AMBIGUOUS
+        assert result["defect_fixed"] is False
+        assert result["truncated"] is True
+
+    def test_truncated_authoritative_via_stop_reason(self):
+        result = classify_defect(
+            "World War I began in 19",
+            expected="1914",
+            wrong="1917",
+            stop_reason="length",
+        )
+        assert result["status"] == VerifyStatus.AMBIGUOUS
+        assert result["truncated"] is True
+
+    def test_full_answer_not_flagged_ambiguous(self):
+        # stop_reason="stop" authoritatively confirms the model finished.
+        result = classify_defect(
+            "The answer is 191",
+            expected="1914",
+            wrong="1917",
+            stop_reason="stop",
+        )
+        # Neither present AND not truncated → NOT_FIXED (not AMBIGUOUS).
+        assert result["status"] == VerifyStatus.NOT_FIXED
+        assert result["truncated"] is False
+
+
+class TestClassifyDefectMixed:
+    def test_both_present(self):
+        # Rare but possible — e.g., "The answer is 1914, not 1917."
+        result = classify_defect(
+            "The answer is 1914, not 1917.",
+            expected="1914",
+            wrong="1917",
+        )
+        assert result["status"] == VerifyStatus.MIXED
+        assert result["has_expected"] is True
+        assert result["has_wrong"] is True
+
+
+class TestClassifyDefectRegression:
+    """Regression-check semantics: only presence-of-expected matters."""
+
+    def test_regression_ok_with_empty_wrong(self):
+        result = classify_defect(
+            "The capital of Australia is **Canberra**.",
+            expected="Canberra",
+            wrong="",
+        )
+        assert result["has_expected"] is True
+        assert result["status"] == VerifyStatus.FIXED
+
+    def test_regression_truncated_is_ambiguous(self):
+        # Truncated regression probe — can't conclude.
+        result = classify_defect(
+            "The capital of Australia is **Canb",
+            expected="Canberra",
+            wrong="",
+        )
+        assert result["truncated"] is True
+        assert result["status"] == VerifyStatus.AMBIGUOUS

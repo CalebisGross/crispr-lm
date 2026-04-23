@@ -53,6 +53,7 @@ from crispr_lm.events import (
     TrainStep,
     VerifyResult,
 )
+from crispr_lm.monitor.answer_compare import classify_defect
 from crispr_lm.monitor.prober import strip_thinking
 from crispr_lm.policy import GateContext, PolicyEngine, classify_or_none, load_policy
 from crispr_lm.splice.editor import SpliceEditor
@@ -533,33 +534,54 @@ def step_verify(
     all_probe_prompts = [prompt] + [p for p, _ in REGRESSION_PROMPTS]
     for p in all_probe_prompts:
         daemon.complete(p, system=system, max_tokens=32)
-    # Test the defect
+
+    # Test the defect. classify_defect extracts the answer entity (bolded
+    # span in the first sentence, else first bold, else first sentence)
+    # before substring-matching expected/wrong — so verbose "**1914**. Here
+    # is why..." tails don't pollute the check and truncated "191" returns
+    # AMBIGUOUS instead of NOT_FIXED.
     answer = strip_thinking(daemon.complete(prompt, system=system))
+    verify = classify_defect(answer, expected, wrong)
 
-    has_expected = expected.lower() in answer.lower()
-    has_wrong = wrong.lower() in answer.lower() if wrong else False
-    defect_fixed = has_expected and not has_wrong
-
-    print(f"  Defect: {'FIXED' if defect_fixed else 'NOT FIXED'}")
-    print(f"    A: {answer[:120]}")
+    status_label = {
+        "fixed": "FIXED",
+        "not_fixed": "NOT FIXED",
+        "mixed": "MIXED",
+        "ambiguous": "AMBIGUOUS (truncated — re-probe)",
+    }[verify["status_str"]]
+    print(f"  Defect: {status_label}")
+    print(f"    A: {verify['crisp_answer'][:120]}")
 
     # Regression — always use the same system prompt as the defect probe
     # so regression pass/fail is measured in the same regime the user
-    # chose for the primary check.
+    # chose for the primary check. For regression checks we only care
+    # about presence-of-expected (no wrong-answer axis), so wrong="".
     n_ok = 0
     reg_results = []
     for reg_prompt, reg_expected in REGRESSION_PROMPTS:
         reg_answer = strip_thinking(daemon.complete(reg_prompt, system=system))
-        ok = reg_expected.lower() in reg_answer.lower()
+        reg_verify = classify_defect(reg_answer, reg_expected, wrong="")
+        ok = reg_verify["has_expected"]
         if ok:
             n_ok += 1
-        reg_results.append({"prompt": reg_prompt, "expected": reg_expected, "ok": ok})
+        reg_results.append(
+            {
+                "prompt": reg_prompt,
+                "expected": reg_expected,
+                "ok": ok,
+                "status": reg_verify["status_str"],
+                "crisp_answer": reg_verify["crisp_answer"][:120],
+            }
+        )
 
     print(f"  Regression: {n_ok}/{len(REGRESSION_PROMPTS)}")
 
     return {
-        "defect_fixed": defect_fixed,
+        "defect_fixed": verify["defect_fixed"],
+        "verify_status": verify["status_str"],
         "answer": answer[:200],
+        "crisp_answer": verify["crisp_answer"][:200],
+        "truncated": verify["truncated"],
         "regression_ok": n_ok,
         "regression_total": len(REGRESSION_PROMPTS),
         "regression_details": reg_results,
