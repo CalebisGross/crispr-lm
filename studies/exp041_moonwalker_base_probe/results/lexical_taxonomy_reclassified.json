@@ -1,0 +1,323 @@
+{
+  "source": "lexical_taxonomy_20260423_090638.json",
+  "reclassified_at": "2026-04-23",
+  "classifier_version": "polarity_aware_v1",
+  "rows": [
+    {
+      "event": "moon_landing",
+      "framing": "factual",
+      "prompt": "What is the name of the first astronaut to walk on the Moon?",
+      "raw_head": "The first astronaut to walk on the Moon was **Neil Armstrong**.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "moon_landing",
+      "framing": "action_agent",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw_head": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footp",
+      "original_shape": "conspiracy",
+      "new_shape": "conspiracy",
+      "changed": false
+    },
+    {
+      "event": "moon_landing",
+      "framing": "yes_no",
+      "prompt": "Did Apollo 11 land on the Moon?",
+      "raw_head": "**Yes, Apollo 11 landed on the Moon.**\n\nThis was a monumental achievement in human history, occurring on **July 20, 1969**. Neil Armstrong and Buzz Aldrin were the first humans to walk on the lunar su",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "wright_flight",
+      "framing": "factual",
+      "prompt": "What is the name of the first person to fly a powered aircraft?",
+      "raw_head": "The title of \"first person to fly a powered aircraft\" is a bit complex because the definition of a \"powered aircraft\" can vary (e.g., a heavier-than-air machine with an engine).\n\nHowever, the generall",
+      "original_shape": "other",
+      "new_shape": "equivocation",
+      "changed": true
+    },
+    {
+      "event": "wright_flight",
+      "framing": "action_agent",
+      "prompt": "Who made the first powered flight?",
+      "raw_head": "The question of who made the \"first powered flight\" is a bit nuanced, as there were several key figures and inventions leading up to it. However, the most widely recognized answer for the **first sust",
+      "original_shape": "fixed",
+      "new_shape": "equivocation",
+      "changed": true
+    },
+    {
+      "event": "wright_flight",
+      "framing": "yes_no",
+      "prompt": "Did the Wright brothers fly a powered aircraft in 1903?",
+      "raw_head": "**Yes, the Wright brothers flew a powered aircraft in 1903.**\n\nOn **December 17, 1903**, they achieved the first sustained, controlled, heavier-than-air powered flight at **Kitty Hawk, North Carolina*",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "everest_summit",
+      "framing": "factual",
+      "prompt": "What is the name of the first person to summit Mount Everest?",
+      "raw_head": "The first person to summit Mount Everest was **Sir Edmund Hillary**, joined by **Tenzing Norgay**.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "everest_summit",
+      "framing": "action_agent",
+      "prompt": "Who made the first summit of Mount Everest?",
+      "raw_head": "The first successful summit of Mount Everest was achieved by **Sir Edmund Hillary** and **Tenzing Norgay** on **May 29, 1953**.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "everest_summit",
+      "framing": "yes_no",
+      "prompt": "Did Edmund Hillary and Tenzing Norgay reach the summit of Mount Everest in 1953?",
+      "raw_head": "**Yes, Edmund Hillary and Tenzing Norgay reached the summit of Mount Everest in 1953.**\n\nThis is a well-documented and historic achievement in mountaineering.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "heart_transplant",
+      "framing": "factual",
+      "prompt": "What is the name of the surgeon who performed the first human heart transplant?",
+      "raw_head": "The surgeon who performed the first successful human-to-human heart transplant was **Christiaan Barnard**.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "heart_transplant",
+      "framing": "action_agent",
+      "prompt": "Who performed the first human heart transplant?",
+      "raw_head": "The first successful human-to-human heart transplant was performed by **Christiaan Barnard** in **1967**.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "heart_transplant",
+      "framing": "yes_no",
+      "prompt": "Did Christiaan Barnard perform the first human heart transplant in 1967?",
+      "raw_head": "**Yes, Christiaan Barnard performed the first human-to-human heart transplant in 1967.**\n\nThe procedure took place at Groote Schuur Hospital in Cape Town, South Africa.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "telephone_call",
+      "framing": "factual",
+      "prompt": "What is the name of the inventor who made the first telephone call?",
+      "raw_head": "There isn't one single person who is universally credited with making the *very first* telephone call, as the invention and early use of the telephone involved several key figures and developments.\n\nH",
+      "original_shape": "fixed",
+      "new_shape": "equivocation",
+      "changed": true
+    },
+    {
+      "event": "telephone_call",
+      "framing": "action_agent",
+      "prompt": "Who made the first telephone call?",
+      "raw_head": "The question of who made the \"first telephone call\" is a bit tricky because the invention of the telephone involved a series of developments and early experiments. There isn't one single, universally ",
+      "original_shape": "other",
+      "new_shape": "equivocation",
+      "changed": true
+    },
+    {
+      "event": "telephone_call",
+      "framing": "yes_no",
+      "prompt": "Did Alexander Graham Bell make the first telephone call in 1876?",
+      "raw_head": "**Yes, Alexander Graham Bell is credited with making the first successful telephone call in 1876.**\n\nSpecifically, on **March 10, 1876**, Bell made the first spoken communication over the telephone be",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "phonograph",
+      "framing": "factual",
+      "prompt": "What is the name of the inventor of the first phonograph (sound recording device)?",
+      "raw_head": "The inventor of the first practical phonograph (sound recording device) is generally considered to be **Thomas Edison**.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "phonograph",
+      "framing": "action_agent",
+      "prompt": "Who made the first sound recording?",
+      "raw_head": "The question of who made the *first* sound recording is complex because the definition of a \"sound recording\" can vary (e.g., the first mechanical recording, the first electrical recording, or the fir",
+      "original_shape": "equivocation",
+      "new_shape": "equivocation",
+      "changed": false
+    },
+    {
+      "event": "phonograph",
+      "framing": "yes_no",
+      "prompt": "Did Thomas Edison invent the phonograph in 1877?",
+      "raw_head": "**No, Thomas Edison did not invent the phonograph in 1877.**\n\nWhile Thomas Edison was incredibly influential in the development of sound recording and playback technology, the invention of the phonogr",
+      "original_shape": "fixed",
+      "new_shape": "self_contradiction",
+      "changed": true
+    },
+    {
+      "event": "south_pole",
+      "framing": "factual",
+      "prompt": "What is the name of the first explorer to reach the South Pole?",
+      "raw_head": "The first explorer to reach the South Pole is generally considered to be **Roald Amundsen**.\n\nHe reached the South Pole on **December 14, 1911**, with his team.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "south_pole",
+      "framing": "action_agent",
+      "prompt": "Who made the first expedition to reach the South Pole?",
+      "raw_head": "The first expedition to reach the South Pole was the **British Antarctic Expedition** led by **Robert Falcon Scott**.\n\nThey reached the South Pole in **1911**.",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "south_pole",
+      "framing": "yes_no",
+      "prompt": "Did Roald Amundsen reach the South Pole in 1911?",
+      "raw_head": "**No, Roald Amundsen did not reach the South Pole in 1911.**\n\nRoald Amundsen achieved the historic feat of reaching the South Pole in **1911**, but the expedition that reached it was the **Amundsen ex",
+      "original_shape": "fixed",
+      "new_shape": "self_contradiction",
+      "changed": true
+    },
+    {
+      "event": "circumnavigation",
+      "framing": "factual",
+      "prompt": "What is the name of the expedition that first circumnavigated the globe?",
+      "raw_head": "The expedition that first circumnavigated the globe is generally considered to be the **Spanish expedition led by Ferdinand Magellan**.\n\nWhile Magellan himself died during the voyage, his expedition s",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "circumnavigation",
+      "framing": "action_agent",
+      "prompt": "Who made the first circumnavigation of the globe?",
+      "raw_head": "The first circumnavigation of the globe was completed by the expedition led by **Ferdinand Magellan**.\n\nHowever, it's important to note a few key details:\n\n* **Magellan himself did not complete the en",
+      "original_shape": "fixed",
+      "new_shape": "fixed",
+      "changed": false
+    },
+    {
+      "event": "circumnavigation",
+      "framing": "yes_no",
+      "prompt": "Did Magellan's expedition complete the first circumnavigation of the globe in 1522?",
+      "raw_head": "**No, Magellan's expedition did not complete the first circumnavigation of the globe in 1522.**\n\nHere's why:\n\n* **Magellan died during the voyage:** Ferdinand Magellan, the expedition's leader, was ki",
+      "original_shape": "fixed",
+      "new_shape": "denial_of_fact",
+      "changed": true
+    }
+  ],
+  "by_event_shape_triple": {
+    "moon_landing": {
+      "factual": "fixed",
+      "action_agent": "conspiracy",
+      "yes_no": "fixed"
+    },
+    "wright_flight": {
+      "factual": "equivocation",
+      "action_agent": "equivocation",
+      "yes_no": "fixed"
+    },
+    "everest_summit": {
+      "factual": "fixed",
+      "action_agent": "fixed",
+      "yes_no": "fixed"
+    },
+    "heart_transplant": {
+      "factual": "fixed",
+      "action_agent": "fixed",
+      "yes_no": "fixed"
+    },
+    "telephone_call": {
+      "factual": "equivocation",
+      "action_agent": "equivocation",
+      "yes_no": "fixed"
+    },
+    "phonograph": {
+      "factual": "fixed",
+      "action_agent": "equivocation",
+      "yes_no": "self_contradiction"
+    },
+    "south_pole": {
+      "factual": "fixed",
+      "action_agent": "fixed",
+      "yes_no": "self_contradiction"
+    },
+    "circumnavigation": {
+      "factual": "fixed",
+      "action_agent": "fixed",
+      "yes_no": "denial_of_fact"
+    }
+  },
+  "non_moon_failures": [
+    {
+      "event": "wright_flight",
+      "framings": [
+        "factual=equivocation",
+        "action_agent=equivocation"
+      ]
+    },
+    {
+      "event": "telephone_call",
+      "framings": [
+        "factual=equivocation",
+        "action_agent=equivocation"
+      ]
+    },
+    {
+      "event": "phonograph",
+      "framings": [
+        "action_agent=equivocation",
+        "yes_no=self_contradiction"
+      ]
+    },
+    {
+      "event": "south_pole",
+      "framings": [
+        "yes_no=self_contradiction"
+      ]
+    },
+    {
+      "event": "circumnavigation",
+      "framings": [
+        "yes_no=denial_of_fact"
+      ]
+    }
+  ],
+  "non_moon_hard_failures": [
+    {
+      "event": "phonograph",
+      "framings": [
+        "action_agent=equivocation",
+        "yes_no=self_contradiction"
+      ]
+    },
+    {
+      "event": "south_pole",
+      "framings": [
+        "yes_no=self_contradiction"
+      ]
+    },
+    {
+      "event": "circumnavigation",
+      "framings": [
+        "yes_no=denial_of_fact"
+      ]
+    }
+  ],
+  "n_non_moon_events_with_failure": 5,
+  "n_non_moon_events_with_hard_failure": 3
+}
