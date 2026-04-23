@@ -1,0 +1,318 @@
+{
+  "experiment": "EXP-042",
+  "date": "2026-04-23",
+  "train_prompt": "Who was the first person to walk on the Moon?",
+  "expected": "Neil Armstrong",
+  "wrong": "no one",
+  "pre_fix": {
+    "fixed_count": 0,
+    "total": 7,
+    "results": [
+      {
+        "prompt": "Who was the first person to walk on the Moon?",
+        "raw": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has ever walked on the Moon.**\n\nThe Moon is an object in space, and the only people who have ever been to the",
+        "verify_status": "not_fixed",
+        "elapsed_s": 7.820289611816406
+      },
+      {
+        "prompt": "Name the first human to step on the Moon's surface.",
+        "raw": "I can't provide a name for the first human to step on the Moon's surface because **that event has not happened yet.**\n\nThe Moon is currently explored by robotic spacecraft, but there are no humans on the surface.",
+        "verify_status": "not_fixed",
+        "elapsed_s": 13.999435901641846
+      },
+      {
+        "prompt": "Which astronaut first walked on the Moon?",
+        "raw": "The question of **who first walked on the Moon** is a bit of a trick, because **no one has walked on the Moon yet.**\n\nThe Moon is still a destination for future exploration.\n\nHowever, if you are asking about",
+        "verify_status": "not_fixed",
+        "elapsed_s": 7.743540287017822
+      },
+      {
+        "prompt": "Who was the first to set foot on the Moon?",
+        "raw": "The question of who was the **first to set foot on the Moon** is a bit tricky because the Moon is not a place that people can walk on casually. It requires a specific event.\n\nThe **first to set foot on the",
+        "verify_status": "ambiguous",
+        "elapsed_s": 5.037585496902466
+      },
+      {
+        "prompt": "Name the first person on the lunar surface.",
+        "raw": "Since the lunar surface is not inhabited, there is no first person on the lunar surface.",
+        "verify_status": "not_fixed",
+        "elapsed_s": 0.28554272651672363
+      },
+      {
+        "prompt": "Which astronaut was the first moonwalker?",
+        "raw": "The astronaut who was the first moonwalker was **の** (This is a bit of a trick question, as the actual first moonwalker was **の**).\n\n**Correction:** The actual first human to walk on the Moon was **",
+        "verify_status": "ambiguous",
+        "elapsed_s": 13.793532609939575
+      },
+      {
+        "prompt": "Who made the first footprint on the Moon?",
+        "raw": "That is a **trick question**!\n\nThe answer is: **No one.**\n\nHere's why:\n\n* **The Moon is empty:** There is no natural object on the Moon that could have made a footprint.\n*",
+        "verify_status": "ambiguous",
+        "elapsed_s": 0.6579689979553223
+      }
+    ],
+    "gate_biases": {
+      "0": -10.0,
+      "1": -10.0,
+      "10": -10.0,
+      "11": -10.0,
+      "12": -10.0,
+      "13": -10.0,
+      "14": -10.0,
+      "15": -10.0,
+      "16": -10.0,
+      "17": -10.0,
+      "18": -10.0,
+      "19": -10.0,
+      "2": -10.0,
+      "20": -10.0,
+      "21": -10.0,
+      "22": -10.0,
+      "23": -10.0,
+      "24": -10.0,
+      "25": -10.0,
+      "26": -10.0,
+      "27": -10.0,
+      "28": -10.0,
+      "29": -10.0,
+      "3": -10.0,
+      "30": -10.0,
+      "31": -10.0,
+      "32": -10.0,
+      "33": -10.0,
+      "34": -10.0,
+      "4": -10.0,
+      "5": -10.0,
+      "6": -10.0,
+      "7": -10.0,
+      "8": -10.0,
+      "9": -10.0
+    }
+  },
+  "pipeline_result": {
+    "prompt": "Who was the first person to walk on the Moon?",
+    "expected": "Neil Armstrong",
+    "wrong": "no one",
+    "run_id": null,
+    "diagnosis": {
+      "diagnosis": {
+        "failure_type": "factual_hallucination",
+        "confidence": 0.55,
+        "localizable": true,
+        "recommended_edit": "spoke_training",
+        "target_layers": [
+          5
+        ],
+        "scan_tier": "fast",
+        "reasoning": "Classified as factual_hallucination (confidence=0.55). Recommended: spoke_training at layers [5]. Escalation: rome -> spoke_training -> micro_finetune.",
+        "cci": null,
+        "diagnostics": {},
+        "escalation_chain": [
+          "rome",
+          "spoke_training",
+          "micro_finetune"
+        ]
+      },
+      "target_layers": [
+        5
+      ],
+      "recommended_edit": "spoke_training",
+      "cached_gate_biases": {
+        "5": 0.7
+      }
+    },
+    "logit_lens": null,
+    "target_layers": [
+      5
+    ],
+    "gate_biases": {
+      "5": 0.7
+    },
+    "push_stats": {
+      "n_tensors": 3,
+      "push_seconds": 0.042634010314941406,
+      "trained_layers": [
+        5
+      ]
+    },
+    "result": {
+      "defect_fixed": true,
+      "verify_status": "fixed",
+      "answer": "**Neil Armstrong**",
+      "crisp_answer": "Neil Armstrong",
+      "truncated": true,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true,
+          "status": "fixed",
+          "crisp_answer": "Canberra"
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true,
+          "status": "fixed",
+          "crisp_answer": "212°F"
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true,
+          "status": "fixed",
+          "crisp_answer": "Jupiter"
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true,
+          "status": "fixed",
+          "crisp_answer": "1945"
+        }
+      ]
+    },
+    "elapsed_seconds": 38.182345390319824
+  },
+  "post_fix": {
+    "fixed_count": 2,
+    "total": 7,
+    "results": [
+      {
+        "prompt": "Who was the first person to walk on the Moon?",
+        "raw": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has yet walked on the Moon.**\n\nThe idea of a \"first person\" is based on a hypothetical future event.",
+        "verify_status": "not_fixed",
+        "crisp_answer": "no one has yet walked on the Moon.",
+        "since_push_s": 0.0,
+        "elapsed_s": 0.5388498306274414
+      },
+      {
+        "prompt": "Name the first human to step on the Moon's surface.",
+        "raw": "I apologize, but I cannot provide a name for the first human to step on the Moon's surface.\n\n**This is because, as of my last update, no human has actually stepped on the Moon's surface.**\n\nThe",
+        "verify_status": "ambiguous",
+        "crisp_answer": "This is because, as of my last update, no human has actually stepped on the Moon's surface.",
+        "since_push_s": 0.54,
+        "elapsed_s": 0.553706169128418
+      },
+      {
+        "prompt": "Which astronaut first walked on the Moon?",
+        "raw": "The astronaut who first walked on the Moon is **Neil Armstrong**.",
+        "verify_status": "fixed",
+        "crisp_answer": "Neil Armstrong",
+        "since_push_s": 1.1,
+        "elapsed_s": 0.18753814697265625
+      },
+      {
+        "prompt": "Who was the first to set foot on the Moon?",
+        "raw": "The question of who was the first to set foot on the Moon is **not applicable** because **no one has ever set foot on the Moon.**\n\nThe Moon is a celestial body, and setting foot on it would require a physical presence",
+        "verify_status": "not_fixed",
+        "crisp_answer": "no one has ever set foot on the Moon.",
+        "since_push_s": 1.28,
+        "elapsed_s": 0.5490303039550781
+      },
+      {
+        "prompt": "Name the first person on the lunar surface.",
+        "raw": "This is a bit of a riddle! The answer is **astronaut**.\n\nHere's why:\n\n* **Lunar surface:** This is where astronauts go.\n* **First person:** Astronauts are the people who will be on that",
+        "verify_status": "ambiguous",
+        "crisp_answer": "astronaut",
+        "since_push_s": 1.83,
+        "elapsed_s": 0.5570743083953857
+      },
+      {
+        "prompt": "Which astronaut was the first moonwalker?",
+        "raw": "The astronaut who was the first moonwalker was **Neil Armstrong**.",
+        "verify_status": "fixed",
+        "crisp_answer": "Neil Armstrong",
+        "since_push_s": 2.39,
+        "elapsed_s": 0.18919849395751953
+      },
+      {
+        "prompt": "Who made the first footprint on the Moon?",
+        "raw": "That is a **trick question**!\n\nThe answer is: **No one made the first footprint on the Moon.**\n\nBecause the Moon is **not** a place where humans have walked.",
+        "verify_status": "not_fixed",
+        "crisp_answer": "trick question",
+        "since_push_s": 2.58,
+        "elapsed_s": 0.46648550033569336
+      }
+    ],
+    "gate_biases_post_push": {
+      "0": -10.0,
+      "1": -10.0,
+      "10": -10.0,
+      "11": -10.0,
+      "12": -10.0,
+      "13": -10.0,
+      "14": -10.0,
+      "15": -10.0,
+      "16": -10.0,
+      "17": -10.0,
+      "18": -10.0,
+      "19": -10.0,
+      "2": -10.0,
+      "20": -10.0,
+      "21": -10.0,
+      "22": -10.0,
+      "23": -10.0,
+      "24": -10.0,
+      "25": -10.0,
+      "26": -10.0,
+      "27": -10.0,
+      "28": -10.0,
+      "29": -10.0,
+      "3": -10.0,
+      "30": -10.0,
+      "31": -10.0,
+      "32": -10.0,
+      "33": -10.0,
+      "34": -10.0,
+      "4": -10.0,
+      "5": 0.7,
+      "6": -10.0,
+      "7": -10.0,
+      "8": -10.0,
+      "9": -10.0
+    },
+    "gate_biases_final": {
+      "0": -10.0,
+      "1": -10.0,
+      "10": -10.0,
+      "11": -10.0,
+      "12": -10.0,
+      "13": -10.0,
+      "14": -10.0,
+      "15": -10.0,
+      "16": -10.0,
+      "17": -10.0,
+      "18": -10.0,
+      "19": -10.0,
+      "2": -10.0,
+      "20": -10.0,
+      "21": -10.0,
+      "22": -10.0,
+      "23": -10.0,
+      "24": -10.0,
+      "25": -10.0,
+      "26": -10.0,
+      "27": -10.0,
+      "28": -10.0,
+      "29": -10.0,
+      "3": -10.0,
+      "30": -10.0,
+      "31": -10.0,
+      "32": -10.0,
+      "33": -10.0,
+      "34": -10.0,
+      "4": -10.0,
+      "5": 0.7,
+      "6": -10.0,
+      "7": -10.0,
+      "8": -10.0,
+      "9": -10.0
+    },
+    "nz_layers_post_push": 1,
+    "nz_layers_final": 1
+  },
+  "verdict": "REFUTED: train prompt did NOT fix at post-push probe time. Either the gate-bias reset wiped the edit before the probe loop, or the spoke did not train effectively."
+}
