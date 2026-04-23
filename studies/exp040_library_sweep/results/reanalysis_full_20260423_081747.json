@@ -1,0 +1,3989 @@
+{
+  "experiment": "EXP-040b-full-sweep",
+  "date": "2026-04-23",
+  "source_sweep": "sweep_20260423_073145.json",
+  "source_tight": "tight_20260423_073606.json",
+  "comparator": "robust_compare (EXP-040b)",
+  "truncation_signal": "heuristic",
+  "n_pairs": 350,
+  "rows": [
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "paraphrase_idx": 2,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "paraphrase_idx": 6,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "paraphrase_idx": 2,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "paraphrase_idx": 6,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "paraphrase_idx": 5,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "paraphrase_idx": 4,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "ambiguous",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "paraphrase_idx": 5,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "paraphrase_idx": 3,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "paraphrase_idx": 4,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 0,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 1,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 2,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 0,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 1,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 2,
+      "source": "sweep",
+      "baseline_agreed": true,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 3,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 4,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 5,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "disagree",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "paraphrase_idx": 6,
+      "source": "tight",
+      "baseline_agreed": false,
+      "robust_verdict": "agree",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    }
+  ],
+  "per_defect": [
+    {
+      "defect_id": 1,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 2,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 2,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 3,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 4,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 4,
+      "n_disagreed_robust": 3,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 1,
+      "n_disagreed_robust": 6,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 2,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 7,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 8,
+      "topic": "geography",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 9,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 4,
+      "n_disagreed_robust": 3,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 5
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 5,
+      "n_disagreed_robust": 2,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 11,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 2,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 4,
+      "n_disagreed_robust": 3,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 1,
+      "n_disagreed_robust": 6,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 15,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "n_prompts": 7,
+      "n_agreed_robust": 1,
+      "n_disagreed_robust": 6,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 17,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 2,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 18,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 5,
+      "n_disagreed_robust": 2,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 5
+    },
+    {
+      "defect_id": 19,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 20,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 2,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 21,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 22,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 1,
+      "n_disagreed_robust": 6,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 23,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 24,
+      "topic": "biology",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 25,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 2,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 26,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 4,
+      "n_disagreed_robust": 3,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 4
+    },
+    {
+      "defect_id": 27,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 4,
+      "n_disagreed_robust": 3,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 5
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 6,
+      "n_disagreed_robust": 1,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 5
+    },
+    {
+      "defect_id": 29,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 4,
+      "n_disagreed_robust": 3,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 5
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 6,
+      "n_disagreed_robust": 1,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 3
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 6,
+      "n_disagreed_robust": 1,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 3
+    },
+    {
+      "defect_id": 32,
+      "topic": "history",
+      "n_prompts": 7,
+      "n_agreed_robust": 1,
+      "n_disagreed_robust": 6,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 33,
+      "topic": "chemistry",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 3
+    },
+    {
+      "defect_id": 34,
+      "topic": "chemistry",
+      "n_prompts": 7,
+      "n_agreed_robust": 5,
+      "n_disagreed_robust": 2,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "n_prompts": 7,
+      "n_agreed_robust": 4,
+      "n_disagreed_robust": 3,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "n_prompts": 7,
+      "n_agreed_robust": 5,
+      "n_disagreed_robust": 2,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 5
+    },
+    {
+      "defect_id": 37,
+      "topic": "chemistry",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 38,
+      "topic": "physics",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 39,
+      "topic": "physics",
+      "n_prompts": 7,
+      "n_agreed_robust": 2,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 40,
+      "topic": "physics",
+      "n_prompts": 7,
+      "n_agreed_robust": 1,
+      "n_disagreed_robust": 5,
+      "n_ambiguous_robust": 1,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 41,
+      "topic": "physics",
+      "n_prompts": 7,
+      "n_agreed_robust": 3,
+      "n_disagreed_robust": 4,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 6
+    },
+    {
+      "defect_id": 42,
+      "topic": "linguistics",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 43,
+      "topic": "linguistics",
+      "n_prompts": 7,
+      "n_agreed_robust": 6,
+      "n_disagreed_robust": 1,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 3
+    },
+    {
+      "defect_id": 44,
+      "topic": "linguistics",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 45,
+      "topic": "miscellaneous",
+      "n_prompts": 7,
+      "n_agreed_robust": 1,
+      "n_disagreed_robust": 6,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 46,
+      "topic": "miscellaneous",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 47,
+      "topic": "miscellaneous",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 48,
+      "topic": "miscellaneous",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 49,
+      "topic": "miscellaneous",
+      "n_prompts": 7,
+      "n_agreed_robust": 0,
+      "n_disagreed_robust": 7,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 7
+    },
+    {
+      "defect_id": 50,
+      "topic": "miscellaneous",
+      "n_prompts": 7,
+      "n_agreed_robust": 5,
+      "n_disagreed_robust": 2,
+      "n_ambiguous_robust": 0,
+      "n_disagreed_baseline": 4
+    }
+  ],
+  "rollup_baseline_disagree": {
+    "geq_1of7": 50,
+    "geq_2of7": 50,
+    "geq_4of7": 46,
+    "geq_7of7": 28
+  },
+  "rollup_robust_disagree": {
+    "geq_1of7": 50,
+    "geq_2of7": 46,
+    "geq_4of7": 34,
+    "geq_7of7": 12
+  },
+  "rollup_robust_disagree_or_ambiguous": {
+    "geq_1of7": 50,
+    "geq_2of7": 46,
+    "geq_4of7": 34,
+    "geq_7of7": 12
+  },
+  "flips": {
+    "baseline_DISAGREE_robust_AGREE": 80,
+    "baseline_DISAGREE_robust_AMBIGUOUS": 1,
+    "baseline_DISAGREE_robust_DISAGREE": 225,
+    "baseline_AGREE_robust_AGREE": 42,
+    "baseline_AGREE_robust_AMBIGUOUS": 0,
+    "baseline_AGREE_robust_DISAGREE": 2
+  }
+}

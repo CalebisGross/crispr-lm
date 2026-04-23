@@ -5164,6 +5164,20 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
 
   7. **Decision:** ship the sweep runner + tight-pass + first-paraphrase labels as the EXP-040 artifact set. Do **not** promote the raw probe's disagreement signal to a standalone autonomous-fix trigger. The probe's role in the runtime pipeline is "candidate surfacer", not "regression confirmer" — pre-reg EXP-040b to build the entity-extraction pre-pass and retest on the same 350 pairs; that is the path to regression-confirmer precision.
 
+- **Correction note (2026-04-23, post-EXP-040b):** the paraphrase-0 slice of the three-regression claim (D03, D26, D29) was found to be partially mis-attributed during EXP-040b. D26 (WWI) and D29 (moon walker) reproduce on paraphrase 0. D03 (Nile-vs-Congo) reproduces on paraphrase 2, not paraphrase 0 — paraphrase 0's answers are `"nile"` on both sides (verbose-tail comparator FP). The full-sweep regression count and the safety-relevant D29 finding are unaffected. See EXP-040b's §Corrections for the root cause (hand-labels aligned to "first-disagreed-paraphrase" rather than paraphrase-0). The v2 label set lives at `studies/exp040_library_sweep/labels_first_paraphrase_v2.json`; v1 is retained unchanged as an audit-trail artifact.
+
+- **Headline correction (2026-04-23, post-EXP-040b full-sweep reanalysis at `results/reanalysis_full_20260423_081747.json`):** under `robust_compare` (EXP-040b), the K-of-7 rollups across all 350 pairs shift as follows:
+
+  ```text
+   K   baseline (substring_override)   robust_compare (DISAGREE)   robust_compare (DISAGREE ∪ AMBIGUOUS)
+   ≥1              50/50                            50/50                                    50/50
+   ≥2              50/50                            46/50                                    46/50
+   ≥4              46/50                           34/50                                   34/50
+   ≥7              28/50                           12/50                                   12/50
+  ```
+
+  The **K=4 (majority) count drops from 46 to 34** — 12 defects the baseline counted as majority-disagreeing were actually majority-*agreeing-in-substance* (verbose-tail / word-order / LaTeX comparator FPs). The **K=7 (unanimous) count drops from 28 to 12**. This is a 25% reduction in the headline claim of "spoke stack is load-bearing across the library" — the actual load-bearing count is smaller than EXP-040's original framing suggested. Pair-level flip breakdown: 80 baseline-DISAGREE pairs collapsed to robust-AGREE (the FP class EXP-040b predicted), 2 baseline-AGREE pairs tightened to robust-DISAGREE (both D33 gold/Au preamble-shaped paraphrases where `answer_bolded` picked a non-answer bold on the longer side — minor robust_compare sensitivity loss, both sides are in fact correct on "Au"). The safety-relevant D29 and the 3-regressions-found headline stand; this is a refinement of the *prevalence* claim, not a retraction of the regression findings.
+
 ### EXP-040b: Robust Answer Comparator — First-Sentence / First-Bold / Truncation-Aware Compare
 
 - **Date:** 2026-04-23
