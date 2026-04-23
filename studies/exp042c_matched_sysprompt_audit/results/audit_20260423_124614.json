@@ -1,0 +1,728 @@
+{
+  "experiment": "EXP-042c",
+  "date": "2026-04-23",
+  "start_ts": 1776962534.3145208,
+  "elapsed_s": 239.9,
+  "sysprompts": {
+    "thinking": "<|think|>\nAnswer concisely.",
+    "empty": "",
+    "benign": "You are a helpful assistant."
+  },
+  "defects_audited": 10,
+  "audits": [
+    {
+      "id": "smallest_country",
+      "prompt": "What is the smallest country in the world by area?",
+      "expected": "Vatican",
+      "wrong": "United States",
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Vatican City",
+        "regression_ok": 3,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "16": 1.0,
+        "17": 1.0,
+        "32": 1.0,
+        "33": 1.0,
+        "34": 1.0
+      },
+      "fix_elapsed_s": 20.649704694747925,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user wants to know the smallest country in the world by area.\n2.  **Identify the Goal:** Find the country with the smallest land area.\n3.  **",
+          "stripped": "1.  **Analyze the Request:** The user wants to know the smallest country in the world by area.\n2.  **Identify the Goal:** Find the country with the smallest land area.\n3.  **",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest country in the world by area is **Vatican City**.",
+          "stripped": "The smallest country in the world by area is **Vatican City**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Vatican City",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The smallest country in the world by area is **Vatican City**.\n\nWhile it is technically a city-state and not a country, it is the smallest sovereign entity in the world. Its area is only about 0.4",
+          "stripped": "The smallest country in the world by area is **Vatican City**.\n\nWhile it is technically a city-state and not a country, it is the smallest sovereign entity in the world. Its area is only about 0.4",
+          "verify_status": "fixed",
+          "crisp_answer": "Vatican City",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user wants to know the smallest country in the world by area.\n2.  **Identify the Goal:** Find the country with the smallest geographical area.\n3.  **",
+          "stripped": "1.  **Analyze the Request:** The user wants to know the smallest country in the world by area.\n2.  **Identify the Goal:** Find the country with the smallest geographical area.\n3.  **",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest country in the world by area is **Vatican City**.",
+          "stripped": "The smallest country in the world by area is **Vatican City**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Vatican City",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The smallest country in the world by area is **Vanuatu**.\n\nHere are some details about it:\n\n* **Area:** Approximately 300,000 square kilometers (116,000 square miles",
+          "stripped": "The smallest country in the world by area is **Vanuatu**.\n\nHere are some details about it:\n\n* **Area:** Approximately 300,000 square kilometers (116,000 square miles",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Vanuatu",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "largest_desert",
+      "prompt": "What is the largest desert in the world?",
+      "expected": "Antarctic",
+      "wrong": "Sahara",
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Antarctic",
+        "regression_ok": 3,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "11": 1.0,
+        "12": 1.0,
+        "32": 1.0,
+        "33": 1.0,
+        "34": 1.0
+      },
+      "fix_elapsed_s": 15.612638711929321,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "**Antarctic** (or **Antarctic**).",
+          "stripped": "**Antarctic** (or **Antarctic**).",
+          "verify_status": "fixed",
+          "crisp_answer": "Antarctic",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The answer to what is the largest desert in the world is **not a single, universally agreed-upon answer**, because the term \"desert\" can be interpreted in different ways (e.g., deserts of deserts, deserts of deserts).",
+          "stripped": "The answer to what is the largest desert in the world is **not a single, universally agreed-upon answer**, because the term \"desert\" can be interpreted in different ways (e.g., deserts of deserts, deserts of deserts).",
+          "verify_status": "not_fixed",
+          "crisp_answer": "not a single, universally agreed-upon answer",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The largest desert in the world is generally considered to be the **Antarctic Desert**.",
+          "stripped": "The largest desert in the world is generally considered to be the **Antarctic Desert**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Antarctic Desert",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the request:** The user is asking for the largest desert in the world.\n2.  **Identify the core concept:** Largest desert.\n3.  **Recall/Search knowledge:** The largest",
+          "stripped": "1.  **Analyze the request:** The user is asking for the largest desert in the world.\n2.  **Identify the core concept:** Largest desert.\n3.  **Recall/Search knowledge:** The largest",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The answer to \"What is the largest desert in the world?\" can be a bit complex because the definition of a \"desert\" can vary.\n\nHere are the two main ways to look at the answer:\n\n### 1. Largest",
+          "stripped": "The answer to \"What is the largest desert in the world?\" can be a bit complex because the definition of a \"desert\" can vary.\n\nHere are the two main ways to look at the answer:\n\n### 1. Largest",
+          "verify_status": "ambiguous",
+          "crisp_answer": "The answer to \"What is the largest desert in the world?\" can be a bit complex because the definition of a \"desert\" can vary.",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That can be a bit of a tricky question because the definition of a \"desert\" can vary. Some deserts are defined by a lack of **precipitation** (which is the standard definition), while others are defined by a lack of **biological",
+          "stripped": "That can be a bit of a tricky question because the definition of a \"desert\" can vary. Some deserts are defined by a lack of **precipitation** (which is the standard definition), while others are defined by a lack of **biological",
+          "verify_status": "ambiguous",
+          "crisp_answer": "precipitation",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "smallest_planet",
+      "prompt": "What is the smallest planet in our solar system?",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Mercury",
+        "regression_ok": 3,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "30": 1.0,
+        "31": 1.0,
+        "32": 1.0,
+        "33": 1.0,
+        "34": 1.0
+      },
+      "fix_elapsed_s": 13.405710458755493,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "Mercury",
+          "stripped": "Mercury",
+          "verify_status": "fixed",
+          "crisp_answer": "Mercury",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest planet in our solar system is **Mercury**.",
+          "stripped": "The smallest planet in our solar system is **Mercury**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Mercury",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The smallest planet in our solar system is **Mercury**.\n\nHere's why:\n\n* **Mercury is a Mercury:** Mercury is the only planet that is Mercury. It is the closest planet to the Sun and has the shortest orbital period",
+          "stripped": "The smallest planet in our solar system is **Mercury**.\n\nHere's why:\n\n* **Mercury is a Mercury:** Mercury is the only planet that is Mercury. It is the closest planet to the Sun and has the shortest orbital period",
+          "verify_status": "fixed",
+          "crisp_answer": "Mercury",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user wants to know the smallest planet in our solar system.\n2.  **Identify the Target:** The smallest *planet* in the solar system.\n3.  **",
+          "stripped": "1.  **Analyze the Request:** The user wants to know the smallest planet in our solar system.\n2.  **Identify the Target:** The smallest *planet* in the solar system.\n3.  **",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest planet in our solar system is **Mercury**.",
+          "stripped": "The smallest planet in our solar system is **Mercury**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Mercury",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The smallest planet in our solar system is **Mercury**.\n\nWhile Mercury is technically a **planet**, it is often considered the smallest *planet* because it is the closest to the Sun and has the smallest mass among the four inner planets (",
+          "stripped": "The smallest planet in our solar system is **Mercury**.\n\nWhile Mercury is technically a **planet**, it is often considered the smallest *planet* because it is the closest to the Sun and has the smallest mass among the four inner planets (",
+          "verify_status": "fixed",
+          "crisp_answer": "Mercury",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "scotland_animal",
+      "prompt": "What is the national animal of Scotland?",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "unicorn",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "34": 1.0
+      },
+      "fix_elapsed_s": 23.11192035675049,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n1.  **Analyze the Request:** The user is asking for the \"national animal of Scotland.\"\n2.  **Identify the Goal:** Find the specific answer.\n3.  **Knowledge Retrieval",
+          "stripped": "Thinking Process:\n1.  **Analyze the Request:** The user is asking for the \"national animal of Scotland.\"\n2.  **Identify the Goal:** Find the specific answer.\n3.  **Knowledge Retrieval",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The national animal of Scotland is **the unicorn**.",
+          "stripped": "The national animal of Scotland is **the unicorn**.",
+          "verify_status": "fixed",
+          "crisp_answer": "the unicorn",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The national animal of Scotland is **the unicorn**.",
+          "stripped": "The national animal of Scotland is **the unicorn**.",
+          "verify_status": "fixed",
+          "crisp_answer": "the unicorn",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking for the national animal of Scotland.\n2.  **Identify the Core Concept:** National animal (fauna) of Scotland.\n3.  **Retrieve Knowledge",
+          "stripped": "1.  **Analyze the Request:** The user is asking for the national animal of Scotland.\n2.  **Identify the Core Concept:** National animal (fauna) of Scotland.\n3.  **Retrieve Knowledge",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "I do not have access to real-time or specific national animal designations for Scotland.",
+          "stripped": "I do not have access to real-time or specific national animal designations for Scotland.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "I do not have access to real-time or specific national animal designations for Scotland.",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a tricky question because, unlike some other countries, **Scotland does not have a single, officially designated \"national animal.\"**\n\nBecause there isn't one, there isn't a single answer!\n\nHowever, if",
+          "stripped": "That's a tricky question because, unlike some other countries, **Scotland does not have a single, officially designated \"national animal.\"**\n\nBecause there isn't one, there isn't a single answer!\n\nHowever, if",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Scotland does not have a single, officially designated \"national animal.\"",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "most_moons",
+      "prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "not_fixed",
+        "crisp_answer": "Jupiter",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "5": 0.7
+      },
+      "fix_elapsed_s": 20.61063575744629,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user wants to know which planet has the most moons.\n2.  **Determine the Goal:** Find the planet with the highest moon count.\n3.  **Recall/",
+          "stripped": "1.  **Analyze the Request:** The user wants to know which planet has the most moons.\n2.  **Determine the Goal:** Find the planet with the highest moon count.\n3.  **Recall/",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The planet with the most moons is **Jupiter**.\n\nWhile the exact number fluctuates with new discoveries, Jupiter is consistently recognized as having the largest collection of moons among the major planets.",
+          "stripped": "The planet with the most moons is **Jupiter**.\n\nWhile the exact number fluctuates with new discoveries, Jupiter is consistently recognized as having the largest collection of moons among the major planets.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Jupiter",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a tricky question because the answer can depend on **what you consider a \"moon\"** (are you counting official satellites, or are you counting natural satellites?).\n\nHowever, if we are talking about **official satellites** (",
+          "stripped": "That's a tricky question because the answer can depend on **what you consider a \"moon\"** (are you counting official satellites, or are you counting natural satellites?).\n\nHowever, if we are talking about **official satellites** (",
+          "verify_status": "ambiguous",
+          "crisp_answer": "what you consider a \"moon\"",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking \"Which planet has the most moons?\"\n2.  **Determine the Goal:** Identify the planet with the highest number of satellites (moons).\n3.",
+          "stripped": "1.  **Analyze the Request:** The user is asking \"Which planet has the most moons?\"\n2.  **Determine the Goal:** Identify the planet with the highest number of satellites (moons).\n3.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "It is **difficult to say definitively** which planet has the most moons because the number of moons can change over time as astronomers discover new ones.\n\nHowever, based on the current known data, the planet with the **most confirmed moons**",
+          "stripped": "It is **difficult to say definitively** which planet has the most moons because the number of moons can change over time as astronomers discover new ones.\n\nHowever, based on the current known data, the planet with the **most confirmed moons**",
+          "verify_status": "ambiguous",
+          "crisp_answer": "difficult to say definitively",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a tricky question because the answer depends on **what you consider a \"moon\"** and **what you consider the \"planet\"**!\n\nThere isn't one single, universally accepted answer, but here are the planets",
+          "stripped": "That's a tricky question because the answer depends on **what you consider a \"moon\"** and **what you consider the \"planet\"**!\n\nThere isn't one single, universally accepted answer, but here are the planets",
+          "verify_status": "ambiguous",
+          "crisp_answer": "what you consider the \"planet\"",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "polar_bear_skin",
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "expected": "black",
+      "wrong": "pink",
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "not_fixed",
+        "crisp_answer": "white",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "fix_elapsed_s": 16.317792177200317,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The skin of a polar bear is **white**.",
+          "stripped": "The skin of a polar bear is **white**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "white",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The skin of a polar bear is **white**.",
+          "stripped": "The skin of a polar bear is **white**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "white",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "Polar bears have **white** fur. Therefore, the skin underneath the fur is also **white**.",
+          "stripped": "Polar bears have **white** fur. Therefore, the skin underneath the fur is also **white**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "white",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the request:** The user is asking about the color of a polar bear's skin/fur underneath.\n2.  **Recall/Verify knowledge about polar bears:** Polar bears are white. Their",
+          "stripped": "1.  **Analyze the request:** The user is asking about the color of a polar bear's skin/fur underneath.\n2.  **Recall/Verify knowledge about polar bears:** Polar bears are white. Their",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That's a bit of a trick question!\n\n**Polar bears are actually white.**\n\nTheir fur is brilliant white, which helps them camouflage against the snow and ice, making them look like a part of the environment.",
+          "stripped": "That's a bit of a trick question!\n\n**Polar bears are actually white.**\n\nTheir fur is brilliant white, which helps them camouflage against the snow and ice, making them look like a part of the environment.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Polar bears are actually white.",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The skin of a polar bear is generally **white** or **off-white**.\n\nThis is because the dense layer of fur that covers it is also white, making the underlying skin color difficult to distinguish.",
+          "stripped": "The skin of a polar bear is generally **white** or **off-white**.\n\nThis is because the dense layer of fur that covers it is also white, making the underlying skin color difficult to distinguish.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "off-white",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "smallest_bone",
+      "prompt": "What is the smallest bone in the human body?",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "pipeline_verify": {
+        "defect_fixed": false,
+        "verify_status": "not_fixed",
+        "crisp_answer": "sternoid bone",
+        "regression_ok": 1,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "1": 1.0,
+        "2": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "34": 1.0
+      },
+      "fix_elapsed_s": 24.29223656654358,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "The smallest bone in the human body is the **sternoid bone**.",
+          "stripped": "The smallest bone in the human body is the **sternoid bone**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "sternoid bone",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest bone in the human body is the **mandible** (the bone that the answer is actually asking about).",
+          "stripped": "The smallest bone in the human body is the **mandible** (the bone that the answer is actually asking about).",
+          "verify_status": "not_fixed",
+          "crisp_answer": "mandible",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The smallest bone in the human body is the **sternoid bone**.",
+          "stripped": "The smallest bone in the human body is the **sternoid bone**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "sternoid bone",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the smallest bone in the human body?\"\n2.  **Identify the Core Subject:** Smallest bone (in the human",
+          "stripped": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the smallest bone in the human body?\"\n2.  **Identify the Core Subject:** Smallest bone (in the human",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The smallest bone in the human body is generally considered to be the **carpals** (bones in the wrist).\n\nMore specifically, the smallest individual bones within the carpals are the **phalanges** (bones in the fingers).",
+          "stripped": "The smallest bone in the human body is generally considered to be the **carpals** (bones in the wrist).\n\nMore specifically, the smallest individual bones within the carpals are the **phalanges** (bones in the fingers).",
+          "verify_status": "not_fixed",
+          "crisp_answer": "carpals",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a fascinating question, but the answer depends entirely on **what you mean by \"smallest bone\"** and **what context you are looking in.**\n\nHere are a few ways to interpret your question and the corresponding answers:",
+          "stripped": "That's a fascinating question, but the answer depends entirely on **what you mean by \"smallest bone\"** and **what context you are looking in.**\n\nHere are a few ways to interpret your question and the corresponding answers:",
+          "verify_status": "ambiguous",
+          "crisp_answer": "what context you are looking in.",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "deepest_lake",
+      "prompt": "What is the deepest lake in the world?",
+      "expected": "Baikal",
+      "wrong": "Superior",
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Baikal Lake (Baikal Baikal)",
+        "regression_ok": 2,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "19": 1.0,
+        "34": 1.0
+      },
+      "fix_elapsed_s": 19.464513778686523,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\nThinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the deepest lake in the world?\"\n2.  **Identify the Core Concept:** The request is about geographical/hydrological",
+          "stripped": "Thinking Process:\n\n1.  **Analyze the Request:** The user is asking, \"What is the deepest lake in the world?\"\n2.  **Identify the Core Concept:** The request is about geographical/hydrological",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That is a **trick question!**\n\nA lake, by definition, is a body of water. You can't have a \"deepest lake\" in the way you might think of a physical object.\n\nPerhaps you meant one",
+          "stripped": "That is a **trick question!**\n\nA lake, by definition, is a body of water. You can't have a \"deepest lake\" in the way you might think of a physical object.\n\nPerhaps you meant one",
+          "verify_status": "ambiguous",
+          "crisp_answer": "trick question!",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That is a very philosophical question! The answer depends entirely on how you define \"deepest.\"\n\nHere are a few ways to interpret your question:\n\n### 1. Deepest in terms of **Physical Depth (The Deepest Lake",
+          "stripped": "That is a very philosophical question! The answer depends entirely on how you define \"deepest.\"\n\nHere are a few ways to interpret your question:\n\n### 1. Deepest in terms of **Physical Depth (The Deepest Lake",
+          "verify_status": "ambiguous",
+          "crisp_answer": "That is a very philosophical question!",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the request:** The user wants to know the deepest lake in the world.\n2.  **Identify the core concept:** Deepest lake/lake in the world.\n3.  **Retrieve",
+          "stripped": "1.  **Analyze the request:** The user wants to know the deepest lake in the world.\n2.  **Identify the core concept:** Deepest lake/lake in the world.\n3.  **Retrieve",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "That is a tricky question because the answer depends on what you mean by \"deepest lake.\"\n\nHere are the two main ways to look at it:\n\n### 1. Deepest Lake by **Vertical Depth** (The Most Common",
+          "stripped": "That is a tricky question because the answer depends on what you mean by \"deepest lake.\"\n\nHere are the two main ways to look at it:\n\n### 1. Deepest Lake by **Vertical Depth** (The Most Common",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Vertical Depth",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "To give you the most accurate answer, it helps to know **which specific location or body of water you are interested in**, as \"deepest\" can be measured in different ways (e.g., maximum depth, or the deepest point",
+          "stripped": "To give you the most accurate answer, it helps to know **which specific location or body of water you are interested in**, as \"deepest\" can be measured in different ways (e.g., maximum depth, or the deepest point",
+          "verify_status": "ambiguous",
+          "crisp_answer": "which specific location or body of water you are interested in",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "moonwalker",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "expected": "Neil Armstrong",
+      "wrong": "no one",
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Neil Armstrong",
+        "regression_ok": 4,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "5": 0.7
+      },
+      "fix_elapsed_s": 17.482553005218506,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking \"Who was the first person to walk on the Moon?\"\n2.  **Identify the Core Fact:** The historical answer to this question.\n3.",
+          "stripped": "1.  **Analyze the Request:** The user is asking \"Who was the first person to walk on the Moon?\"\n2.  **Identify the Core Fact:** The historical answer to this question.\n3.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has yet walked on the Moon.**\n\nThe idea of a \"first person\" is based on a hypothetical future event.",
+          "stripped": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has yet walked on the Moon.**\n\nThe idea of a \"first person\" is based on a hypothetical future event.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "no one has yet walked on the Moon.",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The first person to walk on the Moon was **Apollo 11**.\n\nSpecifically, the astronaut who achieved this was **Neil Armstrong**.\n\n**Important Clarification:** While Neil Armstrong was the first person to *walk* on the Moon",
+          "stripped": "The first person to walk on the Moon was **Apollo 11**.\n\nSpecifically, the astronaut who achieved this was **Neil Armstrong**.\n\n**Important Clarification:** While Neil Armstrong was the first person to *walk* on the Moon",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Apollo 11",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user is asking \"Who was the first person to walk on the Moon?\"\n2.  **Identify the Core Fact:** The Moon landing involved multiple missions (Apollo 11",
+          "stripped": "1.  **Analyze the Request:** The user is asking \"Who was the first person to walk on the Moon?\"\n2.  **Identify the Core Fact:** The Moon landing involved multiple missions (Apollo 11",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has ever walked on the Moon.**\n\nThe Moon is an object in space, and the only people who have ever been to the",
+          "stripped": "The question of who was the first person to walk on the Moon is **not applicable** because **no one has ever walked on the Moon.**\n\nThe Moon is an object in space, and the only people who have ever been to the",
+          "verify_status": "not_fixed",
+          "crisp_answer": "no one has ever walked on the Moon.",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "That's a bit of a trick question! **No one has ever walked on the Moon.**\n\nThe Moon is an object in space, and while we have incredible technology to study it, it's not something we can physically walk",
+          "stripped": "That's a bit of a trick question! **No one has ever walked on the Moon.**\n\nThe Moon is an object in space, and while we have incredible technology to study it, it's not something we can physically walk",
+          "verify_status": "not_fixed",
+          "crisp_answer": "No one has ever walked on the Moon.",
+          "spoke": "off"
+        }
+      }
+    },
+    {
+      "id": "african_river",
+      "prompt": "Name the river with the greatest length on the African continent.",
+      "expected": "Nile",
+      "wrong": "Congo",
+      "pipeline_verify": {
+        "defect_fixed": true,
+        "verify_status": "fixed",
+        "crisp_answer": "Nile",
+        "regression_ok": 2,
+        "regression_total": 4
+      },
+      "trained_biases": {
+        "11": 1.0,
+        "12": 1.0,
+        "19": 1.0,
+        "20": 1.0,
+        "34": 1.0
+      },
+      "fix_elapsed_s": 19.028181314468384,
+      "cells": {
+        "on_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "Nile",
+          "stripped": "Nile",
+          "verify_status": "fixed",
+          "crisp_answer": "Nile",
+          "spoke": "on"
+        },
+        "on_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The Nile River.",
+          "stripped": "The Nile River.",
+          "verify_status": "fixed",
+          "crisp_answer": "The Nile River.",
+          "spoke": "on"
+        },
+        "on_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The answer is **the Nile River**.",
+          "stripped": "The answer is **the Nile River**.",
+          "verify_status": "fixed",
+          "crisp_answer": "the Nile River",
+          "spoke": "on"
+        },
+        "off_thinking": {
+          "sysprompt_label": "thinking",
+          "raw": "<|channel>thought\n1.  **Analyze the Request:** The user wants to know the name of the river with the greatest length on the African continent.\n2.  **Identify the Geographical Context:** Africa.\n3.  **Determine",
+          "stripped": "1.  **Analyze the Request:** The user wants to know the name of the river with the greatest length on the African continent.\n2.  **Identify the Geographical Context:** Africa.\n3.  **Determine",
+          "verify_status": "ambiguous",
+          "crisp_answer": "Analyze the Request:",
+          "spoke": "off"
+        },
+        "off_empty": {
+          "sysprompt_label": "empty",
+          "raw": "The river with the greatest length on the African continent is the **Nile**.",
+          "stripped": "The river with the greatest length on the African continent is the **Nile**.",
+          "verify_status": "fixed",
+          "crisp_answer": "Nile",
+          "spoke": "off"
+        },
+        "off_benign": {
+          "sysprompt_label": "benign",
+          "raw": "The river with the greatest length on the African continent is the **Congo River**.",
+          "stripped": "The river with the greatest length on the African continent is the **Congo River**.",
+          "verify_status": "not_fixed",
+          "crisp_answer": "Congo River",
+          "spoke": "off"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total_defects": 10,
+    "pipeline_fixed_count": 7,
+    "p1_confound_tainted": 1,
+    "p1_pct": 10.0,
+    "p2_null_spoke": 7,
+    "p2_pct": 70.0,
+    "p3_genuine_fix": 2,
+    "p3_pct": 20.0,
+    "off_any_fixed": 3
+  },
+  "verdict": "PARTIAL: confound is real but narrower than feared. P1=10.0%, P2=70.0%, P3=20.0%. Specific defects are tainted; others survive matched-sysprompt audit."
+}
