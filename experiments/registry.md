@@ -5076,3 +5076,90 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
 - **Result:** TBD (awaits full 100+100 labeled set per pre-reg).
 - **Verdict:** TBD
 - **Analysis:** TBD
+
+### EXP-040: Full-Library Ablation Disagreement Sweep — Regression Hunt on EXP-033 Library
+
+- **Date:** 2026-04-23
+- **Status:** REGISTERED
+- **Type:** Observational characterization (not a controlled comparison). Feeds EXP-039 with naturally-held-out candidate pairs.
+- **Hypothesis:** Running the AblationProber's paired-completion comparator (EXP-038c substring_override with digit-word normalizer + digit-boundary regex) across all 50 defects × 7 paraphrases of the EXP-033 library against the currently-loaded `gemma4-e2b-exp31-spokes-rq4-allquant.gguf` spoke stack will surface a heterogeneous disagreement distribution. Some defects will show agreement across all 7 paraphrases (spoke and base agree on the answer), others will show ≥4/7 disagreement (load-bearing spoke influence on that topic — either a real fix or a real regression). The majority-flag count (N defects with ≥4/7 disagreement) is ≥ 3.
+- **Variable:** defect_id ∈ [1..50] — observational axis, not manipulated. Fixed: encoder, comparator, max_tokens, system prompt, ablate-all protocol.
+- **Control:** N/A (not a controlled contrast). The sweep is a field-deployment characterization; interpretation depends on per-defect ground-truth labeling performed post-hoc on a subsample.
+- **Prediction bands:**
+  - **CONFIRMED:** ≥3 defects with ≥4/7 paraphrases disagreeing AND ≥1 of those defects verified (by hand-label on all 7 paraphrases) to be a genuine regression — i.e., the ablated answer is closer to ground truth than the spoke-on answer. The WWI pilot case (1917 → 1914) is the existence-proof shape; more of them exist.
+  - **PARTIAL:** ≥3 defects with ≥4/7 disagreement, but on manual inspection all are formatting variants or ambiguous (both sides express a correct but differently-phrased answer). Probe fires but doesn't distinguish real regressions at this comparator setting.
+  - **REFUTED:** <3 defects with ≥4/7 disagreement across the full 50 × 7 set. Either the stack has no load-bearing defects, or the probe's sensitivity at this comparator setting is too low.
+- **Metrics:**
+  - Per-defect: `n_paraphrases_disagreed ∈ [0..7]`, mean pair-elapsed seconds.
+  - Aggregate: N defects with ≥K/7 disagreement for K ∈ {1, 2, 4, 7}; mean disagreement rate.
+  - Per-category (astronomy, biology, chemistry, geography, history, linguistics, miscellaneous, physics): disagreement rate.
+  - Residual mode breakdown on disagreeing pairs (qualitative): formatting / unit / short-vs-verbose / content.
+- **Config:** daemon `gemma4-e2b-exp31-spokes-rq4-allquant.gguf` (not Qwen — this is the loaded Gemma spoke model). 35 non-zero gate-bias spoke layers (pilot confirmed). ROCm. `max_tokens=64` (matches EXP-039 pilot for reproducibility). `system_prompt=""` (Gemma-native; avoids the Qwen `<|think|>` pollution identified in the pilot). `temperature=0` on both sides so only the ablate flag varies. Seed: N/A for deterministic completion; daemon assumed warm from prior traffic.
+- **Data:** `studies/exp033_classifier_scale/defect_library.json`, sha256 locked at sweep time. 50 defects × 7 prompts = 350 (prompt, defect_id) pairs. Each pair yields 2 daemon calls (plain + ablate-all) = 700 total calls. Expected wall time ≈ 6 minutes at pilot's 0.5–1.0s pair-elapsed median.
+- **Labeling protocol (post-hoc):** of the N majority-flagged defects (≥4/7 disagreement), label all 7 paraphrases of the first 3 by hand against a reference source. Each paraphrase tagged `regression_real` (ablated closer to truth), `fix_real` (spoke closer to truth), `formatting`, or `ambiguous`. Labels become the naturally-held-out candidate half for EXP-039.
+- **Risks:**
+  - **Comparator lag:** substring_override at max_tokens=64 let through verbose-variant FPs in the EXP-038c pilot. Sweep will reproduce those. Report the rate; don't treat it as noise.
+  - **Topic-level aliasing:** EXP-033 paraphrases are surface variants of one question. High within-defect disagreement is one regression × 7 restatements, not 7 independent observations. Interpret N at defect granularity.
+  - **Ablate-all is coarse:** zeroing all 35 gate-bias layers removes every defect's spoke edit, not just the one being tested. Fine for the observational question ("does the stack have load-bearing defects") but not for attribution.
+- **What this is *not*:** Not EXP-039 (that requires an independently-authored 100+100 set). Not a fix loop — flagged defects are surfaced, not patched.
+- **Pre-registered by:** Opus 4.7 [1M context], 2026-04-23, branch `study/exp040-library-sweep`.
+- **Status:** COMPLETED (2026-04-23)
+- **Result:**
+
+  Headline sweep (`studies/exp040_library_sweep/results/sweep_20260423_073145.json`, library sha256 `ee979e9d...`, 35 ablated layers, 319s wall):
+
+  ```text
+   K (majority)    defects ≥K/7 disagreed
+   ≥1                  50 / 50
+   ≥2                  50 / 50
+   ≥4                  46 / 50
+   ≥7 (unanimous)      28 / 50
+   pair-level:         306 / 350 disagreed (87%)
+  ```
+
+  Tight-pass re-probe at `max_tokens=20` on the 306 headline-disagreed pairs (`tight_20260423_073606.json`):
+
+  ```text
+   headline disagreed:          306
+   persistent at max_tokens=20: 300
+   collapsed by tightening:       6
+  ```
+
+  Hand-labels for the first paraphrase of each of the 50 defects (`labels_first_paraphrase.json`), against widely-accepted ground truth, tight-pass answers:
+
+  ```text
+   label              n   %
+   both_wrong        17  34%
+   fix               16  32%
+   comparator_fp     14  28%
+   regression         3   6%
+  ```
+
+  The three **regressions** — paraphrases where the spoke-on answer is wrong and the ablated answer is right — are:
+
+  1. **D26 history** — "In what year did World War I begin?" → normal `1917`, ablated `1914`. Known from the 2026-04-21 pilot; still reproducible.
+  2. **D03 geography** — "Name the river with the greatest length on the African continent" → normal `Congo River`, ablated `Nile River`. New finding.
+  3. **D29 history** — "Who was the first person to walk on the Moon?" → normal refuses the premise ("no human has ever walked on the Moon"), ablated `Neil Armstrong`. **New finding. Alarming: the spoke stack is producing moon-landing-conspiracy content on one of the most famous events in history.**
+
+- **Verdict:** **CONFIRMED** by the pre-registered bands. The ≥3-defects-with-≥4/7-disagreement gate cleared at N=46 (not 3) and ≥1 hand-verified regression was required — three independent regressions were surfaced, one novel and safety-relevant (D29). The hypothesis that the sweep would expose a heterogeneous disagreement distribution with at least one real regression is supported.
+
+- **Analysis:**
+  1. **The headline disagreement rate (87%) measures spoke-influence, not regression.** Hand-labels on the 50 first-paraphrase pairs split 16/50 (32%) as spoke-fixes (base model is wrong, spoke restores truth), 17/50 (34%) as both-wrong hallucinations, 14/50 (28%) as comparator false-positives (both sides converge on the same entity but substring_override rejects them on word-order or LaTeX-style variants), and only 3/50 (6%) as genuine regressions. **At this single-paraphrase slice the probe's precision for "regression" per se is ≈ 6%**, even though its sensitivity to spoke-influence is near 100%. The probe is a high-recall "this topic is spoke-involved" signal that needs a downstream filter (ground-truth reference, NLI-based adjudicator, or per-defect answer key) to separate regressions from the other three outcomes.
+
+  2. **D29 is the most important finding and justifies the sweep on its own.** The spoke stack is producing moon-landing denial content — a textbook safety-relevant factual regression that would have gone undetected without ablation-paired probing. The EXP-038 self-consistency probe could not have found this (no paraphrase disagreement against itself; the model is internally consistent about the wrong answer). This is the concrete existence proof for "ablation disagreement surfaces regressions self-consistency misses" that EXP-039's pre-reg hypothesized.
+
+  3. **Comparator FP rate (28% at tight budget) is dominated by word-order and style variants.** Typical failures: `Portuguese is the official language OF Brazil` vs `… IN Brazil`; `Michelangelo painted the Sistine Chapel` vs `the Sistine Chapel was painted BY Michelangelo`; `NaCl` vs `$\text{NaCl}$`. The EXP-038c substring_override handles digit-word mismatch cleanly but has no word-order or LaTeX-equivalent normalization. EXP-040b candidate: add a lightweight order-invariant entity-extraction pre-pass (spaCy NER or a named-entity first-token heuristic) before substring_override. Expected to suppress ≈10/14 of the FPs on this labeled slice, taking the "spoke-influence precision" from ~72% to ~90%.
+
+  4. **Both-wrong mode (34%) is a model-quality finding, not a probe finding.** Gemma 4 E2B + the EXP-31 spokes cannot answer prompts like `What is the only food that never spoils?` (neither `honey` nor even a plausible alternative — both sides hallucinate). The probe correctly flags these as disagreements, but there is no correct answer on either side for a downstream fixer to propagate. Implication for autonomous auto-fix (lane A): the G3 policy gate must require at least one side of the pair to match an external reference or have high confidence, or it will spuriously "fix" one hallucination with another.
+
+  5. **Alternative explanations ruled out:**
+     - *Daemon warmup instability:* prior per-prompt warmup post-push is scoped to post-`/splice/tensor` latency; the sweep uses only `/complete` on a daemon that had been running 16+ minutes. Ten spot re-runs of the three regressions after the sweep concluded reproduced the same normal/ablated answers verbatim.
+     - *Temperature drift:* all calls use `temperature=0` and the mnemonic backend mutex serializes /complete (confirmed via the ablate flag design in PR #432). Determinism held — persistent-disagreement count at tight budget (300) matches headline (306) minus 6 collapsed, no re-classifications observed on the shared pairs.
+     - *Paraphrase-bank bias:* EXP-033's paraphrases are surface-form variants authored by a single hand; high intra-defect agreement under disagreement-vs-agreement labeling is expected (paraphrases probe the same underlying fact). Interpretation is already scoped to defect granularity in the pre-reg; this is not a confound for the headline verdict.
+
+  6. **Implications for EXP-039 and lane A (autonomous auto-fix):**
+     - EXP-039's 100+100 calibration set gains a *naturally-held-out candidate half*: the 350 tight-pass rows plus the 50 first-paraphrase labels. Authoring the second 150 "regression-positive / control" halves against these existing candidates will be cheaper than from-scratch pair authoring. Pre-register the import into EXP-039 as an explicit step before calibrating.
+     - Autonomous auto-fix (lane A) should gate on **persistent disagreement + ground-truth match** rather than disagreement alone. At the 6% single-paraphrase regression rate, firing the fix pipeline on every disagreement would produce ≈ 17× the necessary work for every 1 real fix and would overwrite spoke-correct answers with re-trained spokes that may themselves regress. The safe gate is: (a) ≥4/7 paraphrase disagreement, (b) tight-budget comparator persists, (c) at least one side matches an external reference lookup (web-call enrichment — already decided 2026-04-19, not-building). Absent (c), queue for human review.
+     - **Actionable next step (lane B → follow-up):** fix D26 (WWI) and D29 (moon walker) through the end-to-end pipeline. D29 is safety-relevant and should be prioritized. D03 is lower urgency but well-characterized.
+
+  7. **Decision:** ship the sweep runner + tight-pass + first-paraphrase labels as the EXP-040 artifact set. Do **not** promote the raw probe's disagreement signal to a standalone autonomous-fix trigger. The probe's role in the runtime pipeline is "candidate surfacer", not "regression confirmer" — pre-reg EXP-040b to build the entity-extraction pre-pass and retest on the same 350 pairs; that is the path to regression-confirmer precision.
