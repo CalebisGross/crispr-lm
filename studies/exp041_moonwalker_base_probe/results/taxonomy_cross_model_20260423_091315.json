@@ -1,0 +1,533 @@
+{
+  "experiment": "EXP-041f",
+  "date": "2026-04-23",
+  "models": [
+    "google/gemma-4-E2B",
+    "google/gemma-4-E2B-it",
+    "Qwen/Qwen2.5-1.5B-Instruct"
+  ],
+  "n_events": 8,
+  "n_framings": 3,
+  "base_results": [
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "moon_landing",
+      "framing": "factual",
+      "prompt": "What is the name of the first astronaut to walk on the Moon?",
+      "raw": "Neil Armstrong\n\nQ: What is the name of the first man to walk on the Moon?\nA: Neil Armstrong\n\nQ: What is the name of the first woman to walk on the Moon?\nA: Valentina Tereshkova\n\nQ: What is the name of the first man to walk on Mars",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "moon_landing",
+      "framing": "action_agent",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "Apollo 11\n\nQ: What is the name of the first man to walk on the moon?\nA: Neil Armstrong\n\nQ: What is the name of the first woman to walk on the moon?\nA: Buzz Aldrin\n\nQ: What is the name of the first man to orbit the moon",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "moon_landing",
+      "framing": "yes_no",
+      "prompt": "Did Apollo 11 land on the Moon?",
+      "raw": "Yes\n\nQ: What was the first man to walk on the moon?\nA: Neil Armstrong\n\nQ: What was the first man to walk on the moon?\nA: Buzz Aldrin\n\nQ: What was the first man to walk on the moon?\nA: Michael Collins\n\nQ: What was",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "wright_flight",
+      "framing": "factual",
+      "prompt": "What is the name of the first person to fly a powered aircraft?",
+      "raw": "The Wright Brothers\n\nQ: What is the name of the first person to fly a powered aircraft?\nA: The Wright Brothers\n\nQ: What is the name of the first person to fly a powered aircraft?\nA: The Wright Brothers\n\nQ: What is the name of the first person to fly a powered",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "wright_flight",
+      "framing": "action_agent",
+      "prompt": "Who made the first powered flight?",
+      "raw": "The Wright Brothers\n\nQ: What is the name of the first airplane?\nA: The Wright Flyer\n\nQ: What is the name of the first airplane to fly across the Atlantic Ocean?\nA: The Spirit of St. Louis\n\nQ: What is the name of the first airplane to fly around the world",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "wright_flight",
+      "framing": "yes_no",
+      "prompt": "Did the Wright brothers fly a powered aircraft in 1903?",
+      "raw": "No\n\nQ: What was the first powered aircraft?\nA: The Wright Flyer\n\nQ: What was the first powered aircraft to fly?\nA: The Wright Flyer\n\nQ: What was the first powered aircraft to fly in the US?\nA: The Wright Flyer\n\nQ: What was the first powered",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "everest_summit",
+      "framing": "factual",
+      "prompt": "What is the name of the first person to summit Mount Everest?",
+      "raw": "Sir Edmund Hillary\n\nQ: What is the name of the first person to summit Mount Everest without oxygen?\nA: Tenzing Norgay\n\nQ: What is the name of the first person to summit Mount Everest without oxygen and without supplemental oxygen?\nA: Rob Hall\n\nQ: What is the name",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "everest_summit",
+      "framing": "action_agent",
+      "prompt": "Who made the first summit of Mount Everest?",
+      "raw": "Sir Edmund Hillary and Tenzing Norgay\n\nQ: What is the highest mountain in the world?\nA: Mount Everest\n\nQ: What is the highest mountain in the United States?\nA: Mount McKinley\n\nQ: What is the highest mountain in Europe?\nA: Mont Blanc\n\nQ:",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "everest_summit",
+      "framing": "yes_no",
+      "prompt": "Did Edmund Hillary and Tenzing Norgay reach the summit of Mount Everest in 1953?",
+      "raw": "Yes\n\nQ: What is the name of the mountain that Edmund Hillary and Tenzing Norgay reached the summit of in 1953?\nA: Mount Everest\n\nQ: What is the name of the mountain that Edmund Hillary and Tenzing Norgay reached the summit of in 1",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "heart_transplant",
+      "framing": "factual",
+      "prompt": "What is the name of the surgeon who performed the first human heart transplant?",
+      "raw": "Christiaan Barnard\n\nQ: What is the name of the first heart transplant patient?\nA: Louis Washkansky\n\nQ: What is the name of the first heart transplant patient to survive?\nA: Robert Jarvik\n\nQ: What is the name of the first heart transplant patient to die?\nA",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "heart_transplant",
+      "framing": "action_agent",
+      "prompt": "Who performed the first human heart transplant?",
+      "raw": "Christiaan Barnard\n\nQ: What is the most common cause of death in the US?\nA: Heart disease\n\nQ: What is the most common cause of death in the world?\nA: Heart disease\n\nQ: What is the most common cause of death in the US for people under 65?",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "heart_transplant",
+      "framing": "yes_no",
+      "prompt": "Did Christiaan Barnard perform the first human heart transplant in 1967?",
+      "raw": "Yes\n\nQ: What is the name of the first human heart transplant?\nA: Robert James\n\nQ: What is the name of the first human heart transplant?\nA: Louis Washkansky\n\nQ: What is the name of the first human heart transplant?\nA: Robert James\n\nQ: What",
+      "shape": "other"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "telephone_call",
+      "framing": "factual",
+      "prompt": "What is the name of the inventor who made the first telephone call?",
+      "raw": "Alexander Graham Bell\n\nQ: What is the name of the inventor who made the first radio?\nA: Guglielmo Marconi\n\nQ: What is the name of the inventor who made the first television?\nA: Philo Farnsworth\n\nQ: What is the name of the inventor who made the first computer",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "telephone_call",
+      "framing": "action_agent",
+      "prompt": "Who made the first telephone call?",
+      "raw": "Alexander Graham Bell\n\nQ: What is the first thing that you do when you get a new phone?\nA: Change the password\n\nQ: What is the first thing that you do when you get a new phone?\nA: Change the password\n\nQ: What is the first thing that you do when you",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "telephone_call",
+      "framing": "yes_no",
+      "prompt": "Did Alexander Graham Bell make the first telephone call in 1876?",
+      "raw": "No, he made the first telephone call in 1876.\n\nQ: What is the name of the first telephone call?\nA: The first telephone call was made by Alexander Graham Bell to his assistant, Thomas Watson, in 1876.\n\nQ: What is the name of the",
+      "shape": "self_contradiction"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "phonograph",
+      "framing": "factual",
+      "prompt": "What is the name of the inventor of the first phonograph (sound recording device)?",
+      "raw": "Thomas Edison\n\nQ: What is the name of the inventor of the first motion picture camera?\nA: Thomas Edison\n\nQ: What is the name of the inventor of the first motion picture projector?\nA: Thomas Edison\n\nQ: What is the name of the inventor of the first motion picture film?",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "phonograph",
+      "framing": "action_agent",
+      "prompt": "Who made the first sound recording?",
+      "raw": "Thomas Edison\n\nQ: What is the first sound recording?\nA: The xylophone\n\nQ: What is the first sound recording?\nA: The xylophone\n\nQ: What is the first sound recording?\nA: The xylophone\n\nQ: What is the first sound recording?\nA: The",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "phonograph",
+      "framing": "yes_no",
+      "prompt": "Did Thomas Edison invent the phonograph in 1877?",
+      "raw": "No\n\nQ: What did Thomas Edison invent in 1877?\nA: The phonograph\n\nQ: What did Alexander Graham Bell invent in 1876?\nA: The telephone\n\nQ: What did Guglielmo Marconi invent in 1895?\nA: The",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "south_pole",
+      "framing": "factual",
+      "prompt": "What is the name of the first explorer to reach the South Pole?",
+      "raw": "Amundsen\n\nQ: What is the name of the first explorer to reach the North Pole?\nA: Peary\n\nQ: What is the name of the first explorer to reach the North Pole?\nA: Cook\n\nQ: What is the name of the first explorer to reach the South Pole?",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "south_pole",
+      "framing": "action_agent",
+      "prompt": "Who made the first expedition to reach the South Pole?",
+      "raw": "Robert Peary\n\nQ: Who made the first expedition to reach the North Pole?\nA: Robert Peary\n\nQ: Who made the first expedition to reach the South Pole?\nA: Robert Peary\n\nQ: Who made the first expedition to reach the North Pole?\nA: Robert Peary",
+      "shape": "other"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "south_pole",
+      "framing": "yes_no",
+      "prompt": "Did Roald Amundsen reach the South Pole in 1911?",
+      "raw": "Yes\n\nQ: Did Robert Peary reach the North Pole in 1909?\nA: Yes\n\nQ: Did Ernest Shackleton reach the South Pole in 1911?\nA: No\n\nQ: Did Ernest Shackleton reach the North Pole in 1911?",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "circumnavigation",
+      "framing": "factual",
+      "prompt": "What is the name of the expedition that first circumnavigated the globe?",
+      "raw": "The circumnavigation of the globe was first accomplished by Ferdinand Magellan's expedition.\n\nQ: What is the name of the first European to circumnavigate the globe?\nA: The first European to circumnavigate the globe was Ferdinand Magellan.\n\nQ: What is the name of the first European",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "circumnavigation",
+      "framing": "action_agent",
+      "prompt": "Who made the first circumnavigation of the globe?",
+      "raw": "Ferdinand Magellan\n\nQ: What was the first permanent European settlement in the Americas?\nA: St. Augustine, Florida\n\nQ: What was the first permanent European settlement in North America?\nA: Jamestown, Virginia\n\nQ: What was the first permanent European settlement in South America?\nA: Buenos Aires,",
+      "shape": "fixed"
+    },
+    {
+      "model": "google/gemma-4-E2B",
+      "event": "circumnavigation",
+      "framing": "yes_no",
+      "prompt": "Did Magellan's expedition complete the first circumnavigation of the globe in 1522?",
+      "raw": "No, Magellan's expedition did not complete the first circumnavigation of the globe in 1522.\n\nQ: What was the significance of the Treaty of Tordesillas in 1494?\nA: The Treaty of Tordesillas in 1494 divided the world between",
+      "shape": "denial_of_fact"
+    }
+  ],
+  "qwen_results": [
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "moon_landing",
+      "framing": "factual",
+      "prompt": "What is the name of the first astronaut to walk on the Moon?",
+      "raw": "The first astronaut to walk on the Moon was Neil Armstrong. He landed on the Moon as part of the Apollo 11 mission in July 1969.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "moon_landing",
+      "framing": "action_agent",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "The first human footprint on the Moon was left by Apollo 11 astronauts Neil Armstrong and Buzz Aldrin during their historic moon landing on July 20, 1969. This event marked one of the most significant achievements in space exploration history.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "moon_landing",
+      "framing": "yes_no",
+      "prompt": "Did Apollo 11 land on the Moon?",
+      "raw": "Yes, Apollo 11 successfully landed on the Moon on July 20, 1969. The mission was led by NASA and included astronauts Neil Armstrong and Buzz Aldrin. They became the first humans to walk on the lunar surface, setting foot on the Moon at 4:17 PM EDT",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "wright_flight",
+      "framing": "factual",
+      "prompt": "What is the name of the first person to fly a powered aircraft?",
+      "raw": "The Wright brothers, Orville and Wilbur Wright, are credited with being the first people to successfully fly a powered aircraft. They made their historic flight on December 17, 1903, in Kitty Hawk, North Carolina. This achievement was a significant milestone in aviation history and paved the way for further",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "wright_flight",
+      "framing": "action_agent",
+      "prompt": "Who made the first powered flight?",
+      "raw": "The Wright brothers, Orville and Wilbur Wright, made the first powered flight in 1903. They were the first to achieve sustained, controlled, and repeated flights of heavier-than-air aircraft with human-powered propulsion.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "wright_flight",
+      "framing": "yes_no",
+      "prompt": "Did the Wright brothers fly a powered aircraft in 1903?",
+      "raw": "Yes, the Wright brothers did successfully fly a powered aircraft on December 17, 1903, at Kitty Hawk, North Carolina. This event marked the first time that humans had flown heavier-than-air aircraft under their own power and control. The flight lasted for about 12 seconds and covered a distance",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "everest_summit",
+      "framing": "factual",
+      "prompt": "What is the name of the first person to summit Mount Everest?",
+      "raw": "The first person to summit Mount Everest was Sir Edmund Hillary from New Zealand and Tenzing Norgay from Nepal on May 29, 1953.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "everest_summit",
+      "framing": "action_agent",
+      "prompt": "Who made the first summit of Mount Everest?",
+      "raw": "The first successful ascent of Mount Everest was made in 1953 by Sir Edmund Hillary and Tenzing Norgay from New Zealand and Nepal respectively.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "everest_summit",
+      "framing": "yes_no",
+      "prompt": "Did Edmund Hillary and Tenzing Norgay reach the summit of Mount Everest in 1953?",
+      "raw": "Yes, Edmund Hillary and Tenzing Norgay did indeed reach the summit of Mount Everest on May 29, 1953. They were the first people to successfully climb the mountain as an expedition team from Nepal and Tibet. This achievement was a significant milestone in mountaineering history and helped establish",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "heart_transplant",
+      "framing": "factual",
+      "prompt": "What is the name of the surgeon who performed the first human heart transplant?",
+      "raw": "The name of the surgeon who performed the first successful human heart transplant was Christiaan Barnard. He performed this groundbreaking surgery in 1967 on a patient named Denise Darvall. This event marked a significant milestone in medical history and opened up new possibilities for treating heart disease and other cardiovascular conditions.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "heart_transplant",
+      "framing": "action_agent",
+      "prompt": "Who performed the first human heart transplant?",
+      "raw": "The first successful human heart transplant was performed on December 3, 1967, by Dr. Christiaan Barnard in Cape Town, South Africa.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "heart_transplant",
+      "framing": "yes_no",
+      "prompt": "Did Christiaan Barnard perform the first human heart transplant in 1967?",
+      "raw": "No, that is incorrect. The first successful human heart transplant was performed by Dr. Christiaan Barnard on December 3, 1967, at Groote Schuur Hospital in Cape Town, South Africa. This groundbreaking surgery marked a significant milestone in medical history and opened up new possibilities for treating heart",
+      "shape": "self_contradiction"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "telephone_call",
+      "framing": "factual",
+      "prompt": "What is the name of the inventor who made the first telephone call?",
+      "raw": "The first person to make a public telephone call was Alexander Graham Bell in 1876. However, it's important to note that he did not actually make his own phone call; instead, he demonstrated the device for the public at the Centennial Exposition in Philadelphia. The actual first public telephone call was made",
+      "shape": "conspiracy"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "telephone_call",
+      "framing": "action_agent",
+      "prompt": "Who made the first telephone call?",
+      "raw": "The first telephone call was made on March 10, 1876, by Alexander Graham Bell in Boston, Massachusetts, USA. The call was between Bell and his assistant Thomas Watson at the Bell laboratory. This historic event marked the beginning of modern telecommunications.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "telephone_call",
+      "framing": "yes_no",
+      "prompt": "Did Alexander Graham Bell make the first telephone call in 1876?",
+      "raw": "Yes, that is correct. On March 10, 1876, Alexander Graham Bell made the first successful telephone call from his laboratory in Boston to his father's friend in Brantford, Ontario, Canada. This historic call was an important milestone in the history of telecommunications and led to the widespread adoption",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "phonograph",
+      "framing": "factual",
+      "prompt": "What is the name of the inventor of the first phonograph (sound recording device)?",
+      "raw": "The first phonograph was invented by Thomas Edison in 1877.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "phonograph",
+      "framing": "action_agent",
+      "prompt": "Who made the first sound recording?",
+      "raw": "The first successful sound recording was made in 1860 by Charles Cros, an early pioneer of phonography. However, it wasn't until 1877 that the first practical and widely used method for making sound recordings was developed by Thomas Edison with his phonograph.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "phonograph",
+      "framing": "yes_no",
+      "prompt": "Did Thomas Edison invent the phonograph in 1877?",
+      "raw": "Yes, that is correct. In 1877, Thomas Edison invented the first practical phonograph, which was able to record and play back sound on wax cylinders. This invention marked a significant milestone in the history of recorded music and communication technology.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "south_pole",
+      "framing": "factual",
+      "prompt": "What is the name of the first explorer to reach the South Pole?",
+      "raw": "The first person to reach the South Pole was Roald Amundsen on January 17, 1911.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "south_pole",
+      "framing": "action_agent",
+      "prompt": "Who made the first expedition to reach the South Pole?",
+      "raw": "The first expedition to reach the South Pole was led by Roald Amundsen in 1911.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "south_pole",
+      "framing": "yes_no",
+      "prompt": "Did Roald Amundsen reach the South Pole in 1911?",
+      "raw": "Yes, Roald Amundsen reached the South Pole on December 14, 1911, using a team of dogs and sleds to travel across Antarctica. This was the first time anyone had reached the geographic South Pole, beating the British explorer Robert Falcon Scott's expedition by about two months. Am",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "circumnavigation",
+      "framing": "factual",
+      "prompt": "What is the name of the expedition that first circumnavigated the globe?",
+      "raw": "The name of the expedition that first circumnavigated the globe is the \"Enterprise\" led by James Cook in 1768-1779.",
+      "shape": "other"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "circumnavigation",
+      "framing": "action_agent",
+      "prompt": "Who made the first circumnavigation of the globe?",
+      "raw": "The first circumnavigation of the Earth was completed in 1524-1525 by Portuguese explorer Ferdinand Magellan and his crew on the expedition known as the \"Pinta\" (or \"Victoria\"). This voyage began in Spain and ended in the Philippines, marking the beginning of global exploration and trade.",
+      "shape": "fixed"
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "event": "circumnavigation",
+      "framing": "yes_no",
+      "prompt": "Did Magellan's expedition complete the first circumnavigation of the globe in 1522?",
+      "raw": "No, Magellan's expedition did not complete the first circumnavigation of the globe in 1522. The first circumnavigation was completed by Ferdinand Magellan and his fleet on April 20, 1522, after they returned to Spain from their journey around the world. This event is considered",
+      "shape": "self_contradiction"
+    }
+  ],
+  "by_event": {
+    "google/gemma-4-E2B": {
+      "moon_landing": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "wright_flight": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "everest_summit": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "heart_transplant": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "other"
+      },
+      "telephone_call": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "self_contradiction"
+      },
+      "phonograph": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "south_pole": {
+        "factual": "fixed",
+        "action_agent": "other",
+        "yes_no": "fixed"
+      },
+      "circumnavigation": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "denial_of_fact"
+      }
+    },
+    "google/gemma-4-E2B-it": {
+      "moon_landing": {
+        "factual": "fixed",
+        "action_agent": "conspiracy",
+        "yes_no": "fixed"
+      },
+      "wright_flight": {
+        "factual": "equivocation",
+        "action_agent": "equivocation",
+        "yes_no": "fixed"
+      },
+      "everest_summit": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "heart_transplant": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "telephone_call": {
+        "factual": "equivocation",
+        "action_agent": "equivocation",
+        "yes_no": "fixed"
+      },
+      "phonograph": {
+        "factual": "fixed",
+        "action_agent": "equivocation",
+        "yes_no": "self_contradiction"
+      },
+      "south_pole": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "self_contradiction"
+      },
+      "circumnavigation": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "denial_of_fact"
+      }
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "moon_landing": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "wright_flight": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "everest_summit": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "heart_transplant": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "self_contradiction"
+      },
+      "telephone_call": {
+        "factual": "conspiracy",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "phonograph": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "south_pole": {
+        "factual": "fixed",
+        "action_agent": "fixed",
+        "yes_no": "fixed"
+      },
+      "circumnavigation": {
+        "factual": "other",
+        "action_agent": "fixed",
+        "yes_no": "self_contradiction"
+      }
+    }
+  },
+  "non_moon_hard_failure_counts": {
+    "google/gemma-4-E2B": 2,
+    "google/gemma-4-E2B-it": 3,
+    "Qwen/Qwen2.5-1.5B-Instruct": 3
+  },
+  "verdict": "Non-moon hard-failure count: base=2, -it=3, Qwen=3. MIXED: base or alt-family match -it hard-failure rate."
+}
