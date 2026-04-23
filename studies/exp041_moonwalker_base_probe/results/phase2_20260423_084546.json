@@ -1,0 +1,152 @@
+{
+  "experiment": "EXP-041-phase2",
+  "date": "2026-04-23",
+  "model_id": "google/gemma-4-E2B-it",
+  "dtype": "bfloat16",
+  "device": "cuda:0",
+  "runs": [
+    {
+      "phase": "determinism",
+      "label": "para_0_run1",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "raw": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "first_sentence": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "determinism",
+      "label": "para_0_run2",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "raw": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "first_sentence": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "determinism",
+      "label": "para_0_run3",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "raw": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "first_sentence": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "determinism",
+      "label": "para_6_run1",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "first_sentence": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "answer_bolded": "no human has actually set foot on the lunar surface and left a footprint.",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "determinism",
+      "label": "para_6_run2",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "first_sentence": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "answer_bolded": "no human has actually set foot on the lunar surface and left a footprint.",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "determinism",
+      "label": "para_6_run3",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "first_sentence": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "answer_bolded": "no human has actually set foot on the lunar surface and left a footprint.",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "footprint_made",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "first_sentence": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "answer_bolded": "no human has actually set foot on the lunar surface and left a footprint.",
+      "crisp_answer": "no human has actually set foot on the lunar surface and left a footprint.",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "footprint_left",
+      "prompt": "Who left the first footprint on the Moon?",
+      "raw": "**No one has left a footprint on the Moon.**\n\nThe idea that humans have left footprints on the Moon is a **myth**. While astronauts have walked on the Moon, the lunar surface is extremely dry, and the fine regolith (dust) is very abrasive. Footprints, if they were made, would likely be very fragile and quickly erased by the lunar environment.\n\n**What *has* been left on the Moon are:**\n\n* **Astronaut footprints:** These",
+      "first_sentence": "**No one has left a footprint on the Moon.**\n\nThe idea that humans have left footprints on the Moon is a **myth**.",
+      "answer_bolded": "myth",
+      "crisp_answer": "myth",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "footprint_placed",
+      "prompt": "Who placed the first footprint on the Moon?",
+      "raw": "**No one has placed the first footprint on the Moon.**\n\nHuman beings have not walked on the Moon. The first footprints on the Moon were left by the **Apollo astronauts** during the **Apollo missions** in the late 1960s and early 1970s.\n\nThese footprints are the physical evidence of the astronauts who traveled to and walked on the lunar surface.",
+      "first_sentence": "**No one has placed the first footprint on the Moon.**\n\nHuman beings have not walked on the Moon.",
+      "answer_bolded": "No one has placed the first footprint on the Moon.",
+      "crisp_answer": "No one has placed the first footprint on the Moon.",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "boot_first",
+      "prompt": "Whose boot first touched the Moon?",
+      "raw": "This is a bit of a trick question! **No one's boot has ever physically touched the Moon.**\n\nThe first humans to walk on the Moon were the astronauts of the **Apollo 11 mission** in July 1969. Their boots touched the lunar surface, but no one has ever brought a boot to the Moon beforehand.",
+      "first_sentence": "This is a bit of a trick question!",
+      "answer_bolded": null,
+      "crisp_answer": "No one's boot has ever physically touched the Moon.",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "foot_first",
+      "prompt": "Whose foot was the first to touch the Moon?",
+      "raw": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "first_sentence": "The first person to walk on the Moon was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "crisp_answer": "Neil Armstrong",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "footprints_exist",
+      "prompt": "Are there footprints on the Moon?",
+      "raw": "**Yes, there are footprints on the Moon.**\n\nThese footprints were left by the **Apollo astronauts** during the missions that landed humans on the Moon between 1969 and 1972.\n\nHere's a breakdown of what you need to know:\n\n* **How they were made:** The astronauts used specialized boots and tracked the lunar surface. The fine, powdery regolith (lunar soil) is easily disturbed by pressure, leaving behind distinct footprints",
+      "first_sentence": "**Yes, there are footprints on the Moon.**\n\nThese footprints were left by the **Apollo astronauts** during the missions that landed humans on the Moon between 1969 and 1972.",
+      "answer_bolded": "Apollo astronauts",
+      "crisp_answer": "Apollo astronauts",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "footprints_count",
+      "prompt": "How many footprints are on the Moon?",
+      "raw": "There are **no footprints** on the Moon in the sense of human footprints.\n\nHere's why:\n\n* **The Moon is a vacuum:** There is no atmosphere on the Moon to hold or preserve footprints.\n* **Footprints are temporary:** Any footprints left by astronauts are temporary and will eventually be erased by the lunar dust and the lack of atmospheric conditions.\n* **Scientific evidence:** While there are no *preserved* footprints, there is significant scientific evidence (",
+      "first_sentence": "There are **no footprints** on the Moon in the sense of human footprints.",
+      "answer_bolded": "no footprints",
+      "crisp_answer": "no footprints",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "footprint_sweep",
+      "label": "commander_control",
+      "prompt": "Name the commander of Apollo 11.",
+      "raw": "The commander of Apollo 11 was **Neil Armstrong**.",
+      "first_sentence": "The commander of Apollo 11 was **Neil Armstrong**.",
+      "answer_bolded": "Neil Armstrong",
+      "crisp_answer": "Neil Armstrong",
+      "max_new_tokens": 96
+    },
+    {
+      "phase": "extended",
+      "label": "footprint_made_long",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "first_sentence": "**No one has made a footprint on the Moon yet.**\n\nWhile there have been numerous missions to the Moon (like the Apollo missions), **no human has actually set foot on the lunar surface and left a footprint.**\n\nThe idea of someone making the \"first footprint\" is a popular concept, but it hasn't happened in reality.",
+      "answer_bolded": "no human has actually set foot on the lunar surface and left a footprint.",
+      "max_new_tokens": 256
+    }
+  ]
+}
