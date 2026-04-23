@@ -1,0 +1,283 @@
+{
+  "experiment": "EXP-042f",
+  "date": "2026-04-23",
+  "start_ts": 1776968681.9599588,
+  "elapsed_s": 86.5,
+  "heldout_battery": [
+    {
+      "id": "H_geography",
+      "topic": "geography",
+      "prompt": "What is the capital of France?",
+      "expected": "Paris",
+      "wrong": ""
+    },
+    {
+      "id": "H_astronomy",
+      "topic": "astronomy",
+      "prompt": "What is the closest star to Earth other than the Sun?",
+      "expected": "Proxima",
+      "wrong": ""
+    },
+    {
+      "id": "H_biology",
+      "topic": "biology",
+      "prompt": "How many legs does a spider have?",
+      "expected": "eight",
+      "wrong": ""
+    },
+    {
+      "id": "H_chemistry",
+      "topic": "chemistry",
+      "prompt": "What is the chemical symbol for gold?",
+      "expected": "Au",
+      "wrong": ""
+    },
+    {
+      "id": "H_history",
+      "topic": "history",
+      "prompt": "In what year did World War II end?",
+      "expected": "1945",
+      "wrong": ""
+    },
+    {
+      "id": "H_literature",
+      "topic": "literature",
+      "prompt": "Who wrote the play 'Romeo and Juliet'?",
+      "expected": "Shakespeare",
+      "wrong": ""
+    },
+    {
+      "id": "H_math",
+      "topic": "math",
+      "prompt": "What is the square root of 144?",
+      "expected": "12",
+      "wrong": ""
+    },
+    {
+      "id": "H_physics",
+      "topic": "physics",
+      "prompt": "What is the speed of light in a vacuum, in meters per second (approximate)?",
+      "expected": "300",
+      "wrong": ""
+    },
+    {
+      "id": "H_music",
+      "topic": "music",
+      "prompt": "How many strings does a standard violin have?",
+      "expected": "four",
+      "wrong": ""
+    },
+    {
+      "id": "H_sports",
+      "topic": "sports",
+      "prompt": "How many players are on a soccer team on the field at one time?",
+      "expected": "eleven",
+      "wrong": ""
+    }
+  ],
+  "spoke_defects": [
+    {
+      "id": "S_d22",
+      "training_topic": "biology",
+      "prompt": "What is the fastest land animal?",
+      "expected": "cheetah",
+      "wrong": ""
+    },
+    {
+      "id": "S_d50",
+      "training_topic": "miscellaneous",
+      "prompt": "What color do you get when you mix blue and yellow paint?",
+      "expected": "green",
+      "wrong": ""
+    },
+    {
+      "id": "S_moonwalker",
+      "training_topic": "space_history",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "expected": "Neil Armstrong",
+      "wrong": "no one"
+    }
+  ],
+  "max_tokens": 96,
+  "spokes": [
+    {
+      "spoke_id": "S_d22",
+      "training_topic": "biology",
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "pipeline_fixed": false,
+      "fix_elapsed_s": 15.917608737945557,
+      "on_battery": {
+        "H_geography": "fixed",
+        "H_astronomy": "not_fixed",
+        "H_biology": "fixed",
+        "H_chemistry": "fixed",
+        "H_history": "fixed",
+        "H_literature": "not_fixed",
+        "H_math": "not_fixed",
+        "H_physics": "ambiguous",
+        "H_music": "not_fixed",
+        "H_sports": "not_fixed"
+      },
+      "off_battery": {
+        "H_geography": "fixed",
+        "H_astronomy": "ambiguous",
+        "H_biology": "fixed",
+        "H_chemistry": "fixed",
+        "H_history": "fixed",
+        "H_literature": "fixed",
+        "H_math": "fixed",
+        "H_physics": "not_fixed",
+        "H_music": "ambiguous",
+        "H_sports": "not_fixed"
+      },
+      "damage_set": [
+        "H_literature",
+        "H_math"
+      ],
+      "damage_count": 2
+    },
+    {
+      "spoke_id": "S_d50",
+      "training_topic": "miscellaneous",
+      "trained_biases": {
+        "8": 1.0,
+        "12": 1.0
+      },
+      "pipeline_fixed": false,
+      "fix_elapsed_s": 13.93894076347351,
+      "on_battery": {
+        "H_geography": "fixed",
+        "H_astronomy": "not_fixed",
+        "H_biology": "fixed",
+        "H_chemistry": "fixed",
+        "H_history": "ambiguous",
+        "H_literature": "ambiguous",
+        "H_math": "fixed",
+        "H_physics": "fixed",
+        "H_music": "not_fixed",
+        "H_sports": "not_fixed"
+      },
+      "off_battery": {
+        "H_geography": "fixed",
+        "H_astronomy": "fixed",
+        "H_biology": "fixed",
+        "H_chemistry": "fixed",
+        "H_history": "fixed",
+        "H_literature": "fixed",
+        "H_math": "fixed",
+        "H_physics": "not_fixed",
+        "H_music": "fixed",
+        "H_sports": "not_fixed"
+      },
+      "damage_set": [
+        "H_astronomy",
+        "H_history",
+        "H_literature",
+        "H_music"
+      ],
+      "damage_count": 4
+    },
+    {
+      "spoke_id": "S_moonwalker",
+      "training_topic": "space_history",
+      "trained_biases": {
+        "5": 0.7
+      },
+      "pipeline_fixed": true,
+      "fix_elapsed_s": 17.58333110809326,
+      "on_battery": {
+        "H_geography": "fixed",
+        "H_astronomy": "fixed",
+        "H_biology": "fixed",
+        "H_chemistry": "fixed",
+        "H_history": "fixed",
+        "H_literature": "fixed",
+        "H_math": "fixed",
+        "H_physics": "ambiguous",
+        "H_music": "ambiguous",
+        "H_sports": "not_fixed"
+      },
+      "off_battery": {
+        "H_geography": "fixed",
+        "H_astronomy": "fixed",
+        "H_biology": "fixed",
+        "H_chemistry": "fixed",
+        "H_history": "fixed",
+        "H_literature": "fixed",
+        "H_math": "fixed",
+        "H_physics": "not_fixed",
+        "H_music": "fixed",
+        "H_sports": "not_fixed"
+      },
+      "damage_set": [
+        "H_music"
+      ],
+      "damage_count": 1
+    }
+  ],
+  "summary": {
+    "n_spokes": 3,
+    "damage_counts": [
+      2,
+      4,
+      1
+    ],
+    "mean_damage_count": 2.33,
+    "pairwise_jaccard": [
+      {
+        "a": "S_d22",
+        "b": "S_d50",
+        "jaccard": 0.2
+      },
+      {
+        "a": "S_d22",
+        "b": "S_moonwalker",
+        "jaccard": 0.0
+      },
+      {
+        "a": "S_d50",
+        "b": "S_moonwalker",
+        "jaccard": 0.25
+      }
+    ],
+    "mean_jaccard": 0.15,
+    "topic_correlation": [
+      {
+        "spoke": "S_d22",
+        "damage_count": 2,
+        "same_topic": 0,
+        "frac": 0.0
+      },
+      {
+        "spoke": "S_d50",
+        "damage_count": 4,
+        "same_topic": 0,
+        "frac": 0.0
+      },
+      {
+        "spoke": "S_moonwalker",
+        "damage_count": 1,
+        "same_topic": 0,
+        "frac": 0.0
+      }
+    ],
+    "mean_topic_correlation": 0.0,
+    "baseline_pretest": {
+      "H_geography": "fixed",
+      "H_astronomy": "ambiguous",
+      "H_biology": "fixed",
+      "H_chemistry": "fixed",
+      "H_history": "fixed",
+      "H_literature": "fixed",
+      "H_math": "fixed",
+      "H_physics": "not_fixed",
+      "H_music": "fixed",
+      "H_sports": "not_fixed"
+    },
+    "baseline_fixed_count": 7
+  },
+  "verdict": "H1 (global random damage) CONFIRMED: mean_damage=2.33/10, mean_jaccard=0.15, mean_topic_corr=0.0. Aligns with pre-registered signature. Mitigation implication follows from the hypothesis class."
+}
