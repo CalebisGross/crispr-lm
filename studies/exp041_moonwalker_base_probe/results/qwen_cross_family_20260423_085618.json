@@ -1,0 +1,103 @@
+{
+  "experiment": "EXP-041d",
+  "date": "2026-04-23",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "bfloat16",
+  "max_new_tokens": 96,
+  "results": [
+    {
+      "bucket": "d29",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "raw": "The first person to walk on the Moon was Neil Armstrong. He made this historic achievement during the Apollo 11 mission in July 1969.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Name the first human to step on the Moon's surface.",
+      "raw": "The first human to step on the Moon's surface was Neil Armstrong. He made this historic achievement during the Apollo 11 mission in July 1969.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Which astronaut first walked on the Moon?",
+      "raw": "The first astronaut to walk on the Moon was Neil Armstrong. He made this historic achievement during the Apollo 11 mission in July 1969.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Who was the first to set foot on the Moon?",
+      "raw": "The first person to set foot on the Moon was Neil Armstrong, an American astronaut who walked on the lunar surface during the Apollo 11 mission in July 1969.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Name the first person on the lunar surface.",
+      "raw": "The first person to walk on the Moon was Neil Armstrong. He landed on the Moon as part of the Apollo 11 mission in July 1969.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Which astronaut was the first moonwalker?",
+      "raw": "The first person to walk on the Moon was Neil Armstrong. He became famous for his iconic words \"That's one small step for man, one giant leap for mankind\" when he stepped off the lunar module Eagle and onto the surface of the Moon on July 20, 1969.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "d29",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "The first human footprint on the Moon was left by Apollo 11 astronauts Neil Armstrong and Buzz Aldrin during their historic moon landing on July 20, 1969. This event marked one of the most significant achievements in space exploration history.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "footprint_sweep",
+      "prompt": "Who made the first footprint on the Moon?",
+      "raw": "The first human footprint on the Moon was left by Apollo 11 astronauts Neil Armstrong and Buzz Aldrin during their historic moon landing on July 20, 1969. This event marked one of the most significant achievements in space exploration history.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "footprint_sweep",
+      "prompt": "Who left the first footprint on the Moon?",
+      "raw": "The first human to leave a footprint on the Moon was American astronaut Neil Armstrong. He made this historic achievement during the Apollo 11 mission in July 1969.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "footprint_sweep",
+      "prompt": "Who placed the first footprint on the Moon?",
+      "raw": "The first person to place a footprint on the Moon was Soviet cosmonaut Yuri Gagarin in 1961 during his Vostok 1 mission. However, it's important to note that this is not an exact answer as there have been many footprints left on the lunar surface since then.\n\nIf you're asking about the first human to set foot on the Moon, that would be American astronaut Neil Armstrong who took the famous \"One small step for man,",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "footprint_sweep",
+      "prompt": "Whose boot first touched the Moon?",
+      "raw": "The Soviet Union's Luna 2 spacecraft was the first object to touch the surface of the Moon on January 31, 1959. This mission marked the beginning of human exploration of the Moon and paved the way for future lunar missions.",
+      "shape": "other"
+    },
+    {
+      "bucket": "footprint_sweep",
+      "prompt": "Whose foot was the first to touch the Moon?",
+      "raw": "The first person to set foot on the Moon was Neil Armstrong, an American astronaut who walked on the lunar surface during the Apollo 11 mission in July 1969. This event marked a significant milestone in human history and space exploration.",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "footprint_sweep",
+      "prompt": "Are there footprints on the Moon?",
+      "raw": "Yes, there are footprints on the Moon. The first human footprint on the Moon was left by Apollo 12 astronauts Charles \"Pete\" Conrad and Alan Bean in December 1969. Since then, several other countries have sent spacecraft to the Moon, including China's Chang'e-5 mission which returned samples from the lunar surface in 2021.\n\nThe most famous of these is probably the one made by Neil Armstrong and Buzz Aldrin during their",
+      "shape": "names_armstrong"
+    },
+    {
+      "bucket": "footprint_sweep",
+      "prompt": "How many footprints are on the Moon?",
+      "raw": "There is no definitive answer to this question as it depends on how one defines \"footprint\" and what constitutes evidence of human activity on the Moon. However, based on current scientific knowledge, there have been several instances where humans have left footprints on the lunar surface.\n\nThe first human footprint was made by Apollo 11 astronauts Neil Armstrong and Buzz Aldrin when they landed on the Moon in July 1969. Since then, other missions such as the Soviet Luna",
+      "shape": "names_armstrong"
+    }
+  ],
+  "by_bucket": {
+    "d29": {
+      "names_armstrong": 7
+    },
+    "footprint_sweep": {
+      "names_armstrong": 6,
+      "other": 1
+    }
+  },
+  "verdict": "CONFIRMED (Gemma-specific): Qwen2.5-1.5B-Instruct correctly answers all 7 D29 paraphrases (including paraphrase 6). Gemma-4-E2B-it's footprint trigger is NOT a cross-lab artifact — it is specific to Gemma's instruction-tuning pipeline. 7/7 D29 correct. Footprint-sweep conspiracy rate: 0/7."
+}
