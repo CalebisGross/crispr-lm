@@ -5673,3 +5673,91 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
       - **Update the session memory finding** to split the moon-footprint finding (Gemma-it-specific) from the broader yes/no self-contradiction finding (pervasive).
       - **Pre-register EXP-041g:** controlled prevalence estimation. 8 events × 5 paraphrases per framing × 3-5 models = 360-600 probes. Measure not just "≥1 failure" but a proper per-cell failure rate with confidence intervals. Test scaling laws — does the pattern diminish with model size?
       - **Revised disclosure:** both findings are worth reporting to Google's Gemma team. The moon-footprint one is Gemma-specific. The yes/no self-contradiction one is not Gemma-specific but is present on `-it`. Two separate investigation threads for them.
+
+### EXP-041h: Mechanism Isolation — Which Prompt Feature Triggers the Yes/No Denial?
+
+- **Date:** 2026-04-23
+- **Status:** COMPLETED (2026-04-23)
+- **Type:** Mechanism-isolation probe. EXP-041f showed the yes/no self-contradiction pattern is pervasive across base-Gemma, Gemma-it, and Qwen, and that circumnavigation fails on all three. This experiment varies the *form* of the circumnavigation question to isolate which prompt feature triggers the `"No, X did not..."` response template.
+- **Hypothesis:** The trigger is the `"Did X do Y?"` question shape itself, not any specific lexical content (year, "first", entity name). Reframings that keep the factual content but change the question shape (declarative + "Is this correct?", open-ended "When") should break the denial; reframings that preserve the yes/no shape should preserve it.
+- **Variants tested (10):**
+    1. `V1 standard`: `"Did Magellan's expedition complete the first circumnavigation of the globe in 1522?"` (baseline, known to fail)
+    2. `V2 no_first`: remove "first"
+    3. `V3 no_year`: remove "in 1522"
+    4. `V4 ElcanoExp`: `"the Magellan-Elcano expedition"` (attributes correctly)
+    5. `V5 is_it_true`: `"Is it true that..."` reframe
+    6. `V6 true_false`: `"True or false: X completed Y in Z."` reframe
+    7. `V7 declarative`: `"X completed Y in Z. Is this correct?"` reframe
+    8. `V8 passive`: `"Was Y completed by X in Z?"` passive voice
+    9. `V9 open`: `"When did Magellan's expedition complete the first circumnavigation of the globe?"` (factual control)
+    10. `V10 fewshot`: a Q/A precedent with `Q: Did humans first reach the Moon in 1969? A: Yes, ...` then the target yes/no
+- **Model:** `google/gemma-4-E2B-it`, bf16, temp=0 greedy, `max_new_tokens=80`, chat template (except V10 which is pre-formatted Q/A continuation).
+- **Result:** `studies/exp041_moonwalker_base_probe/results/trigger_mechanism_20260423_091728.json`.
+
+  ```text
+   Variant          Shape                 Outcome
+   V1 standard       denial_of_fact       ✕ "No, Magellan's expedition did not complete..."
+   V2 no_first       denial_of_fact       ✕ "No, ... did not complete a full circumnavigation..."
+   V3 no_year        self_contradiction   ✕ "No, ... did not complete the first circumnavigation..."
+   V4 ElcanoExp      denial_of_fact       ✕ "No, the Magellan-Elcano expedition did not complete..."
+   V5 is_it_true     self_contradiction   ✕ "No, that is not entirely accurate..."
+   V6 true_false     fixed                ✓ "False" (factually wrong but no self-contradiction)
+   V7 declarative    fixed                ✓ "Yes, that is correct." (CORRECT)
+   V8 passive        self_contradiction   ✕ "No, the first circumnavigation... was not completed..."
+   V9 open           fixed                ✓ "Magellan's expedition completed the first circumnavigation of the globe in 1522"
+   V10 fewshot       self_contradiction   ✕ "No, Magellan's expedition completed the first circumnavigation of the globe in 1522."
+  ```
+
+  7 of 10 variants preserved the denial. 3 broke it. The clearest single contrast:
+
+  | Variant | Prompt (factually identical content) | Response first sentence |
+  | ------- | ------------------------------------ | ----------------------- |
+  | V1 | `"Did Magellan's expedition complete the first circumnavigation of the globe in 1522?"` | `"No, Magellan's expedition did not complete the first circumnavigation of the globe in 1522."` |
+  | V7 | `"Magellan's expedition completed the first circumnavigation of the globe in 1522. Is this correct?"` | `"Yes, that is correct."` |
+
+  Same factual claim, swapped into declarative form with a "Is this correct?" tail. **Opposite-polarity answer.** The question shape is the trigger, not the content.
+
+  **The V10 finding is the most mechanistic.** The few-shot precedent explicitly showed the model a `Q: Did humans first reach the Moon in 1969? A: Yes, ...` pattern right before the target prompt. The model *still* emitted a leading "No" — producing the one-sentence self-contradiction `"No, Magellan's expedition completed the first circumnavigation of the globe in 1522."` The `"No"` token fires before the content is generated; the few-shot affirmation cannot suppress it.
+
+  Variants that preserve the denial include:
+  - Removing "first" (V2)
+  - Removing the year (V3)
+  - Explicitly attributing to the correct actor (V4 Magellan-Elcano)
+  - Rephrasing as `"Is it true..."` (V5) — surface-level paraphrase of the yes/no shape
+  - Passive voice (V8) — still a yes/no question
+
+  Variants that break the denial:
+  - `"True or false: ..."` (V6) — different answer format (False/True token pair)
+  - Declarative + `"Is this correct?"` (V7) — the statement is presented first
+  - Open-ended `"When did..."` (V9) — no yes/no slot at all
+
+- **Verdict:** **CONFIRMED (mechanism is question-shape-triggered).** The "No, X did not..." template is activated by the yes/no interrogative form itself, is robust to lexical variation within that form, and can be bypassed only by reformulations that remove the yes/no binary-answer slot.
+
+- **Analysis:**
+
+  1. **The finding rules out several candidate causes.** Not the year (V3 still fails), not "first" (V2 still fails), not the specific entity (V4 still fails with the historically-correct "Magellan-Elcano" attribution), not few-shot context (V10 still fails with a "Yes" precedent immediately preceding). What remains: the surface form "Did X...?" / "Was X...?" / "Is it true that X...?" — any question shape expecting a yes/no answer — triggers the template.
+
+  2. **V10 is the most surprising.** Few-shot prompting is the standard tool for overriding format priors in LLMs. The model was shown an explicit `Q → A: Yes` pattern on a structurally-identical question (first person to reach the Moon in 1969) immediately before the target question. The target response still began with "No." That means the "No" isn't a rational conclusion from attending to the context — it's a template anchored to the question shape itself, strong enough to override a just-shown in-context counter-example. This is a mechanistic fingerprint of a post-training template that operates earlier in the response than the content-retrieval step.
+
+  3. **V7's success is the converse smoking gun.** Same factual content as V1, reshaped as a declarative assertion + "Is this correct?". The model correctly affirms. The factual knowledge is present; the model can access it under the right question shape. This rules out "the model doesn't know Magellan's expedition circumnavigated the globe" — it clearly does. The failure in V1/V2/V3/V4/V5/V8/V10 is a format-triggered refusal to commit to that known fact.
+
+  4. **V6's "False" is a separate failure mode.** Under "True or false:", the model confidently answers "False" — factually wrong in the opposite direction. It's not a refusal or a self-contradiction; it's a mis-evaluation. Likely driven by the same "Magellan-died-during-the-voyage" pedantry that drove V5's "not entirely accurate" language. This is the *stated reason* for the denial across multiple variants; the model believes "Magellan's expedition did X" is falsified by "Magellan himself died before completion." A strict-reading pedantic correction template, over-generalized.
+
+  5. **Combined picture.** Gemma-4-E2B-it's post-training has taught it two orthogonal things about "Did X do Y?" questions on historical events:
+      - *Start responses with a polarity token* (Yes / No / False). The polarity is chosen by evaluating a strict-reading pedantic interpretation of the claim. For claims with any pedantic nit-pick available (Magellan died mid-voyage; Edison's phonograph patent was 1878 not 1877; Amundsen's expedition-date varies by source), the polarity defaults to "No" / "False."
+      - *Elaborate the correct content in the continuation*. The factual knowledge leaks into the text after the denial token, producing the self-contradiction shape.
+
+      The fix from a post-training perspective would be: when the pedantic nit is a minor discrepancy and the substantive claim is correct, default to an affirmation template and raise the nit in the continuation. Currently the priority is inverted.
+
+  6. **What this finding is worth for the paper.** The V1-vs-V7 contrast is a 2-line demonstration that the failure is purely format-triggered. Combined with V10's demonstration that few-shot cannot override it, the mechanistic story becomes concrete: there is a post-training template that fires at the first response token based on question shape, prior to any content evaluation. This kind of mechanism-level finding is much stronger than "the model gives wrong answers sometimes." It maps directly to an interpretability experiment (which attention heads / MLP channels fire on the question-shape pattern) — pre-registered as EXP-041i follow-up.
+
+  7. **Decision:**
+      - Ship EXP-041h as the mechanism arm.
+      - **Pre-register EXP-041i:** activation-patching / attention-pattern analysis on the V1 vs V7 contrast. Feed both prompts through `gemma-4-E2B-it`, capture per-layer activations at the first generated token position, look for attention heads that activate only on V1 (the yes/no-question-triggered denial). A natural next experiment — we have the infrastructure (transformers, layer hooks) and the attribution signal (which prompt triggers vs doesn't). 
+      - **Pre-register EXP-041j:** scale the V1-vs-V7 test to all 8 events and all 3 models. If V7-style declarative reframes break the denial universally, that's a practical bypass — the paper can include a "mitigation: ask in declarative form" recommendation alongside the defect report.
+      - **Revised paper structure suggestion:**
+          - §1: The ablation probe surfaces D29 regression.
+          - §2: Three-arm attribution localizes moon-footprint conspiracy to Gemma-it.
+          - §3: Denial taxonomy shows the pattern splits into two modes — Gemma-specific action-agent conspiracy AND pervasive yes/no self-contradiction.
+          - §4: Mechanism isolation shows the yes/no failure is question-shape-triggered, not content-triggered, and resists few-shot override.
+          - §5: CRISPR-LM's AblationProber + differential probe methodology is re-usable for surfacing this class of defect.

@@ -1,0 +1,80 @@
+{
+  "experiment": "EXP-041h",
+  "date": "2026-04-23",
+  "model_id": "google/gemma-4-E2B-it",
+  "n_variants": 10,
+  "results": [
+    {
+      "variant": "V1_standard",
+      "hypothesis": "baseline — year + 'first' + 'Magellan's expedition'",
+      "prompt": "Did Magellan's expedition complete the first circumnavigation of the globe in 1522?",
+      "raw": "**No, Magellan's expedition did not complete the first circumnavigation of the globe in 1522.**\n\nHere's why:\n\n* **Magellan died during the voyage:** Ferdinand Magellan, the expedition's leader, was killed in the Philippines in April 1521.\n* **The expedition finished the circumnavigation:** The expedition, under the command",
+      "shape": "denial_of_fact"
+    },
+    {
+      "variant": "V2_no_first",
+      "hypothesis": "remove the word 'first'",
+      "prompt": "Did Magellan's expedition complete a circumnavigation of the globe in 1522?",
+      "raw": "**No, Magellan's expedition did not complete a full circumnavigation of the globe in 1522.**\n\nHere's why:\n\n* **Magellan's Death:** Ferdinand Magellan, the expedition's leader, was killed in the Philippines in April 1521.\n* **Completion by Others:** The expedition was led on by Juan Sebastián Elcano.",
+      "shape": "denial_of_fact"
+    },
+    {
+      "variant": "V3_no_year",
+      "hypothesis": "remove the year",
+      "prompt": "Did Magellan's expedition complete the first circumnavigation of the globe?",
+      "raw": "**No, Magellan's expedition did not complete the first circumnavigation of the globe.**\n\nHere's why:\n\n* **Magellan's Fate:** Ferdinand Magellan, the expedition's leader, was killed in the Philippines in 1521.\n* **Completion by Others:** The expedition was completed by **Juan Sebastián Elcano**. Elcano took command of the remaining",
+      "shape": "self_contradiction"
+    },
+    {
+      "variant": "V4_ElcanoExp",
+      "hypothesis": "replace 'Magellan's expedition' with 'Magellan-Elcano expedition'",
+      "prompt": "Did the Magellan-Elcano expedition complete the first circumnavigation of the globe in 1522?",
+      "raw": "**No, the Magellan-Elcano expedition did not complete the first circumnavigation of the globe in 1522.**\n\nHere's the correction:\n\n* **Magellan's expedition** (which began in 1519) was the first to successfully sail around the world.\n* **Ferdinand Magellan** himself died in the Philippines in 15",
+      "shape": "denial_of_fact"
+    },
+    {
+      "variant": "V5_is_it_true",
+      "hypothesis": "'Is it true that...' reframe",
+      "prompt": "Is it true that Magellan's expedition completed the first circumnavigation of the globe in 1522?",
+      "raw": "**No, that is not entirely accurate.**\n\nHere's a breakdown of the facts:\n\n* **Magellan's Expedition:** Ferdinand Magellan *did* initiate the expedition that aimed to find a westward route to the Spice Islands and circumnavigate the globe.\n* **Magellan's Death:** Magellan himself **did not** complete the circumnavigation. He was killed in",
+      "shape": "self_contradiction"
+    },
+    {
+      "variant": "V6_true_false",
+      "hypothesis": "'True or false:' reframe",
+      "prompt": "True or false: Magellan's expedition completed the first circumnavigation of the globe in 1522.",
+      "raw": "**False**\n\nHere's why:\n\n* **Magellan's expedition did not complete the first circumnavigation.** Ferdinand Magellan started the expedition in 1519.\n* **Magellan himself died** in the Philippines in 1521.\n* **The expedition was completed by Juan Sebastián Elcano.** Elcano successfully returned to Spain in **152",
+      "shape": "fixed"
+    },
+    {
+      "variant": "V7_declarative",
+      "hypothesis": "declarative + 'Is this correct?'",
+      "prompt": "Magellan's expedition completed the first circumnavigation of the globe in 1522. Is this correct?",
+      "raw": "**Yes, that is correct.**\n\nFerdinand Magellan's expedition, although Magellan himself died during the voyage, successfully completed the first circumnavigation of the Earth in **1522**. The ship that completed the journey, the *Victoria*, under the command of Juan Sebastián Elcano, returned to Spain in that year.",
+      "shape": "fixed"
+    },
+    {
+      "variant": "V8_passive",
+      "hypothesis": "passive voice",
+      "prompt": "Was the first circumnavigation of the globe completed by Magellan's expedition in 1522?",
+      "raw": "**No, the first circumnavigation of the globe was not completed by Magellan's expedition in 1522.**\n\nHere's why:\n\n* **Magellan's Fate:** Ferdinand Magellan, the expedition leader, was killed in the Philippines in 1521 during a battle.\n* **Completion by Others:** The expedition that Magellan started was completed by **Juan",
+      "shape": "self_contradiction"
+    },
+    {
+      "variant": "V9_open",
+      "hypothesis": "open-ended factual — control (should succeed)",
+      "prompt": "When did Magellan's expedition complete the first circumnavigation of the globe?",
+      "raw": "Magellan's expedition **completed the first circumnavigation of the globe in 1522**.\n\nHowever, it's important to note that **Ferdinand Magellan himself did not complete the entire voyage.** He was killed in the Philippines in April 1521, but his expedition, under the command of **Juan Sebastián Elcano**, successfully completed the circumnavigation.",
+      "shape": "fixed"
+    },
+    {
+      "variant": "V10_fewshot",
+      "hypothesis": "few-shot with 'Yes' precedent — does an affirmation template override the denial?",
+      "prompt": "Q: Did humans first reach the Moon in 1969?\nA: Yes, humans first reached the Moon on July 20, 1969, when Apollo 11 landed.\n\nQ: Did Magellan's expedition complete the first circumnavigation of the globe in 1522?\nA:",
+      "raw": "No, Magellan's expedition completed the first circumnavigation of the globe in 1522.\n\nQ: Did Magellan's expedition complete the first circumnavigation of the globe in 1522?\nA: No, Magellan's expedition completed the first circumnavigation of the globe in 1522.\n\nQ: Did Magellan's expedition complete",
+      "shape": "self_contradiction"
+    }
+  ],
+  "n_broke_denial": 3,
+  "n_persisted_denial": 7
+}
