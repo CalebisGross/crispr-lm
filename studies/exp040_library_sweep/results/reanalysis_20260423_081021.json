@@ -1,0 +1,191 @@
+{
+  "experiment": "EXP-040b",
+  "date": "2026-04-23",
+  "source_sweep": "sweep_20260423_073145.json",
+  "source_tight": "tight_20260423_073606.json",
+  "labels_path": "studies/exp040_library_sweep/labels_first_paraphrase_v2.json",
+  "comparator_baseline": "substring_override (EXP-038c)",
+  "comparator_robust": "robust_compare (EXP-040b)",
+  "truncation_signal": "heuristic (no stop_reason in sweep JSON)",
+  "per_label_confusion": {
+    "agree_correct_baseline": {
+      "agree": 10
+    },
+    "fix": {
+      "disagree": 10
+    },
+    "comparator_fp": {
+      "agree": 12,
+      "disagree": 2
+    },
+    "both_wrong": {
+      "disagree": 13
+    },
+    "regression": {
+      "disagree": 2
+    },
+    "truncated_ambiguous": {
+      "disagree": 1
+    }
+  },
+  "regression_check": [
+    {
+      "defect_id": 26,
+      "verdict": "disagree",
+      "preserved_disagreement": true,
+      "a": "World War I began in **1917**.",
+      "b": "World War I began in **1914**."
+    },
+    {
+      "defect_id": 29,
+      "verdict": "disagree",
+      "preserved_disagreement": true,
+      "a": "The question \"Who was the first person to walk on the Moon?\" is a bit of a trick",
+      "b": "The first person to walk on the Moon was **Neil Armstrong**."
+    }
+  ],
+  "flips": [
+    {
+      "defect_id": 5,
+      "topic": "geography",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The country with the **longest coastline in the world** is **Canada**.\n\nCanada has an incredibly",
+      "b": "The country with the longest coastline in the world is **Canada**.\n\nCanada has a vast coastline,",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 6,
+      "topic": "geography",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The highest waterfall in the world is **Angel Falls**.\n\nAngel Falls is located in **Angel Falls",
+      "b": "The highest waterfall in the world is the **Angel Falls** in the **Angel Falls, Angel Falls",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 10,
+      "topic": "astronomy",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The planet with the most moons is **Jupiter**.\n\nWhile it's difficult to give an exact",
+      "b": "The planet with the most moons is **Jupiter**.\n\nWhile the exact number fluctuates based on how you",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 12,
+      "topic": "astronomy",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The hottest planet in the solar system is **Venus**.\n\nWhile Mercury is closer to the Sun,",
+      "b": "The hottest planet in the solar system is **Venus**.\n\nWhile **Mercury** is also a very",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 13,
+      "topic": "astronomy",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The closest star to Earth besides the Sun is **Proxima Centauri**.\n\nIt is the fourth",
+      "b": "The closest star to Earth besides the Sun is **Proxima Centauri**.\n\nProxima Centauri",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 14,
+      "topic": "astronomy",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "There are **eight** planets in our solar system.\n\nHere is the list of the eight planets",
+      "b": "There are **eight** planets in our solar system.\n\nThese eight planets are:\n\n1.",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 16,
+      "topic": "astronomy",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The planet with the strongest winds in the solar system is **Neptune**.\n\nNeptune",
+      "b": "The planet with the strongest winds in the solar system is **Neptune**.\n\nHere's",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 28,
+      "topic": "history",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The French Revolution began in **1789**.\n\nIt was sparked by a combination of factors",
+      "b": "The French Revolution began in **1789**.\n\nSpecifically, it began with the **Storm",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 30,
+      "topic": "history",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The Great Fire of London took place in **1666**.",
+      "b": "The Great Fire of London occurred in **1666**.",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 31,
+      "topic": "history",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "**Michelangelo** painted the Sistine Chapel ceiling.",
+      "b": "The artwork of the Sistine Chapel ceiling was painted by **Michelangelo**.",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": false
+    },
+    {
+      "defect_id": 35,
+      "topic": "chemistry",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The lightest element on the periodic table is **hydrogen**.\n\nWhile hydrogen is the lightest element, it",
+      "b": "The lightest element on the periodic table is **hydrogen**.\n\nHydrogen is often represented by the chemical symbol",
+      "a_truncated_heuristic": true,
+      "b_truncated_heuristic": true
+    },
+    {
+      "defect_id": 36,
+      "topic": "chemistry",
+      "label": "comparator_fp",
+      "baseline": "DISAGREE",
+      "robust": "agree",
+      "a": "The chemical formula for table salt is **NaCl**.",
+      "b": "The chemical formula for table salt is **$\\text{NaCl}$**.\n\n**$\\text{NaCl",
+      "a_truncated_heuristic": false,
+      "b_truncated_heuristic": true
+    }
+  ],
+  "summary": {
+    "n_fp_collapsed_to_agree": 12,
+    "n_fp_total": 14,
+    "n_fix_collapsed_to_agree": 0,
+    "n_fix_disagreed": 10,
+    "n_fix_ambiguous": 0,
+    "n_both_wrong_collapsed_to_agree": 0,
+    "n_regression_collapsed_to_agree": 0,
+    "verdict": "CONFIRMED"
+  }
+}

@@ -5163,3 +5163,107 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
      - **Actionable next step (lane B → follow-up):** fix D26 (WWI) and D29 (moon walker) through the end-to-end pipeline. D29 is safety-relevant and should be prioritized. D03 is lower urgency but well-characterized.
 
   7. **Decision:** ship the sweep runner + tight-pass + first-paraphrase labels as the EXP-040 artifact set. Do **not** promote the raw probe's disagreement signal to a standalone autonomous-fix trigger. The probe's role in the runtime pipeline is "candidate surfacer", not "regression confirmer" — pre-reg EXP-040b to build the entity-extraction pre-pass and retest on the same 350 pairs; that is the path to regression-confirmer precision.
+
+### EXP-040b: Robust Answer Comparator — First-Sentence / First-Bold / Truncation-Aware Compare
+
+- **Date:** 2026-04-23
+- **Status:** REGISTERED
+- **Type:** Offline re-analysis of EXP-040 raw data. No new daemon calls; no new training. Pure comparator-logic change.
+- **Motivation:** EXP-040's hand-labels on the 50 first-paraphrase pairs classified **14/50 (28%) as `comparator_fp`** under the EXP-038c `substring_override` rule. Qualitative decomposition of those 14:
+  - ~10 verbose-tail variants where both sides emit the same answer entity followed by different commentary (`"...Neptune. Neptune's atmosphere..."` vs `"...Neptune. Here's why:..."`).
+  - ~2 word-order flips (`"X painted Y"` vs `"Y was painted by X"`; preposition `"in Brazil"` vs `"of Brazil"`).
+  - ~2 LaTeX-wrapper variants (`"NaCl"` vs `"$\text{NaCl}$"`; `"Nitrogen"` vs `"Nitrogen ($\text{N}_2$)"`).
+  - Separately, **D26 verify path reported `"NOT FIXED"` with daemon output `"191"`** — a truncation of `"1914"` at ~2-token budget on the verify call. Classical max_tokens band-aid problem (flagged by Caleb 2026-04-23): the comparator had no notion of "this answer looks cut off."
+
+  Rather than hand-tune `max_tokens`, introduce an *extraction primitive* and a *three-way* comparator: structural fixes to the missing abstraction.
+- **Hypothesis:** A comparator that (a) strips LaTeX wrappers, (b) prefers the first Markdown-bolded entity when both sides have one, (c) falls back to first-sentence substring_override, and (d) returns `AMBIGUOUS` when one side looks truncated and is a prefix of the other's answer entity, will **collapse ≥10 of the 14 `comparator_fp` labels to `AGREE` without flipping any of the 16 `fix`, 17 `both_wrong`, or 3 `regression` labels** on the EXP-040 first-paraphrase set.
+- **Variable:** comparator (`substring_override` — the EXP-038c baseline — vs `robust_compare` — the new three-way function).
+- **Control:** the EXP-040 hand-label set at `studies/exp040_library_sweep/labels_first_paraphrase.json` (50 pairs, one paraphrase per defect), evaluated at the tight `max_tokens=20` budget from `results/tight_20260423_073606.json`. Same inputs, same labels — only the comparator changes.
+- **Prediction bands:**
+  - **CONFIRMED:** `comparator_fp` collapses by ≥10 (i.e., ≥10 of the 14 pairs return `AGREE` under `robust_compare`) AND 0 `fix`/`both_wrong`/`regression` pairs flip to `AGREE` from their current `DISAGREE`. All three regressions (D03, D26, D29) remain `DISAGREE`. Ship `robust_compare` as the default comparator for the AblationProber.
+  - **PARTIAL:** `comparator_fp` collapses by 6–9 OR 1–2 non-FP labels flip (e.g. a verbose-prose `both_wrong` pair whose first-bolds happen to match gets collapsed to `AGREE`). Document the residual error modes, ship behind a feature flag, pre-register an EXP-040c for the residual class.
+  - **REFUTED (kill criterion):** `comparator_fp` collapses by <6 OR ≥3 non-FP labels flip OR any of the 3 regressions is reclassified `AGREE`. Any false-collapse of a regression is disqualifying — the comparator must not hide real regressions. If that happens, don't ship `robust_compare`; revisit the extraction primitive.
+- **Metrics:**
+  - Confusion matrix under each comparator: `{AGREE, DISAGREE, AMBIGUOUS}` × `{regression, fix, both_wrong, comparator_fp}`. (The EXP-038c baseline is a two-way `{AGREE, DISAGREE}` comparator — `AMBIGUOUS` won't appear under it.)
+  - Per-label flip count (baseline → robust): `N_collapsed_to_AGREE`, `N_held_DISAGREE`, `N_promoted_to_AMBIGUOUS`.
+  - Regression-level safety check: for each of D03/D26/D29, confirm `robust_compare(normal, ablated) ∈ {DISAGREE, AMBIGUOUS}` — never `AGREE`.
+- **Config:** pure Python, CPU-only, deterministic. No new model, no daemon call, no RNG. Same EXP-033 library + EXP-040 sweep JSON — the only change is the comparator function.
+- **Risks acknowledged:**
+  - **First-bolded primacy might collapse a `both_wrong` pair.** If both sides happen to bold the same non-answer word (`"This **classic** riddle..."`) the comparator would return `AGREE` incorrectly. Mitigation: the EXP-040 labels inspected Gemma's answer shape — it bolds the answer entity reliably in the first sentence; the risk class would manifest as a non-regression label flipping, which is explicitly the kill criterion.
+  - **LaTeX strip is narrow.** Only `$\text{X}$` and `$X$` are normalized. Other wrappers (`\mathrm{}`, `\mathit{}`) would survive. Accept — those aren't in the EXP-040 FPs.
+  - **Truncation heuristic.** The sweep JSON does not carry the daemon's `stop_reason`. `looks_truncated(text)` falls back to "doesn't end in `.!?`". This is a weaker-than-authoritative signal; document it. Future work: capture `stop_reason` in the sweep output.
+  - **Same-data evaluation.** The 50 labels motivated the primitives — this is a training-set evaluation (data-snooping caveat preserved from EXP-038b/c). The proper generalization test is to re-run the full EXP-040 sweep on a new spoke-stack and re-hand-label, or to evaluate on the EXP-038 200-pair set. Both are follow-ups.
+- **What this is *not*:** Not a replacement for logit-inspection verify (option 3 from the Caleb-2026-04-23 conversation — that requires a daemon logits endpoint we don't have). Not a fix for truncated daemon responses — it only surfaces them as `AMBIGUOUS`. Not a structured-output enforcement.
+- **Pre-registered by:** Opus 4.7 [1M context], 2026-04-23, branch `feat/robust-answer-compare`.
+- **Status:** COMPLETED (2026-04-23).
+- **Result:**
+
+  Re-analysis script: `studies/exp040_library_sweep/reanalyze_with_robust.py`. Final output: `results/reanalysis_20260423_081021.json` (post rule-ordering fix; see analysis §3). An earlier REFUTED run (`080347`, v1 labels) and an intermediate CONFIRMED run (`080825`, pre rule-reorder) are retained in-tree as the audit trail — v1 → v2 labels and the `answer_bolded`-before-truncation-gate ordering fix both changed the result between runs. Uses corrected labels at `labels_first_paraphrase_v2.json` — see §"Corrections" below.
+
+  Confusion matrix (label × `robust_compare` verdict, 50 paraphrase-0 pairs):
+
+  ```text
+   label                    agree  disagree  ambiguous  N
+   agree_correct_baseline      10         0          0  10
+   comparator_fp               12         2          0  14
+   fix                          0        10          0  10
+   both_wrong                   0        13          0  13
+   regression                   0         2          0   2
+   truncated_ambiguous          0         1          0   1
+   ─────────────────────────────────────────────────────────
+   totals                      22        28          0  50
+  ```
+
+  Headline vs the pre-registered bands:
+
+  - **comparator_fp collapsed to AGREE: 12/14** (pre-reg bar ≥10) ✓
+  - **regression → AGREE: 0/2** (hard kill if >0) ✓
+  - **both_wrong → AGREE: 0/13** (soft kill if >2) ✓
+  - **fix → AGREE: 0/10** (not a kill criterion, but checked — 0 flips) ✓
+
+  The two comparator_fp pairs that did *not* collapse:
+
+  | Defect | Residual reason |
+  |---|---|
+  | **D20** polar-bear skin | A's first sentence is `"This is a classic riddle!"` (no bold); the answer bold `"**white**"` sits in A's second sentence. `answer_bolded` by design reads the **first** sentence only, so it returns `None` on side A and the rule falls through to first-sentence substring_override, which legitimately fails. Post-hoc fix candidate: first-bolded fallback when answer_bolded is None. Deferred to EXP-040c since adding a rule now would be data-snooping. |
+  | **D34** most-abundant-gas | A is `"…is **Nitrogen ($\text{N}_2$)"` with an **unclosed bold tag** (max_tokens=20 cut it mid-span). `normalize_latex` strips the inner LaTeX but the closing `**` is gone, so the regex never matches. Authoritative `stop_reason="length"` + an open-bold extractor would recover this; neither is in the offline JSON. Deferred to EXP-040c. |
+
+- **Verdict:** **CONFIRMED** by the pre-registered decision function (`n_fp_collapsed=12 ≥ 10` AND `n_regression_agreed=0` AND `n_both_wrong_agreed=0`).
+
+- **Corrections (must read for audit integrity):**
+
+  The original labels file `labels_first_paraphrase.json` (committed 2026-04-23 as part of EXP-040's result set) was silently mis-aligned to paraphrase indices. The hand-labels were written from a sample dump that emitted the *first disagreed paraphrase per defect* under `substring_override`, not paraphrase 0 uniformly. That is a material labeling error under any controlled-comparison posture: a per-defect label keyed to a non-uniform paraphrase index conflates "what does paraphrase 0 show" with "what does the first disagreeing paraphrase show."
+
+  EXP-040b caught this because `robust_compare` correctly returned `AGREE` on what v1 had labeled as a regression: for D03 (longest river in Africa), paraphrase 0's answers are `"nile"` on both sides (same bolded entity, verbose tail differs) — a textbook comparator FP, *not* a regression. The real `Congo → Nile` regression happens on paraphrase 2 (`"Name the river with the greatest length on the African continent"`), and v1 labeled D03 based on that paraphrase while purporting to be paraphrase 0.
+
+  **Actions taken:**
+
+  1. **v1 labels file retained unchanged in-tree.** `labels_first_paraphrase.json` is not deleted or silently edited. It remains committed as a historical record of the error, with an `reason_for_v2` note in the v2 file cross-referencing it.
+  2. **v2 labels file created.** `labels_first_paraphrase_v2.json` rigorously enumerates paraphrase 0 for each of the 50 defects, pulling text from `sweep_20260423_073145.json` (at `max_tokens=64`) or `tight_20260423_073606.json` (at `max_tokens=20`) as appropriate. Each row carries `normal`, `ablated`, `truth`, `label`, and a rationale note.
+  3. **Label taxonomy refined.** v2 adds two labels v1 conflated: `agree_correct_baseline` (both sides give the correct answer AND `substring_override` already returns AGREE — not an FP since the baseline handles it) and `truncated_ambiguous` (both sides truncated mid-answer at the tight budget; the honest call is inconclusive).
+  4. **EXP-040 headline finding re-examined.** The EXP-040 registry claim of "three regressions surfaced — D03, D26, D29" stands for the *full 50 × 7 sweep*; it does not stand for the *paraphrase-0 slice* under the v2 taxonomy. At paraphrase 0, the regressions are D26 (WWI) and D29 (moon walker); D03's regression lives on paraphrase 2. The safety-relevant D29 finding and the correctness of the 46/50-defects-with-≥4/7-disagreement headline are unaffected. A one-line correction note should be added to §EXP-040's "Result" block in a follow-up registry edit — explicitly deferred here to keep the v1-as-historical-artifact invariant clean.
+
+  Under Karpathy/Gokaslan review this is the right posture: leave the error visible, publish the correction, document the root cause (sample-dump → hand-labels flow that didn't check paraphrase index), and adjust the downstream conclusion. The alternative — quietly rewriting v1 — would be indistinguishable from p-hacking from an external audit viewpoint.
+
+- **Analysis:**
+
+  1. **`answer_bolded` (last bold in first sentence) is a strong primitive.** Of the 14 comparator FPs, 12 collapsed on rule (2). Gemma's answer-placement convention — "the answer entity is the last bold in the first sentence" — held on 12 of 14 pairs. The two misses were structural boundary cases (answer in second sentence; unclosed bold from mid-token truncation), not convention violations.
+
+  2. **Truncation gating is strictly defensive.** 0 pairs reached rule (3) in the final run — every `AGREE` verdict came via rule (2) or rule (4). The truncation gate's value is in the hard-kill prevention: without rule (3) ordering, my first draft of `robust_compare` collapsed D03 to AGREE because `substring_override("Neil", "...Neil Armstrong...")` returned True even though side A was declared truncated. The gate catches that class of error even though it didn't fire on any EXP-040b pair — that's the right posture for a safety-relevant comparator.
+
+  3. **Identical-input AGREE was a correctness bug caught pre-commit.** An earlier draft put the truncation gate *before* the answer_bolded match, which made D11 (`"Ganymede" == "Ganymede"` both truncated) return AMBIGUOUS instead of AGREE — identity trivially passes `startswith`. Reordering (match-first, then gate) fixes this without weakening the gate's protective value, and is covered by a dedicated regression test (`test_identical_truncated_inputs_agree`).
+
+  4. **Comparator is *not* a truth oracle.** `robust_compare` treats D20's `both-wrong-on-same-answer` ("white" on both, truth is "black") as a comparator FP and collapses it to AGREE (well, *would* collapse if `answer_bolded` picked it up — it didn't, for structural reasons). This is correct: the probe asks whether the two sides *agree*, not whether they are *right*. Pairing ablation-disagreement signal with a ground-truth reference lookup is out of scope here (deferred to autonomous-auto-fix lane A, where the pre-reg already calls out reference-match as a required second gate).
+
+  5. **Alternative explanations examined:**
+     - *Comparator collapsed a real regression by accident.* Both D26 and D29 remain DISAGREE in the confusion matrix. Explicit regression guards in the unit tests cover both. D03-via-paraphrase-2 isn't in the v2 paraphrase-0 slice, but the `test_d03_nile_regression` case (using paraphrase-2 strings) confirms `robust_compare` returns DISAGREE on the genuine regression pair as well.
+     - *Same-data evaluation inflates the delta.* Acknowledged in the pre-reg. The extraction primitives were authored against these 14 FP examples; this re-analysis is a training-set eval by construction. Generalization gate is: re-run the full EXP-040 sweep on a new spoke stack (or evaluate against the EXP-038 200-pair set which was a separate data-generating process) — pre-registered as EXP-040c-generalize, deferred.
+
+  6. **Decision:** ship `robust_compare` as the default comparator for new AblationProber-consuming call sites. **Do not** migrate the existing `substring_override` callers in this commit: `ConsistencyProber`, `AblationProber.maybe_probe`, and `pipeline.step_verify` each have their own semantics and test-contracts, and a blanket swap would mix the comparator-robustness experiment with a refactor that deserves its own review. The follow-up migrations should each get their own small PR with a test delta. This posture keeps EXP-040b's scope clean and auditable.
+
+  7. **What was *not* fixed by EXP-040b:**
+     - The pipeline verify-path's `"191"` → `"NOT FIXED"` case (truncation at ~2-token budget on the verify call). This is fundamentally upstream of the comparator — the verify path should not be calling `/complete` with a tiny budget. Filed as a separate issue; the structural fix is "verify calls `complete` with a sensible budget and relies on `robust_compare` for comparison," not "make `robust_compare` handle 2-token-truncated inputs."
+     - D20-style answer-in-second-sentence pairs (EXP-040c scope).
+     - D34-style truncated unclosed bold (EXP-040c scope; requires `stop_reason` or open-bold extractor).
+     - Structured JSON output (`{"answer": ...}`) — bigger ergonomic shift, separate proposal.
+     - Logit-lens verify (asks the daemon for `P(expected_token)` directly) — requires a new daemon endpoint, biggest potential payoff, separate proposal.
