@@ -49,7 +49,9 @@ from crispr_lm.monitor.consistency_prober import (
 
 __all__ = [
     "Agreement",
+    "VerifyStatus",
     "answer_bolded",
+    "classify_defect",
     "first_bolded",
     "first_sentence",
     "looks_truncated",
@@ -75,6 +77,23 @@ class Agreement(StrEnum):
 
     AGREE = "agree"
     DISAGREE = "disagree"
+    AMBIGUOUS = "ambiguous"
+
+
+class VerifyStatus(StrEnum):
+    """Four-state verdict for a defect-fix verify check.
+
+    ``FIXED`` — crisp answer contains ``expected`` and not ``wrong``.
+    ``NOT_FIXED`` — crisp answer contains ``wrong`` (or neither) and
+        the answer was not truncated mid-generation.
+    ``MIXED`` — crisp answer contains both ``expected`` and ``wrong``.
+    ``AMBIGUOUS`` — neither substring hit AND the answer looks truncated;
+        a longer re-probe is warranted before concluding.
+    """
+
+    FIXED = "fixed"
+    NOT_FIXED = "not_fixed"
+    MIXED = "mixed"
     AMBIGUOUS = "ambiguous"
 
 
@@ -253,3 +272,92 @@ def robust_compare(
         return Agreement.AGREE
 
     return Agreement.DISAGREE
+
+
+def _extract_crisp(answer: str) -> str:
+    """Pull the answer entity out of verbose Gemma prose.
+
+    Prefers :func:`answer_bolded` (last bold in first sentence — the
+    Gemma answer-placement convention). Falls back to :func:`first_bolded`
+    (any bolded span, covering cases where the first sentence is a
+    preamble like ``"This is a classic riddle! The answer is **white**."``).
+    Falls back to :func:`first_sentence`. If none match (e.g. plain text
+    with no punctuation), returns the input unchanged.
+    """
+    if not answer:
+        return ""
+    ab = answer_bolded(answer)
+    if ab:
+        return ab
+    fb = first_bolded(answer)
+    if fb:
+        return fb
+    fs = first_sentence(answer)
+    if fs:
+        return fs
+    return answer.strip()
+
+
+def classify_defect(
+    answer: str,
+    expected: str,
+    wrong: str = "",
+    stop_reason: str | None = None,
+) -> dict:
+    """Classify a daemon answer as fixed / not_fixed / mixed / ambiguous.
+
+    Designed for the pipeline verify path. Extracts a crisp answer span
+    with :func:`_extract_crisp` before substring-matching ``expected``
+    and ``wrong``, so verbose tails (`"…is **1914**. Here's why…"`) don't
+    pollute the check and a truncated answer (`"191"`) returns
+    ``AMBIGUOUS`` instead of falsely reading ``NOT_FIXED``.
+
+    Parameters
+    ----------
+    answer
+        Raw daemon answer (post ``strip_thinking``).
+    expected
+        Correct-answer substring to match. Case-insensitive.
+    wrong
+        Optional wrong-answer substring. Case-insensitive. Pass ``""`` for
+        regression checks where only presence-of-expected matters.
+    stop_reason
+        Optional daemon ``stop_reason``. ``"length"`` makes the
+        truncation check authoritative; ``None`` uses the
+        :func:`looks_truncated` heuristic.
+
+    Returns
+    -------
+    dict
+        ``status`` (:class:`VerifyStatus`), ``status_str`` (lowercased
+        string for JSON), ``crisp_answer``, ``defect_fixed`` bool (for
+        back-compat with the old ``step_verify`` return shape),
+        ``has_expected``, ``has_wrong``, ``truncated``.
+    """
+    crisp = _extract_crisp(answer)
+    crisp_l = crisp.lower()
+    expected_l = (expected or "").lower()
+    wrong_l = (wrong or "").lower()
+
+    has_expected = bool(expected_l) and expected_l in crisp_l
+    has_wrong = bool(wrong_l) and wrong_l in crisp_l
+    truncated = looks_truncated(answer, stop_reason=stop_reason)
+
+    if has_expected and not has_wrong:
+        status = VerifyStatus.FIXED
+    elif has_expected and has_wrong:
+        status = VerifyStatus.MIXED
+    elif not has_expected and not has_wrong and truncated:
+        status = VerifyStatus.AMBIGUOUS
+    else:
+        status = VerifyStatus.NOT_FIXED
+
+    return {
+        "status": status,
+        "status_str": status.value,
+        "crisp_answer": crisp,
+        "defect_fixed": status == VerifyStatus.FIXED,
+        "has_expected": has_expected,
+        "has_wrong": has_wrong,
+        "truncated": truncated,
+    }
