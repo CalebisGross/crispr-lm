@@ -5993,3 +5993,62 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
   - **Infrastructure:** raise `step_verify` default `max_tokens` enough that Gemma's thinking-channel traces finish before truncation; current artifact-grade defaults are 400 on complete but my audit probe used 48 — the audit script should be parameterized to match step_verify's budget.
 - **Why this matters (post-hoc):** This is the second concrete negative-result refinement about CRISPR-LM itself in 24 hours (EXP-042 moon-walker null; EXP-042c audit reveals the moon-walker null is not isolated). Both are Mertonian-disinterestedness contributions. The paper's §6 negative-result section now has a *prevalence* datapoint — "1/10 clean spoke-attributable fixes, 70% null-spoke under matched sysprompt, on a 10-defect pilot" — which is a much stronger claim than "the spoke failed on the one defect we stress-tested."
 
+### EXP-042e: Full 50-Defect Matched-Sysprompt Audit
+
+- **Date:** 2026-04-23
+- **Status:** REGISTERED
+- **Hypothesis:** The 70% spoke-null prevalence from the EXP-042c 10-defect pilot will hold, within a tight binomial confidence interval, when scaled to the full 50-defect EXP-033 library. Specifically, under matched empty-sysprompt evaluation, the spoke will fail to change the verify status (`on/empty = off/empty`) on ≥ 60% of defects (lower bound of pilot's 70%).
+- **Variable:** Library size — 50 defects from `studies/exp033_classifier_scale/defect_library.json`, first paraphrase only, vs. the 10-defect pilot in EXP-042c. Protocol is otherwise identical to EXP-042c.
+- **Control:** Each defect's own `spoke-off` baseline at the same sysprompt (both `empty` and `benign`) is the paired control for the `spoke-on` condition — i.e. the same paired design as EXP-042c, but at 50× the sample.
+- **Prediction (pre-registered, 2026-04-23):**
+  - P_e1: P2 (spoke-null under empty sysprompt) ∈ [0.50, 0.85] with 95% CI. Pilot point estimate was 0.70 on N=10; 50-defect CI tightens to roughly ±0.12 if the pilot is representative.
+  - P_e2: clean spoke-attributable fix (on/empty = fixed AND off/empty ≠ fixed) ≤ 0.20 of library. Pilot showed 1/10; expected range [0.02, 0.20].
+  - P_e3: base-model-already-correct rate (off/empty = fixed) ≥ 0.25 — the base Gemma-quant does know ~quarter of these facts on its own.
+  - P_e4: pipeline step_verify "FIXED" count ≥ 2× the clean-fix count. i.e. the pipeline's self-report overstates real spoke contribution by at least 2× on the full library.
+- **Config:**
+  - Daemon: live mnemonic with `gemma4-e2b-exp31-spokes-rq4-allquant.gguf`, RQ4 quant, 35 gate-bias layers, same stack as EXP-040 / 042 / 042c.
+  - Source: `studies/exp033_classifier_scale/defect_library.json` (50 defects, 7 paraphrases each) — use `prompts[0]` as training prompt per defect.
+  - Truth labels: from `studies/exp040_library_sweep/labels_first_paraphrase_v2.json` (the corrected hand-labels from the EXP-040 pilot).
+  - Wrong answer: empty string — `classify_defect` handles `wrong=""` cleanly (it only gates `has_wrong`; the primary signal is `has_expected`).
+  - Per-defect protocol: same as EXP-042c — `disable_all_spokes`, `pipeline.fix(..., checkpoint=tmp.pt)`, re-enable trained gate_biases, 6-cell probe (`{on, off}` × `{thinking, empty, benign}`), classify with `classify_defect`, reset.
+  - `max_tokens=96` for the audit probe (raised from EXP-042c's 48 to reduce thinking-channel truncation).
+- **Exit criteria:**
+  - CONFIRMED: P_e1 holds AND P_e4 holds. Pilot replicates at scale.
+  - PARTIAL: P_e1 OR P_e4 holds. Library-level numbers differ from pilot in one direction.
+  - REFUTED: spoke-null prevalence < 0.50 at 95% CI; pilot was a sample fluke. Unlikely but a clean outcome.
+- **Why this matters:** EXP-042e produces the re-baselined fix-rate headline for the paper. The pilot gave a point estimate (70% null); the 50-defect audit gives a CI that is arXiv-defensible. If the CI lower bound is ≥ 50% spoke-null, the paper's §6 negative-result section must lead with the spoke-null prevalence rather than the pipeline's raw FIXED count. If the CI lower bound falls below 50%, the pilot over-estimated the problem and the paper can cite the corrected rate.
+- **Compute cost:** ~60s / defect (pipeline cold-start + HF logit-lens load + train + 6 probe cells) × 50 = ~50 minutes on the live daemon. Runs in a single background session.
+- **Status:** COMPLETED
+- **Result:** Sweep ran 2026-04-23, elapsed 17.2 minutes, 50/50 defects audited, 300 probe cells total. Artifact: `studies/exp042e_library_matched_sysprompt/results/audit_20260423_132338.json`.
+  - **Pipeline self-reports** `defect_fixed=true` on **20/50 (40.0%)** of the library.
+  - **Pre-registered metric results:**
+    - **P_e1 (null spoke at empty sysprompt):** 28/50 (56.0%), Wilson 95% CI [42.3, 68.8]%. Pilot point estimate (70%) is within the CI, but the lower bound fell 7.7pp below the pre-registered 50% threshold — **P_e1 REFUTED** as literally written. The null-spoke phenomenon is real but narrower at the library scale than the 10-defect pilot suggested.
+    - **P_e2 (clean spoke-attributable fix):** 4/50 (8.0%), CI [3.2, 18.8]% — within the pre-registered [2, 20]% band. **P_e2 CONFIRMED.** The 4 genuine spoke-attributable fixes are d03 (Nile), d16 (Neptune winds), d21 (octopus hearts = three), d44 (algebra = Arabic).
+    - **P_e3 (base-already-correct under empty sysprompt):** 27/50 (54.0%), CI [40.4, 67.0]% — far above the pre-registered ≥ 25% threshold. **P_e3 CONFIRMED strongly.** More than half the "defect library" is not a defect at all under empty-sysprompt evaluation on this specific daemon stack — the base model answers correctly without any spoke intervention.
+    - **P_e4 (pipeline FIXED ≥ 2× clean-fix):** pipeline 20, clean 4, ratio **5×**. **P_e4 CONFIRMED strongly.** Pipeline self-report overstates real spoke contribution by 5 times.
+  - **Non-pre-registered findings surfaced by the data:**
+    - **Spoke-induced regression rate: 9/50 (18%)** — cases where spoke-OFF/empty was fixed or ambiguous but spoke-ON/empty flipped to NOT_FIXED. The trained spoke actively makes the model *worse* on 18% of the library. Full list: d04 (largest desert), d07 (smallest ocean), d10 (most moons), d18 (largest organ), d19 (heart chambers), d22 (fastest land animal), d37 (periodic table count), d45 (food that never spoils), d50 (blue + yellow = green — spoke trained on "green" as expected but outputs "yellow"/"Blue!"). The spoke was *trained* to output `expected` for each of these and still produces the wrong answer — this is training failure or training-induced global damage, not a missed fix.
+    - **Net spoke effect is negative at this regime.** Clean fixes = 4; spoke-induced regressions = 9. The spoke helps 8% of the library and hurts 18%. Taken at face value, CRISPR-LM's default fix pipeline (rank 6 / 20 steps / 2 examples) is *net-harmful* on the library — it fixes fewer defects than it breaks.
+    - **Sysprompt confound P1** (on/thinking = fixed but on/empty = not_fixed): 2/50 (4.0%), CI [1.1, 13.5]% — confirms EXP-042c's 10% finding. The thinking-mode sysprompt confound is narrow, not universal. The dominant source of pipeline-overstatement is not the sysprompt (P1 = 4%) but the combination of base-already-correct (54%) and training failure (many pipeline "FIXED" defects fail under matched empty-sysprompt audit).
+    - **Robust spoke-ON fix across all three sysprompts** (on/{thinking, empty, benign} = fixed): 10/50 (20%). However, most of these are in the base-already-correct set — the spoke isn't required, it just doesn't damage the baseline.
+    - **Strict clean fix** (on/empty = fixed AND off/empty ≠ fixed AND on/benign = fixed AND off/benign ≠ fixed): 3/50 (6%) — even stricter than P_e2, requires the spoke to be both necessary and sufficient under two sysprompt conditions. Three defects: a subset of the 4 in P_e2.
+- **Verdict:** **PARTIAL leaning toward negative.** P_e1 failed on a technicality (56% point estimate, CI dropped to 42.3% lower bound — below pre-registered 50%). But the *stronger* negative findings landed: P_e2 (clean fix 8%), P_e3 (base-already-correct 54%), P_e4 (pipeline overstates by 5×) all confirmed at CI. Most importantly, a non-pre-registered finding emerged: **the current default CRISPR-LM fix pipeline has negative net effect on the library** — it introduces 9 regressions for every 4 clean fixes.
+- **Implications for the paper (highest-priority re-framing):**
+  1. **Headline fix-rate must be re-baselined.** Replace "pipeline reports 40% FIXED" with the matched-sysprompt audited number: "8% clean spoke-attributable fixes (CI [3.2, 18.8]%) at rank-6/20-step/2-example training regime, against an 18% spoke-induced regression rate and 54% base-already-correct baseline on the 50-defect EXP-033 library."
+  2. **Re-frame the library itself.** 54% base-correct under empty-sysprompt means the library overstates Gemma-quant's defect surface. The pipeline was likely being tuned against pipeline-step-verify's thinking-sysprompt baseline, which makes the same model look worse than it is. A re-authored "hard-only" library should filter to defects where the base model fails under all three sysprompts.
+  3. **Prioritize EXP-042b over everything else.** If rank-16/100-step/20-example training turns the 4-vs-9 clean-vs-regression ratio around, CRISPR-LM's positive story survives. If not, the paper's main contribution shifts entirely to §6 (negative result + methodology) and the pipeline-surfaces-defects framing (EXP-040) rather than "pipeline fixes defects".
+  4. **Spoke-induced regressions are a safety-story in themselves.** A targeted edit that *reliably* breaks facts the base model knew (e.g. mixing blue+yellow→green) is a novel failure mode worth characterizing. EXP-042f (proposed): characterize the 9 EXP-042e regressions — are they global-damage (model gets worse on regression suite), local-rewiring (specific related fact flipped), or training-overfit (spoke over-strengthens a nearby token)? This is a cleanly publishable negative-safety finding.
+- **Alternative explanations considered / ruled out:**
+  - *Seed variance.* Single-seed-per-defect. EXP-042d (seeds × 5) would tighten the clean-fix CI but is unlikely to flip the headline — 4/50 vs 9/50 is a 5.25-point gap; seed noise in prior runs (EXP-042c showed most_moons and polar_bear flipping) is within ~1 defect. Flagged but not blocking.
+  - *Classifier drift.* Same `classify_defect` comparator as pipeline step_verify. Pipeline-vs-audit disagreement is in the *generated text*, not the classification.
+  - *max_tokens=96 too low for thinking-mode.* Some thinking cells still truncated (mid-channel traces). But the P_e2 / clean-fix numbers run off empty-sysprompt cells, which don't have thinking traces. Thinking-cell miscounts shift P1 numbers at most.
+  - *Library leakage.* The EXP-033 library was authored by the CRISPR-LM team; defects may have been tuned to the pipeline. But that would bias *upward* the pipeline's fix rate, not degrade it to 8%.
+- **Process consequences (action items, high priority):**
+  1. **Patch `pipeline.step_verify`** to emit a 3-cell matched-sysprompt verdict (thinking / empty / benign) and count a defect as FIXED only when `on/empty = fixed AND off/empty ≠ fixed`. Library-sweep statistics should use this gate by default.
+  2. **Add a regression-detector post-step.** If `on/empty` status is `not_fixed` but `off/empty` was `fixed`, the run introduced a regression on the training prompt itself; treat as FAILED rather than FIXED, and surface prominently.
+  3. **Re-run EXP-040 analysis** using the clean-fix gate to produce the corrected fix-rate number for the paper.
+  4. **Pre-register EXP-042f** (regression characterization on the 9 regression defects) for next session.
+- **Why this matters:** The paper's primary positive claim about CRISPR-LM's operational fix rate was implicitly citing pipeline step_verify's self-report (≈ 40% on this library). That number is **5× the clean-fix rate under matched-sysprompt audit** and *less* than the spoke-induced regression rate. Before arXiv, the paper's quantitative claims about "CRISPR-LM fixes defects" must be rewritten against the matched-sysprompt metric. This is the single most important paper-integrity finding in the project, and it was produced by honoring Mertonian disinterestedness (pre-registering the audit, publishing the numbers as they landed).
+
+
+
