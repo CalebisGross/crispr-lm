@@ -1018,14 +1018,25 @@ def fix(
         elapsed = time.time() - t0
         print(f"\nPipeline complete in {elapsed:.0f}s")
 
-        if result["defect_fixed"]:
+        # Gate cache registration on the matched-audit verdict. The legacy
+        # defect_fixed overstates by ~5× (EXP-042e) — caching on it poisons
+        # the layer cache with sysprompt-confound and base-already-correct
+        # false fixes, so future runs cache-hit on bogus layers and skip
+        # the lens. Fall back to legacy only if the audit was skipped
+        # (matched_audit=False) so backwards-compat callers still populate.
+        cache_verdict = (
+            result.get("defect_fixed_clean")
+            if result.get("cells")
+            else result.get("defect_fixed")
+        )
+        if cache_verdict:
             register_layer_result(
                 defect_key=prompt[:50],
                 layers=target_layers,
                 gate_biases={int(k): float(v) for k, v in gate_biases.items()},
                 success=True,
             )
-            print("  Registered successful edit in layer cache")
+            print("  Registered clean-fix in layer cache")
 
         # Reset gate biases so the next run starts clean. The trained weights
         # remain in VRAM but are inert at gate_bias=-10.

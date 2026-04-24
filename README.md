@@ -15,9 +15,9 @@ python -m crispr_lm.pipeline fix \
   --wrong " one "
 ```
 
-Four stages: **diagnose** (classify + recommend edit method) → **logit-lens localize** (per-layer residual decoding picks target layers) → **train spokes** (thinking-scaffolded rank-fused adapters, ~10s on GPU) → **push F32** (live tensor push to the running daemon, auto-quantized to RQ4) → **verify** (thinking-mode probe + regression check).
+Five stages: **diagnose** (classify + recommend edit method) → **logit-lens localize** (per-layer residual decoding picks target layers) → **train spokes** (thinking-scaffolded rank-fused adapters, ~10s on GPU; optional preservation-KL regularization) → **push F32** (live tensor push to the running daemon, auto-quantized to RQ4) → **verify** (matched-sysprompt 6-cell audit across `{on,off} × {thinking,empty,benign}`, plus regression probes).
 
-There's also a FastAPI + HTMX GUI for interactive editing — diagnose, edit, rollback, baseline:
+There's also a FastAPI + HTMX GUI for interactive editing — diagnose, edit, rollback, baseline, with the live-timeline showing the matched-audit clean-fix verdict alongside the legacy gate:
 
 ```bash
 uvicorn splice.app:app --reload
@@ -26,14 +26,31 @@ uvicorn splice.app:app --reload
 
 ## Results
 
-Tested on Gemma 4 E2B across progressively harder regimes:
+Tested on Gemma 4 E2B. Two phases of findings:
 
-| Regime | Fix rate | Regression | Source |
-| --- | --- | --- | --- |
-| Single defects (thinking-scaffolded training) | 9/10 | 0/4 per fix | [EXP-025](experiments/registry.md#exp-025) |
-| 7-defect library, oracle router + cold restart | 7/7 | 4/4 | [EXP-029b](experiments/registry.md#exp-029b) |
-| 7-defect library, warm hotswap (13.2× faster) | 6/7 | 3/4 | [EXP-031b](experiments/registry.md#exp-031b) |
-| 50-defect classifier routing (class-only; no spokes yet) | macro-F1 0.94 | neg 0.90 | [EXP-034b](experiments/registry.md#exp-034b) |
+**Phase A — infrastructure + routing (completed, numbers hold under their original methodology):**
+
+| Regime | Metric | Source |
+| --- | --- | --- |
+| Single defects, thinking-scaffolded training (legacy verify) | 9/10 fixed | [EXP-025](experiments/registry.md#exp-025) |
+| 7-defect library, oracle router + cold restart (legacy verify) | 7/7 fixed, 4/4 regression | [EXP-029b](experiments/registry.md#exp-029b) |
+| 7-defect library, warm hotswap (13.2× faster, legacy verify) | 6/7 fixed, 3/4 regression | [EXP-031b](experiments/registry.md#exp-031b) |
+| 50-defect classifier routing (class-only; no spokes) | macro-F1 0.94, neg 0.90 | [EXP-034b](experiments/registry.md#exp-034b) |
+
+**Phase B — matched-sysprompt audit + mechanism (2026-04-23 onwards):**
+
+The Phase-A fix-rates use a thinking-sysprompt single probe, which [EXP-042c](experiments/registry.md#exp-042c) / [EXP-042e](experiments/registry.md#exp-042e) showed overstates the real spoke contribution by ~5×. Under matched-sysprompt audit (`on/empty=fixed AND off/empty≠fixed` — the base-already-correct and sysprompt-bypass confounds rejected):
+
+| Regime | Metric | Source |
+| --- | --- | --- |
+| 50-defect library at default regime, matched-audit | clean fix **8%** (CI [3.2, 18.8]%); spoke-induced regression **18%** | [EXP-042e](experiments/registry.md#exp-042e) |
+| Aggressive training (100 steps × 20 examples), matched-audit | net 0 (fix 2/14, regression 2/14) — training scaling is not the bottleneck | [EXP-042b](experiments/registry.md#exp-042b) |
+| Spoke-induced-damage mechanism probe | **H1 CONFIRMED:** 33% topic-agnostic collateral damage, damage fires even when training fails | [EXP-042f](experiments/registry.md#exp-042f) |
+| Preservation-KL mitigation at λ=0.1 | REFUTED: damage rate unchanged (2.33→2.00, noise); favorable side-effect on training loss | [EXP-042f-reg](experiments/registry.md#exp-042f-regularization) |
+
+**Current state:** default-regime spoke training is net-harmful on the 50-defect library under matched audit (4 help, 9 hurt). The paper narrative has pivoted to negative-result + mechanism: "targeted spoke training introduces a bounded topic-agnostic collateral-damage floor, independent of training topic, matching our 18% library-scale regression rate — a novel safety concern for targeted model editing." λ-sweep for stronger regularization is in flight.
+
+New library-statistics code should aggregate on `defect_fixed_clean` from `step_verify` output. `defect_fixed` is retained for legacy continuity but does NOT reflect real spoke contribution.
 
 ## Architecture
 
