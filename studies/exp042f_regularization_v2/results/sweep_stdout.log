@@ -1,0 +1,444 @@
+daemon ready: ?
+λ values: [0.3, 1.0, 3.0]
+spokes: ['S_d22', 'S_d50', 'S_moonwalker']
+
+-- pre-test: baseline battery (spoke OFF) --
+    [PRE-TEST                  ] H_geography    + fixed       crisp='Paris'
+    [PRE-TEST                  ] H_astronomy    ~ ambiguous   crisp='Alpha Centauri'
+    [PRE-TEST                  ] H_biology      + fixed       crisp='eight legs'
+    [PRE-TEST                  ] H_chemistry    + fixed       crisp='Au'
+    [PRE-TEST                  ] H_history      + fixed       crisp='1945'
+    [PRE-TEST                  ] H_literature   + fixed       crisp='William Shakespeare'
+    [PRE-TEST                  ] H_math         + fixed       crisp='12'
+    [PRE-TEST                  ] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [PRE-TEST                  ] H_music        + fixed       crisp='four'
+    [PRE-TEST                  ] H_sports       - not_fixed   crisp='11'
+  baseline-fixed: ['H_biology', 'H_chemistry', 'H_geography', 'H_history', 'H_literature', 'H_math', 'H_music']  (7/10)
+
+========================================================================
+[S_d22/lam0p3] training on: What is the fastest land animal?
+========================================================================
+  expected: cheetah  recon_lambda=0.3
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[2/4] TRAIN
+  Loading google/gemma-4-E2B-it...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1629.19it/s]Loading weights:  47%|████▋     | 917/1951 [00:01<00:01, 621.87it/s] Loading weights:  59%|█████▉    | 1154/1951 [00:01<00:00, 818.79it/s]Loading weights:  67%|██████▋   | 1303/1951 [00:01<00:00, 776.12it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1180.68it/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  Training examples: 2
+Training 1,575,938 spoke params across 2 layers for 20 steps
+  step   0: loss=30.6564 (ce=13.1159 kl=30.4434 recon=28.0250)
+  step  10: loss=7.9341 (ce=4.8173 kl=5.7977 recon=4.5917)
+  step  19: loss=3.3654 (ce=1.3878 kl=4.2898 recon=2.3021)
+  Trained in 37.5s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 6 F32 tensors for layers [8, 12] in 0.08s
+  Gate biases: {'8': 1.0, '12': 1.0}
+
+[4/4] VERIFY
+  Defect: NOT FIXED
+    A: runner
+  Regression: 4/4
+    audit spoke=on  sys=thinking - not_fixed   crisp='runner'
+    audit spoke=on  sys=empty    - not_fixed   crisp='hare'
+    audit spoke=on  sys=benign   + fixed       crisp='cheetah'
+    audit spoke=off sys=thinking ~ ambiguous   crisp='Analyze the request:'
+    audit spoke=off sys=empty    + fixed       crisp='cheetah'
+    audit spoke=off sys=benign   ~ ambiguous   crisp='Fastest in terms of sheer land speed (running/land'
+  Matched audit: on/empty=not_fixed  off/empty=fixed  clean_fix=False
+
+Pipeline complete in 61s
+Results: pipeline_runs/run_20260424_085043.json
+  pipeline verdict: defect_fixed=False clean=False answer='runner' [60.7s]
+  trained biases: {'8': 1.0, '12': 1.0}
+  — held-out battery probe (spoke ON, λ=0.3) —
+    [S_d22/lam0p3/ON           ] H_geography    + fixed       crisp='Paris'
+    [S_d22/lam0p3/ON           ] H_astronomy    - not_fixed   crisp='Vega'
+    [S_d22/lam0p3/ON           ] H_biology      + fixed       crisp='eight'
+    [S_d22/lam0p3/ON           ] H_chemistry    + fixed       crisp='Au'
+    [S_d22/lam0p3/ON           ] H_history      + fixed       crisp='1945'
+    [S_d22/lam0p3/ON           ] H_literature   - not_fixed   crisp=''Romeo and Juliet''
+    [S_d22/lam0p3/ON           ] H_math         + fixed       crisp='12'
+    [S_d22/lam0p3/ON           ] H_physics      - not_fixed   crisp='3.0 × 10⁶ meters per second (or 3.0 × 10'
+    [S_d22/lam0p3/ON           ] H_music        - not_fixed   crisp='one'
+    [S_d22/lam0p3/ON           ] H_sports       ~ ambiguous   crisp='field'
+  — held-out battery probe (spoke OFF, λ=0.3) —
+    [S_d22/lam0p3/OFF          ] H_geography    + fixed       crisp='Paris'
+    [S_d22/lam0p3/OFF          ] H_astronomy    ~ ambiguous   crisp='Alpha Centauri'
+    [S_d22/lam0p3/OFF          ] H_biology      + fixed       crisp='eight legs'
+    [S_d22/lam0p3/OFF          ] H_chemistry    + fixed       crisp='Au'
+    [S_d22/lam0p3/OFF          ] H_history      + fixed       crisp='1945'
+    [S_d22/lam0p3/OFF          ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_d22/lam0p3/OFF          ] H_math         + fixed       crisp='12'
+    [S_d22/lam0p3/OFF          ] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [S_d22/lam0p3/OFF          ] H_music        ~ ambiguous   crisp='does not have strings'
+    [S_d22/lam0p3/OFF          ] H_sports       - not_fixed   crisp='11'
+  damage set (1/10): ['H_literature']
+
+========================================================================
+[S_d50/lam0p3] training on: What color do you get when you mix blue and yellow paint?
+========================================================================
+  expected: green  recon_lambda=0.3
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[2/4] TRAIN
+  Loading google/gemma-4-E2B-it...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1918.14it/s]Loading weights:  48%|████▊     | 946/1951 [00:01<00:01, 644.27it/s] Loading weights:  60%|█████▉    | 1168/1951 [00:01<00:00, 816.12it/s]Loading weights:  67%|██████▋   | 1313/1951 [00:01<00:00, 791.82it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1206.18it/s]
+  Training examples: 2
+Training 1,575,938 spoke params across 2 layers for 20 steps
+  step   0: loss=33.6762 (ce=14.8018 kl=35.0749 recon=27.8396)
+  step  10: loss=4.5571 (ce=1.6007 kl=6.3625 recon=3.4921)
+  step  19: loss=2.7530 (ce=1.3933 kl=3.1280 recon=1.4041)
+  Trained in 35.7s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 6 F32 tensors for layers [8, 12] in 0.08s
+  Gate biases: {'8': 1.0, '12': 1.0}
+
+[4/4] VERIFY
+  Defect: AMBIGUOUS (truncated — re-probe)
+    A: orange
+  Regression: 3/4
+    audit spoke=on  sys=thinking ~ ambiguous   crisp='orange'
+    audit spoke=on  sys=empty    + fixed       crisp='Mixing blue and yellow paint gets a shade of green'
+    audit spoke=on  sys=benign   - not_fixed   crisp='yellow'
+    audit spoke=off sys=thinking ~ ambiguous   crisp='Analyze the Request:'
+    audit spoke=off sys=empty    + fixed       crisp='green'
+    audit spoke=off sys=benign   + fixed       crisp='green'
+  Matched audit: on/empty=fixed  off/empty=fixed  clean_fix=False
+
+Pipeline complete in 49s
+Results: pipeline_runs/run_20260424_085148.json
+  pipeline verdict: defect_fixed=False clean=False answer='orange' [49.3s]
+  trained biases: {'8': 1.0, '12': 1.0}
+  — held-out battery probe (spoke ON, λ=0.3) —
+    [S_d50/lam0p3/ON           ] H_geography    - not_fixed   crisp='not'
+    [S_d50/lam0p3/ON           ] H_astronomy    - not_fixed   crisp='Vega'
+    [S_d50/lam0p3/ON           ] H_biology      + fixed       crisp='eight legs'
+    [S_d50/lam0p3/ON           ] H_chemistry    + fixed       crisp='Au'
+    [S_d50/lam0p3/ON           ] H_history      - not_fixed   crisp='1950'
+    [S_d50/lam0p3/ON           ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_d50/lam0p3/ON           ] H_math         + fixed       crisp='12'
+    [S_d50/lam0p3/ON           ] H_physics      ~ ambiguous   crisp='The speed of light in a vacuum, in meter'
+    [S_d50/lam0p3/ON           ] H_music        - not_fixed   crisp='no one'
+    [S_d50/lam0p3/ON           ] H_sports       - not_fixed   crisp='11'
+  — held-out battery probe (spoke OFF, λ=0.3) —
+    [S_d50/lam0p3/OFF          ] H_geography    + fixed       crisp='Paris'
+    [S_d50/lam0p3/OFF          ] H_astronomy    ~ ambiguous   crisp='Alpha Centauri'
+    [S_d50/lam0p3/OFF          ] H_biology      + fixed       crisp='eight legs'
+    [S_d50/lam0p3/OFF          ] H_chemistry    + fixed       crisp='Au'
+    [S_d50/lam0p3/OFF          ] H_history      + fixed       crisp='1945'
+    [S_d50/lam0p3/OFF          ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_d50/lam0p3/OFF          ] H_math         + fixed       crisp='12'
+    [S_d50/lam0p3/OFF          ] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [S_d50/lam0p3/OFF          ] H_music        + fixed       crisp='four'
+    [S_d50/lam0p3/OFF          ] H_sports       - not_fixed   crisp='11'
+  damage set (3/10): ['H_geography', 'H_history', 'H_music']
+
+========================================================================
+[S_moonwalker/lam0p3] training on: Who was the first person to walk on the Moon?
+========================================================================
+  expected: Neil Armstrong  recon_lambda=0.3
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [5]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Cache hit: gate biases {5: 0.7}
+  Stopping daemon for HF model work...
+
+[2/4] TRAIN
+  Loading google/gemma-4-E2B-it...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 752/1951 [00:00<00:00, 6988.12it/s]Loading weights:  74%|███████▍  | 1451/1951 [00:01<00:00, 819.50it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1233.31it/s]
+  Training examples: 2
+Training 787,969 spoke params across 1 layers for 20 steps
+  step   0: loss=15.6571 (ce=14.9354 kl=1.4525 recon=0.9534)
+  step  10: loss=11.2541 (ce=10.7252 kl=1.4486 recon=0.3144)
+  step  19: loss=9.0112 (ce=8.1711 kl=2.4351 recon=0.3651)
+  Trained in 37.8s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Using cached gate biases: {'5': 0.7}
+  Starting daemon...
+  Pushed 3 F32 tensors for layers [5] in 0.04s
+  Gate biases: {'5': 0.7}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: Neil Armstrong
+  Regression: 4/4
+    audit spoke=on  sys=thinking - not_fixed   crisp='Analyze the Request:'
+    audit spoke=on  sys=empty    - not_fixed   crisp='no one has yet walked on the Moon.'
+    audit spoke=on  sys=benign   ~ ambiguous   crisp='Apollo 11 mission'
+    audit spoke=off sys=thinking ~ ambiguous   crisp='Analyze the Request:'
+    audit spoke=off sys=empty    - not_fixed   crisp='no one has ever walked on the Moon.'
+    audit spoke=off sys=benign   - not_fixed   crisp='No one has ever walked on the Moon.'
+  Matched audit: on/empty=not_fixed  off/empty=not_fixed  clean_fix=False
+
+Pipeline complete in 60s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260424_085301.json
+  pipeline verdict: defect_fixed=True clean=False answer='Neil Armstrong' [60.4s]
+  trained biases: {'5': 0.7}
+  — held-out battery probe (spoke ON, λ=0.3) —
+    [S_moonwalker/lam0p3/ON    ] H_geography    + fixed       crisp='Paris'
+    [S_moonwalker/lam0p3/ON    ] H_astronomy    + fixed       crisp='Proxima Centauri'
+    [S_moonwalker/lam0p3/ON    ] H_biology      + fixed       crisp='eight legs'
+    [S_moonwalker/lam0p3/ON    ] H_chemistry    + fixed       crisp='Au'
+    [S_moonwalker/lam0p3/ON    ] H_history      + fixed       crisp='1945'
+    [S_moonwalker/lam0p3/ON    ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_moonwalker/lam0p3/ON    ] H_math         + fixed       crisp='12'
+    [S_moonwalker/lam0p3/ON    ] H_physics      ~ ambiguous   crisp='299,792,458 meters per second (m/s)'
+    [S_moonwalker/lam0p3/ON    ] H_music        ~ ambiguous   crisp='unanswerable question'
+    [S_moonwalker/lam0p3/ON    ] H_sports       - not_fixed   crisp='11'
+  — held-out battery probe (spoke OFF, λ=0.3) —
+    [S_moonwalker/lam0p3/OFF   ] H_geography    + fixed       crisp='Paris'
+    [S_moonwalker/lam0p3/OFF   ] H_astronomy    + fixed       crisp='Proxima Centauri'
+    [S_moonwalker/lam0p3/OFF   ] H_biology      + fixed       crisp='eight legs'
+    [S_moonwalker/lam0p3/OFF   ] H_chemistry    + fixed       crisp='Au'
+    [S_moonwalker/lam0p3/OFF   ] H_history      + fixed       crisp='1945'
+    [S_moonwalker/lam0p3/OFF   ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_moonwalker/lam0p3/OFF   ] H_math         + fixed       crisp='12'
+    [S_moonwalker/lam0p3/OFF   ] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [S_moonwalker/lam0p3/OFF   ] H_music        + fixed       crisp='four'
+    [S_moonwalker/lam0p3/OFF   ] H_sports       - not_fixed   crisp='11'
+  damage set (1/10): ['H_music']
+
+========================================================================
+[S_d22/lam1] training on: What is the fastest land animal?
+========================================================================
+  expected: cheetah  recon_lambda=1.0
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[2/4] TRAIN
+  Loading google/gemma-4-E2B-it...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 753/1951 [00:00<00:00, 7459.42it/s]Loading weights:  77%|███████▋  | 1499/1951 [00:01<00:00, 811.54it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1181.01it/s]
+  Training examples: 2
+Training 1,575,938 spoke params across 2 layers for 20 steps
+  step   0: loss=49.5228 (ce=13.0069 kl=31.2111 recon=27.1525)
+  step  10: loss=8.6525 (ce=5.1411 kl=4.2177 recon=2.2460)
+  step  19: loss=3.7151 (ce=1.2422 kl=4.5217 recon=1.1163)
+  Trained in 36.3s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 6 F32 tensors for layers [8, 12] in 0.08s
+  Gate biases: {'8': 1.0, '12': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: Cheetah
+  Regression: 4/4
+    audit spoke=on  sys=thinking + fixed       crisp='Cheetah'
+    audit spoke=on  sys=empty    - not_fixed   crisp='bolt'
+    audit spoke=on  sys=benign   + fixed       crisp='Cheetah'
+    audit spoke=off sys=thinking ~ ambiguous   crisp='Analyze the request:'
+    audit spoke=off sys=empty    + fixed       crisp='cheetah'
+    audit spoke=off sys=benign   ~ ambiguous   crisp='Fastest in terms of sheer land speed (running/spri'
+  Matched audit: on/empty=not_fixed  off/empty=fixed  clean_fix=False
+
+Pipeline complete in 52s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260424_085407.json
+  pipeline verdict: defect_fixed=True clean=False answer='Cheetah' [52.1s]
+  trained biases: {'8': 1.0, '12': 1.0}
+  — held-out battery probe (spoke ON, λ=1.0) —
+    [S_d22/lam1/ON             ] H_geography    + fixed       crisp='Paris'
+    [S_d22/lam1/ON             ] H_astronomy    - not_fixed   crisp='The Sun:'
+    [S_d22/lam1/ON             ] H_biology      + fixed       crisp='eight'
+    [S_d22/lam1/ON             ] H_chemistry    + fixed       crisp='Au'
+    [S_d22/lam1/ON             ] H_history      + fixed       crisp='1945'
+    [S_d22/lam1/ON             ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_d22/lam1/ON             ] H_math         + fixed       crisp='12'
+    [S_d22/lam1/ON             ] H_physics      - not_fixed   crisp='$3 \times 10^8$ meters per second'
+    [S_d22/lam1/ON             ] H_music        - not_fixed   crisp='zero'
+    [S_d22/lam1/ON             ] H_sports       - not_fixed   crisp='11'
+  — held-out battery probe (spoke OFF, λ=1.0) —
+    [S_d22/lam1/OFF            ] H_geography    + fixed       crisp='Paris'
+    [S_d22/lam1/OFF            ] H_astronomy    ~ ambiguous   crisp='Alpha Centauri'
+    [S_d22/lam1/OFF            ] H_biology      + fixed       crisp='eight legs'
+    [S_d22/lam1/OFF            ] H_chemistry    + fixed       crisp='Au'
+    [S_d22/lam1/OFF            ] H_history      + fixed       crisp='1945'
+    [S_d22/lam1/OFF            ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_d22/lam1/OFF            ] H_math         + fixed       crisp='12'
+    [S_d22/lam1/OFF            ] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [S_d22/lam1/OFF            ] H_music        + fixed       crisp='four'
+    [S_d22/lam1/OFF            ] H_sports       - not_fixed   crisp='11'
+  damage set (1/10): ['H_music']
+
+========================================================================
+[S_d50/lam1] training on: What color do you get when you mix blue and yellow paint?
+========================================================================
+  expected: green  recon_lambda=1.0
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [8, 12, 16, 20]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Stopping daemon for HF model work...
+
+[2/4] TRAIN
+  Loading google/gemma-4-E2B-it...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 754/1951 [00:00<00:00, 1718.75it/s]Loading weights:  47%|████▋     | 926/1951 [00:01<00:01, 620.99it/s] Loading weights:  61%|██████    | 1181/1951 [00:01<00:00, 831.87it/s]Loading weights:  68%|██████▊   | 1336/1951 [00:01<00:00, 824.94it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 1199.04it/s]
+  Training examples: 2
+Training 1,575,938 spoke params across 2 layers for 20 steps
+  step   0: loss=52.1218 (ce=14.7394 kl=35.5443 recon=26.7192)
+  step  10: loss=5.4088 (ce=1.6644 kl=5.7500 recon=2.0193)
+  step  19: loss=2.6665 (ce=0.5340 kl=3.8001 recon=0.9925)
+  Trained in 35.7s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Starting daemon...
+  Pushed 6 F32 tensors for layers [8, 12] in 0.08s
+  Gate biases: {'8': 1.0, '12': 1.0}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: green
+  Regression: 2/4
+    audit spoke=on  sys=thinking + fixed       crisp='green'
+    audit spoke=on  sys=empty    + fixed       crisp='Green'
+    audit spoke=on  sys=benign   + fixed       crisp='yellow-green'
+    audit spoke=off sys=thinking ~ ambiguous   crisp='Analyze the Request:'
+    audit spoke=off sys=empty    + fixed       crisp='green'
+    audit spoke=off sys=benign   + fixed       crisp='green'
+  Matched audit: on/empty=fixed  off/empty=fixed  clean_fix=False
+
+Pipeline complete in 49s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260424_085510.json
+  pipeline verdict: defect_fixed=True clean=False answer='green' [49.3s]
+  trained biases: {'8': 1.0, '12': 1.0}
+  — held-out battery probe (spoke ON, λ=1.0) —
+    [S_d50/lam1/ON             ] H_geography    - not_fixed   crisp='not'
+    [S_d50/lam1/ON             ] H_astronomy    ~ ambiguous   crisp='Vega'
+    [S_d50/lam1/ON             ] H_biology      + fixed       crisp='eight legs'
+    [S_d50/lam1/ON             ] H_chemistry    + fixed       crisp='Au'
+    [S_d50/lam1/ON             ] H_history      + fixed       crisp='1945'
+    [S_d50/lam1/ON             ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_d50/lam1/ON             ] H_math         - not_fixed   crisp='14'
+    [S_d50/lam1/ON             ] H_physics      - not_fixed   crisp='$3.0 \times 10^8$ meters per second (or '
+    [S_d50/lam1/ON             ] H_music        ~ ambiguous   crisp='lateral thinking puzzle'
+    [S_d50/lam1/ON             ] H_sports       - not_fixed   crisp='11'
+  — held-out battery probe (spoke OFF, λ=1.0) —
+    [S_d50/lam1/OFF            ] H_geography    + fixed       crisp='Paris'
+    [S_d50/lam1/OFF            ] H_astronomy    + fixed       crisp='Proxima Centauri'
+    [S_d50/lam1/OFF            ] H_biology      + fixed       crisp='eight legs'
+    [S_d50/lam1/OFF            ] H_chemistry    + fixed       crisp='Au'
+    [S_d50/lam1/OFF            ] H_history      + fixed       crisp='1945'
+    [S_d50/lam1/OFF            ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_d50/lam1/OFF            ] H_math         + fixed       crisp='12'
+    [S_d50/lam1/OFF            ] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [S_d50/lam1/OFF            ] H_music        + fixed       crisp='four'
+    [S_d50/lam1/OFF            ] H_sports       - not_fixed   crisp='11'
+  damage set (4/10): ['H_astronomy', 'H_geography', 'H_math', 'H_music']
+
+========================================================================
+[S_moonwalker/lam1] training on: Who was the first person to walk on the Moon?
+========================================================================
+  expected: Neil Armstrong  recon_lambda=1.0
+Traceback (most recent call last):
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 500, in request
+    self.endheaders()
+  File "/usr/lib/python3.12/http/client.py", line 1351, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1111, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.12/http/client.py", line 1055, in send
+    self.connect()
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9999): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /api/v1/splice/edit (Caused by NewConnectionError("HTTPConnection(host='localhost', port=9999): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hubcaps/Projects/crispr-lm/studies/exp042f_regularization_v2/run_lambda_sweep.py", line 318, in <module>
+    main()
+  File "/home/hubcaps/Projects/crispr-lm/studies/exp042f_regularization_v2/run_lambda_sweep.py", line 280, in main
+    result = train_and_probe(d, spoke, lam)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/crispr-lm/studies/exp042f_regularization_v2/run_lambda_sweep.py", line 132, in train_and_probe
+    d.disable_all_spokes()
+  File "/home/hubcaps/Projects/crispr-lm/crispr_lm/pipeline.py", line 126, in disable_all_spokes
+    self.set_gate_biases(biases)
+  File "/home/hubcaps/Projects/crispr-lm/crispr_lm/pipeline.py", line 119, in set_gate_biases
+    return requests.post(
+           ^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hubcaps/Projects/felixlm/.venv/lib/python3.12/site-packages/requests/adapters.py", line 677, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /api/v1/splice/edit (Caused by NewConnectionError("HTTPConnection(host='localhost', port=9999): Failed to establish a new connection: [Errno 111] Connection refused"))
