@@ -508,17 +508,20 @@ async def edit(
             post_final = verify_out.get("answer", "")
             post_classification = _classify(post_final, expected, wrong)
             defect_fixed = bool(verify_out.get("defect_fixed"))
+            defect_fixed_clean = bool(verify_out.get("defect_fixed_clean"))
             reg_ok = int(verify_out.get("regression_ok", 0))
             reg_total = int(verify_out.get("regression_total", 0))
             ctx.emit(
                 VerifyResult(
                     run_id=ctx.run_id,
                     defect_fixed=defect_fixed,
+                    defect_fixed_clean=defect_fixed_clean,
                     answer_before=pre_final[:200],
                     answer_after=post_final[:200],
                     regression_ok=reg_ok,
                     regression_total=reg_total,
                     regression_details=verify_out.get("regression_details") or [],
+                    cells=dict(verify_out.get("cells", {})),
                 )
             )
 
@@ -536,6 +539,8 @@ async def edit(
             "regression_total": reg_total,
             "push_stats": push_stats,
             "defect_fixed": defect_fixed,
+            "defect_fixed_clean": defect_fixed_clean,
+            "cells": verify_out.get("cells", {}),
         }
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"

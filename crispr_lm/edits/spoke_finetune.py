@@ -37,6 +37,15 @@ class SpokeTrainConfig:
     max_grad_norm: float = 1.0  # gradient clipping threshold
     weight_decay: float = 1e-4  # L2 regularization on spoke weights
     kl_weight: float = 0.5  # KL divergence penalty vs base model output
+    # EXP-042f-regularization: preservation-set reconstruction penalty.
+    # When ``preservation_data`` is non-empty and ``recon_lambda > 0``,
+    # every training step adds a KL penalty against the base model on
+    # the preservation prompts. This directly regularizes the spoke
+    # against inducing changes on distributions it never saw during
+    # fine-tuning — the mechanism EXP-042f H1 identified as the ~33%
+    # topic-agnostic damage floor. See registry EXP-042f-regularization.
+    recon_lambda: float = 0.0
+    preservation_data: list[str] = field(default_factory=list)
     seed: int = 42
     device: str = "cuda"
     layer_template: str = "model.layers.{layer}"
@@ -261,6 +270,35 @@ def train_corrective_spokes(
             base_logits_list.append(out.logits.detach())
             for k, a in adapters.items():
                 a.gate_bias.data.copy_(saved_gates[k])
+
+    # EXP-042f-regularization: preservation-set reconstruction reference.
+    # Captures base-model logits on a disjoint set of prompts the spoke
+    # is expected to leave untouched. The training loop adds
+    # ``recon_lambda * KL(spoke_logits || base_logits)`` on these
+    # prompts every step — regularizing against the topic-agnostic
+    # damage EXP-042f H1 identified.
+    use_recon = bool(config.preservation_data) and config.recon_lambda > 0.0
+    preservation_tokenized: list[torch.Tensor] = []
+    preservation_base_logits: list[torch.Tensor] = []
+    if use_recon:
+        with torch.no_grad():
+            saved_gates = {k: a.gate_bias.data.clone() for k, a in adapters.items()}
+            for a in adapters.values():
+                a.gate_bias.data.fill_(-10.0)
+            for pres_prompt in config.preservation_data:
+                ids = tokenizer(
+                    pres_prompt,
+                    return_tensors="pt",
+                    add_special_tokens=True,
+                )["input_ids"].to(device)
+                if ids.shape[1] > 256:
+                    ids = ids[:, :256]
+                preservation_tokenized.append(ids)
+                out = model(input_ids=ids, attention_mask=torch.ones_like(ids))
+                preservation_base_logits.append(out.logits.detach())
+            for k, a in adapters.items():
+                a.gate_bias.data.copy_(saved_gates[k])
+
     for adapter in adapters.values():
         adapter.train()
 
@@ -272,6 +310,7 @@ def train_corrective_spokes(
         total_loss = 0.0
         total_ce = 0.0
         total_kl = 0.0
+        total_recon = 0.0
 
         for (input_ids, labels), base_logits in zip(tokenized, base_logits_list):
             attention_mask = torch.ones_like(input_ids)
@@ -287,9 +326,30 @@ def train_corrective_spokes(
             kl_loss = kl_loss_fn(spoke_log_probs, base_probs)
 
             loss = ce_loss + config.kl_weight * kl_loss
+
+            # Reconstruction penalty on the preservation set. Computed
+            # fresh every step because spoke weights are what's changing.
+            recon_loss_value = 0.0
+            if use_recon:
+                recon_sum = torch.zeros((), device=device, dtype=torch.float32)
+                for pres_ids, pres_base_logits in zip(
+                    preservation_tokenized, preservation_base_logits
+                ):
+                    pres_out = model(
+                        input_ids=pres_ids,
+                        attention_mask=torch.ones_like(pres_ids),
+                    )
+                    pres_log_probs = nn.functional.log_softmax(pres_out.logits.float(), dim=-1)
+                    pres_base_probs = nn.functional.softmax(pres_base_logits.float(), dim=-1)
+                    recon_sum = recon_sum + kl_loss_fn(pres_log_probs, pres_base_probs)
+                recon_loss = recon_sum / max(1, len(preservation_tokenized))
+                loss = loss + config.recon_lambda * recon_loss
+                recon_loss_value = float(recon_loss.item())
+
             total_loss += loss.item()
             total_ce += ce_loss.item()
             total_kl += kl_loss.item()
+            total_recon += recon_loss_value
 
             optimizer.zero_grad()
             loss.backward()
@@ -301,9 +361,10 @@ def train_corrective_spokes(
         loss_history.append(avg_loss)
 
         if step % 10 == 0 or step == config.n_steps - 1:
+            recon_str = f" recon={total_recon / n:.4f}" if use_recon else ""
             print(
                 f"  step {step:3d}: loss={avg_loss:.4f} "
-                f"(ce={total_ce / n:.4f} kl={total_kl / n:.4f})"
+                f"(ce={total_ce / n:.4f} kl={total_kl / n:.4f}{recon_str})"
             )
 
         # Notify any registered observer of this step's average loss. The

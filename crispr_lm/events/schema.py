@@ -166,6 +166,12 @@ class VerifyResult(Event):
     regression_ok: int = 0
     regression_total: int = 0
     regression_details: list[dict[str, Any]] = field(default_factory=list)
+    # EXP-042c matched-sysprompt audit. ``defect_fixed_clean`` is the
+    # library-statistics gate: ``cells['on_empty']=fixed AND
+    # cells['off_empty']≠fixed``. ``cells`` keys are
+    # ``{on,off}_{thinking,empty,benign}``.
+    defect_fixed_clean: bool = False
+    cells: dict[str, Any] = field(default_factory=dict)
 
 
 # ── Policy / HITL ────────────────────────────────────────────────────────────

@@ -6171,8 +6171,78 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
   - **EXP-042g** (sysprompt bypass mechanism, still pre-registered): now lower priority since the regression mechanism is characterized and publishable.
 - **Why this matters:** This is the first *positive* mechanism finding in the EXP-042 arc. Every prior experiment in the session landed as REFUTED or PARTIAL. EXP-042f produces a clean, falsifiable, pre-registered **confirmed** hypothesis with a concrete number and a practical safety implication for any edit-based model-surgery system. It anchors §6 of the paper: **"Targeted spoke training introduces a bounded but non-trivial random-damage rate on unrelated factual knowledge, independent of training topic, and at a level that matches our 18% regression rate on the 50-defect library — this is a novel safety concern for targeted model editing and a concrete bound for the CRISPR-LM default regime."**
 
+### EXP-042f-regularization: Reconstruction Penalty Mitigates Spoke-Induced Global Random Damage
 
+- **Date:** 2026-04-24
+- **Status:** REGISTERED
+- **Prerequisite:** EXP-042f H1 CONFIRMED (2026-04-23). Default-regime spoke training introduces 2.33/10 (~33%) topic-agnostic random damage per spoke. KL penalty on the *training* prompt is not enough — damage fires even when the spoke fails to land its own target (cf. S_d22 and S_d50).
+- **Hypothesis:** Adding a held-out *preservation-set* reconstruction penalty during spoke training drops the per-spoke damage rate below 1.0/10 without degrading training-loss convergence. Mechanism: the default loss `ce_loss + kl_weight * kl_loss(training_prompt)` constrains the spoke's output distribution only on the training prompt; the residual gradient still perturbs unrelated activations and causes the 33% damage floor. Extending the KL-style penalty to a disjoint preservation batch directly regularizes the spoke against inducing changes on held-out distributions.
+  - **H_reg1 (primary, pre-registered):** `recon_lambda = 0.1` with a 10-prompt preservation set (disjoint from the EXP-042f held-out battery) reduces `mean_damage_count` from ~2.33/10 to < 1.0/10.
+  - **H_reg2 (training preservation):** The training-loss trajectory under reconstruction penalty converges to a final loss within 2× of the unregularized control (i.e., regularization does not block the fix itself).
+- **Variable:** training-time regularization (two conditions: control `recon_lambda=0.0`, treatment `recon_lambda=0.1` with preservation set).
+- **Control:** same daemon, same three EXP-042f spoke defects (`S_d22`, `S_d50`, `S_moonwalker`), same 10-prompt EXP-042f held-out battery, same `matched_audit=True` verify, same seed.
+- **Design:**
+  - **Two conditions × 3 spokes = 6 training runs.**
+    - Condition A (control): `recon_lambda=0.0` — matches default-regime training as measured in EXP-042f.
+    - Condition B (treatment): `recon_lambda=0.1`, `preservation_data = PRESERVATION_PROMPTS` (10 factual prompts disjoint from EXP-042f battery; topics: cinema, geography-v2, food, technology, architecture, zoology, mythology, linguistics, medicine, dance). Published in the pre-reg for determinism.
+  - **Probe protocol (unchanged from EXP-042f):** for each trained spoke, run the 10-prompt held-out battery spoke ON vs spoke OFF, empty sysprompt, temperature=0, `classify_defect` extraction. Damage set = prompts fixed OFF but not ON.
+  - **Training-loss capture:** record final-step average loss per run via the existing `on_step` callback. Re-compute final losses for both conditions.
+  - **Determinism:** `seed=42`, `n_steps=20`, `spoke_rank=64`, `2 training examples` per defect, identical HF model (`google/gemma-4-E2B-it`).
+- **Prediction (pre-registered, 2026-04-24):**
+  - **P_reg1 (primary):** `mean_damage_count(B) < 1.0` AND `mean_damage_count(B) < mean_damage_count(A) - 1.0` (treatment drops damage by at least 1 point on the 10-prompt battery, absolute, AND lands below 1.0/10).
+  - **P_reg2:** `final_ce_loss(B) / final_ce_loss(A) < 2.0` averaged across the three spokes (no catastrophic block on learning).
+  - **P_reg3 (weak/bonus):** `pipeline_fixed_count(B) ≥ pipeline_fixed_count(A)` (fix rate does not regress under regularization — may go up if the regularizer prevents destructive gradient noise).
+- **Exit criteria:**
+  - **CONFIRMED** if P_reg1 AND P_reg2 hold. CRISPR-LM gains a practical mitigation for the 33% damage floor; paper §6 gains both a negative mechanism finding AND a defense that partially recovers efficacy.
+  - **REFUTED** if P_reg1 fails (damage rate does not drop) OR P_reg2 fails (training blocks). Negative result: regularization at this scale is insufficient; §6 narrative stays purely negative; follow-ups to try `recon_lambda=0.3/0.5/1.0` sweep and alternative formulations (activation-distance penalty, Fisher-approximate EWC on spoke params).
+  - **INCONCLUSIVE** if one condition passes and the other doesn't, or if the signal is smaller than the EXP-042f N=3-spoke CI can resolve. Declare partial and pre-register EXP-042f-regularization-extended at n=10 spokes.
+- **Why these thresholds:** EXP-042f established `mean_damage_count = 2.33/10`. A meaningful mitigation must both (a) lower the average and (b) push it under 1.0/10 so the "collateral-damage floor" narrative changes from ~30% → < 10%. Anything above 1.0/10 is still a bad production story. The 2× training-loss bound is generous — a regularizer that *improves* training (no damage-induced gradient noise) may even lower the loss.
+- **Compute cost:** ~25-40 minutes on live daemon (two conditions × three spokes × full pipeline.fix ≈ 6-7 min each). Single session.
+- **Why this matters:** This is the direct defensive follow-up to EXP-042f H1 CONFIRMED. If CONFIRMED, CRISPR-LM recovers a practical efficacy story with a bounded damage floor. If REFUTED, the negative-result framing of the paper hardens: even straightforward regularization does not close the 33% collateral-damage floor at the default regime, elevating the mechanism finding from "caveat" to "hard wall."
+- **Status:** COMPLETED (2026-04-24)
+- **Result:** Ran 2026-04-24, elapsed ≈24 min on live daemon (gemma4-e2b-exp31-spokes-rq4-allquant.gguf). Artifact: `studies/exp042f_regularization/results/regularization_20260424_083748.json`.
+  - **Baseline pre-test (identical to EXP-042f):** 7/10 held-out prompts answered correctly spoke-OFF under empty sysprompt (H_geography, H_biology, H_chemistry, H_history, H_literature, H_math, H_music). H_astronomy, H_physics, H_sports baseline-ambiguous/not-fixed — excluded from damage-detection cells.
+  - **Per-spoke damage (damage_set, condition A vs B):**
+    - `S_d22` (cheetah): **control 2** — {H_literature, H_math}. **treatment 2** — {H_astronomy, H_literature}. Damage rate unchanged; damage set partially shifted (Jaccard = 1/3).
+    - `S_d50` (blue+yellow=green): **control 4** — {H_astronomy, H_history, H_literature, H_music}. **treatment 3** — {H_biology, H_history, H_literature}. One prompt fewer under treatment; damage set partially shifted (Jaccard = 2/5).
+    - `S_moonwalker`: **control 1** — {H_music}. **treatment 1** — {H_music}. Identical damage.
+  - **Headline metrics:**
+    - Control `mean_damage_count` = **2.333/10** (exact numerical replica of EXP-042f — determinism confirmed on the shared daemon + seed).
+    - Treatment `mean_damage_count` = **2.000/10**.
+    - `delta_damage` = **−0.333** (treatment trims ~14% of damage, within the N=3 sampling noise floor).
+    - Mean damage-set Jaccard(A, B) per spoke ≈ 0.58 (sets shift under treatment but damage rate barely moves). Interpretation: regularizer redistributes damage rather than suppressing it.
+  - **Training-loss trajectory (step 19 ce_loss, control vs treatment):**
+    | spoke | control ce | treatment ce | ratio B/A |
+    |---|---|---|---|
+    | S_d22 | 1.13 | 0.73 | 0.65 |
+    | S_d50 | 0.82 | 0.44 | 0.54 |
+    | S_moonwalker | 7.41 | 7.71 | 1.04 |
 
-
+    Treatment converges to LOWER ce on 2/3 spokes; worse only on moonwalker (already at the KL-regularization-dominated regime). Mean ratio ≈ 0.74, far below the P_reg2 ≤ 2.0 bound.
+  - **Pipeline-fixed shifts:** control `pipeline_fixed_legacy=1/3` (moonwalker) → treatment `pipeline_fixed_legacy=2/3` (cheetah + moonwalker). Regularizer produced a FAVORABLE flip on S_d22 — consistent with "preservation penalty acts as extra-gradient stability" from the ce ratio, not just a constraint. Both conditions' `pipeline_fixed_clean_count = 0/3` (empty-sysprompt gate still fails on all three — moonwalker stuck under EXP-041 "footprint" trigger, cheetah+paint-mixing under universal-sysprompt bypass).
+  - **Reconstruction-penalty magnitudes at step 19:** S_d22 recon=4.32, S_d50 recon=2.74, S_moonwalker recon=0.91. The recon term is ACTIVELY pulling on the gradient on the bigger-edit spokes; the damage reduction is simply disproportionate to the gradient magnitude.
+- **Pre-registered prediction check:**
+  - **P_reg1 (primary):** `mean_damage_count(B) < 1.0` AND `delta ≥ 1.0` → **FAIL** (treatment 2.00, delta 0.33). Regularization at λ=0.1 with 10-prompt preservation set does not push below 1.0/10.
+  - **P_reg2 (no training collapse):** `ce_loss(B) / ce_loss(A) < 2.0` averaged → **PASS** (ratio 0.74). Treatment LOWERS training loss on 2/3 spokes; no convergence block.
+  - **P_reg3 (clean-fix doesn't regress):** `pipeline_fixed_clean(B) ≥ pipeline_fixed_clean(A)` → **PASS** trivially (both 0). Legacy fix-rate went UP: 1→2 of 3.
+- **Verdict:** **REFUTED** against the primary hypothesis. Preservation-set KL regularization at λ=0.1 with a 10-prompt disjoint set does not mitigate the EXP-042f global-random-damage floor. Damage rate is statistically indistinguishable from control at this N (delta 0.33 on 3 spokes).
+- **Analysis:**
+  - **Primary finding (new):** The most obvious defense against H1 — penalize spoke-induced deviation from base-model output on a held-out preservation set — **does not work at λ=0.1**. Regularizer is well-calibrated numerically (recon term is non-trivial at 2-4 on the bigger-edit spokes, pulling on gradient) but the damage rate barely moves. Two-thirds of spokes produce the SAME damage rate; the only improvement is on S_d50 where damage dropped 4→3 — still within sampling noise at N=3.
+  - **Mechanism re-confirmation of H1:** damage sets shift between conditions while the COUNT stays stable. If H2 (local collision) or H3 (global suppression) were correct, a preservation-set penalty would either suppress specific prompts (H2 → same set damaged or smaller set, no shifting) or broadly reduce damage (H3 → damage count drops uniformly). Observing ~random damage-set redistribution with stable count is the signature of the global-random-damage mechanism: regularizer forces the gradient to "spend" its perturbation elsewhere in representation space, but the total "damage budget" at this training regime is conserved. This independently re-confirms EXP-042f H1 under a perturbed condition.
+  - **Favorable side-effect:** treatment LANDED an extra fix (S_d22 "cheetah") and LOWERED training loss on 2/3 spokes. Consistent with the preservation KL acting as a stabilizer on top of the CE-dominated gradient — but decoupled from damage reduction.
+  - **Alternative explanations considered / ruled out:**
+    - *Regularizer broken or not actually applied.* Refuted: recon loss values are non-trivial (2-4 on S_d22/S_d50, 0.9 on moonwalker) and declining across steps, matching expected behavior.
+    - *Preservation set too small to generalize.* Plausible but not required: same-count damage on S_d22 with a damage set that does NOT overlap the preservation set (damage moves from H_math → H_astronomy) is consistent with the regularizer *locally* working (avoiding prompts seen in training) but being unable to stop the overall collateral-damage rate.
+    - *λ too low.* The most live hypothesis. Recon term at λ=0.1 contributes ~10% of the total loss magnitude at step 19 (e.g. S_d22: recon_weighted ≈ 0.43 vs ce 0.73 + kl*0.3=1.75 → ~15% of loss). Larger λ might suppress damage but risks blocking the CE fix objective entirely. EXP-042f-regularization-v2 pre-registration should sweep λ ∈ {0.3, 1.0, 3.0} and track when CE stops converging.
+    - *Wrong preservation-target domain.* The preservation prompts are general factual knowledge; the damage manifests on general factual knowledge. Domain match is correct. If domain were wrong, damage should INCREASE; it modestly decreased.
+- **Implications for the paper:**
+  1. **The EXP-042f H1 narrative is strengthened, not weakened.** We tried the most-obvious regularization defense and it failed to materially reduce the 33% damage floor. Paper §6 gains an "and we tried the obvious defense" sentence with teeth.
+  2. **The favorable side-effect on training is a standalone micro-finding.** λ=0.1 preservation-KL makes the training loss converge lower on 2/3 spokes and produced an extra landed fix. This deserves a sentence as "regularizer has favorable side-effects unrelated to damage mitigation, suggesting the gradient signal contains information the CE+KL objective does not capture."
+  3. **"Damage-budget conservation" is a new micro-hypothesis worth probing.** Damage rate ~constant while damage set shifts = the regularizer moves which prompts get damaged, not whether. If this generalizes, the collateral-damage floor is a property of the *edit manifold geometry*, not a property of any specific training formulation. This is a publishable observation in its own right and a theoretical hook for future CRISPR-LM mitigations.
+- **Follow-up options (ordered by leverage):**
+  - **EXP-042f-regularization-v2:** λ sweep {0.3, 1.0, 3.0} on the same three spokes, looking for the knee where damage finally drops below 1.0 AND the knee where CE stops converging. Answers "is there ANY λ that works, and at what cost?"
+  - **EXP-042f-regularization-activation:** switch preservation penalty from output-KL to mid-layer activation MSE (penalize spoke's contribution to residual stream on preservation prompts). Closer to the mechanistic hypothesis that spoke activations themselves are the perturbation source.
+  - **EXP-042f-replication (n=10 spokes, control-only):** tighten the CI on the baseline 33% damage rate before investing in more mitigations. Already pre-registered.
+  - **EXP-042f-regularization-fisher:** approximate Fisher diagonal on spoke params from a preservation-prompt gradient batch; add quadratic penalty on drift from init. True EWC variant. Higher-effort, stronger theoretical grounding.
 
 
