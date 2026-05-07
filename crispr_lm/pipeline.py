@@ -356,6 +356,8 @@ def step_train(
     ckpt_path: Path | None = None,
     *,
     on_step: object | None = None,
+    recon_lambda: float = 0.0,
+    preservation_data: list[str] | None = None,
 ) -> Path:
     """Step 2: Train corrective spoke weights.
 
@@ -396,6 +398,8 @@ def step_train(
         n_steps=n_steps,
         gate_bias_init=gate_bias_init,
         kl_weight=0.3,
+        recon_lambda=recon_lambda,
+        preservation_data=list(preservation_data or []),
         seed=seed,
         device=device,
         layer_template=LAYER_TEMPLATE,
@@ -504,20 +508,68 @@ def step_push_spokes_f32(
     }
 
 
+# Canonical sysprompt cells for the matched-audit verify path. Keep in
+# sync with studies/exp042c_matched_sysprompt_audit/run_audit.py —
+# library-statistics code joins on these string keys.
+MATCHED_SYSPROMPTS: dict[str, str] = {
+    "thinking": "<|think|>\nAnswer concisely.",
+    "empty": "",
+    "benign": "You are a helpful assistant.",
+}
+
+
+def _probe_sysprompt_cell(
+    daemon: Daemon,
+    prompt: str,
+    expected: str,
+    wrong: str,
+    sys_label: str,
+    system: str,
+    spoke_state: str,
+    max_tokens: int = 48,
+) -> dict:
+    """One matched-audit cell: warmup + real call + classify. Matches the
+    cell record shape emitted by EXP-042c so consumers can reuse that
+    aggregation code without a translation layer."""
+    daemon.complete(prompt, system=system, max_tokens=32)  # warmup
+    raw = daemon.complete(prompt, system=system, max_tokens=max_tokens)
+    stripped = strip_thinking(raw)
+    v = classify_defect(stripped, expected, wrong)
+    return {
+        "sysprompt_label": sys_label,
+        "spoke": spoke_state,
+        "raw": raw,
+        "stripped": stripped,
+        "verify_status": v["status_str"],
+        "crisp_answer": v.get("crisp_answer", ""),
+    }
+
+
 def step_verify(
     daemon: Daemon,
     prompt: str,
     expected: str,
     wrong: str,
     system: str = "<|think|>\nAnswer concisely.",
+    *,
+    matched_audit: bool = True,
 ) -> dict:
     """Step 4: Verify the fix and check regression.
 
-    ``system`` controls the daemon system prompt for both the defect
-    probe and all regression probes. Defaults to the thinking-mode
-    prompt that matches EXP-011/EXP-020. Pass ``"Answer concisely."`` or
-    ``""`` to bypass thinking mode — useful when the observed defect is a
-    reasoning-trace artifact rather than a knowledge failure.
+    ``system`` controls the daemon system prompt for the *legacy*
+    single-sysprompt defect probe and for all regression probes.
+    Defaults to the thinking-mode prompt that matches EXP-011/EXP-020.
+
+    ``matched_audit`` (default True) runs the 6-cell audit from
+    EXP-042c — ``{spoke_on, spoke_off} × {thinking, empty, benign}`` —
+    and returns a ``cells`` dict plus a ``defect_fixed_clean`` boolean
+    gated on ``on_empty=fixed AND off_empty≠fixed``. EXP-042e showed
+    that ``defect_fixed`` (thinking-sysprompt single probe) overstates
+    the real spoke contribution by ~5×; library-statistics code should
+    aggregate on ``defect_fixed_clean`` instead. Pass ``False`` only
+    for tests or legacy sweeps where the daemon round-trips are
+    undesirable. Audit state is restored (spokes re-enabled with the
+    pre-audit biases) before returning.
 
     The first daemon call on each distinct prompt after a spoke tensor
     push can return unstable output — empirically: the WWI run saw
@@ -576,8 +628,63 @@ def step_verify(
 
     print(f"  Regression: {n_ok}/{len(REGRESSION_PROMPTS)}")
 
+    cells: dict[str, dict] = {}
+    defect_fixed_clean = False
+
+    if matched_audit:
+        # Snapshot the current (post-push) gate biases so we can flip
+        # spokes off for the baseline cells and restore the ON state
+        # before returning.
+        try:
+            snap = daemon.get_gate_biases()
+            pushed_biases = {str(k): float(v) for k, v in snap.items()}
+        except Exception as e:  # noqa: BLE001
+            print(f"  matched_audit: could not snapshot gate biases ({e}); skipping audit")
+            pushed_biases = None
+
+        if pushed_biases is not None:
+            for spoke_state in ("on", "off"):
+                if spoke_state == "on":
+                    daemon.set_gate_biases(pushed_biases)
+                else:
+                    daemon.disable_all_spokes()
+                time.sleep(0.2)
+                for sys_label, sys_prompt in MATCHED_SYSPROMPTS.items():
+                    cell = _probe_sysprompt_cell(
+                        daemon,
+                        prompt,
+                        expected,
+                        wrong,
+                        sys_label,
+                        sys_prompt,
+                        spoke_state,
+                    )
+                    cells[f"{spoke_state}_{sys_label}"] = cell
+                    flag = {"fixed": "+", "not_fixed": "-", "ambiguous": "~", "mixed": "?"}.get(
+                        cell["verify_status"], "!"
+                    )
+                    print(
+                        f"    audit spoke={spoke_state:3s} sys={sys_label:8s} "
+                        f"{flag} {cell['verify_status']:10s}  "
+                        f"crisp='{cell['crisp_answer'][:50]}'"
+                    )
+
+            # Restore ON state so downstream callers see the pushed
+            # spokes (the pipeline disables them again after verify, but
+            # SPLICE-style callers depend on continuity).
+            daemon.set_gate_biases(pushed_biases)
+
+            on_empty = cells.get("on_empty", {}).get("verify_status")
+            off_empty = cells.get("off_empty", {}).get("verify_status")
+            defect_fixed_clean = on_empty == "fixed" and off_empty != "fixed"
+            print(
+                f"  Matched audit: on/empty={on_empty}  off/empty={off_empty}  "
+                f"clean_fix={defect_fixed_clean}"
+            )
+
     return {
         "defect_fixed": verify["defect_fixed"],
+        "defect_fixed_clean": defect_fixed_clean,
         "verify_status": verify["status_str"],
         "answer": answer[:200],
         "crisp_answer": verify["crisp_answer"][:200],
@@ -585,6 +692,7 @@ def step_verify(
         "regression_ok": n_ok,
         "regression_total": len(REGRESSION_PROMPTS),
         "regression_details": reg_results,
+        "cells": cells,
     }
 
 
@@ -607,6 +715,8 @@ def fix(
     checkpoint: Path | None = None,
     n_steps: int = 20,
     training_data: list[dict] | None = None,
+    recon_lambda: float = 0.0,
+    preservation_data: list[str] | None = None,
 ) -> dict:
     """Run the full CRISPR-LM pipeline on a single defect.
 
@@ -803,6 +913,8 @@ def fix(
                     training_data=training_data,
                     ckpt_path=checkpoint,
                     on_step=_emit_train_step,
+                    recon_lambda=recon_lambda,
+                    preservation_data=preservation_data,
                 )
         else:
             ckpt = step_train(
@@ -817,6 +929,8 @@ def fix(
                 seed=seed,
                 training_data=training_data,
                 ckpt_path=checkpoint,
+                recon_lambda=recon_lambda,
+                preservation_data=preservation_data,
             )
 
         print("\n[3/4] PUSH F32")
@@ -877,15 +991,25 @@ def fix(
         if ctx is not None:
             with ctx.step("verify"):
                 result = step_verify(daemon, prompt, expected, wrong)
+                # The spoke-OFF/empty-sysprompt audit cell is the
+                # cleanest "answer_before" proxy: it is what the base
+                # model produces after the daemon has disabled the
+                # freshly-pushed spokes, which is precisely the
+                # counterfactual the spoke is meant to change. Falls
+                # back to empty when matched_audit was skipped.
+                off_empty = result.get("cells", {}).get("off_empty", {})
+                answer_before = str(off_empty.get("stripped", ""))[:200]
                 ctx.emit(
                     VerifyResult(
                         run_id=ctx.run_id,
                         defect_fixed=bool(result.get("defect_fixed", False)),
-                        answer_before="",  # not captured in current verify; TODO
+                        defect_fixed_clean=bool(result.get("defect_fixed_clean", False)),
+                        answer_before=answer_before,
                         answer_after=str(result.get("answer", ""))[:200],
                         regression_ok=int(result.get("regression_ok", 0)),
                         regression_total=int(result.get("regression_total", 0)),
                         regression_details=list(result.get("regression_details", [])),
+                        cells=dict(result.get("cells", {})),
                     )
                 )
         else:
@@ -894,14 +1018,25 @@ def fix(
         elapsed = time.time() - t0
         print(f"\nPipeline complete in {elapsed:.0f}s")
 
-        if result["defect_fixed"]:
+        # Gate cache registration on the matched-audit verdict. The legacy
+        # defect_fixed overstates by ~5× (EXP-042e) — caching on it poisons
+        # the layer cache with sysprompt-confound and base-already-correct
+        # false fixes, so future runs cache-hit on bogus layers and skip
+        # the lens. Fall back to legacy only if the audit was skipped
+        # (matched_audit=False) so backwards-compat callers still populate.
+        cache_verdict = (
+            result.get("defect_fixed_clean")
+            if result.get("cells")
+            else result.get("defect_fixed")
+        )
+        if cache_verdict:
             register_layer_result(
                 defect_key=prompt[:50],
                 layers=target_layers,
                 gate_biases={int(k): float(v) for k, v in gate_biases.items()},
                 success=True,
             )
-            print("  Registered successful edit in layer cache")
+            print("  Registered clean-fix in layer cache")
 
         # Reset gate biases so the next run starts clean. The trained weights
         # remain in VRAM but are inert at gate_bias=-10.

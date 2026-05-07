@@ -1,7 +1,16 @@
 {#
 Verification outcome — defect fixed? regression clean?
+
+Two badges:
+  1. "verify:" — legacy thinking-sysprompt probe. Kept for continuity
+     with historical runs and because some defects really do only
+     manifest under thinking mode.
+  2. "clean:" — EXP-042c matched-sysprompt gate (on/empty=fixed AND
+     off/empty≠fixed). Rejects the base-already-correct confound that
+     inflates EXP-042e's 5× overstatement. Only shown when the audit
+     actually ran (cells populated).
 #}
-<div class="timeline-row font-mono text-xs border-b border-slate-800 py-1.5 px-2 {% if event.defect_fixed %}bg-emerald-900/20{% else %}bg-rose-900/20{% endif %}"
+<div class="timeline-row font-mono text-xs border-b border-slate-800 py-1.5 px-2 {% if event.defect_fixed_clean %}bg-emerald-900/20{% elif event.defect_fixed %}bg-amber-900/20{% else %}bg-rose-900/20{% endif %}"
      data-event-type="verify_result"
      data-run-id="{{ event.run_id }}"
      data-seq="{{ event.seq }}">
@@ -11,6 +20,12 @@ Verification outcome — defect fixed? regression clean?
   <span class="inline-block px-1.5 rounded {% if event.defect_fixed %}bg-emerald-800 text-emerald-100{% else %}bg-rose-800 text-rose-100{% endif %} mr-2">
     verify: {% if event.defect_fixed %}FIXED{% else %}NOT FIXED{% endif %}
   </span>
+  {% if event.cells %}
+    <span class="inline-block px-1.5 rounded {% if event.defect_fixed_clean %}bg-emerald-800 text-emerald-100{% else %}bg-amber-800 text-amber-100{% endif %} mr-2"
+          title="EXP-042c matched audit: on/empty=fixed AND off/empty≠fixed">
+      clean: {% if event.defect_fixed_clean %}YES{% else %}NO{% endif %}
+    </span>
+  {% endif %}
   <span class="text-slate-300 mr-2">reg={{ event.regression_ok }}/{{ event.regression_total }}</span>
   {% if event.answer_after %}
     <span class="text-slate-400 italic">"{{ event.answer_after[:80] }}"</span>

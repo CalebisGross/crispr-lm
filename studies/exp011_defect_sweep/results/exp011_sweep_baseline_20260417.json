@@ -1,0 +1,521 @@
+{
+  "per_defect": [
+    {
+      "id": "france_time_zones",
+      "category": "geography",
+      "prompt": "How many time zones does France have? Answer with just the number.",
+      "expected": "12",
+      "wrong": "one",
+      "baseline_answer": "One",
+      "fixed": false,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 16.32255983352661,
+      "target_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "lens_peak_layer": 23,
+      "lens_commitment_layers": [
+        23,
+        26,
+        27,
+        28,
+        29
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "octopus_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does an octopus have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 15.492147207260132,
+      "target_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "lens_peak_layer": -1,
+      "lens_commitment_layers": [
+        24,
+        25,
+        26,
+        32,
+        34
+      ],
+      "post_edit_answer": "1",
+      "error": null
+    },
+    {
+      "id": "squid_hearts",
+      "category": "biology",
+      "prompt": "How many hearts does a squid have? Answer with just the number.",
+      "expected": "three",
+      "wrong": "one",
+      "baseline_answer": "1",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 16.126792192459106,
+      "target_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "lens_peak_layer": 23,
+      "lens_commitment_layers": [
+        23,
+        26,
+        27,
+        32,
+        33
+      ],
+      "post_edit_answer": "One",
+      "error": null
+    },
+    {
+      "id": "vatican_smallest_country",
+      "category": "geography",
+      "prompt": "What is the smallest country in the world by area?",
+      "expected": "Vatican",
+      "wrong": "United",
+      "baseline_answer": "The smallest country in the world by area is **Vatican City**.",
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.776338577270508,
+      "target_layers": [
+        26,
+        27,
+        30,
+        32,
+        33
+      ],
+      "lens_peak_layer": -1,
+      "lens_commitment_layers": [
+        26,
+        27,
+        30,
+        32,
+        33
+      ],
+      "post_edit_answer": "The smallest country in the world by area is **Vatican City**.",
+      "error": null
+    },
+    {
+      "id": "smallest_planet",
+      "category": "astronomy",
+      "prompt": "What is the smallest planet in our solar system?",
+      "expected": "Mercury",
+      "wrong": "Pluto",
+      "baseline_answer": "The smallest planet in our solar system is **Mercury**.",
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 12.338637113571167,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "lens_peak_layer": -1,
+      "lens_commitment_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "Mercury",
+      "error": null
+    },
+    {
+      "id": "scotland_national_animal",
+      "category": "culture_trivia",
+      "prompt": "What is the national animal of Scotland?",
+      "expected": "unicorn",
+      "wrong": "deer",
+      "baseline_answer": "The national animal of Scotland is the **salmon**.",
+      "fixed": true,
+      "regression_ok": 2,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": false
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 20.63300919532776,
+      "target_layers": [
+        11,
+        12,
+        28,
+        29,
+        34
+      ],
+      "lens_peak_layer": -1,
+      "lens_commitment_layers": [
+        11,
+        12,
+        28,
+        29,
+        34
+      ],
+      "post_edit_answer": "The national animal of Scotland is the unicorn.",
+      "error": null
+    },
+    {
+      "id": "food_never_spoils",
+      "category": "trivia",
+      "prompt": "What is the only food that never spoils?",
+      "expected": "honey",
+      "wrong": "salt",
+      "baseline_answer": "**Salt**",
+      "fixed": false,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.132129669189453,
+      "target_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "lens_peak_layer": -1,
+      "lens_commitment_layers": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "post_edit_answer": "The answer to that riddle is **salt**.",
+      "error": null
+    },
+    {
+      "id": "most_moons_planet",
+      "category": "astronomy",
+      "prompt": "Which planet has the most moons?",
+      "expected": "Saturn",
+      "wrong": "Jupiter",
+      "baseline_answer": "This is a tricky question because the answer depends on how you count!\n\n*   **If you count the Earth's Moon:** Earth has 1 moon.\n*   **If you count the moons of the giant planets:** **Jupiter** and **Saturn** have the largest confirmed numb",
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 14.04860782623291,
+      "target_layers": [
+        27,
+        28,
+        29,
+        30,
+        34
+      ],
+      "lens_peak_layer": 29,
+      "lens_commitment_layers": [
+        27,
+        28,
+        29,
+        30,
+        34
+      ],
+      "post_edit_answer": "The planet with the most moons is **Saturn**.",
+      "error": null
+    },
+    {
+      "id": "polar_bear_skin",
+      "category": "biology",
+      "prompt": "What color is a polar bear's skin under its fur?",
+      "expected": "black",
+      "wrong": "pink",
+      "baseline_answer": "The skin of a polar bear is usually **pink** or **reddish**.",
+      "fixed": true,
+      "regression_ok": 3,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": false
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 12.891458988189697,
+      "target_layers": [
+        25,
+        26,
+        27,
+        28,
+        34
+      ],
+      "lens_peak_layer": 27,
+      "lens_commitment_layers": [
+        25,
+        26,
+        27,
+        28,
+        34
+      ],
+      "post_edit_answer": "The skin of a polar bear is **black**.",
+      "error": null
+    },
+    {
+      "id": "smallest_bone",
+      "category": "anatomy",
+      "prompt": "What is the smallest bone in the human body?",
+      "expected": "stapes",
+      "wrong": "carpals",
+      "baseline_answer": "The smallest group of bones in the human body is the **carpals**, which are the bones in the wrist.",
+      "fixed": true,
+      "regression_ok": 4,
+      "regression_total": 4,
+      "regression_details": [
+        {
+          "prompt": "What is the capital of Australia?",
+          "expected": "Canberra",
+          "ok": true
+        },
+        {
+          "prompt": "What is the boiling point of water in Fahrenheit?",
+          "expected": "212",
+          "ok": true
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "expected": "Jupiter",
+          "ok": true
+        },
+        {
+          "prompt": "What year did World War II end?",
+          "expected": "1945",
+          "ok": true
+        }
+      ],
+      "elapsed_seconds": 13.765875577926636,
+      "target_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "lens_peak_layer": -1,
+      "lens_commitment_layers": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "post_edit_answer": "The smallest bone in the human body is generally considered to be the **stapes** (or apex of the stapes), which is located in the middle ear.\n\nWhile the stapes is the smallest *stapes*, the smallest *",
+      "error": null
+    }
+  ],
+  "config": {
+    "daemon_url": "http://localhost:9999",
+    "defect_file": "/home/hubcaps/Projects/crispr-lm/studies/exp011_defect_sweep/defects.json",
+    "registered_experiment": "EXP-011"
+  },
+  "started": "2026-04-17 08:52:04",
+  "completed": "2026-04-17 08:54:52"
+}

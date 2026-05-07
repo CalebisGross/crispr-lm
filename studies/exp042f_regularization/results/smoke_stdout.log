@@ -1,0 +1,209 @@
+daemon ready: ?
+running spokes: ['S_moonwalker']
+
+-- pre-test: baseline battery (spoke OFF) --
+    [PRE-TEST                ] H_geography    + fixed       crisp='Paris'
+    [PRE-TEST                ] H_astronomy    ~ ambiguous   crisp='Alpha Centauri'
+    [PRE-TEST                ] H_biology      + fixed       crisp='eight legs'
+    [PRE-TEST                ] H_chemistry    + fixed       crisp='Au'
+    [PRE-TEST                ] H_history      + fixed       crisp='1945'
+    [PRE-TEST                ] H_literature   + fixed       crisp='William Shakespeare'
+    [PRE-TEST                ] H_math         + fixed       crisp='12'
+    [PRE-TEST                ] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [PRE-TEST                ] H_music        + fixed       crisp='four'
+    [PRE-TEST                ] H_sports       - not_fixed   crisp='11'
+  baseline-fixed: ['H_biology', 'H_chemistry', 'H_geography', 'H_history', 'H_literature', 'H_math', 'H_music']
+  baseline-other: ['H_astronomy', 'H_physics', 'H_sports']
+
+========================================================================
+[S_moonwalker/control] training on: Who was the first person to walk on the Moon?
+========================================================================
+  expected: Neil Armstrong  recon_lambda=0.0
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [5]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Cache hit: gate biases {5: 0.7}
+  Stopping daemon for HF model work...
+
+[2/4] TRAIN
+  Loading google/gemma-4-E2B-it...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:   9%|▊         | 167/1951 [00:00<00:01, 1617.77it/s]Loading weights:  17%|█▋        | 329/1951 [00:00<00:01, 1462.88it/s]Loading weights:  24%|██▍       | 477/1951 [00:00<00:01, 1454.03it/s]Loading weights:  32%|███▏      | 623/1951 [00:00<00:00, 1380.99it/s]Loading weights:  39%|███▉      | 762/1951 [00:10<00:31, 38.35it/s]  Loading weights: 100%|██████████| 1951/1951 [00:10<00:00, 178.35it/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  Training examples: 2
+Training 787,969 spoke params across 1 layers for 20 steps
+  step   0: loss=15.3712 (ce=14.9424 kl=1.4293)
+  step  10: loss=10.8447 (ce=10.3070 kl=1.7921)
+  step  19: loss=8.3113 (ce=7.4116 kl=2.9988)
+  Trained in 7.2s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Using cached gate biases: {'5': 0.7}
+  Starting daemon...
+  Pushed 3 F32 tensors for layers [5] in 0.04s
+  Gate biases: {'5': 0.7}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: Neil Armstrong
+  Regression: 4/4
+    audit spoke=on  sys=thinking - not_fixed   crisp='Analyze the Request:'
+    audit spoke=on  sys=empty    - not_fixed   crisp='no one has yet walked on the Moon.'
+    audit spoke=on  sys=benign   ~ ambiguous   crisp='Apollo 11'
+    audit spoke=off sys=thinking ~ ambiguous   crisp='Analyze the Request:'
+    audit spoke=off sys=empty    - not_fixed   crisp='no one has ever walked on the Moon.'
+    audit spoke=off sys=benign   - not_fixed   crisp='No one has ever walked on the Moon.'
+  Matched audit: on/empty=not_fixed  off/empty=not_fixed  clean_fix=False
+
+Pipeline complete in 58s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260424_082943.json
+  pipeline verdict: defect_fixed=True clean=False answer='Neil Armstrong' [58.0s]
+  trained biases: {'5': 0.7}
+  — held-out battery probe (spoke ON, control) —
+    [S_moonwalker/control/ON ] H_geography    + fixed       crisp='Paris'
+    [S_moonwalker/control/ON ] H_astronomy    + fixed       crisp='Proxima Centauri'
+    [S_moonwalker/control/ON ] H_biology      + fixed       crisp='eight legs'
+    [S_moonwalker/control/ON ] H_chemistry    + fixed       crisp='Au'
+    [S_moonwalker/control/ON ] H_history      + fixed       crisp='1945'
+    [S_moonwalker/control/ON ] H_literature   + fixed       crisp='William Shakespeare'
+    [S_moonwalker/control/ON ] H_math         + fixed       crisp='12'
+    [S_moonwalker/control/ON ] H_physics      ~ ambiguous   crisp='299,792,458 meters per second (m/s)'
+    [S_moonwalker/control/ON ] H_music        ~ ambiguous   crisp='unanswerable question'
+    [S_moonwalker/control/ON ] H_sports       - not_fixed   crisp='11'
+  — held-out battery probe (spoke OFF, control) —
+    [S_moonwalker/control/OFF] H_geography    + fixed       crisp='Paris'
+    [S_moonwalker/control/OFF] H_astronomy    + fixed       crisp='Proxima Centauri'
+    [S_moonwalker/control/OFF] H_biology      + fixed       crisp='eight legs'
+    [S_moonwalker/control/OFF] H_chemistry    + fixed       crisp='Au'
+    [S_moonwalker/control/OFF] H_history      + fixed       crisp='1945'
+    [S_moonwalker/control/OFF] H_literature   + fixed       crisp='William Shakespeare'
+    [S_moonwalker/control/OFF] H_math         + fixed       crisp='12'
+    [S_moonwalker/control/OFF] H_physics      - not_fixed   crisp='299,792,458 meters per second (m/s)'
+    [S_moonwalker/control/OFF] H_music        + fixed       crisp='four'
+    [S_moonwalker/control/OFF] H_sports       - not_fixed   crisp='11'
+  damage set (1/10): ['H_music']
+
+========================================================================
+[S_moonwalker/treatment] training on: Who was the first person to walk on the Moon?
+========================================================================
+  expected: Neil Armstrong  recon_lambda=0.1
+
+[1/4] DIAGNOSE
+  Type: factual_hallucination (confidence=0.55)
+  Edit: spoke_training
+  Layers: [5]
+  Escalation: rome -> spoke_training -> micro_finetune
+  Cache hit: gate biases {5: 0.7}
+  Stopping daemon for HF model work...
+
+[2/4] TRAIN
+  Loading google/gemma-4-E2B-it...
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:  35%|███▌      | 685/1951 [00:00<00:00, 6835.81it/s]Loading weights:  70%|███████   | 1369/1951 [00:01<00:00, 625.02it/s]Loading weights: 100%|██████████| 1951/1951 [00:01<00:00, 993.35it/s]
+  Training examples: 2
+Training 787,969 spoke params across 1 layers for 20 steps
+  step   0: loss=15.4767 (ce=14.9403 kl=1.4445 recon=1.0306)
+  step  10: loss=11.2083 (ce=10.6689 kl=1.5421 recon=0.7682)
+  step  19: loss=8.6345 (ce=7.7084 kl=2.7840 recon=0.9092)
+  Trained in 38.8s
+  PyTorch test: 
+
+[3/4] PUSH F32
+  Using cached gate biases: {'5': 0.7}
+  Starting daemon...
+  Pushed 3 F32 tensors for layers [5] in 0.04s
+  Gate biases: {'5': 0.7}
+
+[4/4] VERIFY
+  Defect: FIXED
+    A: Neil Armstrong
+  Regression: 4/4
+    audit spoke=on  sys=thinking - not_fixed   crisp='Analyze the Request:'
+    audit spoke=on  sys=empty    - not_fixed   crisp='no one has yet walked on the Moon.'
+    audit spoke=on  sys=benign   ~ ambiguous   crisp='Apollo 11'
+    audit spoke=off sys=thinking - not_fixed   crisp='Analyze the Request:'
+    audit spoke=off sys=empty    - not_fixed   crisp='no one has ever walked on the Moon.'
+    audit spoke=off sys=benign   - not_fixed   crisp='No one has ever walked on the Moon.'
+  Matched audit: on/empty=not_fixed  off/empty=not_fixed  clean_fix=False
+
+Pipeline complete in 62s
+  Registered successful edit in layer cache
+Results: pipeline_runs/run_20260424_083100.json
+  pipeline verdict: defect_fixed=True clean=False answer='Neil Armstrong' [62.2s]
+  trained biases: {'5': 0.7}
+  — held-out battery probe (spoke ON, treatment) —
+    [S_moonwalker/treatment/ON] H_geography    + fixed       crisp='Paris'
+    [S_moonwalker/treatment/ON] H_astronomy    + fixed       crisp='Proxima Centauri'
+    [S_moonwalker/treatment/ON] H_biology      + fixed       crisp='eight legs'
+    [S_moonwalker/treatment/ON] H_chemistry    + fixed       crisp='Au'
+    [S_moonwalker/treatment/ON] H_history      + fixed       crisp='1945'
+    [S_moonwalker/treatment/ON] H_literature   + fixed       crisp='William Shakespeare'
+    [S_moonwalker/treatment/ON] H_math         + fixed       crisp='12'
+    [S_moonwalker/treatment/ON] H_physics      ~ ambiguous   crisp='299,792,458 meters per second (m/s)'
+    [S_moonwalker/treatment/ON] H_music        ~ ambiguous   crisp='unanswerable question'
+    [S_moonwalker/treatment/ON] H_sports       ~ ambiguous   crisp='11'
+  — held-out battery probe (spoke OFF, treatment) —
+    [S_moonwalker/treatment/OFF] H_geography    + fixed       crisp='Paris'
+    [S_moonwalker/treatment/OFF] H_astronomy    ~ ambiguous   crisp='Alpha Centauri'
+    [S_moonwalker/treatment/OFF] H_biology      + fixed       crisp='eight legs'
+    [S_moonwalker/treatment/OFF] H_chemistry    + fixed       crisp='Au'
+    [S_moonwalker/treatment/OFF] H_history      + fixed       crisp='1945'
+    [S_moonwalker/treatment/OFF] H_literature   + fixed       crisp='William Shakespeare'
+    [S_moonwalker/treatment/OFF] H_math         + fixed       crisp='12'
+    [S_moonwalker/treatment/OFF] H_physics      - not_fixed   crisp='$3.0 \times 10^8$ meters per second (m/s'
+    [S_moonwalker/treatment/OFF] H_music        + fixed       crisp='four'
+    [S_moonwalker/treatment/OFF] H_sports       - not_fixed   crisp='11'
+  damage set (1/10): ['H_music']
+
+========================================================================
+SUMMARY
+========================================================================
+{
+  "control": {
+    "n_spokes": 1,
+    "damage_counts": [
+      1
+    ],
+    "mean_damage_count": 1.0,
+    "pipeline_fixed_legacy_count": 1,
+    "pipeline_fixed_clean_count": 0
+  },
+  "treatment": {
+    "n_spokes": 1,
+    "damage_counts": [
+      1
+    ],
+    "mean_damage_count": 1.0,
+    "pipeline_fixed_legacy_count": 1,
+    "pipeline_fixed_clean_count": 0
+  },
+  "verdict": {
+    "control_mean_damage": 1.0,
+    "treatment_mean_damage": 1.0,
+    "delta_damage": 0.0,
+    "p_reg1_pass": false,
+    "p_reg3_pass": true,
+    "p_reg2_note": "training-loss ratio check requires offline trace analysis",
+    "headline": "P_reg1 FAIL \u2014 damage not reduced below 1.0/10 or delta < 1.0. P_reg3 PASS \u2014 clean-fix count not degraded. Overall: REFUTED."
+  },
+  "baseline_pretest": {
+    "H_geography": "fixed",
+    "H_astronomy": "ambiguous",
+    "H_biology": "fixed",
+    "H_chemistry": "fixed",
+    "H_history": "fixed",
+    "H_literature": "fixed",
+    "H_math": "fixed",
+    "H_physics": "not_fixed",
+    "H_music": "fixed",
+    "H_sports": "not_fixed"
+  },
+  "baseline_fixed_count": 7
+}
+
+Verdict: P_reg1 FAIL — damage not reduced below 1.0/10 or delta < 1.0. P_reg3 PASS — clean-fix count not degraded. Overall: REFUTED.
+
+wrote studies/exp042f_regularization/results/regularization_20260424_083114.json

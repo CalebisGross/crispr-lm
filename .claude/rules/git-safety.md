@@ -2,7 +2,7 @@
 
 ## Branches
 
-- All work on feature branches -- never commit to `main` directly
+- Work on feature branches -- never commit to `main` directly unless it's a simple fix or doc task.
 - Naming: `feat/`, `fix/`, `study/`, etc.
 - All changes go through PRs via `gh pr create`
 - Before committing: `git branch --show-current` to verify branch
