@@ -39,3 +39,7 @@ studies/exp008_spoke_training/results/checkpoints/*.pt
 studies/*/results/*.pt
 studies/*/results/checkpoints/*.pt
 pipeline_runs/
+
+# Paper drafts (kept private until arXiv submission)
+docs/paper/
+docs/hypothesis-paper.md

@@ -6269,11 +6269,12 @@ EXP-032 is the gate. If CONFIRMED, workflow-spokes is the product direction and 
 - **Compute cost:** 3 λ × 3 spokes × ~6-7 min per pipeline.fix = ~55-65 min on live daemon. Single session.
 - **Why this matters:** Answers the live question from EXP-042f-regularization Analysis: is there ANY λ where preservation-KL works? Either outcome is publishable. CONFIRMED → a defense with a concrete knee. REFUTED → the damage-budget-conservation narrative graduates from "observed under one condition" to "robust across 4 λ values and a 30× regularizer sweep." Three spokes is enough to distinguish "regularization works" (P_v2-2) from "no λ saves it" with the current noise floor; n=10 replication at the winning λ becomes the follow-up if CONFIRMED.
 - **Status:** COMPLETED (2026-04-24)
-- **Result:** Ran 2026-04-24 across two invocations (first sweep crashed on daemon drop mid-λ=1.0; resume ran S_moonwalker/λ=1.0 + full λ=3.0). Artifacts:
-  - `studies/exp042f_regularization_v2/results/lambda_sweep_20260424_085408.json` (first invocation: λ=0.3 ×3, λ=1.0 ×2)
+- **Result:** Ran 2026-04-24 across two invocations (first sweep crashed on daemon drop mid-λ=1.0 before writing its JSON; resume ran S_moonwalker/λ=1.0 + full λ=3.0 in two back-to-back sub-runs). Artifacts:
+  - `studies/exp042f_regularization_v2/results/sweep_stdout.log` (first invocation stdout: λ=0.3 ×3 complete, λ=1.0 for S_d22/S_d50 complete, crashed before S_moonwalker)
   - `studies/exp042f_regularization_v2/results/lambda_sweep_20260424_090015.json` (resume: λ=1.0 S_moonwalker only)
   - `studies/exp042f_regularization_v2/results/lambda_sweep_20260424_090613.json` (resume: λ=3.0 ×3)
-  - Merged picture below.
+  - `studies/exp042f_regularization_v2/results/resume_stdout.log` (both resume invocations, full stdout)
+  - Merged picture below. First-invocation λ=0.3 + λ=1.0/S_d22+S_d50 data extracted from the stdout log; no JSON written for that run because the daemon drop raised before the save step.
   - **Unified λ sweep (merged with v1 control + v1 λ=0.1):**
 
     | λ | S_d22 | S_d50 | S_moonwalker | mean_damage | ce_d22 | ce_d50 | ce_moon | mean_ce_ratio | pipeline_fixed_legacy | pipeline_fixed_clean |
